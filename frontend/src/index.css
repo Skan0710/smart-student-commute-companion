@@ -978,6 +978,32 @@ html.dark :is(input:not([type='checkbox'], [type='radio'], [type='range'], [type
   border-color: #64748b !important;
 }
 
+/* ---- Touch targets (WCAG 2.5.5) ---------------------------------------- */
+@media (pointer: coarse) {
+  button:not([role='checkbox'], .leaflet-marker-icon),
+  input:not([type='checkbox'], [type='radio'], [type='range'], [type='file']),
+  [role='tab'],
+  select,
+  .leaflet-bar a {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .leaflet-bar a { line-height: 44px; }
+
+  footer a[href],
+  .leaflet-control-attribution a[href] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Small checkboxes keep their look and get a larger hit area */
+  [role='checkbox'] { position: relative; }
+  [role='checkbox']::after { content: ''; position: absolute; inset: -14px; }
+}
+
 /* Keyboard focus: one consistent, visible ring everywhere */
 :focus-visible { outline: 2px solid #800020; outline-offset: 2px; }
 .dark :focus-visible { outline-color: #6b8cff; }

@@ -84,6 +84,8 @@ export default function TimetableScannerModal({ isOpen, onClose, onSaveTimetable
   const [pastedText, setPastedText] = useState('');
   const [isSaving, setIsSaving] = useState(false);
   const [showMissingNames, setShowMissingNames] = useState(false);
+  const [hasEdits, setHasEdits] = useState(false);
+  const [isConfirmingReset, setIsConfirmingReset] = useState(false);
 
   const fileInputRef = useRef(null);
   const resultsHeadingRef = useRef(null);
@@ -213,6 +215,7 @@ export default function TimetableScannerModal({ isOpen, onClose, onSaveTimetable
   };
 
   const handleSlotChange = (index, field, value) => {
+    setHasEdits(true);
     setExtractedSlots((prev) => {
       const updated = [...prev];
       const targetSlot = { ...updated[index], [field]: value };
@@ -261,6 +264,7 @@ export default function TimetableScannerModal({ isOpen, onClose, onSaveTimetable
   };
 
   const handleDeleteSlot = (index) => {
+    setHasEdits(true);
     setExtractedSlots((prev) => prev.filter((_, i) => i !== index));
   };
 
@@ -276,6 +280,7 @@ export default function TimetableScannerModal({ isOpen, onClose, onSaveTimetable
       eventType: 'lecture'
     };
     setExtractedSlots((prev) => [...prev, newSlot]);
+    setHasEdits(true);
   };
 
   const handleSaveAll = async () => {
@@ -310,6 +315,8 @@ export default function TimetableScannerModal({ isOpen, onClose, onSaveTimetable
     setRawOcrText('');
     setScanError(null);
     setShowMissingNames(false);
+    setHasEdits(false);
+    setIsConfirmingReset(false);
   };
 
   return (
@@ -571,14 +578,31 @@ Tuesday | 10:00 - 11:00 | TCS (CR 67)`}
                   </div>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={handleReset}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800 dark:text-emerald-300 hover:underline"
-                >
-                  <RefreshCw className="w-3.5 h-3.5" />
-                  <span>Start over</span>
-                </button>
+                {isConfirmingReset ? (
+                  <div role="group" aria-label="Discard your changes?" className="flex flex-wrap items-center gap-3 text-xs font-semibold">
+                    <span className="text-emerald-900 dark:text-emerald-200">Discard your changes?</span>
+                    <button type="button" onClick={handleReset} className="text-rose-700 dark:text-rose-300 underline">
+                      Discard
+                    </button>
+                    <button
+                      type="button"
+                      autoFocus
+                      onClick={() => setIsConfirmingReset(false)}
+                      className="text-emerald-800 dark:text-emerald-300 underline"
+                    >
+                      Keep editing
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => (hasEdits ? setIsConfirmingReset(true) : handleReset())}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800 dark:text-emerald-300 hover:underline"
+                  >
+                    <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Start over</span>
+                  </button>
+                )}
               </div>
 
               {/* Editable Slots List */}
