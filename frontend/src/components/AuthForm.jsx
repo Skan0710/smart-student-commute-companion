@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import { supabase, isSupabaseConfigured } from '../config/supabase.js';
 import { GOOGLE_CLIENT_ID } from '../config/index.js';
-import { Tabs } from './ui';
+import { Tabs, TabPanel } from './ui';
 import { Checkbox } from './ui/checkbox';
 import {
   focusFirstInvalid,
@@ -400,7 +400,7 @@ export default function AuthForm({
       </div>
 
       {/* Main Form Body */}
-      <div className="p-6 sm:p-8 pt-4 space-y-4">
+      <TabPanel idPrefix="account-auth" tabId={mode} className="p-6 sm:p-8 pt-4 space-y-4">
         {/* Error Notification */}
         {submitError && (
           <div className="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-500/40 text-rose-800 dark:text-rose-200 text-xs flex items-start gap-2.5">
@@ -840,7 +840,7 @@ export default function AuthForm({
             </button>
           </form>
         )}
-      </div>
+      </TabPanel>
 
       {/* Docked bottom banner */}
       <div className="bg-slate-100/90 dark:bg-[#070913] py-4 px-6 text-center border-t border-slate-200 dark:border-slate-800">

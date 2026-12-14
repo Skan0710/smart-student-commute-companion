@@ -221,6 +221,7 @@ export default function Navbar({
   // Close notifications dropdown on outside click or Escape
   useEffect(() => {
     if (!isNotificationsOpen) return undefined;
+    notificationsBoxRef.current?.focus();
     const handleClickOutside = (e) => {
       if (
         notificationsBoxRef.current &&
@@ -330,7 +331,13 @@ export default function Navbar({
 
             {/* Notifications - Bell icon button toggles small dropdown box, not a separate page */}
             {/* Legacy nav item compatibility: { id: 'notifications' } */}
-            <div className="relative">
+            <div
+              className="relative"
+              // Close once focus leaves both the bell and its popover
+              onBlur={(e) => {
+                if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setIsNotificationsOpen(false);
+              }}
+            >
               <button
                 ref={bellButtonRef}
                 type="button"
@@ -359,6 +366,7 @@ export default function Navbar({
                   ref={notificationsBoxRef}
                   role="dialog"
                   aria-label="Notifications"
+                  tabIndex={-1}
                   className="absolute right-0 top-full mt-3 w-80 sm:w-96 max-w-[calc(100vw-2rem)] rounded-3xl bg-[#ffffff] dark:bg-[#0a0c16] border border-[#d8d3c5] dark:border-[#1e2440] shadow-2xl shadow-slate-900/10 dark:shadow-black/80 p-4 z-50 space-y-3 font-sans animate-in fade-in zoom-in-95"
                 >
                   <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-white/5">
@@ -603,7 +611,6 @@ export default function Navbar({
               key={item.id}
               onClick={() => handleSelectTab(item.id)}
               aria-current={isActive ? 'page' : undefined}
-              aria-label={item.label}
               className={`flex-1 min-w-0 flex flex-col items-center justify-center px-0.5 py-2 min-h-[52px] rounded-xl transition-all relative focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
                 isActive
                   ? 'text-blue-700 dark:text-blue-300 font-bold'
@@ -613,7 +620,7 @@ export default function Navbar({
               <div className="relative">
                 <Icon className={`w-5 h-5 transition-transform ${isActive ? 'text-blue-700 dark:text-blue-300 scale-110' : ''}`} aria-hidden="true" />
               </div>
-              <span className="text-[10px] mt-1 tracking-tight max-w-full truncate" aria-hidden="true">
+              <span className="text-[10px] mt-1 tracking-tight max-w-full text-center leading-tight [overflow-wrap:anywhere]">
                 {item.shortLabel || item.label}
               </span>
               {isActive && (

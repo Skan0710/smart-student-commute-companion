@@ -192,6 +192,17 @@ export default function App() {
     if (resolved.tab === 'planner') setPlannerSubTab(resolved.subTab);
     setActiveTab(resolved.tab);
   };
+  // Each screen gets its own document title (WCAG 2.4.2); the home screen keeps
+  // the one from index.html
+  const defaultTitleRef = useRef(typeof document !== 'undefined' ? document.title : '');
+  useEffect(() => {
+    const subScreens = { mycommutes: 'mycommutes', transit: 'transit', alerts: 'livealerts' };
+    const screenId = activeTab === 'planner' ? subScreens[plannerSubTab] || 'planner' : activeTab;
+    const screen = [...NAV_ITEMS, ...SECONDARY_SCREENS].find((item) => item.id === screenId);
+    document.title =
+      screen && screenId !== 'dashboard' ? `${screen.label} | Smart Student Companion` : defaultTitleRef.current;
+  }, [activeTab, plannerSubTab]);
+
   // Page views for in-app screens (no-op unless analytics is configured and accepted)
   useEffect(() => {
     trackPageView('/', `?tab=${activeTab}`, { title: 'Smart Commute app' });

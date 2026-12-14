@@ -715,7 +715,7 @@ export default function AcademicsPage({ onNavigate, onNotify }) {
                                     type="button"
                                     onClick={() => handleToggleComplete(assignment)}
                                     title={isCompleted ? 'Mark as pending' : 'Mark as completed'}
-                                    aria-label={isCompleted ? `Mark ${assignment.title} as pending` : `Mark ${assignment.title} as completed`}
+                                    aria-label={isCompleted ? `Completed: ${assignment.title}. Mark as pending` : `Mark Complete: ${assignment.title}`}
                                     className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all active:scale-95 ${
                                       isCompleted
                                         ? 'bg-emerald-100 hover:bg-emerald-200 text-emerald-800 dark:bg-emerald-950/60 dark:hover:bg-emerald-900 dark:text-emerald-300 border border-emerald-300/60 dark:border-emerald-700/60'
@@ -807,7 +807,7 @@ export default function AcademicsPage({ onNavigate, onNotify }) {
                   </div>
 
                   {/* Day-of-Week Selector Tabs */}
-                  <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none" role="tablist" aria-label="Filter schedule by weekday">
+                  <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none" role="group" aria-label="Filter schedule by weekday">
                     {SCHEDULE_DAYS.map((day) => {
                       const isToday = todayDayName === day;
                       const isSelected = selectedScheduleDay === day;
@@ -816,8 +816,7 @@ export default function AcademicsPage({ onNavigate, onNotify }) {
                         <button
                           key={day}
                           type="button"
-                          role="tab"
-                          aria-selected={isSelected}
+                          aria-pressed={isSelected}
                           onClick={() => setSelectedScheduleDay(day)}
                           className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer ${
                             isSelected

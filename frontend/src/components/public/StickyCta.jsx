@@ -64,6 +64,8 @@ export default function StickyCta({ href, label, watchSelector = '[data-primary-
 
   return (
     <div
+      role="region"
+      aria-label="Quick action"
       className="md:hidden fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 backdrop-blur px-4 pt-3"
       style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
     >
