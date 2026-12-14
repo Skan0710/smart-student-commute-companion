@@ -82,7 +82,8 @@ export default function TimetableScannerModal({ isOpen, onClose, onSaveTimetable
   const [isDragOver, setIsDragOver] = useState(false);
   const [inputMode, setInputMode] = useState('image');
   const [pastedText, setPastedText] = useState('');
-  const [parserType, setParserType] = useState(null);
+  const [isSaving, setIsSaving] = useState(false);
+  const [showMissingNames, setShowMissingNames] = useState(false);
 
   const fileInputRef = useRef(null);
   const resultsHeadingRef = useRef(null);
@@ -133,16 +134,16 @@ export default function TimetableScannerModal({ isOpen, onClose, onSaveTimetable
           }
         }
       }
-      setScanError('No image found on your clipboard. Please copy an image (Ctrl+C or right-click Copy Image) and click Paste, or upload a file directly.');
+      setScanError('No image on your clipboard. Copy one and try again, or choose a file.');
     } catch (err) {
-      setScanError('Please press Ctrl+V to paste your copied timetable image directly.');
+      setScanError('Your browser blocked clipboard access. Press Ctrl+V, or choose a file.');
     }
   };
 
   const handleFileSelect = (selectedFile) => {
     if (!selectedFile) return;
     if (!selectedFile.type.startsWith('image/')) {
-      setScanError('Please select a valid image file (PNG, JPG, or WebP).');
+      setScanError('That file isn’t a supported image. Choose a PNG, JPG or WebP.');
       return;
     }
     setScanError(null);
@@ -174,11 +175,11 @@ export default function TimetableScannerModal({ isOpen, onClose, onSaveTimetable
 
   const handleRunOcr = async () => {
     if (inputMode === 'image' && !previewUrl) {
-      setScanError('Please upload or paste a timetable image first.');
+      setScanError('Add a timetable photo first.');
       return;
     }
     if (inputMode === 'text' && !pastedText.trim()) {
-      setScanError('Please enter or paste your timetable text first.');
+      setScanError('Paste your timetable text first.');
       return;
     }
 
@@ -193,19 +194,18 @@ export default function TimetableScannerModal({ isOpen, onClose, onSaveTimetable
       if (response && response.items) {
         setExtractedSlots(response.items);
         setRawOcrText(response.rawText || '');
-        setParserType(response.parser || null);
         if (response.items.length === 0) {
-          setScanError('Could not identify class timings from the provided input. You can add slots manually or edit text.');
+          setScanError('We couldn’t find any classes. Try a clearer, straight-on photo, or paste the text instead.');
         }
       } else {
-        setScanError('Unable to extract timetable slots. Please try another photo or paste text.');
+        setScanError('We couldn’t read your timetable. Try again, or paste the text instead.');
       }
     } catch (err) {
       console.error('Timetable scan failed:', err);
       setScanError(
         err?.status === 401
-          ? 'Sign in to scan your timetable. Your account keeps the scanner private and rate-limited.'
-          : err.message || 'Failed to analyze timetable. Please try again.'
+          ? 'Sign in to scan your timetable.'
+          : err.message || 'We couldn’t read your timetable. Try again, or paste the text instead.'
       );
     } finally {
       setIsScanning(false);
@@ -268,22 +268,38 @@ export default function TimetableScannerModal({ isOpen, onClose, onSaveTimetable
     const newSlot = {
       id: `manual-${Math.random().toString(36).slice(2, 9)}`,
       subjectCode: '',
-      title: 'New Class',
+      title: '',
       day: 'Monday',
       startTime: '09:00',
       endTime: '10:00',
-      location: 'Hall 402',
+      location: '',
       eventType: 'lecture'
     };
     setExtractedSlots((prev) => [...prev, newSlot]);
   };
 
-  const handleSaveAll = () => {
-    if (extractedSlots.length === 0) {
-      setScanError('No timetable slots to save. Please scan or add at least one class.');
+  const handleSaveAll = async () => {
+    const unnamed = extractedSlots.findIndex((slot) => !String(slot.title || '').trim());
+    if (unnamed !== -1) {
+      setShowMissingNames(true);
+      setScanError('Add a subject name for every class.');
+      document.getElementById(`${fieldId}-${unnamed}-title`)?.focus();
       return;
     }
-    onSaveTimetable?.(extractedSlots);
+
+    setIsSaving(true);
+    setScanError(null);
+    const failed = (await onSaveTimetable?.(extractedSlots)) || [];
+    setIsSaving(false);
+
+    if (failed.length > 0) {
+      setExtractedSlots(failed);
+      setScanError(
+        `We couldn’t save ${failed.length === 1 ? '1 class' : `${failed.length} classes`}. Check your connection and try again.`
+      );
+      return;
+    }
+    handleReset();
     onClose?.();
   };
 
@@ -293,6 +309,7 @@ export default function TimetableScannerModal({ isOpen, onClose, onSaveTimetable
     setExtractedSlots([]);
     setRawOcrText('');
     setScanError(null);
+    setShowMissingNames(false);
   };
 
   return (
@@ -302,14 +319,15 @@ export default function TimetableScannerModal({ isOpen, onClose, onSaveTimetable
       size="xl"
       // A stray backdrop click must not dismiss a half-checked timetable
       closeOnOverlayClick={false}
-      title="Scan College Timetable"
+      title="Add your timetable"
       icon={<Camera className="w-5 h-5 text-blue-700 dark:text-blue-400" />}
       footer={
         <div className="flex items-center justify-between gap-3">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+            disabled={isSaving}
+            className="disabled:opacity-50 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
           >
             Cancel
           </button>
@@ -318,10 +336,13 @@ export default function TimetableScannerModal({ isOpen, onClose, onSaveTimetable
             <button
               type="button"
               onClick={handleSaveAll}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm shadow-md hover:shadow-lg transition-all active:scale-95"
+              disabled={isSaving}
+              className="disabled:opacity-50 inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm shadow-md hover:shadow-lg transition-all active:scale-95"
             >
               <CheckCircle2 className="w-4 h-4" />
-              <span>Save &amp; Update Schedule ({extractedSlots.length})</span>
+              <span>
+                {isSaving ? 'Saving…' : `Save ${extractedSlots.length} ${extractedSlots.length === 1 ? 'class' : 'classes'}`}
+              </span>
             </button>
           )}
         </div>
@@ -329,7 +350,7 @@ export default function TimetableScannerModal({ isOpen, onClose, onSaveTimetable
     >
         <div className="p-4 sm:p-6 space-y-6 font-sans">
           <p className="text-xs text-slate-600 dark:text-slate-400">
-            Uses device Tesseract OCR to extract subject codes, days, and class timings
+            Upload a photo or paste text. Check the results before saving.
           </p>
           <p role="status" className="sr-only">{isScanning ? 'Reading your timetable…' : ''}</p>
 
@@ -354,7 +375,7 @@ export default function TimetableScannerModal({ isOpen, onClose, onSaveTimetable
                 }`}
               >
                 <Camera className="w-4 h-4" />
-                <span>Photo / Image Upload</span>
+                <span>Upload photo</span>
               </button>
               <button
                 type="button"
@@ -367,7 +388,7 @@ export default function TimetableScannerModal({ isOpen, onClose, onSaveTimetable
                 }`}
               >
                 <FileText className="w-4 h-4" />
-                <span>Paste Text / Schedule Grid</span>
+                <span>Paste text</span>
               </button>
             </div>
           )}
@@ -378,13 +399,7 @@ export default function TimetableScannerModal({ isOpen, onClose, onSaveTimetable
               {inputMode === 'text' ? (
                 <div className="space-y-4">
                   <div className="p-4 rounded-2xl bg-blue-50/60 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900/50 text-xs text-blue-900 dark:text-blue-200 space-y-1">
-                    <p className="font-bold flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
-                      Timetable Scanner Active
-                    </p>
-                    <p className="text-slate-600 dark:text-slate-300">
-                      Paste rows, tabular schedule data, or class messages. Automatically parses course codes and resolves days and time slots.
-                    </p>
+                    <p>Paste rows, a table or a class message that includes days and times.</p>
                   </div>
 
                   <textarea
@@ -392,7 +407,7 @@ export default function TimetableScannerModal({ isOpen, onClose, onSaveTimetable
                     rows={8}
                     value={pastedText}
                     onChange={(e) => setPastedText(e.target.value)}
-                    placeholder={`Paste your timetable text or table here, e.g.:
+                    placeholder={`For example:
 Monday | 09:00 - 10:00 | DWM (CR 67)
 Monday | 10:00 - 11:00 | AI (CR 67)
 Monday | 11:15 - 01:15 | DWM Lab (Lab 3)
@@ -407,7 +422,7 @@ Tuesday | 10:00 - 11:00 | TCS (CR 67)`}
                       onClick={() => setPastedText('')}
                       className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
                     >
-                      Clear Text
+                      Clear text
                     </button>
                     <button
                       type="button"
@@ -416,7 +431,7 @@ Tuesday | 10:00 - 11:00 | TCS (CR 67)`}
                       className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-bold text-xs sm:text-sm shadow-md transition-all"
                     >
                       <Sparkles className={`w-4 h-4 ${isScanning ? 'animate-spin' : ''}`} />
-                      <span>{isScanning ? 'Analyzing Subjects & Schedule...' : 'Analyze Timetable'}</span>
+                      <span>{isScanning ? 'Reading your timetable…' : 'Find my classes'}</span>
                     </button>
                   </div>
                 </div>
@@ -457,7 +472,7 @@ Tuesday | 10:00 - 11:00 | TCS (CR 67)`}
                       <AttachmentContent>
                         <AttachmentTitle>{file?.name || 'timetable.png'}</AttachmentTitle>
                         <AttachmentDescription>
-                          IMAGE ATTACHMENT · {(file?.size ? (file.size / 1024).toFixed(1) : '150')} KB
+                          {file?.size ? `${(file.size / 1024).toFixed(1)} KB` : 'Pasted image'}
                         </AttachmentDescription>
                       </AttachmentContent>
                       <AttachmentActions>
@@ -485,10 +500,10 @@ Tuesday | 10:00 - 11:00 | TCS (CR 67)`}
                     </div>
                     <div>
                       <p className="text-sm font-bold text-slate-800 dark:text-slate-200">
-                        Drag & drop your timetable photo, or choose an option:
+                        Add a photo of your timetable
                       </p>
                       <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                        Supports PNG, JPG, or WebP • Auto-detects lectures, timings & classrooms
+                        PNG, JPG or WebP
                       </p>
                     </div>
 
@@ -499,7 +514,7 @@ Tuesday | 10:00 - 11:00 | TCS (CR 67)`}
                         className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md transition-all active:scale-95"
                       >
                         <FileUp className="w-4 h-4" />
-                        <span>Upload from Device</span>
+                        <span>Choose file</span>
                       </button>
 
                       <button
@@ -508,7 +523,7 @@ Tuesday | 10:00 - 11:00 | TCS (CR 67)`}
                         className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold text-xs border border-slate-200 dark:border-slate-700 transition-all active:scale-95"
                       >
                         <Clipboard className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-                        <span>Paste from Clipboard (Ctrl+V)</span>
+                        <span>Paste image</span>
                       </button>
                     </div>
                   </div>
@@ -522,7 +537,7 @@ Tuesday | 10:00 - 11:00 | TCS (CR 67)`}
                     onClick={handleReset}
                     className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
                   >
-                    Clear Image
+                    Remove photo
                   </button>
                   <button
                     type="button"
@@ -531,7 +546,7 @@ Tuesday | 10:00 - 11:00 | TCS (CR 67)`}
                     className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs sm:text-sm shadow-md transition-all disabled:opacity-50"
                   >
                     <Sparkles className={`w-4 h-4 ${isScanning ? 'animate-spin' : ''}`} />
-                    <span>{isScanning ? 'Extracting Subjects & Schedule…' : 'Extract Timetable & Schedule'}</span>
+                    <span>{isScanning ? 'Reading your timetable…' : 'Find my classes'}</span>
                   </button>
                 </div>
               )}
@@ -547,17 +562,11 @@ Tuesday | 10:00 - 11:00 | TCS (CR 67)`}
                   <div>
                     <div className="flex items-center gap-2 flex-wrap">
                       <h3 ref={resultsHeadingRef} tabIndex={-1} className="text-xs sm:text-sm font-bold text-emerald-900 dark:text-emerald-300">
-                        Extracted {extractedSlots.length} Class Slots
+                        We found {extractedSlots.length} {extractedSlots.length === 1 ? 'class' : 'classes'}
                       </h3>
-                      {parserType?.startsWith('ai') && (
-                        <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-400/40 flex items-center gap-1">
-                          <Sparkles className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
-                          Verified Subjects &amp; Schedule
-                        </span>
-                      )}
                     </div>
                     <p className="text-[11px] text-emerald-800/80 dark:text-emerald-400/80">
-                      You can edit the subject code, name, day, timing, or room before saving to your schedule.
+                      Check each one and fix any mistakes.
                     </p>
                   </div>
                 </div>
@@ -568,7 +577,7 @@ Tuesday | 10:00 - 11:00 | TCS (CR 67)`}
                   className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800 dark:text-emerald-300 hover:underline"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
-                  <span>Scan another photo</span>
+                  <span>Start over</span>
                 </button>
               </div>
 
@@ -607,7 +616,8 @@ Tuesday | 10:00 - 11:00 | TCS (CR 67)`}
                           id={`${fieldId}-${index}-title`}
                           value={slot.title || ''}
                           onChange={(e) => handleSlotChange(index, 'title', e.target.value)}
-                          placeholder="e.g. Design & Analysis of Algorithms"
+                          placeholder="Subject name"
+                          aria-invalid={showMissingNames && !String(slot.title || '').trim()}
                           className="w-full px-3 py-1.5 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none"
                         />
                       </div>
@@ -681,7 +691,7 @@ Tuesday | 10:00 - 11:00 | TCS (CR 67)`}
                         aria-label="Location or room"
                         value={slot.location || ''}
                         onChange={(e) => handleSlotChange(index, 'location', e.target.value)}
-                        placeholder="Location or room (e.g. Lab 402, Hall B)"
+                        placeholder="Room (optional)"
                         className="w-full text-xs text-slate-600 dark:text-slate-300 bg-transparent placeholder-slate-400 border-none rounded-md px-1 py-1 outline-none focus:ring-2 focus:ring-blue-500"
                       />
                     </div>
@@ -696,7 +706,7 @@ Tuesday | 10:00 - 11:00 | TCS (CR 67)`}
                 className="w-full py-2.5 rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-blue-400 text-xs font-bold text-slate-600 dark:text-slate-300 flex items-center justify-center gap-2 hover:bg-slate-50 dark:hover:bg-slate-900/30 transition-all"
               >
                 <Plus className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-                <span>Add Another Class Slot Manually</span>
+                <span>Add a class</span>
               </button>
 
               {/* Raw OCR Text Disclosure */}
@@ -710,7 +720,7 @@ Tuesday | 10:00 - 11:00 | TCS (CR 67)`}
                   >
                     <span className="flex items-center gap-1.5">
                       <FileText className="w-3.5 h-3.5 text-slate-500" />
-                      <span>Inspect Raw Tesseract OCR Output</span>
+                      <span>Show the text we read</span>
                     </span>
                     <span className="text-[11px] text-blue-600 dark:text-blue-400 underline">
                       {showRawText ? 'Hide' : 'View'}

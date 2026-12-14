@@ -230,25 +230,9 @@ export default function AcademicsPage({ onNavigate, onNotify }) {
       return `${String(h12).padStart(2, '0')}:${String(m).padStart(2, '0')} ${isPM ? 'PM' : 'AM'}`;
     };
 
-    const newCreatedEvents = slots.map((slot) => {
-      const timeText = `${formatTimeDisplay(slot.startTime)} – ${formatTimeDisplay(slot.endTime)}`;
-      return {
-        id: slot.id || `event-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-        title: slot.subjectCode ? `${slot.subjectCode}: ${slot.title}` : slot.title,
-        day: slot.day || 'Monday',
-        startTime: slot.startTime,
-        endTime: slot.endTime,
-        time: `${slot.day ? `${slot.day} • ` : ''}${timeText}`,
-        location: slot.location || 'Classroom',
-        type: slot.eventType || 'lecture',
-      };
-    });
-
-    setScannedEvents((prev) => [...newCreatedEvents, ...prev]);
-
-    if (slots[0]?.day && SCHEDULE_DAYS.includes(slots[0].day)) {
-      setSelectedScheduleDay(slots[0].day);
-    }
+    const titleFor = (slot) => (slot.subjectCode ? `${slot.subjectCode}: ${slot.title}` : slot.title);
+    const saved = [];
+    const failed = [];
 
     if (canEdit) {
       const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -257,29 +241,60 @@ export default function AcademicsPage({ onNavigate, onNotify }) {
           const now = new Date();
           const [startH, startM] = (slot.startTime || '09:00').split(':').map(Number);
           const [endH, endM] = (slot.endTime || '10:00').split(':').map(Number);
-          
+
           const targetDayIdx = WEEKDAYS.findIndex(d => d.toLowerCase() === (slot.day || '').toLowerCase());
           const currentDayIdx = now.getDay();
           const dayDiff = targetDayIdx >= 0 ? targetDayIdx - currentDayIdx : 0;
-          
+
           const startDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + dayDiff, startH, startM);
           const endDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + dayDiff, endH, endM);
           await createCalendarEvent({
-            title: slot.subjectCode ? `${slot.subjectCode}: ${slot.title}` : slot.title,
+            title: titleFor(slot),
             location: slot.location || null,
             event_type: slot.eventType || 'lecture',
             start_time: startDate.getTime(),
             end_time: endDate.getTime(),
           });
+          saved.push(slot);
         } catch (err) {
           console.warn('Could not persist calendar event to backend:', err);
+          failed.push(slot);
         }
       }
-      hub.load();
+    } else {
+      saved.push(...slots);
     }
 
-    onNotify?.(`Timetable updated! ${slots.length} class slot${slots.length === 1 ? '' : 's'} added to your schedule.`, 'success');
-    announceThankYou('timetable');
+    // The reload below returns today's saved classes, so adding those locally
+    // as well would list them twice
+    const localSlots = canEdit
+      ? saved.filter((slot) => String(slot.day || '').toLowerCase() !== todayDayName.toLowerCase())
+      : saved;
+    const newCreatedEvents = localSlots.map((slot) => {
+      const timeText = `${formatTimeDisplay(slot.startTime)} – ${formatTimeDisplay(slot.endTime)}`;
+      return {
+        id: slot.id || `event-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        title: titleFor(slot),
+        day: slot.day || 'Monday',
+        startTime: slot.startTime,
+        endTime: slot.endTime,
+        time: `${slot.day ? `${slot.day} • ` : ''}${timeText}`,
+        location: slot.location || '',
+        type: slot.eventType || 'lecture',
+      };
+    });
+    setScannedEvents((prev) => [...newCreatedEvents, ...prev]);
+    if (canEdit && saved.length > 0) hub.load();
+
+    if (saved[0]?.day && SCHEDULE_DAYS.includes(saved[0].day)) {
+      setSelectedScheduleDay(saved[0].day);
+    }
+
+    if (failed.length === 0) {
+      onNotify?.(`Added ${saved.length} class${saved.length === 1 ? '' : 'es'} to your schedule.`, 'success');
+      announceThankYou('timetable');
+    }
+    return failed;
   };
 
   const groupedResources = React.useMemo(() => {
@@ -759,13 +774,10 @@ export default function AcademicsPage({ onNavigate, onNotify }) {
                   </div>
                   <div>
                     <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                      <span>Got a TimeTable?</span>
-                      <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300">
-                        Smart OCR
-                      </span>
+                      <span>Got a timetable?</span>
                     </h3>
                     <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-0.5">
-                      Upload it and we fetch your courses for you.
+                      Upload it and we’ll find your classes.
                     </p>
                   </div>
                 </div>
