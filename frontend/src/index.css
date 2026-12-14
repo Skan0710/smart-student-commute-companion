@@ -962,6 +962,22 @@ body { text-rendering: optimizeLegibility; }
 @keyframes toast-in { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: none; } }
 [role="alert"].fixed, .toast-enter { animation: toast-in 240ms cubic-bezier(.2,.8,.2,1) both; }
 
+/* ---- Contrast (WCAG 1.4.3 text, 1.4.11 controls) ------------------------ */
+/* slate-500 is only 4.36:1 on the cream page background */
+html:not(.dark) .text-slate-500 { color: #5b677a; }
+
+html:not(.dark) input::placeholder,
+html:not(.dark) textarea::placeholder { color: #64748b; }
+html.dark :is(input, textarea):not(.never)::placeholder { color: #7c8ba3; }
+
+/* Field borders need 3:1 against their surface to be seen as fields */
+html:not(.dark) :is(input:not([type='checkbox'], [type='radio'], [type='range'], [type='file']), select, textarea):not(.border-none, .border-0, .border-transparent, :focus, [aria-invalid='true']) {
+  border-color: #7f8a9d;
+}
+html.dark :is(input:not([type='checkbox'], [type='radio'], [type='range'], [type='file']), select, textarea):not(.border-none, .border-0, .border-transparent, :focus, [aria-invalid='true']) {
+  border-color: #64748b !important;
+}
+
 /* Keyboard focus: one consistent, visible ring everywhere */
 :focus-visible { outline: 2px solid #800020; outline-offset: 2px; }
 .dark :focus-visible { outline-color: #6b8cff; }

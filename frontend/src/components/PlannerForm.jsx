@@ -154,7 +154,7 @@ export default function PlannerForm({ formData, setFormData, onPlan, isLoading, 
             }`}
           />
           {errors.origin && (
-            <p id="planner-origin-error" className="mt-1.5 text-xs text-rose-500 dark:text-rose-400 font-sans" role="alert">
+            <p id="planner-origin-error" className="mt-1.5 text-xs text-rose-700 dark:text-rose-400 font-sans" role="alert">
               {errors.origin}
             </p>
           )}
@@ -208,7 +208,7 @@ export default function PlannerForm({ formData, setFormData, onPlan, isLoading, 
             }`}
           />
           {errors.destination && (
-            <p id="planner-destination-error" className="mt-1.5 text-xs text-rose-500 dark:text-rose-400 font-sans" role="alert">
+            <p id="planner-destination-error" className="mt-1.5 text-xs text-rose-700 dark:text-rose-400 font-sans" role="alert">
               {errors.destination}
             </p>
           )}
@@ -392,7 +392,7 @@ export default function PlannerForm({ formData, setFormData, onPlan, isLoading, 
                     className="w-full accent-amber-500 bg-slate-200 dark:bg-slate-800 rounded-lg cursor-pointer h-2"
                   />
                   {errors.maxBudgetRupees && (
-                    <p id="planner-budget-error" className="mt-1 text-xs text-rose-500 dark:text-rose-400" role="alert">
+                    <p id="planner-budget-error" className="mt-1 text-xs text-rose-700 dark:text-rose-400" role="alert">
                       {errors.maxBudgetRupees}
                     </p>
                   )}

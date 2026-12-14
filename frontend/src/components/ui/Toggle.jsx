@@ -62,7 +62,7 @@ export default function Toggle({
           className={`block w-11 h-6 rounded-full border transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-blue-500 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-white dark:peer-focus-visible:ring-offset-slate-950 ${
             checked
               ? 'bg-blue-600 border-blue-600'
-              : 'bg-slate-200 dark:bg-slate-800 border-slate-300 dark:border-slate-700'
+              : 'bg-slate-500 dark:bg-slate-600 border-slate-500'
           } ${disabled ? 'opacity-60' : ''}`}
         >
           <span

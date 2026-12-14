@@ -320,7 +320,7 @@ function ScheduleTimeline({ items }) {
         const emphasised = item.status === 'now' || item.status === 'next';
         const last = index === items.length - 1;
         return (
-          <li key={item.id} className={`relative flex gap-3 ${last ? '' : 'pb-3'} ${item.status === 'done' ? 'opacity-60' : ''}`}>
+          <li key={item.id} className={`relative flex gap-3 ${last ? '' : 'pb-3'}`}>
             {!last && <span aria-hidden="true" className="absolute left-[9px] top-5 bottom-0 w-px bg-slate-200 dark:bg-white/15" />}
             <span className="relative mt-3.5 shrink-0">
               <span className={`live-dot ${style.dot}`} data-still={String(item.status !== 'now')} aria-hidden="true">
@@ -336,7 +336,7 @@ function ScheduleTimeline({ items }) {
             >
               <div className="space-y-1 min-w-0">
                 <div className="text-xs font-bold tabular-nums text-slate-600 dark:text-slate-400">{item.time}</div>
-                <div className="font-semibold text-sm text-slate-900 dark:text-slate-100">{item.title}</div>
+                <div className={`font-semibold text-sm ${item.status === 'done' ? 'text-slate-600 dark:text-slate-400' : 'text-slate-900 dark:text-slate-100'}`}>{item.title}</div>
                 {item.location && (
                   <div className="text-xs text-slate-600 dark:text-slate-400 flex items-center gap-1.5">
                     <MapPin className="w-3 h-3 shrink-0" aria-hidden="true" />

@@ -337,7 +337,7 @@ export default function TimetableScannerModal({ isOpen, onClose, onSaveTimetable
               type="button"
               onClick={handleSaveAll}
               disabled={isSaving}
-              className="disabled:opacity-50 inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm shadow-md hover:shadow-lg transition-all active:scale-95"
+              className="disabled:opacity-50 inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm shadow-md hover:shadow-lg transition-all active:scale-95"
             >
               <CheckCircle2 className="w-4 h-4" />
               <span>

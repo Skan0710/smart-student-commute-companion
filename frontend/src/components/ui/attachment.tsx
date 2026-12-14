@@ -84,7 +84,7 @@ export const AttachmentAction = React.forwardRef<
     ref={ref}
     type="button"
     className={cn(
-      "inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer",
+      "inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer",
       className
     )}
     {...props}

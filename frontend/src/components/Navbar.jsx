@@ -368,7 +368,7 @@ export default function Navbar({
                       </div>
                       <span className="font-bold text-sm text-slate-900 dark:text-white">Notifications</span>
                       {unreadNotificationsCount > 0 && (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-800 dark:text-amber-400 border border-amber-500/20">
                           {unreadNotificationsCount} new
                         </span>
                       )}
@@ -409,7 +409,7 @@ export default function Navbar({
                               <span className="font-bold text-xs text-slate-900 dark:text-white">
                                 {report.area} ({mode})
                               </span>
-                              <span className="text-[10px] text-slate-400 dark:text-slate-500 font-mono shrink-0">
+                              <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono shrink-0">
                                 {report.timeAgo || 'Recent'}
                               </span>
                             </div>
@@ -421,7 +421,7 @@ export default function Navbar({
                                 className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
                                   isRead
                                     ? 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'
-                                    : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20'
+                                    : 'bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 border border-emerald-500/20'
                                 }`}
                               >
                                 {isRead ? 'Read' : 'Unread'}

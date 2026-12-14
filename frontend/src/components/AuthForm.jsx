@@ -464,7 +464,7 @@ export default function AuthForm({
             {/* OR Divider */}
             <div className="flex items-center my-3">
               <div className="flex-1 border-t border-slate-200 dark:border-slate-800" />
-              <span className="px-3 text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">
+              <span className="px-3 text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
                 or with email
               </span>
               <div className="flex-1 border-t border-slate-200 dark:border-slate-800" />

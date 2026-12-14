@@ -688,7 +688,7 @@ export default function AcademicsPage({ onNavigate, onNotify }) {
                               <li key={assignment.id} className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                 <div className="space-y-1 min-w-0">
                                   <div className="flex flex-wrap items-center gap-2">
-                                    <span className={`font-semibold text-sm transition-all ${isCompleted ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-900 dark:text-slate-100'}`}>
+                                    <span className={`font-semibold text-sm transition-all ${isCompleted ? 'line-through text-slate-600 dark:text-slate-400' : 'text-slate-900 dark:text-slate-100'}`}>
                                       {assignment.title}
                                     </span>
                                   </div>
@@ -746,7 +746,7 @@ export default function AcademicsPage({ onNavigate, onNotify }) {
                                     onClick={() => handleDeleteAssignment(assignment.id, assignment.title)}
                                     title="Remove assignment"
                                     aria-label={`Remove assignment ${assignment.title}`}
-                                    className="p-1.5 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-xl transition-all active:scale-95 border border-transparent hover:border-rose-200 dark:hover:border-rose-900/60"
+                                    className="p-1.5 text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-xl transition-all active:scale-95 border border-transparent hover:border-rose-200 dark:hover:border-rose-900/60"
                                   >
                                     <Trash2 className="w-4 h-4" aria-hidden="true" />
                                   </button>
