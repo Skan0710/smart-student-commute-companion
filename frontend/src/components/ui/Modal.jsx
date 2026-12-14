@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useId } from 'react';
+import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 
 const FOCUSABLE_SELECTOR =
@@ -26,7 +27,7 @@ const FOCUSABLE_SELECTOR =
  * @param {React.ReactNode} [props.icon] - Decorative icon before the title
  * @param {React.ReactNode} props.children - Dialog body content
  * @param {string} [props.footer] - Footer slot (actions)
- * @param {'sm'|'md'|'lg'} [props.size='lg'] - Max width variant
+ * @param {'sm'|'md'|'lg'|'xl'} [props.size='lg'] - Max width variant
  * @param {boolean} [props.closeOnOverlayClick=true] - Close when clicking the backdrop
  * @param {boolean} [props.closeOnEscape=true] - Close on Escape
  * @param {string} [props.overlayClassName=''] - Extra classes for the overlay
@@ -56,6 +57,7 @@ export default function Modal({
     sm: 'max-w-sm',
     md: 'max-w-md',
     lg: 'max-w-lg',
+    xl: 'max-w-4xl',
   }[size] || 'max-w-lg';
 
   // Focus management: move focus in on open, return it to the trigger on close
@@ -102,7 +104,12 @@ export default function Modal({
         const last = focusables[focusables.length - 1];
         const active = document.activeElement;
 
-        if (e.shiftKey && (active === first || active === dialog)) {
+        // The focused control can disappear (e.g. a step change), dropping
+        // focus to <body>. Bring it back instead of tabbing the page behind.
+        if (active === document.body) {
+          e.preventDefault();
+          (e.shiftKey ? last : first).focus();
+        } else if (e.shiftKey && (active === first || active === dialog)) {
           e.preventDefault();
           last.focus();
         } else if (!e.shiftKey && active === last) {
@@ -124,7 +131,9 @@ export default function Modal({
     }
   };
 
-  return (
+  // Portal to <body>: a transformed ancestor (the screen entrance animation)
+  // would otherwise make `fixed` relative to the page instead of the viewport
+  return createPortal(
     <div
       className={`fixed inset-0 z-[2000] flex items-center justify-center p-4 bg-slate-950/60 dark:bg-slate-950/80 backdrop-blur-sm animate-fade-in overflow-y-auto ${overlayClassName}`}
       onMouseDown={handleOverlayClick}
@@ -156,7 +165,7 @@ export default function Modal({
         </div>
 
         {/* Body (scrolls when content exceeds viewport) */}
-        <div className="overflow-y-auto min-h-0 text-slate-900 dark:text-slate-100">{children}</div>
+        <div data-lenis-prevent className="overflow-y-auto min-h-0 text-slate-900 dark:text-slate-100">{children}</div>
 
         {/* Optional footer actions */}
         {footer && (
@@ -165,6 +174,7 @@ export default function Modal({
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
