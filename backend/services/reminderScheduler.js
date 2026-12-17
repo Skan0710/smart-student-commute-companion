@@ -108,10 +108,8 @@ class ReminderScheduler {
 
         // Only create if reminder is upcoming today (within the next 12 hours)
         if (reminderTime > asOfTime - 3600000 && reminderTime < asOfTime + 12 * 3600000) {
-          // Check if reminder was already scheduled for this schedule today
-          const existing = this.remRepo.findByUserId(schedule.user_id, {
-            status: 'scheduled'
-          }).find(r => r.related_resource_id === schedule.id && Math.abs(r.scheduled_time - reminderTime) < 300000);
+          // Any status counts: a reminder that already fired must not be recreated
+          const existing = this.remRepo.findByUserId(schedule.user_id).find(r => r.related_resource_id === schedule.id && Math.abs(r.scheduled_time - reminderTime) < 300000);
 
           if (!existing) {
             this.remRepo.create({
@@ -165,6 +163,12 @@ class ReminderScheduler {
     this.isRunning = true;
 
     this.timer = setInterval(async () => {
+      try {
+        this.syncRecurringScheduleReminders();
+      } catch (err) {
+        console.error('[ReminderScheduler] Error while scheduling routine reminders:', err.message);
+      }
+
       try {
         this.processDueReminders();
       } catch (err) {

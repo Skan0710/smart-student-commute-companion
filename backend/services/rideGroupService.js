@@ -89,11 +89,12 @@ class RideGroupService {
     }
 
     if (userTokenOrUser) {
-      const identifier = typeof userTokenOrUser === 'string'
-        ? userTokenOrUser
-        : (userTokenOrUser.full_name || userTokenOrUser.email || userTokenOrUser.id);
+      // Accounts are compared by id: sharing a display name with the creator means nothing.
+      const isCreator = typeof userTokenOrUser === 'string'
+        ? (group.creator_pseudonym === userTokenOrUser || group.creator_id === userTokenOrUser)
+        : Boolean(userTokenOrUser.id && this.repo.getCreatorUserId(id) === userTokenOrUser.id);
 
-      if (identifier && (group.creator_pseudonym === identifier || group.creator_id === identifier)) {
+      if (isCreator) {
         throw new BadRequestError('Group creator is already a registered member of this group', 'CREATOR_ALREADY_MEMBER');
       }
 
@@ -106,9 +107,13 @@ class RideGroupService {
 
     const userId = (userTokenOrUser && typeof userTokenOrUser === 'object') ? userTokenOrUser.id : null;
     try {
-      const updated = this.repo.atomicJoin(id, userId, 'member');
+      const anonymousIdentity = typeof userTokenOrUser === 'string' ? userTokenOrUser : null;
+      const updated = this.repo.atomicJoin(id, userId, 'member', anonymousIdentity);
       return updated.toRow ? updated.toRow() : updated;
     } catch (err) {
+      if (err.code === 'ALREADY_MEMBER') {
+        throw new BadRequestError('You have already joined this group', 'ALREADY_MEMBER');
+      }
       if (err.code === 'GROUP_FULL') {
         throw new BadRequestError('This group is already full', 'GROUP_FULL');
       }

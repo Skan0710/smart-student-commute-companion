@@ -166,7 +166,7 @@ class RideGroupRepository {
    * @param {string} [role='member']
    * @returns {RideGroup}
    */
-  atomicJoin(id, userId = null, role = 'member') {
+  atomicJoin(id, userId = null, role = 'member', anonymousIdentity = null) {
     let updated = null;
     const runTx = this.database.transaction(() => {
       const group = this.findById(id);
@@ -175,10 +175,25 @@ class RideGroupRepository {
         err.code = 'NOT_FOUND';
         throw err;
       }
+      if (anonymousIdentity) {
+        const recorded = this.database.prepare(`
+          SELECT 1 FROM ride_group_anonymous_joins WHERE group_id = ? AND identity = ?
+        `).get(id, anonymousIdentity);
+        if (recorded) {
+          const err = new Error('ALREADY_MEMBER');
+          err.code = 'ALREADY_MEMBER';
+          throw err;
+        }
+      }
       if (group.current_members >= group.max_members) {
         const err = new Error('GROUP_FULL');
         err.code = 'GROUP_FULL';
         throw err;
+      }
+      if (anonymousIdentity) {
+        this.database.prepare(`
+          INSERT INTO ride_group_anonymous_joins (group_id, identity, joined_at) VALUES (?, ?, ?)
+        `).run(id, anonymousIdentity, Date.now());
       }
       this.database.prepare(
         'UPDATE ride_groups SET current_members = current_members + 1 WHERE id = ?'

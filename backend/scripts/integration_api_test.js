@@ -150,17 +150,20 @@ async function runTestSuite() {
 
     await test('POST /api/ride-groups/:id/join increments members and enforces max capacity', async () => {
       // 1. Join 1 (current = 2)
-      const res1 = await makeRequest(server, { method: 'POST', path: `/api/ride-groups/${createdGroupId}/join`, headers: { Authorization: '' } });
+      const res1 = await makeRequest(server, { method: 'POST', path: `/api/ride-groups/${createdGroupId}/join`, headers: { Authorization: '', 'x-user-token': 'test-device-1' } });
+      const repeat = await makeRequest(server, { method: 'POST', path: `/api/ride-groups/${createdGroupId}/join`, headers: { Authorization: '', 'x-user-token': 'test-device-1' } });
+      assert.strictEqual(repeat.status, 400);
+      assert.strictEqual(repeat.body.code, 'ALREADY_MEMBER');
       assert.strictEqual(res1.status, 200);
       assert.strictEqual(res1.body.group.current_members, 2);
 
       // 2. Join 2 (current = 3, reaches max)
-      const res2 = await makeRequest(server, { method: 'POST', path: `/api/ride-groups/${createdGroupId}/join`, headers: { Authorization: '' } });
+      const res2 = await makeRequest(server, { method: 'POST', path: `/api/ride-groups/${createdGroupId}/join`, headers: { Authorization: '', 'x-user-token': 'test-device-2' } });
       assert.strictEqual(res2.status, 200);
       assert.strictEqual(res2.body.group.current_members, 3);
 
       // 3. Join 3 (fails: group full)
-      const res3 = await makeRequest(server, { method: 'POST', path: `/api/ride-groups/${createdGroupId}/join`, headers: { Authorization: '' } });
+      const res3 = await makeRequest(server, { method: 'POST', path: `/api/ride-groups/${createdGroupId}/join`, headers: { Authorization: '', 'x-user-token': 'test-device-3' } });
       assert.strictEqual(res3.status, 400);
       assert.strictEqual(res3.body.code, 'GROUP_FULL');
     });

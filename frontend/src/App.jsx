@@ -705,8 +705,12 @@ export default function App() {
 
     // 2. Setup Socket.IO
     const socket = getSocket();
+    let hasConnected = false;
 
     socket.on('connect', () => {
+      // Events sent while disconnected are gone, so re-read the feed
+      if (hasConnected) reportsResource.load();
+      hasConnected = true;
       setIsConnected(true);
       setIsConnectionLost(false);
       socket.emit('join_commute_channel', { area: 'mumbai_general' });
@@ -760,6 +764,10 @@ export default function App() {
       reportsResource.setData((prev) => (prev || []).filter(r => r.id !== id));
     });
 
+    socket.on('live_report_deleted', ({ id }) => {
+      reportsResource.setData((prev) => (prev || []).filter(r => r.id !== id));
+    });
+
     socket.on('demo_reset', ({ freshReports }) => {
       if (freshReports) reportsResource.setData(freshReports);
       groupsResource.load();
@@ -776,6 +784,7 @@ export default function App() {
       socket.off('live_report_created');
       socket.off('live_report_updated');
       socket.off('live_report_expired');
+      socket.off('live_report_deleted');
       socket.off('demo_reset');
     };
   }, []);

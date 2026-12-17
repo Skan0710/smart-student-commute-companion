@@ -85,6 +85,12 @@ class AssignmentService {
     const existing = this.remRepo.findByResource('assignment', assignment.id);
     const activeScheduled = existing.find(r => r.status === 'scheduled');
 
+    // The reminder for this deadline already went out; only a deadline moved
+    // far enough that the reminder is in the future again earns a new one.
+    if (!activeScheduled && scheduledTime <= now && existing.some(r => r.status === 'triggered')) {
+      return null;
+    }
+
     if (activeScheduled) {
       return this.remRepo.update(activeScheduled.id, {
         title,
