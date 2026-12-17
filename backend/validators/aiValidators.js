@@ -20,11 +20,18 @@ const timetableScanSchema = z
     message: 'Provide either an image or pasted text, not both and not neither'
   });
 
+// Students naturally type "4 hours" or "7.5 hrs"; keep just the number.
+const hours = schema =>
+  z.preprocess(value => {
+    const match = typeof value === 'string' && value.match(/^\s*(\d+(?:\.\d+)?)\s*(?:h|hrs?|hours?)?\s*$/i);
+    return match ? match[1] : value;
+  }, schema);
+
 const aiStudyPlanSchema = z.object({
   hasExam: z.enum(['yes', 'no'], { errorMap: () => ({ message: 'hasExam must be "yes" or "no"' }) }),
   examTimeframe: z.string().trim().max(60, 'Exam timeframe is too long').optional().default(''),
-  dailyStudyHours: z.coerce.number({ invalid_type_error: 'dailyStudyHours must be a number' }).min(0.5).max(16),
-  sleepHours: z.coerce.number({ invalid_type_error: 'sleepHours must be a number' }).min(3).max(14),
+  dailyStudyHours: hours(z.coerce.number({ invalid_type_error: 'dailyStudyHours must be a number' }).min(0.5).max(16)),
+  sleepHours: hours(z.coerce.number({ invalid_type_error: 'sleepHours must be a number' }).min(3).max(14)),
   selectedSubjects: z.array(z.string().trim().min(1).max(80)).max(15).optional().default([])
 });
 

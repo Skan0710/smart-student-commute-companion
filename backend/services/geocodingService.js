@@ -87,17 +87,19 @@ async function geocodeArea(query) {
     return MUMBAI_KNOWN_LOCATIONS[collapsedNormalized];
   }
 
-  // Check substring match in local dictionary
+  // Whole-word match in local dictionary, most specific name first
+  // ("andheri east station" is Andheri East; "cooper hospital" is not SPIT).
+  const clean = s => s.replace(/[^a-z0-9]+/g, ' ').trim();
+  const padded = ` ${cleanNormalized} `;
+  let best = null;
   for (const [key, val] of Object.entries(MUMBAI_KNOWN_LOCATIONS)) {
-    const cleanKey = key.replace(/[^a-z0-9]/g, '');
-    if (
-      normalized.includes(key) ||
-      key.includes(normalized) ||
-      (collapsedNormalized.length >= 4 && (collapsedNormalized.includes(cleanKey) || cleanKey.includes(collapsedNormalized)))
-    ) {
-      return val;
+    const cleanKey = clean(key);
+    if (collapsedNormalized === cleanKey.replace(/ /g, '')) return val;
+    if (padded.includes(` ${cleanKey} `) && (!best || cleanKey.length > best.length)) {
+      best = { length: cleanKey.length, val };
     }
   }
+  if (best) return best.val;
 
   // 2. Direct match in Real Mumbai GTFS stops database
   try {

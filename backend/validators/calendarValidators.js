@@ -17,7 +17,8 @@ const createCalendarEventSchema = z.object({
   start_time: z.coerce.number().int().positive('start_time must be a positive timestamp'),
   end_time: z.coerce.number().int().positive('end_time must be a positive timestamp'),
   reminder_enabled: z.union([z.boolean(), z.number().int().min(0).max(1)]).optional(),
-  reminder_lead_time_minutes: z.coerce.number().int().min(0).max(43200).optional()
+  reminder_lead_time_minutes: z.coerce.number().int().min(0).max(43200).optional(),
+  repeats_weekly: z.boolean().optional()
 }).refine(data => data.start_time < data.end_time, {
   message: 'start_time must be strictly before end_time',
   path: ['end_time']

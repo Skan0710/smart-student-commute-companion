@@ -219,12 +219,15 @@ export async function syncQueue() {
     }
   }
 
-  const items = state.items
+  // Apply the results to the queue as it is now: reports may have been
+  // queued or discarded while the requests above were in flight.
+  const current = readQueueState();
+  const items = current.items
     .map((item) => (updatedById.has(item.id) ? updatedById.get(item.id) : item))
     .filter(Boolean);
   const next = {
     items,
-    lastSyncedAt: sent > 0 ? new Date().toISOString() : state.lastSyncedAt,
+    lastSyncedAt: sent > 0 ? new Date().toISOString() : current.lastSyncedAt,
   };
   const stored = writeQueueState(next);
 

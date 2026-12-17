@@ -36,7 +36,7 @@ describe('academics service', () => {
       expect.arrayContaining([
         expect.stringContaining('/academic/courses'),
         expect.stringContaining('/academic/assignments'),
-        '/calendar/today',
+        expect.stringContaining('/calendar/range'),
         expect.stringContaining('/calendar/study-sessions'),
         expect.stringContaining('/student/resources'),
         '/student/study-plans/current',
@@ -50,7 +50,7 @@ describe('academics service', () => {
     const responses = {
       '/academic/courses': { courses: [course, { ...course, id: 'old', archived: true }] },
       '/academic/assignments': { assignments: [{ id: 'a1', courseId: 'c1', title: 'Problem set', dueDate: due, priority: 'high', status: 'pending' }] },
-      '/calendar/today': { events: [{ id: 'e1', title: 'Lecture', location: 'Hall 402', eventType: 'lecture', startTime: due, endTime: due + 5400000 }] },
+      '/calendar/range': { events: [{ id: 'e1', title: 'Lecture', location: 'Hall 402', eventType: 'lecture', startTime: due, endTime: due + 5400000 }] },
       '/calendar/study-sessions': { studySessions: [{ id: 's1', courseId: 'c1', title: 'Revision', plannedDurationMinutes: 90, status: 'planned' }] },
       '/student/resources': { resources: [{ id: 'r1', courseId: 'c1', title: 'Notes', resourceType: 'link', url: 'https://example.edu', fileSize: 4400000 }] },
       '/student/study-plans/current': {

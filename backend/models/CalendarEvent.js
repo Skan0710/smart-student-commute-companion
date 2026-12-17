@@ -22,6 +22,7 @@ const calendarEventSchema = z.object({
   status: eventStatusEnum.default('scheduled'),
   reminder_enabled: z.number().int().min(0).max(1).default(1),
   reminder_lead_time_minutes: z.number().int().min(0).max(43200).default(30), // Up to 30 days
+  repeats_weekly: z.number().int().min(0).max(1).default(0),
   created_at: z.number().int().positive().default(() => Date.now()),
   updated_at: z.number().int().positive().default(() => Date.now())
 }).refine(data => data.start_time < data.end_time, {
@@ -48,6 +49,7 @@ class CalendarEvent {
       status: input.status || 'scheduled',
       reminder_enabled: input.reminder_enabled !== undefined ? (input.reminder_enabled ? 1 : 0) : 1,
       reminder_lead_time_minutes: input.reminder_lead_time_minutes !== undefined ? Number(input.reminder_lead_time_minutes) : 30,
+      repeats_weekly: input.repeats_weekly ? 1 : 0,
       created_at: input.created_at || now,
       updated_at: input.updated_at || now
     });
@@ -68,6 +70,7 @@ class CalendarEvent {
       status: row.status || 'scheduled',
       reminder_enabled: row.reminder_enabled ? 1 : 0,
       reminder_lead_time_minutes: Number(row.reminder_lead_time_minutes || 30),
+      repeats_weekly: row.repeats_weekly ? 1 : 0,
       created_at: Number(row.created_at),
       updated_at: Number(row.updated_at)
     });
@@ -91,6 +94,7 @@ class CalendarEvent {
       status: this.status,
       reminder_enabled: this.reminder_enabled,
       reminder_lead_time_minutes: this.reminder_lead_time_minutes,
+      repeats_weekly: this.repeats_weekly,
       created_at: this.created_at,
       updated_at: this.updated_at
     };
@@ -111,6 +115,7 @@ class CalendarEvent {
       status: this.status,
       reminderEnabled: Boolean(this.reminder_enabled),
       reminderLeadTimeMinutes: this.reminder_lead_time_minutes,
+      repeatsWeekly: Boolean(this.repeats_weekly),
       createdAt: this.created_at,
       updatedAt: this.updated_at
     };

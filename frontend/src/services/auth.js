@@ -207,27 +207,19 @@ export async function updateUserProfile(userId, payload) {
     return updatedUser;
   }
 
-  try {
-    const data = await request(`/auth/users/${userId}`, {
-      method: 'PATCH',
-      body: JSON.stringify(payload),
-    });
+  // Failures reject, so the screen never reports a save the server refused.
+  const data = await request(`/auth/users/${userId}`, {
+    method: 'PATCH',
+    body: JSON.stringify(payload),
+  });
 
-    const updatedUser = data?.user || { ...payload, id: userId };
-    const session = readAuthSession();
-    if (session?.token) {
-      writeAuthSession({ token: session.token, user: { ...session.user, ...updatedUser } });
-    }
-    return updatedUser;
-  } catch (err) {
-    // If server update fails (e.g. offline or unauthorized), still save locally
-    const session = readAuthSession();
-    const updatedUser = { ...(session?.user || {}), ...payload, id: userId };
-    if (session?.token) {
-      writeAuthSession({ token: session.token, user: updatedUser });
-    }
-    return updatedUser;
+  // The server stores only some fields; the rest stay on this device.
+  const updatedUser = { ...payload, ...(data?.user || {}), id: userId };
+  const session = readAuthSession();
+  if (session?.token) {
+    writeAuthSession({ token: session.token, user: { ...session.user, ...updatedUser } });
   }
+  return updatedUser;
 }
 
 /**

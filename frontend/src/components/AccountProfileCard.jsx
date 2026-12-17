@@ -60,7 +60,7 @@ export default function AccountProfileCard({
   const [profilePicture, setProfilePicture] = useState(user?.profile_picture || user?.avatar_url || '');
   const [collegeName, setCollegeName] = useState(user?.college_name || 'Dwarkadas J. Sanghvi College of Engineering');
   const [department, setDepartment] = useState(user?.department || 'Computer Engineering');
-  const [studentId, setStudentId] = useState(user?.student_id || user?.roll_no || '60004220000');
+  const [studentId, setStudentId] = useState(user?.student_id || user?.roll_no || '');
   const [corridor, setCorridor] = useState(user?.preferred_corridor || 'Western Railway (Churchgate - Dahanu)');
   const [homeStation, setHomeStation] = useState(user?.home_station || 'Vile Parle');
   const [walkingTolerance, setWalkingTolerance] = useState(user?.max_walking_minutes || 15);
@@ -167,7 +167,7 @@ export default function AccountProfileCard({
           window.dispatchEvent(new CustomEvent('auth-session-change', { detail: res }));
           setSaveSuccess(true);
           setTimeout(() => setSaveSuccess(false), 3000);
-        }).catch(() => {});
+        }).catch((err) => setSaveError(err?.message || 'Could not save your photo. Please try again.'));
       };
       img.src = loadEvent.target.result;
     };
@@ -187,7 +187,7 @@ export default function AccountProfileCard({
       window.dispatchEvent(new CustomEvent('auth-session-change', { detail: res }));
       setSaveSuccess(true);
       setTimeout(() => setSaveSuccess(false), 3000);
-    }).catch(() => {});
+    }).catch((err) => setSaveError(err?.message || 'Could not remove your photo. Please try again.'));
   };
 
   const handleSaveProfile = async (e) => {
@@ -221,7 +221,7 @@ export default function AccountProfileCard({
       setIsEditing(false);
       setTimeout(() => setSaveSuccess(false), 4000);
     } catch (err) {
-      setSaveError(err.message || 'Could not update profile. Saved locally.');
+      setSaveError(err.message || 'Could not update your profile. Please try again.');
     } finally {
       setIsSaving(false);
     }
@@ -302,10 +302,6 @@ export default function AccountProfileCard({
                 >
                   {displayName}
                 </h2>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-400/25 text-emerald-100 border border-emerald-300/40 backdrop-blur-md shadow-sm">
-                  <ShieldCheck className="w-3.5 h-3.5 shrink-0 text-emerald-300" />
-                  Verified Student
-                </span>
               </div>
 
               <p className="text-xs sm:text-sm text-white/95 font-medium flex items-center gap-2 truncate">
@@ -579,7 +575,7 @@ export default function AccountProfileCard({
               </div>
               <div className="flex items-center justify-between py-1.5 border-b border-slate-100 dark:border-white/10">
                 <dt className="text-slate-600 dark:text-slate-300 font-medium">Student Roll / ID</dt>
-                <dd className="font-mono font-bold text-slate-950 dark:text-white px-2 py-0.5 rounded bg-slate-100 dark:bg-white/10">{studentId}</dd>
+                <dd className="font-mono font-bold text-slate-950 dark:text-white px-2 py-0.5 rounded bg-slate-100 dark:bg-white/10">{studentId || 'Not added'}</dd>
               </div>
               <div className="flex items-center justify-between py-1.5">
                 <dt className="text-slate-600 dark:text-slate-300 font-medium">Campus Destination</dt>

@@ -167,7 +167,7 @@ export default function AcademicsPage({ onNavigate, onNotify }) {
   const isSample = Boolean(data?.isSample);
   const canEdit = Boolean(data) && !isSample;
 
-  const SCHEDULE_DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const SCHEDULE_DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
   const todayDayName = new Date().toLocaleDateString('en-US', { weekday: 'long' });
   const [selectedScheduleDay, setSelectedScheduleDay] = useState(() => {
     return SCHEDULE_DAYS.includes(todayDayName) ? todayDayName : 'Monday';
@@ -244,7 +244,8 @@ export default function AcademicsPage({ onNavigate, onNotify }) {
 
           const targetDayIdx = WEEKDAYS.findIndex(d => d.toLowerCase() === (slot.day || '').toLowerCase());
           const currentDayIdx = now.getDay();
-          const dayDiff = targetDayIdx >= 0 ? targetDayIdx - currentDayIdx : 0;
+          // Next occurrence of that weekday (today counts), never a past date
+          const dayDiff = targetDayIdx >= 0 ? (targetDayIdx - currentDayIdx + 7) % 7 : 0;
 
           const startDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + dayDiff, startH, startM);
           const endDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + dayDiff, endH, endM);
@@ -254,6 +255,7 @@ export default function AcademicsPage({ onNavigate, onNotify }) {
             event_type: slot.eventType || 'lecture',
             start_time: startDate.getTime(),
             end_time: endDate.getTime(),
+            repeats_weekly: true,
           });
           saved.push(slot);
         } catch (err) {
@@ -265,11 +267,8 @@ export default function AcademicsPage({ onNavigate, onNotify }) {
       saved.push(...slots);
     }
 
-    // The reload below returns today's saved classes, so adding those locally
-    // as well would list them twice
-    const localSlots = canEdit
-      ? saved.filter((slot) => String(slot.day || '').toLowerCase() !== todayDayName.toLowerCase())
-      : saved;
+    // Signed-in saves come back with the reload below; only guests keep local copies
+    const localSlots = canEdit ? [] : saved;
     const newCreatedEvents = localSlots.map((slot) => {
       const timeText = `${formatTimeDisplay(slot.startTime)} – ${formatTimeDisplay(slot.endTime)}`;
       return {

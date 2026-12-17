@@ -11,6 +11,7 @@
  * - Multiple alternative route selection (Fastest, Lowest-Cost, Rain-Safe, Alternatives)
  */
 
+const { NotFoundError } = require('../errors');
 const { geocodeArea } = require('./geocodingService');
 const { getOsrmRoute, getOsrmRouteThroughWaypoints } = require('./routingService');
 const { getMumbaiWeather } = require('./weatherService');
@@ -260,6 +261,9 @@ class CommutePlanService {
     let recommendedRoute = scoringResults.rankedCandidates.find(c => c.id === aiExplanation.recommendedRouteId);
     if (!recommendedRoute) {
       recommendedRoute = scoringResults.recommended;
+    }
+    if (!recommendedRoute) {
+      throw new NotFoundError('No routes were found for this trip. Try a nearby station or landmark.');
     }
 
     // Collect distinct alternative routes strictly within budget

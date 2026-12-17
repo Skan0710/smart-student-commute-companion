@@ -7,6 +7,7 @@
 const { getConnection } = require('../db/connection');
 const { LiveReport } = require('../models/LiveReport');
 const { ReportConfirmation } = require('../models/ReportConfirmation');
+const { getMumbaiTodayRange } = require('../utils/timezone');
 
 class ReportRepository {
   constructor(dbInstance) {
@@ -29,7 +30,7 @@ class ReportRepository {
       WHERE status = 'active' AND expires_at > ? AND created_at >= ?
       ORDER BY created_at DESC
     `);
-    const startOfToday = new Date(currentTime).setHours(0, 0, 0, 0);
+    const startOfToday = getMumbaiTodayRange(new Date(currentTime)).startOfDay;
     const rows = stmt.all(currentTime, startOfToday);
     return rows.map(r => LiveReport.fromRow(r));
   }
@@ -54,7 +55,7 @@ class ReportRepository {
       params.push(status);
       if (status === 'active' && !options.includePastDays) {
         const currentTime = Date.now();
-        const startOfToday = new Date(currentTime).setHours(0, 0, 0, 0);
+        const startOfToday = getMumbaiTodayRange(new Date(currentTime)).startOfDay;
         conditions.push('created_at >= ?');
         params.push(startOfToday);
         conditions.push('expires_at > ?');
@@ -292,7 +293,7 @@ class ReportRepository {
    * @returns {{ clearedCount: number }}
    */
   clearPastDayReports(currentTime = Date.now()) {
-    const startOfToday = new Date(currentTime).setHours(0, 0, 0, 0);
+    const startOfToday = getMumbaiTodayRange(new Date(currentTime)).startOfDay;
     const stmt = this.database.prepare(`
       UPDATE live_commute_reports
       SET status = 'expired'

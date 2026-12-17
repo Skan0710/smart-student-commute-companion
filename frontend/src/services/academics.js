@@ -136,6 +136,19 @@ function normalizeAssignment(assignment, courseMap) {
   };
 }
 
+/**
+ * Classes for the timetable view: the next 60 days, with a weekly class listed once.
+ */
+function loadTimetableEvents() {
+  const start = new Date();
+  start.setHours(0, 0, 0, 0);
+  const end = start.getTime() + 60 * 86400000;
+  return request(`/calendar/range?start=${start.getTime()}&end=${end}`).then((res) => {
+    const seen = new Set();
+    return (res?.events || []).filter((event) => !seen.has(event.id) && seen.add(event.id));
+  });
+}
+
 function normalizeEvent(event) {
   return {
     id: event.id,
@@ -233,10 +246,10 @@ export async function loadAcademicHub() {
     };
   }
 
-  const [coursesRes, assignmentsRes, todayRes, sessionsRes, resourcesRes, planRes] = await Promise.all([
+  const [coursesRes, assignmentsRes, timetableEvents, sessionsRes, resourcesRes, planRes] = await Promise.all([
     request(`/academic/courses?limit=${LIST_LIMIT}`),
     request(`/academic/assignments?limit=${LIST_LIMIT}`),
-    request('/calendar/today'),
+    loadTimetableEvents(),
     request(`/calendar/study-sessions?limit=${LIST_LIMIT}`),
     request(`/student/resources?limit=${LIST_LIMIT}`),
     request('/student/study-plans/current'),
@@ -257,7 +270,7 @@ export async function loadAcademicHub() {
       .slice()
       .sort((a, b) => (a.dueDate ?? 0) - (b.dueDate ?? 0))
       .map((assignment) => normalizeAssignment(assignment, courseMap)),
-    events: (todayRes?.events || []).map(normalizeEvent),
+    events: timetableEvents.map(normalizeEvent),
     sessions: (sessionsRes?.studySessions || []).map((session) => normalizeSession(session, courseMap)),
     resources: (resourcesRes?.resources || []).map((resource) => normalizeResource(resource, courseMap)),
     plan: normalizeStudyPlan(planRes),

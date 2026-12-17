@@ -58,7 +58,7 @@ class CalendarEventRepository {
       SELECT * FROM calendar_events 
       WHERE user_id = ? 
         AND start_time < ? 
-        AND end_time > ?
+        AND (end_time > ? OR repeats_weekly = 1)
     `;
     const params = [userId, rangeEnd, rangeStart];
 
@@ -78,7 +78,26 @@ class CalendarEventRepository {
     query += ' ORDER BY start_time ASC';
     const stmt = this.database.prepare(query);
     const rows = stmt.all(...params);
-    return rows.map(r => CalendarEvent.fromRow(r));
+    const events = [];
+    for (const row of rows) {
+      const event = CalendarEvent.fromRow(row);
+      if (!event.repeats_weekly) {
+        events.push(event);
+        continue;
+      }
+      // One occurrence per week that overlaps the window. IST has no DST,
+      // so a week is always the same number of milliseconds.
+      const week = 7 * 86400000;
+      let offset = Math.max(0, Math.floor((rangeStart - event.end_time) / week) + 1) * week;
+      for (; event.start_time + offset < rangeEnd; offset += week) {
+        events.push(new CalendarEvent({
+          ...event,
+          start_time: event.start_time + offset,
+          end_time: event.end_time + offset
+        }));
+      }
+    }
+    return events.sort((a, b) => a.start_time - b.start_time);
   }
 
   findWithPaginationAndFilters(userId, options = {}) {
@@ -162,11 +181,11 @@ class CalendarEventRepository {
       INSERT INTO calendar_events (
         id, user_id, course_id, title, description, location,
         event_type, start_time, end_time, status,
-        reminder_enabled, reminder_lead_time_minutes, created_at, updated_at
+        reminder_enabled, reminder_lead_time_minutes, repeats_weekly, created_at, updated_at
       ) VALUES (
         @id, @user_id, @course_id, @title, @description, @location,
         @event_type, @start_time, @end_time, @status,
-        @reminder_enabled, @reminder_lead_time_minutes, @created_at, @updated_at
+        @reminder_enabled, @reminder_lead_time_minutes, @repeats_weekly, @created_at, @updated_at
       )
     `);
 
