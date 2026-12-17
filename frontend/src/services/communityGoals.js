@@ -84,6 +84,7 @@ function normalizeJourney(journey) {
     organizer: journey.organizer?.pseudonym || 'Student',
     isOrganizer: Boolean(session?.user?.id && journey.organizer?.userId === session.user.id),
     isMember: Boolean(journey.isMember),
+    joinRequests: journey.joinRequests || [],
     status: journey.status,
     meetingPoint: journey.suggestedMeetingPoint?.name || '',
   };
@@ -156,6 +157,7 @@ export async function loadSharedTravel() {
       sharingEnabled: false,
       active: SAMPLE_JOURNEYS,
       pending: [],
+      requested: [],
       past: [],
       meetingPoints: SAMPLE_MEETING_POINTS,
     };
@@ -164,7 +166,7 @@ export async function loadSharedTravel() {
   const prefsRes = await request('/shared-travel/preferences');
   const sharingEnabled = Boolean(prefsRes?.preferences?.sharingEnabled);
   if (!sharingEnabled) {
-    return { isSample: false, sharingEnabled: false, active: [], pending: [], past: [], meetingPoints: [] };
+    return { isSample: false, sharingEnabled: false, active: [], pending: [], requested: [], past: [], meetingPoints: [] };
   }
 
   const [journeysRes, pointsRes] = await Promise.all([
@@ -180,6 +182,10 @@ export async function loadSharedTravel() {
       ...normalizeJourney(item.group || {}),
       id: item.groupId,
       membershipId: item.invitationId,
+    })),
+    requested: (journeysRes?.outgoingRequests || []).map((item) => ({
+      ...normalizeJourney(item.group || {}),
+      id: item.groupId,
     })),
     past: (journeysRes?.pastJourneys || []).map(normalizeJourney),
     meetingPoints: (pointsRes?.meetingPoints || []).map(normalizeMeetingPoint),
@@ -258,6 +264,13 @@ export function acceptJourney(journeyId) {
 
 export function declineJourney(journeyId) {
   return request(`/shared-travel/journeys/${journeyId}/decline`, { method: 'POST', body: JSON.stringify({}) });
+}
+
+export function respondToJoinRequest(journeyId, requestId, approve) {
+  return request(`/shared-travel/journeys/${journeyId}/requests/${requestId}/${approve ? 'approve' : 'decline'}`, {
+    method: 'POST',
+    body: JSON.stringify({}),
+  });
 }
 
 export function leaveJourney(journeyId) {

@@ -35,6 +35,7 @@ const sharedTravelMemberSchema = z.object({
   optedInAt: z.number().int().positive().nullable().default(null),
   approximateStop: z.string().max(100).nullable().optional().default(null),
   notes: z.string().max(250).optional().default(''),
+  isJoinRequest: z.boolean().default(false),
   joinedAt: z.number().int().positive().default(() => Date.now()),
   updatedAt: z.number().int().positive().default(() => Date.now())
 });

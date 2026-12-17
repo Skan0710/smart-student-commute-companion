@@ -18,6 +18,7 @@ import {
   discoverJourneys,
   createSharedJourney,
   requestToJoinJourney,
+  respondToJoinRequest,
   acceptJourney,
   declineJourney,
   leaveJourney
@@ -130,7 +131,7 @@ function JourneyCard({ journey, badge, children }) {
   );
 }
 
-function CardActionButton({ onClick, disabled, tone = 'blue', children, title }) {
+function CardActionButton({ onClick, disabled, tone = 'blue', children, title, 'aria-label': ariaLabel }) {
   const tones = {
     blue: 'bg-blue-50 hover:bg-blue-100 dark:bg-blue-900/40 dark:hover:bg-blue-900/60 text-blue-800 dark:text-blue-300 focus-visible:ring-blue-500',
     neutral: 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 focus-visible:ring-slate-500',
@@ -141,6 +142,7 @@ function CardActionButton({ onClick, disabled, tone = 'blue', children, title })
       onClick={onClick}
       disabled={disabled}
       title={title}
+      aria-label={ariaLabel}
       className={`px-3.5 py-1.5 rounded-xl ${tones[tone]} text-xs font-bold transition-all disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2`}
     >
       {children}
@@ -506,6 +508,29 @@ export default function CommunityGoalsPage({ onNavigate, onNotify }) {
                     </section>
                   )}
 
+                  {travel.requested?.length > 0 && (
+                    <section className="space-y-3" aria-label="Your join requests">
+                      <h3 className="text-sm font-bold text-slate-900 dark:text-white">Waiting for the organizer</h3>
+                      <ul className="grid grid-cols-1 md:grid-cols-3 gap-5 list-none">
+                        {travel.requested.map((journey) => (
+                          <JourneyCard
+                            key={journey.id}
+                            journey={journey}
+                            badge={<span className="text-xs font-bold text-amber-800 dark:text-amber-300">Requested</span>}
+                          >
+                            <CardActionButton
+                              tone="neutral"
+                              disabled={busyKey === `cancel-request-${journey.id}`}
+                              onClick={() => runJourneyAction(`cancel-request-${journey.id}`, () => declineJourney(journey.id), 'Request cancelled.')}
+                            >
+                              Cancel request
+                            </CardActionButton>
+                          </JourneyCard>
+                        ))}
+                      </ul>
+                    </section>
+                  )}
+
                   <section className="space-y-3" aria-label="Your journeys">
                     <h3 className="text-sm font-bold text-slate-900 dark:text-white">Your journeys</h3>
                     {travel.active.length === 0 ? (
@@ -528,6 +553,30 @@ export default function CommunityGoalsPage({ onNavigate, onNotify }) {
                               </span>
                             }
                           >
+                            {journey.isOrganizer && journey.joinRequests?.map((joinRequest) => (
+                              <div key={joinRequest.id} className="w-full space-y-2">
+                                <p className="text-xs text-slate-700 dark:text-slate-300">
+                                  <span className="font-semibold">{joinRequest.pseudonym}</span> wants to join
+                                </p>
+                                <div className="flex gap-2">
+                                  <CardActionButton
+                                    tone="neutral"
+                                    disabled={busyKey === `request-${joinRequest.id}`}
+                                    aria-label={`Decline ${joinRequest.pseudonym}`}
+                                    onClick={() => runJourneyAction(`request-${joinRequest.id}`, () => respondToJoinRequest(journey.id, joinRequest.id, false), 'Request declined.')}
+                                  >
+                                    Decline
+                                  </CardActionButton>
+                                  <CardActionButton
+                                    disabled={busyKey === `request-${joinRequest.id}`}
+                                    aria-label={`Approve ${joinRequest.pseudonym}`}
+                                    onClick={() => runJourneyAction(`request-${joinRequest.id}`, () => respondToJoinRequest(journey.id, joinRequest.id, true), "Approved. They'll be asked to confirm.")}
+                                  >
+                                    Approve
+                                  </CardActionButton>
+                                </div>
+                              </div>
+                            ))}
                             {!journey.isOrganizer && (
                               <CardActionButton
                                 tone="neutral"

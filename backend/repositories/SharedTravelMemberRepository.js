@@ -37,6 +37,7 @@ class SharedTravelMemberRepository {
       optedInAt: row.opted_in_at ? Number(row.opted_in_at) : null,
       approximateStop: row.approximate_stop || null,
       notes: row.notes || '',
+      isJoinRequest: Boolean(row.is_join_request),
       joinedAt: Number(row.joined_at),
       updatedAt: Number(row.updated_at)
     });
@@ -137,9 +138,10 @@ class SharedTravelMemberRepository {
         opted_in_at,
         approximate_stop,
         notes,
+        is_join_request,
         joined_at,
         updated_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       ON CONFLICT(group_id, user_id) DO UPDATE SET
         pseudonym = excluded.pseudonym,
         role = excluded.role,
@@ -148,6 +150,7 @@ class SharedTravelMemberRepository {
         opted_in_at = excluded.opted_in_at,
         approximate_stop = excluded.approximate_stop,
         notes = excluded.notes,
+        is_join_request = excluded.is_join_request,
         updated_at = excluded.updated_at
     `);
 
@@ -162,6 +165,7 @@ class SharedTravelMemberRepository {
       memObj.optedInAt,
       memObj.approximateStop,
       memObj.notes,
+      memObj.isJoinRequest ? 1 : 0,
       memObj.joinedAt,
       memObj.updatedAt
     );

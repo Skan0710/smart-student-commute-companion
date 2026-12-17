@@ -61,6 +61,7 @@ async function listMyJourneys(req, res, next) {
     return success(res, {
       activeJourneys: data.activeJourneys,
       pendingInvitations: data.pendingInvitations,
+      outgoingRequests: data.outgoingRequests,
       pastJourneys: data.pastJourneys
     });
   } catch (err) {
@@ -199,6 +200,29 @@ async function requestToJoin(req, res, next) {
   } catch (err) {
     next(err);
   }
+}
+
+/**
+ * Organizer approves or declines a student's join request.
+ * POST /api/shared-travel/journeys/:id/requests/:requestId/(approve|decline)
+ */
+function respondToJoinRequest(approve) {
+  return (req, res, next) => {
+    try {
+      const result = sharedTravelConsentService.respondToJoinRequest({
+        groupId: req.params.id,
+        organizerId: req.user.id,
+        requestId: req.params.requestId,
+        approve
+      });
+      return success(res, {
+        message: approve ? 'Join request approved.' : 'Join request declined.',
+        ...result
+      });
+    } catch (err) {
+      next(err);
+    }
+  };
 }
 
 /**
@@ -422,6 +446,7 @@ module.exports = {
   updateJourney,
   inviteParticipant,
   requestToJoin,
+  respondToJoinRequest,
   acceptInvitation,
   declineInvitation,
   withdrawParticipation,

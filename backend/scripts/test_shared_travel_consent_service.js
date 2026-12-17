@@ -345,6 +345,9 @@ async function runTests() {
       }
     });
 
+    sharedTravelConsentService.inviteStudent({ groupId: smallGroup.id, organizerId: organizerUser.id, inviteeIdentifier: studentA.id });
+    sharedTravelConsentService.inviteStudent({ groupId: smallGroup.id, organizerId: organizerUser.id, inviteeIdentifier: studentB.id });
+
     // Student A joins
     sharedTravelConsentService.acceptInvitation({
       groupId: smallGroup.id,
@@ -388,6 +391,45 @@ async function runTests() {
     );
   });
 
+  await test('8b. Join requests: need organizer approval before the student can accept', () => {
+    const group = sharedTravelConsentService.createJourney({
+      organizerId: organizerUser.id,
+      journeyData: {
+        title: 'Approval Required',
+        originArea: 'Santacruz West',
+        destinationArea: 'Vile Parle',
+        departureWindow: { startTime, endTime },
+        suggestedMeetingPoint: { name: 'Santacruz Gate', area: 'Santacruz' }
+      }
+    });
+    const accept = () => sharedTravelConsentService.acceptInvitation({
+      groupId: group.id, studentId: studentA.id, consentConfirmed: true
+    });
+
+    assert.throws(accept, ForbiddenError, 'no invite and no request');
+
+    const request = sharedTravelConsentService.requestToJoin({ groupId: group.id, studentId: studentA.id });
+    assert.throws(accept, ForbiddenError, 'own request, not yet approved');
+    assert.throws(
+      () => sharedTravelConsentService.respondToJoinRequest({
+        groupId: group.id, organizerId: studentA.id, requestId: request.id, approve: true
+      }),
+      ForbiddenError,
+      'requester cannot approve themselves'
+    );
+
+    const organizerView = sharedTravelConsentService.getStudentJourneys(organizerUser.id)
+      .activeJourneys.find(j => j.id === group.id);
+    assert.deepStrictEqual(organizerView.joinRequests.map(r => r.id), [request.id]);
+    assert.ok(sharedTravelConsentService.getStudentJourneys(studentA.id)
+      .outgoingRequests.some(r => r.groupId === group.id));
+
+    sharedTravelConsentService.respondToJoinRequest({
+      groupId: group.id, organizerId: organizerUser.id, requestId: request.id, approve: true
+    });
+    assert.strictEqual(accept().membership.status, 'accepted');
+  });
+
   // --------------------------------------------------------------------------
   // 9. Journey Cancellation by Authorized Organizer (Requirement 5)
   // --------------------------------------------------------------------------
@@ -403,6 +445,7 @@ async function runTests() {
       }
     });
 
+    sharedTravelConsentService.inviteStudent({ groupId: cancelGroup.id, organizerId: organizerUser.id, inviteeIdentifier: studentA.id });
     sharedTravelConsentService.acceptInvitation({
       groupId: cancelGroup.id,
       studentId: studentA.id,
@@ -488,6 +531,7 @@ async function runTests() {
       }
     });
 
+    sharedTravelConsentService.inviteStudent({ groupId: freshGroup.id, organizerId: organizerUser.id, inviteeIdentifier: studentA.id });
     sharedTravelConsentService.acceptInvitation({
       groupId: freshGroup.id,
       studentId: studentA.id,

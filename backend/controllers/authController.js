@@ -86,7 +86,13 @@ async function login(req, res, next) {
         });
         if (supaAuth?.user && !supaErr) {
           const meta = supaAuth.user.user_metadata || {};
-          const createdUser = authService.userRepo.create({
+          // An account with this email may already exist locally (with a
+          // different password). Only a confirmed email may open it.
+          const existingUser = authService.userRepo.findByEmail(req.body.email);
+          if (existingUser && !supaAuth.user.email_confirmed_at) {
+            throw localErr;
+          }
+          const createdUser = existingUser || authService.userRepo.create({
             email: req.body.email,
             password: req.body.password,
             full_name: meta.full_name || req.body.email.split('@')[0],
@@ -272,6 +278,15 @@ async function supabaseSessionLogin(req, res, next) {
     }
 
     const supabaseUser = data.user;
+    // Accounts are linked by email, so the email must be proven to belong to the caller.
+    if (!supabaseUser.email || !supabaseUser.email_confirmed_at) {
+      return res.status(403).json({
+        status: 'error',
+        code: 'EMAIL_NOT_VERIFIED',
+        message: 'Please verify your email address before signing in'
+      });
+    }
+
     const email = String(supabaseUser.email || '').trim().toLowerCase();
     const meta = supabaseUser.user_metadata || {};
     const displayName = meta.full_name || meta.name || email.split('@')[0] || 'Student';

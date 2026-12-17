@@ -121,6 +121,17 @@ function createSharedTravelRoutes() {
     sharedTravelController.requestToJoin
   );
 
+  dualRoute(
+    'post',
+    '/journeys/:id/requests/:requestId/approve',
+    sharedTravelController.respondToJoinRequest(true)
+  );
+  dualRoute(
+    'post',
+    '/journeys/:id/requests/:requestId/decline',
+    sharedTravelController.respondToJoinRequest(false)
+  );
+
   // --------------------------------------------------------------------------
   // 7. Participation Decisions: Accept, Decline, Withdraw, Cancel
   // --------------------------------------------------------------------------

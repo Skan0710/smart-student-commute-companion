@@ -29,4 +29,17 @@ function getClientIdentity(req) {
   return `ip:${req.ip || 'unknown'}`;
 }
 
-module.exports = { getAnonymousToken, getClientIdentity, ANON_TOKEN_PATTERN };
+/**
+ * Identity for votes that can take content down. The anonymous token is chosen
+ * by the client, so rotating it would let one person cast unlimited votes;
+ * anonymous callers are counted per IP address instead.
+ *
+ * @param {import('express').Request} req
+ * @returns {string}
+ */
+function getRemovalVoteIdentity(req) {
+  if (req.user && req.user.id) return `user:${req.user.id}`;
+  return `ip:${req.ip || 'unknown'}`;
+}
+
+module.exports = { getAnonymousToken, getClientIdentity, getRemovalVoteIdentity, ANON_TOKEN_PATTERN };

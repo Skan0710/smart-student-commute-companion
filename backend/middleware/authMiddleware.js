@@ -89,7 +89,7 @@ function authenticate(req, res, next) {
       const supabase = getSupabaseClient();
       if (supabase) {
         return supabase.auth.getUser(credential.token).then(({ data, error }) => {
-                    if (!error && data?.user) {
+                    if (!error && data?.user?.email && data.user.email_confirmed_at) {
             const u = data.user;
             const meta = u.user_metadata || {};
             const email = String(u.email || '').trim().toLowerCase();

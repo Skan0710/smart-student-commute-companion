@@ -82,6 +82,7 @@ import { getSocket } from './services/socket';
 import {
   signIn,
   signInWithGoogle,
+  signInWithSupabaseToken,
   registerAccount,
   fetchCurrentUser,
   signOut,
@@ -318,34 +319,21 @@ export default function App() {
       if (!accessToken) return false;
 
       try {
-        const syncRes = await fetch('/api/auth/supabase-session', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ access_token: accessToken }),
-        });
+        const session = await signInWithSupabaseToken(accessToken);
+        sessionResource.setData(session);
+        setLastVerifiedAt(new Date().toISOString());
 
-        if (syncRes.ok) {
-          const syncData = await syncRes.json();
-          const user = syncData?.user || syncData?.data?.user;
-          const token = syncData?.token || syncData?.data?.token;
-          if (user && token) {
-            writeAuthSession({ token, user });
-            sessionResource.setData({ token, user });
-            setLastVerifiedAt(new Date().toISOString());
-
-            if (isSupabaseConfigured && supabase) {
-              supabase.auth.setSession({
-                access_token: accessToken,
-                refresh_token: refreshToken || '',
-              }).catch(() => {});
-            }
-
-            window.history.replaceState(null, '', window.location.pathname + (window.location.search || ''));
-            navigateToScreen('account');
-            showToast(`Welcome! You are signed in as ${user.full_name}.`, 'success');
-            return true;
-          }
+        if (isSupabaseConfigured && supabase) {
+          supabase.auth.setSession({
+            access_token: accessToken,
+            refresh_token: refreshToken || '',
+          }).catch(() => {});
         }
+
+        window.history.replaceState(null, '', window.location.pathname + (window.location.search || ''));
+        navigateToScreen('account');
+        showToast(`Welcome! You are signed in as ${session.user.full_name}.`, 'success');
+        return true;
       } catch (err) {
         console.warn('Backend hash token sync error:', err);
       }
@@ -366,30 +354,16 @@ export default function App() {
       try {
         const { data, error } = await supabase.auth.exchangeCodeForSession(code);
         if (!error && data?.session?.access_token) {
-          const accessToken = data.session.access_token;
-          const syncRes = await fetch('/api/auth/supabase-session', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ access_token: accessToken }),
-          });
+          const session = await signInWithSupabaseToken(data.session.access_token);
+          sessionResource.setData(session);
+          setLastVerifiedAt(new Date().toISOString());
 
-          if (syncRes.ok) {
-            const syncData = await syncRes.json();
-            const user = syncData?.user || syncData?.data?.user;
-            const token = syncData?.token || syncData?.data?.token;
-            if (user && token) {
-              writeAuthSession({ token, user });
-              sessionResource.setData({ token, user });
-              setLastVerifiedAt(new Date().toISOString());
-
-              params.delete('code');
-              const newSearch = params.toString() ? `?${params.toString()}` : '';
-              window.history.replaceState(null, '', window.location.pathname + newSearch);
-              navigateToScreen('account');
-              showToast(`Welcome! You are signed in as ${user.full_name}.`, 'success');
-              return true;
-            }
-          }
+          params.delete('code');
+          const newSearch = params.toString() ? `?${params.toString()}` : '';
+          window.history.replaceState(null, '', window.location.pathname + newSearch);
+          navigateToScreen('account');
+          showToast(`Welcome! You are signed in as ${session.user.full_name}.`, 'success');
+          return true;
         }
       } catch (err) {
         console.warn('PKCE exchange error:', err);
@@ -417,20 +391,8 @@ export default function App() {
     if (isSupabaseConfigured && supabase) {
       const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
         if ((event === 'SIGNED_IN' || event === 'USER_UPDATED') && session?.access_token) {
-          fetch('/api/auth/supabase-session', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ access_token: session.access_token }),
-          })
-            .then((res) => res.json())
-            .then((syncData) => {
-              const user = syncData?.user || syncData?.data?.user;
-              const token = syncData?.token || syncData?.data?.token;
-              if (user && token) {
-                writeAuthSession({ token, user });
-                sessionResource.setData({ token, user });
-              }
-            })
+          signInWithSupabaseToken(session.access_token)
+            .then((appSession) => sessionResource.setData(appSession))
             .catch(() => {});
         }
       });
@@ -1089,6 +1051,10 @@ export default function App() {
 
   const handleSignOut = () => {
     signOut();
+    if (isSupabaseConfigured && supabase) {
+      // Otherwise the persisted Supabase session signs the student back in.
+      supabase.auth.signOut({ scope: 'local' }).catch(() => {});
+    }
     sessionResource.setData(null);
     setLastVerifiedAt(null);
     setAuthSubmitError(null);

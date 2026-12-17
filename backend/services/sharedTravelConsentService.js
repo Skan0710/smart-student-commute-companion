@@ -313,6 +313,13 @@ class SharedTravelConsentService {
     if (existing && existing.status === SHARED_MEMBER_STATUSES.ACCEPTED) {
       throw new ConflictError('Student is already an active participant in this travel group.');
     }
+    if (existing && existing.status === SHARED_MEMBER_STATUSES.REMOVED) {
+      throw new ForbiddenError('The organizer removed you from this travel group.');
+    }
+    // An open invitation stays an invitation: asking to join must not downgrade it.
+    if (existing && existing.status === SHARED_MEMBER_STATUSES.PENDING && !existing.isJoinRequest) {
+      return existing;
+    }
 
     const user = this.userRepo.findById(studentId);
     const pseudonym = studentPref.preferredPseudonym || user?.name || 'Student_Participant';
@@ -326,7 +333,8 @@ class SharedTravelConsentService {
         status: SHARED_MEMBER_STATUSES.PENDING,
         consentStatus: TRAVEL_CONSENT_STATUSES.OPTED_OUT,
         approximateStop: approximateStop || null,
-        notes: notes || ''
+        notes: notes || '',
+        isJoinRequest: true
       });
 
       this.memberRepo.save(member);
@@ -362,7 +370,7 @@ class SharedTravelConsentService {
     const studentPref = this.getStudentPreference(studentId);
     studentPref.assertCanParticipate();
 
-    return this.database.transaction(() => {
+    const result = this.database.transaction(() => {
       const group = this.groupRepo.findById(groupId, true);
       if (!group) {
         throw new NotFoundError('Shared travel group not found.');
@@ -381,22 +389,19 @@ class SharedTravelConsentService {
         throw new ConflictError('Shared travel group is already at maximum participant capacity.');
       }
 
-      let member = this.memberRepo.findByGroupAndUser(groupId, studentId);
+      const member = this.memberRepo.findByGroupAndUser(groupId, studentId);
       if (!member) {
-        // Create new membership record if open enrollment
-        const user = this.userRepo.findById(studentId);
-        member = SharedTravelMember.create({
-          groupId,
-          userId: studentId,
-          pseudonym: studentPref.preferredPseudonym || user?.name || 'Student_Participant',
-          role: SHARED_MEMBER_ROLES.PARTICIPANT,
-          status: SHARED_MEMBER_STATUSES.PENDING,
-          consentStatus: TRAVEL_CONSENT_STATUSES.OPTED_OUT
-        });
+        throw new ForbiddenError('You need an invitation from the organizer to join this travel group.');
       }
 
       if (member.status === SHARED_MEMBER_STATUSES.ACCEPTED) {
         throw new ConflictError('Student is already an accepted member of this travel group.');
+      }
+      if (member.status !== SHARED_MEMBER_STATUSES.PENDING) {
+        throw new ForbiddenError('This invitation is no longer open. Ask the organizer to invite you again.');
+      }
+      if (member.isJoinRequest) {
+        throw new ForbiddenError('The organizer has not approved your join request yet.');
       }
 
       // Explicit voluntary acceptance
@@ -427,6 +432,51 @@ class SharedTravelConsentService {
     }
 
     return result;
+  }
+
+  /**
+   * Organizer answers a student's join request. Approving turns it into an
+   * invitation; the student still confirms with explicit consent to enroll.
+   *
+   * @param {object} params
+   * @param {string} params.groupId
+   * @param {string} params.organizerId
+   * @param {string} params.requestId - Membership id of the pending request
+   * @param {boolean} params.approve
+   * @returns {{ success: boolean, status: string }}
+   */
+  respondToJoinRequest({ groupId, organizerId, requestId, approve }) {
+    if (!organizerId) {
+      throw new UnauthorizedError('Organizer authentication is required.');
+    }
+
+    return this.database.transaction(() => {
+      const group = this.groupRepo.findById(groupId, true);
+      if (!group) {
+        throw new NotFoundError('Shared travel group not found.');
+      }
+      if (group.organizer.userId !== organizerId) {
+        throw new ForbiddenError('Only the travel group organizer can answer join requests.');
+      }
+
+      const member = this.memberRepo.findById(requestId);
+      if (!member || member.groupId !== groupId || member.status !== SHARED_MEMBER_STATUSES.PENDING || !member.isJoinRequest) {
+        throw new NotFoundError('Join request not found.');
+      }
+
+      if (approve) {
+        if (group.isExpired() || group.isFull()) {
+          throw new ConflictError('This travel group is full or has expired.');
+        }
+        member.isJoinRequest = false;
+        member.updatedAt = Date.now();
+      } else {
+        member.decline();
+      }
+      this.memberRepo.save(member);
+
+      return { success: true, status: member.status };
+    })();
   }
 
   /**
@@ -655,6 +705,7 @@ class SharedTravelConsentService {
     const memberships = this.memberRepo.findByUserId(studentId);
     const activeJourneys = [];
     const pendingInvitations = [];
+    const outgoingRequests = [];
     const pastJourneys = [];
 
     for (const m of memberships) {
@@ -665,7 +716,7 @@ class SharedTravelConsentService {
       const safeView = group.toSafeView(studentId);
 
       if (m.status === SHARED_MEMBER_STATUSES.PENDING) {
-        pendingInvitations.push({
+        (m.isJoinRequest ? outgoingRequests : pendingInvitations).push({
           invitationId: m.id,
           groupId: m.groupId,
           role: m.role,
@@ -678,6 +729,12 @@ class SharedTravelConsentService {
         m.status === SHARED_MEMBER_STATUSES.ACCEPTED &&
         (group.status === SHARED_TRAVEL_STATUSES.OPEN || group.status === SHARED_TRAVEL_STATUSES.ACTIVE)
       ) {
+        if (group.organizer.userId === studentId) {
+          // Only the organizer sees who has asked to join, by pseudonym.
+          safeView.joinRequests = this.memberRepo.findByGroupId(m.groupId)
+            .filter(r => r.status === SHARED_MEMBER_STATUSES.PENDING && r.isJoinRequest)
+            .map(r => ({ id: r.id, pseudonym: r.pseudonym }));
+        }
         activeJourneys.push(safeView);
       } else {
         pastJourneys.push({
@@ -690,6 +747,7 @@ class SharedTravelConsentService {
     return {
       activeJourneys,
       pendingInvitations,
+      outgoingRequests,
       pastJourneys
     };
   }

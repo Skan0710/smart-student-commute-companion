@@ -86,6 +86,30 @@ export async function signInWithGoogle(credential) {
 }
 
 /**
+ * Exchange a Supabase access token (magic link or OAuth) for an app session.
+ *
+ * @param {string} accessToken
+ * @returns {Promise<{token: string, user: Object, savedAt: string}>} stored session
+ */
+export async function signInWithSupabaseToken(accessToken) {
+  const data = await request('/auth/supabase-session', {
+    method: 'POST',
+    body: JSON.stringify({ access_token: accessToken }),
+  });
+
+  if (!data?.token || !data?.user) {
+    throw new FrontendApiError(
+      'The server returned an unexpected sign-in response. Please try again.',
+      null,
+      false
+    );
+  }
+
+  writeAuthSession({ token: sessionCredential(data), user: data.user });
+  return readAuthSession();
+}
+
+/**
  * Register a new student account.
  *
  * The backend register endpoint returns { message, user } on 201 without a
