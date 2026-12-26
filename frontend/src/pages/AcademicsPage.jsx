@@ -51,7 +51,7 @@ import {
 } from '../components/ui';
 
 const CARD_SURFACE =
-  'bg-white dark:bg-[#0a0c16] border border-[#d8d3c5] dark:border-white/20 shadow-[0_1px_3px_rgba(31,36,33,0.06),0_12px_32px_-14px_rgba(31,36,33,0.12)] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.08)]';
+  'bg-white dark:bg-slate-900 border border-[#d8d3c5] dark:border-white/[0.09] shadow-[0_1px_3px_rgba(31,36,33,0.06),0_12px_32px_-14px_rgba(31,36,33,0.12)] dark:shadow-none';
 
 const ASSIGNMENT_PRIORITIES = [
   { value: 'low', label: 'Low' },
@@ -772,9 +772,9 @@ export default function AcademicsPage({ onNavigate, onNotify }) {
                     <Camera className="w-6 h-6" aria-hidden="true" />
                   </div>
                   <div>
-                    <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
                       <span>Got a timetable?</span>
-                    </h3>
+                    </h2>
                     <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-0.5">
                       Upload it and we’ll find your classes.
                     </p>
@@ -1169,7 +1169,7 @@ export default function AcademicsPage({ onNavigate, onNotify }) {
                               setAiSelectedSubjects(allNames);
                             }
                           }}
-                          className="text-xs text-blue-600 dark:text-blue-400 font-bold hover:underline"
+                          className="inline-flex min-h-6 items-center text-xs text-blue-600 dark:text-blue-400 font-bold hover:underline"
                         >
                           {aiSelectedSubjects.length === (courses.length || 4) ? 'Deselect All' : 'Select All'}
                         </button>

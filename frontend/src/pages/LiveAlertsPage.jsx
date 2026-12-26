@@ -314,7 +314,7 @@ export default function LiveAlertsPage({
           onChange={setQuery}
           label="Search live alerts"
           placeholder="Search area, route, or message..."
-          className="flex-1 min-w-[180px]"
+          className="flex-1 min-w-[240px]"
         />
 
         <div className="flex flex-wrap gap-2.5">

@@ -500,6 +500,8 @@ export function applyTheme(theme = 'light') {
   const willChange = currentlyDark !== isDark;
 
   const updateDom = () => {
+    // The browser bar and installed-app title bar match the page
+    document.querySelector?.('meta[name="theme-color"]')?.setAttribute('content', isDark ? '#151312' : '#f7f5f0');
     if (isDark) {
       root.classList.add('dark');
       root.style.colorScheme = 'dark';

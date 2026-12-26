@@ -15,7 +15,7 @@ export default function TravelTogether({ groups = [], onJoinGroup, onOpenCreateG
   };
 
   return (
-    <div className="bg-white dark:bg-[#0a0c16] border border-[#d8d3c5] dark:border-white/20 rounded-3xl p-6 sm:p-7 shadow-sm space-y-6 font-sans">
+    <div className="bg-white dark:bg-slate-900 border border-[#d8d3c5] dark:border-white/[0.09] rounded-3xl p-6 sm:p-7 shadow-sm space-y-6 font-sans">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
@@ -34,7 +34,7 @@ export default function TravelTogether({ groups = [], onJoinGroup, onOpenCreateG
 
         <button
           onClick={onOpenCreateGroup}
-          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-[#800020] hover:bg-[#68001a] dark:bg-[#0047ff] dark:hover:bg-[#1e5cff] text-white shadow-md transition-all active:scale-95 shrink-0"
+          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-[#800020] hover:bg-[#68001a] dark:bg-blue-600 dark:hover:bg-blue-500 text-white shadow-md transition-all active:scale-95 shrink-0"
         >
           <Plus className="w-4 h-4 stroke-[3]" />
           <span>New ride group</span>
@@ -55,7 +55,7 @@ export default function TravelTogether({ groups = [], onJoinGroup, onOpenCreateG
       </div>
 
       {/* Suggested Public Meeting Points Pill Banner */}
-      <div className="bg-slate-50 dark:bg-[#0a0c16]/80 border border-slate-200 dark:border-white/20 rounded-2xl p-4 sm:p-5 space-y-3">
+      <div className="bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-white/[0.09] rounded-2xl p-4 sm:p-5 space-y-3">
         <div className="flex items-center justify-between">
           <span className="font-bold text-xs sm:text-sm text-slate-900 dark:text-white flex items-center gap-2">
             <MapPin className="w-4 h-4 text-blue-600 dark:text-blue-400" />
@@ -85,7 +85,7 @@ export default function TravelTogether({ groups = [], onJoinGroup, onOpenCreateG
           action={
             <button
               onClick={onOpenCreateGroup}
-              className="touch-target px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-[#800020] hover:bg-[#68001a] dark:bg-[#0047ff] dark:hover:bg-[#1e5cff] text-white transition-all shadow-md active:scale-95"
+              className="touch-target px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-[#800020] hover:bg-[#68001a] dark:bg-blue-600 dark:hover:bg-blue-500 text-white transition-all shadow-md active:scale-95"
             >
               Start a ride group
             </button>
@@ -100,7 +100,7 @@ export default function TravelTogether({ groups = [], onJoinGroup, onOpenCreateG
             return (
               <DataCard
                 key={grp.id}
-                className="border border-slate-200 dark:border-white/20 p-5 sm:p-6 shadow-sm hover:shadow-md transition-all"
+                className="border border-slate-200 dark:border-white/[0.09] p-5 sm:p-6 shadow-sm hover:shadow-md transition-all"
                 header={
                   <>
                     <Badge variant="sky" size="sm" className="font-bold text-xs uppercase tracking-wider">
@@ -164,7 +164,7 @@ export default function TravelTogether({ groups = [], onJoinGroup, onOpenCreateG
                     icon={<GraduationCap className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />}
                     label="Destination"
                     labelClassName="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400"
-                    valueClassName="text-[#800020] dark:text-[#ccff00] font-bold text-sm sm:text-base"
+                    valueClassName="text-[#800020] dark:text-blue-300 font-bold text-sm sm:text-base"
                   >
                     {grp.destination_college}
                   </MetaRow>
@@ -179,7 +179,7 @@ export default function TravelTogether({ groups = [], onJoinGroup, onOpenCreateG
                 </MetaList>
 
                 {grp.notes && (
-                  <p className="text-xs sm:text-sm text-slate-800 dark:text-slate-200 font-medium bg-slate-50 dark:bg-[#0a0c16]/70 p-3 rounded-xl border border-slate-200/80 dark:border-white/10 mt-3 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-slate-800 dark:text-slate-200 font-medium bg-slate-50 dark:bg-slate-900/70 p-3 rounded-xl border border-slate-200/80 dark:border-white/10 mt-3 leading-relaxed">
                     "{grp.notes}"
                   </p>
                 )}

@@ -24,7 +24,8 @@ export const THIRD_PARTIES = {
   ],
   fromServer: [
     { name: 'OpenStreetMap Nominatim', purpose: 'turn the area and college names you type into map coordinates', receives: 'the place text you entered (not your account details)', code: 'nominatim.openstreetmap.org' },
-    { name: 'OSRM (Open Source Routing Machine)', purpose: 'draw road and walking routes', receives: 'origin and destination coordinates', code: 'router.project-osrm.org' },
+    { name: 'OSRM (Open Source Routing Machine)', purpose: 'draw road routes', receives: 'the coordinates of your trip and of the stops along it', code: 'router.project-osrm.org' },
+    { name: 'FOSSGIS OpenStreetMap routing', purpose: 'draw walking paths', receives: 'the coordinates where each walk starts and ends', code: 'routing.openstreetmap.de' },
     { name: 'Open-Meteo', purpose: 'fetch weather and rain forecasts', receives: 'area coordinates', code: 'api.open-meteo.com' },
   ],
   optional: [

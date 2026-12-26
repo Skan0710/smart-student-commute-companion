@@ -394,7 +394,7 @@ export default function AuthForm({
   };
 
   return (
-    <div className="w-full bg-white dark:bg-[#0a0c16] text-slate-800 dark:text-slate-100 rounded-2xl sm:rounded-3xl border border-[#d8d3c5] dark:border-[#1e2440] shadow-sm overflow-hidden transition-colors">
+    <div className="w-full bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 rounded-2xl sm:rounded-3xl border border-[#d8d3c5] dark:border-slate-800 shadow-sm overflow-hidden transition-colors">
       {/* Top Segmented Mode Switch */}
       <div className="pt-6 px-6 sm:px-8">
         <Tabs
@@ -558,7 +558,7 @@ export default function AuthForm({
                   <button
                     type="submit"
                     disabled={isSendingMagicLink}
-                    className="w-full min-h-[48px] h-12 bg-[#800020] hover:bg-[#6b001a] active:bg-[#570015] dark:bg-[#0047ff] dark:hover:bg-[#003be0] dark:active:bg-[#0030c0] text-white text-sm sm:text-base font-bold rounded-xl shadow-md shadow-[#800020]/20 dark:shadow-[#0047ff]/25 transition-all active:scale-[0.99] disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                    className="w-full min-h-[48px] h-12 bg-[#800020] hover:bg-[#6b001a] active:bg-[#570015] dark:bg-blue-600 dark:hover:bg-blue-700 dark:active:bg-blue-800 text-white text-sm sm:text-base font-bold rounded-xl shadow-md shadow-[#800020]/20 dark:shadow-black/30 transition-all active:scale-[0.99] disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                   >
                     {isSendingMagicLink ? (
                       <>
@@ -591,7 +591,7 @@ export default function AuthForm({
                     type="button"
                     disabled={magicLinkCountdown > 0 || isSendingMagicLink}
                     onClick={handleSendMagicLink}
-                    className="w-full min-h-[48px] h-12 bg-[#800020] hover:bg-[#6b001a] active:bg-[#570015] dark:bg-[#0047ff] dark:hover:bg-[#003be0] dark:active:bg-[#0030c0] text-white text-sm sm:text-base font-bold rounded-xl shadow-md shadow-[#800020]/20 dark:shadow-[#0047ff]/25 transition-all active:scale-[0.99] disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                    className="w-full min-h-[48px] h-12 bg-[#800020] hover:bg-[#6b001a] active:bg-[#570015] dark:bg-blue-600 dark:hover:bg-blue-700 dark:active:bg-blue-800 text-white text-sm sm:text-base font-bold rounded-xl shadow-md shadow-[#800020]/20 dark:shadow-black/30 transition-all active:scale-[0.99] disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                   >
                     {isSendingMagicLink ? (
                       <>
@@ -796,7 +796,7 @@ export default function AuthForm({
                 <Checkbox
                   checked={rememberMe}
                   onCheckedChange={(checked) => setRememberMe(Boolean(checked))}
-                  className="accent-[#800020] dark:accent-[#0047ff] border-slate-400 dark:border-slate-500 data-[state=checked]:bg-[#800020] dark:data-[state=checked]:bg-[#0047ff] data-[state=checked]:border-[#800020] dark:data-[state=checked]:border-[#0047ff]"
+                  className="accent-[#800020] dark:accent-blue-400 border-slate-400 dark:border-slate-500 data-[state=checked]:bg-[#800020] dark:data-[state=checked]:bg-blue-600 data-[state=checked]:border-[#800020] dark:data-[state=checked]:border-blue-400"
                 />
                 <span className="font-medium">Remember me</span>
               </label>
@@ -840,7 +840,7 @@ export default function AuthForm({
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full min-h-[48px] h-12 bg-[#800020] hover:bg-[#6b001a] active:bg-[#570015] dark:bg-[#0047ff] dark:hover:bg-[#003be0] dark:active:bg-[#0030c0] text-white text-sm sm:text-base font-bold rounded-xl shadow-md shadow-[#800020]/20 dark:shadow-[#0047ff]/25 transition-all active:scale-[0.99] disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              className="w-full min-h-[48px] h-12 bg-[#800020] hover:bg-[#6b001a] active:bg-[#570015] dark:bg-blue-600 dark:hover:bg-blue-700 dark:active:bg-blue-800 text-white text-sm sm:text-base font-bold rounded-xl shadow-md shadow-[#800020]/20 dark:shadow-black/30 transition-all active:scale-[0.99] disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
             >
               {isSubmitting ? (
                 <>
@@ -856,7 +856,7 @@ export default function AuthForm({
       </TabPanel>
 
       {/* Docked bottom banner */}
-      <div className="bg-slate-100/90 dark:bg-[#070913] py-4 px-6 text-center border-t border-slate-200 dark:border-slate-800">
+      <div className="bg-slate-100/90 dark:bg-slate-950 py-4 px-6 text-center border-t border-slate-200 dark:border-slate-800">
         {isRegisterMode ? (
           <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 font-medium">
             Already have an account?{' '}

@@ -28,7 +28,7 @@ export default function SampleDataBanner({ onSignIn, what = 'data', className = 
         <button
           type="button"
           onClick={onSignIn}
-          className="hover-lift shrink-0 min-h-9 px-4 py-1.5 rounded-xl bg-[#800020] hover:bg-[#68001a] dark:bg-[#0047ff] dark:hover:bg-[#1e5cff] text-white text-xs font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900"
+          className="hover-lift shrink-0 min-h-9 px-4 py-1.5 rounded-xl bg-[#800020] hover:bg-[#68001a] dark:bg-blue-600 dark:hover:bg-blue-500 text-white text-xs font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900"
         >
           Sign in
         </button>

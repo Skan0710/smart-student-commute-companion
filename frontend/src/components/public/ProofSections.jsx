@@ -157,7 +157,7 @@ export function CaseStudy() {
         {CASE_STUDY.steps.map((step, index) => (
           <li key={step.title} className={`${card} flex gap-4`}>
             <span
-              className="w-8 h-8 shrink-0 rounded-full bg-[#800020] dark:bg-[#0047ff] text-white text-sm font-bold flex items-center justify-center"
+              className="w-8 h-8 shrink-0 rounded-full bg-[#800020] dark:bg-blue-600 text-white text-sm font-bold flex items-center justify-center"
               aria-hidden="true"
             >
               {index + 1}

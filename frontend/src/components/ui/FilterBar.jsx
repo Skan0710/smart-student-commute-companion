@@ -88,7 +88,7 @@ export default function FilterBar({
 
         {typeof resultCount === 'number' && (
           <span
-            className="text-[11px] text-slate-500 dark:text-slate-400 font-mono shrink-0"
+            className="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums shrink-0"
             aria-live="polite"
           >
             {resultCount} {resultCount === 1 ? 'result' : 'results'}
@@ -96,7 +96,7 @@ export default function FilterBar({
         )}
       </div>
 
-      <div className="flex flex-col sm:flex-row gap-2.5 sm:items-center">
+      <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2.5 sm:items-end">
         {children}
       </div>
     </div>

@@ -59,9 +59,9 @@ export default function ThemeToggle({
       aria-label={label}
       title={hint}
       onClick={handleToggleClick}
-      className={`hover-lift relative inline-flex items-center h-9 w-[68px] rounded-full p-1 cursor-pointer transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-[#800020] dark:focus:ring-[#0047ff] focus:ring-offset-2 focus:ring-offset-[#f7f5f0] dark:focus:ring-offset-[#030408] ${
+      className={`hover-lift relative inline-flex items-center h-9 w-[68px] rounded-full p-1 cursor-pointer transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-[#800020] dark:focus:ring-blue-400 focus:ring-offset-2 focus:ring-offset-[#f7f5f0] dark:focus:ring-offset-slate-950 ${
         isDark
-          ? 'bg-[#0a0c16] border border-white/30 shadow-inner'
+          ? 'bg-slate-950 border border-white/15 shadow-inner'
           : 'bg-[#edeae2] border border-[#d8d3c5] shadow-inner'
       } ${className}`}
     >
@@ -75,7 +75,7 @@ export default function ThemeToggle({
         />
         <Moon
           className={`w-3.5 h-3.5 transition-opacity duration-200 ${
-            isDark ? 'text-[#ccff00] opacity-95' : 'text-[#8d978a] opacity-60'
+            isDark ? 'text-gold opacity-95' : 'text-[#8d978a] opacity-60'
           }`}
           aria-hidden="true"
         />
@@ -85,12 +85,12 @@ export default function ThemeToggle({
       <span
         className={`relative z-10 flex items-center justify-center w-7 h-7 rounded-full shadow-md transition-transform duration-300 ease-in-out ${
           isDark
-            ? 'translate-x-[32px] bg-[#0047ff] text-[#ccff00] border border-[#0047ff] shadow-[#0047ff]/40'
+            ? 'translate-x-[32px] bg-blue-600 text-white border border-blue-500 shadow-black/40'
             : 'translate-x-0 bg-[#800020] text-[#f7f5f0] border border-[#800020] shadow-sm'
         }`}
       >
         {isDark ? (
-          <Moon className="w-3.5 h-3.5 text-[#ccff00] animate-in fade-in zoom-in duration-200" aria-hidden="true" />
+          <Moon className="w-3.5 h-3.5 text-white animate-in fade-in zoom-in duration-200" aria-hidden="true" />
         ) : (
           <Sun className="w-3.5 h-3.5 text-[#f7f5f0] animate-in fade-in zoom-in duration-200" aria-hidden="true" />
         )}

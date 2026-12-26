@@ -32,9 +32,9 @@ const MODE_CONFIG = {
   metro: {
     label: 'Metro',
     icon: Navigation,
-    bg: 'bg-[#800020]/10 dark:bg-[#0047ff]/20',
-    text: 'text-[#800020] dark:text-[#ccff00]',
-    border: 'border-[#800020]/30 dark:border-[#0047ff]/30'
+    bg: 'bg-[#800020]/10 dark:bg-blue-500/15',
+    text: 'text-[#800020] dark:text-blue-300',
+    border: 'border-[#800020]/30 dark:border-blue-400/30'
   },
   bus: {
     label: 'BEST Bus',

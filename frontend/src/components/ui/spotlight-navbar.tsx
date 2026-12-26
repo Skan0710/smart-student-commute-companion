@@ -122,7 +122,7 @@ export function SpotlightNavbar({
             <nav
                 ref={navRef}
                 className={cn(
-                    "spotlight-nav bg-cream-50/90 dark:bg-black/90 border border-[#d8d3c5] dark:border-[#1e2440] shadow-md shadow-slate-900/5 dark:shadow-none",
+                    "spotlight-nav bg-cream-50/90 dark:bg-slate-900/90 border border-[#d8d3c5] dark:border-slate-800 shadow-md shadow-slate-900/5 dark:shadow-none",
                     "relative h-12 rounded-full transition-all duration-300 overflow-hidden"
                 )}
             >
@@ -141,10 +141,10 @@ export function SpotlightNavbar({
                                 }}
                                 className={cn(
                                     "px-3 xl:px-4 py-2 text-sm sm:text-[15px] font-semibold transition-colors duration-200 rounded-full flex items-center gap-2 whitespace-nowrap",
-                                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#800020] dark:focus-visible:ring-[#0047ff]",
+                                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#800020] dark:focus-visible:ring-blue-400",
                                     // Active vs Inactive Text
                                     activeIndex === idx
-                                        ? "text-[#800020] font-bold dark:text-[#ccff00]"
+                                        ? "text-[#800020] font-bold dark:text-blue-300"
                                         : "text-[#586953] hover:text-[#1f2421] dark:text-slate-300 dark:hover:text-white"
                                 )}
                             >
@@ -158,7 +158,7 @@ export function SpotlightNavbar({
                                     <span>{item.label}</span>
                                 )}
                                 {item.badge !== undefined && item.badge > 0 && (
-                                    <span aria-hidden="true" className="ml-1 px-1.5 py-0.5 rounded-full text-[10px] leading-none font-bold bg-[#800020]/15 text-[#800020] dark:bg-[#ccff00]/20 dark:text-[#ccff00] border border-[#800020]/30 dark:border-white/30">
+                                    <span aria-hidden="true" className="ml-1 px-1.5 py-0.5 rounded-full text-[10px] leading-none font-bold bg-[#800020]/15 text-[#800020] dark:bg-blue-500/20 dark:text-blue-300 border border-[#800020]/30 dark:border-white/15">
                                         {item.badge}
                                     </span>
                                 )}
@@ -203,9 +203,9 @@ export function SpotlightNavbar({
           --ambience-color: rgba(128, 0, 32, 1);
         }
         .dark nav {
-          /* Dark Mode Colors: Pure White Spotlight */
-          --spotlight-color: rgba(255, 255, 255, 0.22);
-          --ambience-color: rgba(255, 255, 255, 0.85);
+          /* Dark Mode Colors: Rose, as burgundy is by day */
+          --spotlight-color: rgba(234, 134, 155, 0.16);
+          --ambience-color: rgba(234, 134, 155, 0.95);
         }
       `}</style>
         </div>

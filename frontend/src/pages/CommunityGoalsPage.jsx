@@ -37,7 +37,7 @@ import {
 } from '../components/ui';
 
 const CARD_SURFACE =
-  'bg-white dark:bg-[#0a0c16] border border-[#d8d3c5] dark:border-white/20 shadow-[0_1px_3px_rgba(31,36,33,0.06),0_12px_32px_-14px_rgba(31,36,33,0.12)] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.08)]';
+  'bg-white dark:bg-slate-900 border border-[#d8d3c5] dark:border-white/[0.09] shadow-[0_1px_3px_rgba(31,36,33,0.06),0_12px_32px_-14px_rgba(31,36,33,0.12)] dark:shadow-none';
 
 const TRANSPORT_MODE_OPTIONS = [
   { value: 'train', label: 'Local train' },
@@ -60,7 +60,7 @@ const localDateInput = (date) => `${date.getFullYear()}-${pad(date.getMonth() + 
 
 function PrimaryButton({ onClick, icon: Icon, children, tone = 'burgundy', disabled, title }) {
   const tones = {
-    burgundy: 'bg-[#800020] hover:bg-[#66001a] dark:bg-[#0047ff] dark:hover:bg-[#0038cc] focus-visible:ring-[#800020] text-white',
+    burgundy: 'bg-[#800020] hover:bg-[#66001a] dark:bg-blue-600 dark:hover:bg-blue-700 focus-visible:ring-[#800020] text-white',
     emerald: 'bg-emerald-700 hover:bg-emerald-600 focus-visible:ring-emerald-500 text-white',
     blue: 'bg-blue-700 hover:bg-blue-600 focus-visible:ring-blue-500 text-white',
   };
@@ -326,7 +326,7 @@ export default function CommunityGoalsPage({ onNavigate, onNotify }) {
 
               <div className="flex items-center justify-between gap-3">
                 <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                  <TrendingUp className="w-5 h-5 text-[#800020] dark:text-[#ccff00]" aria-hidden="true" />
+                  <TrendingUp className="w-5 h-5 text-[#800020] dark:text-blue-300" aria-hidden="true" />
                   <span>Active milestones &amp; goals</span>
                 </h2>
                 {!isSampleGoals && <PrimaryButton icon={Plus} onClick={() => setOpenForm('goal')}>Add goal</PrimaryButton>}
@@ -345,11 +345,11 @@ export default function CommunityGoalsPage({ onNavigate, onNotify }) {
                   {goals.map((goal) => (
                     <li
                       key={goal.id}
-                      className={`p-6 rounded-3xl ${CARD_SURFACE} space-y-4 hover:border-[#800020] dark:hover:border-[#0047ff] transition-all flex flex-col justify-between`}
+                      className={`p-6 rounded-3xl ${CARD_SURFACE} space-y-4 hover:border-[#800020] dark:hover:border-blue-400 transition-all flex flex-col justify-between`}
                     >
                       <div className="space-y-2">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#800020]/10 dark:bg-[#0047ff]/20 text-[#800020] dark:text-[#ccff00]">
+                          <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#800020]/10 dark:bg-blue-500/15 text-[#800020] dark:text-blue-300">
                             {goal.category || formatStatus(goal.status)}
                           </span>
                           <span className="text-xs font-bold text-slate-600 dark:text-slate-400">{goal.targetDate}</span>
@@ -363,7 +363,7 @@ export default function CommunityGoalsPage({ onNavigate, onNotify }) {
                       <div className="space-y-2 pt-2">
                         <div className="flex items-center justify-between text-xs font-bold">
                           <span className="text-slate-600 dark:text-slate-400">Progress</span>
-                          <span className="text-[#800020] dark:text-[#ccff00] tabular-nums font-bold">{goal.progress}%</span>
+                          <span className="text-[#800020] dark:text-blue-300 tabular-nums font-bold">{goal.progress}%</span>
                         </div>
                         <div
                           role="progressbar"
@@ -374,7 +374,7 @@ export default function CommunityGoalsPage({ onNavigate, onNotify }) {
                           className="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"
                         >
                           <div
-                            className="h-full bg-gradient-to-r from-[#800020] to-[#586953] dark:from-[#0047ff] dark:to-[#ccff00] rounded-full transition-all duration-500"
+                            className="h-full bg-gradient-to-r from-[#800020] to-[#586953] dark:from-blue-500 dark:to-gold rounded-full transition-all duration-500"
                             style={{ width: `${goal.progress}%` }}
                           />
                         </div>
@@ -425,7 +425,7 @@ export default function CommunityGoalsPage({ onNavigate, onNotify }) {
                       type="button"
                       onClick={() => handleConsent(false)}
                       disabled={isSavingConsent}
-                      className="text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white underline underline-offset-2 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 disabled:opacity-50"
+                      className="inline-flex min-h-6 items-center text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white underline underline-offset-2 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 disabled:opacity-50"
                     >
                       Turn off sharing
                     </button>
@@ -683,7 +683,7 @@ export default function CommunityGoalsPage({ onNavigate, onNotify }) {
         isOpen={openForm === 'goal'}
         onClose={() => setOpenForm(null)}
         title="Create a goal"
-        icon={<Target className="w-5 h-5 text-[#800020] dark:text-[#ccff00]" />}
+        icon={<Target className="w-5 h-5 text-[#800020] dark:text-blue-300" />}
         fields={goalFields}
         submitLabel="Save goal"
         onSubmit={async (values) => {

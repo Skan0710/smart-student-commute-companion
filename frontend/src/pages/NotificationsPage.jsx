@@ -78,7 +78,7 @@ export default function NotificationsPage({
           >
             <UnreadCountBadge count={unread} srLabel="unread notifications" />
             <span>
-              {readTotal} of {reports.length} read
+              {reports.length > 0 && <>{readTotal} of {reports.length} read</>}
             </span>
           </p>
         </div>

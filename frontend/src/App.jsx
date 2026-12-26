@@ -3,7 +3,6 @@ import MainLayout from './layouts/MainLayout';
 import ErrorBoundary from './components/ErrorBoundary';
 import Toast from './components/Toast';
 import NotFound from './components/NotFound';
-import MapView from './components/MapView';
 import { NAV_ITEMS, SECONDARY_SCREENS } from './components/Navbar';
 import CreateReportModal from './components/CreateReportModal';
 import CreateGroupModal from './components/CreateGroupModal';
@@ -125,6 +124,10 @@ function resolveScreen(screenId) {
   }
   return null;
 }
+
+/** Everything a plan depends on, so an edited form can be told apart from the planned one. */
+const tripKey = (setup) =>
+  `${commuteSignature(setup)}|${setup.walkingToleranceMinutes}|${setup.maxBudgetRupees}`;
 
 export default function App() {
   // Desktop smooth scrolling via Lenis + GSAP ticker (no-ops on mobile/touch & reduced motion)
@@ -692,6 +695,8 @@ export default function App() {
   // Results State
   const [planResult, setPlanResult] = useState(null);
   const [selectedRouteId, setSelectedRouteId] = useState(null);
+  // The setup the current routes were planned for, to tell when they are out of date
+  const [plannedSetup, setPlannedSetup] = useState(null);
 
   // Live Reports modal state
   const [isReportModalOpen, setIsReportModalOpen] = useState(false);
@@ -824,6 +829,7 @@ export default function App() {
       const data = await requestPlan(setupOverride || formData);
       if (data && (data.success || data.recommendation)) {
         setPlanResult(data);
+        setPlannedSetup(setupOverride || formData);
         const bestRoute = data.recommendation?.route;
         setSelectedRouteId(bestRoute?.id || null);
         if (!isInitial) {
@@ -1312,6 +1318,8 @@ export default function App() {
             onPlan={() => handlePlan(false)}
             isPlanning={isLoading}
             planResult={planResult}
+            showMap={activeTab === 'planner'}
+            isPlanStale={Boolean(plannedSetup) && tripKey(formData) !== tripKey(plannedSetup)}
             selectedRouteId={selectedRouteId}
             setSelectedRouteId={setSelectedRouteId}
             onSaveCommute={handleSaveCommute}
@@ -1468,6 +1476,7 @@ export default function App() {
             submitError={authSubmitError}
             onDismissSubmitError={() => setAuthSubmitError(null)}
             onSignOut={handleSignOut}
+            onPlanFromHome={handleUseAsOrigin}
             onProfileUpdated={(updatedUser) => {
               const current = sessionResource.data;
               if (current?.token) {
@@ -1510,14 +1519,7 @@ export default function App() {
     <>
       <MainLayout 
         navbarProps={navbarProps}
-        layoutMode={activeTab === 'planner' ? 'split' : 'single'}
-        sidebar={
-          <MapView
-            planResult={planResult}
-            selectedRouteId={selectedRouteId}
-            disruptionReports={reports}
-          />
-        }
+        layoutMode="single"
       >
         <PwaStatusBanner
           isOffline={isOffline}

@@ -285,7 +285,7 @@ export default function Navbar({
 
   return (
     <>
-      <header className="sticky top-0 z-50 w-full bg-[#f7f5f0]/95 dark:bg-[#030408]/95 backdrop-blur-xl border-b border-[#d8d3c5] dark:border-white/20 transition-colors duration-150 font-sans shadow-xs">
+      <header className="sticky top-0 z-50 w-full bg-[#f7f5f0]/95 dark:bg-slate-950/95 backdrop-blur-xl border-b border-[#d8d3c5] dark:border-white/[0.09] transition-colors duration-150 font-sans shadow-xs">
         {/* Main Navbar Bar - Enlarged height & padding */}
         <div className="max-w-[1700px] mx-auto px-4 sm:px-8 py-3.5 sm:py-4 flex items-center justify-between gap-4 sm:gap-6 min-h-[74px]">
 
@@ -348,13 +348,13 @@ export default function Navbar({
                 title={unreadNotificationsCount === 1 ? '1 unread notification' : unreadNotificationsCount > 0 ? `${unreadNotificationsCount} unread notifications` : 'Notifications'}
                 className={`relative flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full transition-all border focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
                   isNotificationsOpen
-                    ? 'bg-[#800020] text-white border-[#800020] shadow-md shadow-[#800020]/25 dark:bg-[#0047ff] dark:border-[#0047ff] dark:text-white dark:shadow-[#0047ff]/40'
-                    : 'bg-[#ffffff] dark:bg-[#0a0c16] border-[#d8d3c5] dark:border-[#1e2440] text-[#4a5247] dark:text-slate-200 hover:border-[#800020] dark:hover:border-[#0047ff] hover:bg-[#edeae2]/60 dark:hover:bg-[#121526]'
+                    ? 'bg-[#800020] text-white border-[#800020] shadow-md shadow-[#800020]/25 dark:bg-blue-600 dark:border-blue-400 dark:text-white dark:shadow-black/30'
+                    : 'bg-[#ffffff] dark:bg-slate-900 border-[#d8d3c5] dark:border-slate-800 text-[#4a5247] dark:text-slate-200 hover:border-[#800020] dark:hover:border-blue-400 hover:bg-[#edeae2]/60 dark:hover:bg-slate-800'
                 }`}
               >
                 <Bell className="w-5 h-5" aria-hidden="true" />
                 {unreadNotificationsCount > 0 && (
-                  <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 flex items-center justify-center rounded-full text-[10px] font-bold bg-[#800020] text-white dark:bg-[#ccff00] dark:text-black font-extrabold border-2 border-[#f7f5f0] dark:border-black">
+                  <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 flex items-center justify-center rounded-full text-[10px] font-bold bg-[#800020] text-white dark:bg-gold dark:text-black font-extrabold border-2 border-[#f7f5f0] dark:border-black">
                     {unreadNotificationsCount > 99 ? '99+' : unreadNotificationsCount}
                   </span>
                 )}
@@ -367,11 +367,11 @@ export default function Navbar({
                   role="dialog"
                   aria-label="Notifications"
                   tabIndex={-1}
-                  className="absolute right-0 top-full mt-3 w-80 sm:w-96 max-w-[calc(100vw-2rem)] rounded-3xl bg-[#ffffff] dark:bg-[#0a0c16] border border-[#d8d3c5] dark:border-[#1e2440] shadow-2xl shadow-slate-900/10 dark:shadow-black/80 p-4 z-50 space-y-3 font-sans animate-in fade-in zoom-in-95"
+                  className="absolute right-0 top-full mt-3 w-80 sm:w-96 max-w-[calc(100vw-2rem)] rounded-3xl bg-[#ffffff] dark:bg-slate-900 border border-[#d8d3c5] dark:border-slate-800 shadow-2xl shadow-slate-900/10 dark:shadow-black/80 p-4 z-50 space-y-3 font-sans animate-in fade-in zoom-in-95"
                 >
                   <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-white/5">
                     <div className="flex items-center gap-2">
-                      <div className="p-1.5 rounded-lg bg-[#800020]/10 text-[#800020] dark:bg-[#0047ff]/20 dark:text-[#ccff00]">
+                      <div className="p-1.5 rounded-lg bg-[#800020]/10 text-[#800020] dark:bg-blue-500/15 dark:text-blue-300">
                         <Bell className="w-4 h-4" aria-hidden="true" />
                       </div>
                       <span className="font-bold text-sm text-slate-900 dark:text-white">Notifications</span>
@@ -385,7 +385,7 @@ export default function Navbar({
                       <button
                         type="button"
                         onClick={() => onMarkAllNotificationsRead()}
-                        className="text-xs font-semibold text-[#800020] dark:text-[#ccff00] hover:underline"
+                        className="text-xs font-semibold text-[#800020] dark:text-blue-300 hover:underline"
                       >
                         {/* Mark all as read */}
                         Mark all as Read
@@ -471,11 +471,11 @@ export default function Navbar({
               aria-current={activeTab === 'account' ? 'page' : undefined}
               className={`flex items-center gap-2 p-1.5 sm:pl-2 sm:pr-4 rounded-full text-xs sm:text-sm font-bold transition-all border focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
                 activeTab === 'account'
-                  ? 'bg-[#800020] text-white border-[#800020] shadow-md dark:bg-[#0047ff] dark:border-white dark:text-white'
-                  : 'bg-[#ffffff] dark:bg-[#0a0c16] border-[#d8d3c5] dark:border-white/20 text-[#4a5247] dark:text-slate-200 hover:border-[#800020] dark:hover:border-white hover:bg-[#edeae2]/60 dark:hover:bg-[#121526]'
+                  ? 'bg-[#800020] text-white border-[#800020] shadow-md dark:bg-blue-600 dark:border-white/15 dark:text-white'
+                  : 'bg-[#ffffff] dark:bg-slate-900 border-[#d8d3c5] dark:border-white/[0.09] text-[#4a5247] dark:text-slate-200 hover:border-[#800020] dark:hover:border-white/25 hover:bg-[#edeae2]/60 dark:hover:bg-slate-800'
               }`}
             >
-              <div className="w-8 h-8 rounded-full bg-[#800020] dark:bg-[#0047ff] border border-white/25 dark:border-white/30 flex items-center justify-center text-white shrink-0 font-bold text-xs overflow-hidden">
+              <div className="w-8 h-8 rounded-full bg-[#800020] dark:bg-blue-600 border border-white/25 dark:border-white/15 flex items-center justify-center text-white shrink-0 font-bold text-xs overflow-hidden">
                 {userPhoto ? (
                   <img src={userPhoto} alt={profileLabel} className="w-full h-full object-cover rounded-full" />
                 ) : effectiveUser ? (
@@ -522,7 +522,7 @@ export default function Navbar({
                 onClick={() => handleSelectTab('account')}
                 className="w-full flex items-center gap-3 p-2.5 rounded-2xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-white/10 mb-2 text-left transition-all hover:bg-slate-100 dark:hover:bg-slate-800"
               >
-                <div className="w-10 h-10 rounded-full bg-[#800020] dark:bg-[#0047ff] border border-white/20 flex items-center justify-center text-white shrink-0 font-bold overflow-hidden">
+                <div className="w-10 h-10 rounded-full bg-[#800020] dark:bg-blue-600 border border-white/20 flex items-center justify-center text-white shrink-0 font-bold overflow-hidden">
                   {userPhoto ? (
                     <img src={userPhoto} alt={profileLabel} className="w-full h-full object-cover" />
                   ) : (

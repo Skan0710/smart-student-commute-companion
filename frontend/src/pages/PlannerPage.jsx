@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { 
   RefreshCw, 
   Plus, 
@@ -10,6 +10,7 @@ import {
 import PlannerForm from '../components/PlannerForm';
 import DashboardOverview from '../components/DashboardOverview';
 import RouteResults from '../components/RouteResults';
+import TripMap from '../components/TripMap';
 import MyCommutesPage from './MyCommutesPage';
 import TransitSearchPage from './TransitSearchPage';
 import LiveAlertsPage from './LiveAlertsPage';
@@ -17,6 +18,9 @@ import { Tabs, TabPanel } from '../components/ui';
 
 /**
  * PlannerPage - Plan Route Hub with nested subpages
+ * The route form and results sit beside a map that stays on screen; the map
+ * switches routes, previews the trip being typed and can fill in either end.
+ *
  * Subpages:
  * - 'planner': Multimodal transit recommendations & map routing
  * - 'mycommutes': Saved commute setups
@@ -29,6 +33,8 @@ export default function PlannerPage({
   onPlan,
   isPlanning,
   planResult,
+  showMap = false,
+  isPlanStale = false,
   selectedRouteId,
   setSelectedRouteId,
   onSaveCommute,
@@ -85,6 +91,57 @@ export default function PlannerPage({
     onSubTabChange?.(next);
   };
 
+  const [previewRouteId, setPreviewRouteId] = useState(null);
+  const [pickMode, setPickMode] = useState(null);
+  const [isMapWide, setIsMapWide] = useState(false);
+  const resultsRef = useRef(null);
+  const mapRef = useRef(null);
+  const revealResultsRef = useRef(false);
+
+  // After the student asks for a plan, bring the new results into view
+  useEffect(() => {
+    if (!revealResultsRef.current) return;
+    revealResultsRef.current = false;
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    resultsRef.current?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+  }, [planResult]);
+
+  useEffect(() => {
+    if (!pickMode) return undefined;
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setPickMode(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [pickMode]);
+
+  const planAndReveal = () => {
+    revealResultsRef.current = true;
+    setPickMode(null);
+    onPlan();
+  };
+
+  // Go through the form when it is on screen, so the map's button validates like "Plan My Commute"
+  const updateRoutes = () => {
+    const form = document.getElementById('planner-form');
+    if (form) form.requestSubmit();
+    else planAndReveal();
+  };
+
+  const togglePick = (field) => {
+    const next = pickMode === field ? null : field;
+    setPickMode(next);
+    // On narrow screens the map is above the form, possibly out of view
+    if (next && window.innerWidth < 1024) mapRef.current?.scrollIntoView({ block: 'center' });
+  };
+
+  const handlePick = (name) => {
+    setFormData((prev) => ({ ...prev, [pickMode]: name }));
+    setPickMode(null);
+  };
+
+  const besideMap = showMap && !isMapWide;
+
   const subPages = [
     { id: 'planner', label: 'Route Planner', icon: Compass },
     { id: 'mycommutes', label: 'My Commutes', icon: Bookmark, count: savedCommutesCount > 0 ? savedCommutesCount : undefined },
@@ -93,101 +150,77 @@ export default function PlannerPage({
   ];
 
   return (
-    <div className="space-y-6 font-sans">
-      {/* Header with Title, Actions (Refresh & Post a disruption right next to it) and Sub-nav */}
-      <header className="pb-2 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="space-y-1">
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+    <div className="space-y-5 font-sans">
+      {/* Compact header: the planner and map should be on screen straight away */}
+      <header className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
             Plan Your Route &amp; Transit
           </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400">
-            Multimodal transit routing across Mumbai local trains, metro lines, buses and student alerts
-          </p>
+          <div className="flex items-center gap-2 shrink-0">
+            {onRefresh && subTab === 'planner' && (
+              <button
+                type="button"
+                onClick={onRefresh}
+                disabled={isLoadingInitial || isRefreshing}
+                aria-busy={isRefreshing}
+                className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 transition-all disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin' : ''}`} aria-hidden="true" />
+                <span>{isRefreshing ? 'Refreshing...' : 'Refresh'}</span>
+              </button>
+            )}
+            {onOpenCreateReport && (
+              <button
+                type="button"
+                onClick={onOpenCreateReport}
+                className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white transition-all focus:outline-none focus:ring-2 focus:ring-blue-500 active:scale-95"
+              >
+                <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Post a report</span>
+              </button>
+            )}
+          </div>
         </div>
 
-        <div className="flex items-center gap-2.5 shrink-0">
-          {onRefresh && (
-            <button
-              type="button"
-              onClick={onRefresh}
-              disabled={isLoadingInitial || isRefreshing}
-              aria-busy={isRefreshing}
-              className="flex items-center gap-2 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 shadow-sm transition-all disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-blue-500 font-sans"
-            >
-              <RefreshCw className={`w-4 h-4 ${isRefreshing ? 'animate-spin' : ''}`} aria-hidden="true" />
-              <span>{isRefreshing ? 'Refreshing...' : 'Refresh'}</span>
-            </button>
-          )}
-          {onOpenCreateReport && (
-            <button
-              type="button"
-              onClick={onOpenCreateReport}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-blue-600 hover:bg-blue-500 text-white shadow-sm shadow-blue-500/25 transition-all focus:outline-none focus:ring-2 focus:ring-blue-500 font-sans active:scale-95"
-            >
-              <Plus className="w-4 h-4" aria-hidden="true" />
-              <span>Post a report</span>
-            </button>
-          )}
-        </div>
+        <Tabs
+          idPrefix="planner"
+          ariaLabel="Plan Route sections"
+          tabs={subPages}
+          activeTab={subTab}
+          onChange={setSubTab}
+          size="sm"
+          className="w-full sm:w-auto"
+        />
       </header>
 
-      {/* Subpage Navigation Tabs within Plan Route */}
-      <Tabs
-        idPrefix="planner"
-        ariaLabel="Plan Route sections"
-        tabs={subPages}
-        activeTab={subTab}
-        onChange={setSubTab}
-        className="w-full sm:w-auto"
-      />
-
+      <div className={besideMap ? 'grid grid-cols-1 lg:grid-cols-2 gap-6 items-start' : 'flex flex-col gap-6'}>
+      <div className={`min-w-0 w-full ${showMap && isMapWide ? 'max-w-3xl mx-auto' : ''}`}>
       {/* Subpage 1: Main Route Planner Form & Results */}
       {subTab === 'planner' && (
-        <TabPanel idPrefix="planner" tabId="planner" className="space-y-6">
+        <TabPanel idPrefix="planner" tabId="planner" className="space-y-4">
           {/* The form leads: planning a route is why a student opens this screen. */}
           <PlannerForm
             formData={formData}
             setFormData={setFormData}
-            onPlan={onPlan}
+            onPlan={planAndReveal}
             isLoading={isPlanning}
             onSaveCommute={onSaveCommute}
             isCommuteSaved={isCommuteSaved}
+            pickMode={pickMode}
+            onTogglePick={showMap ? togglePick : undefined}
           />
 
-          <section aria-label="Route recommendations" aria-busy={isPlanning}>
+          <section ref={resultsRef} aria-label="Route recommendations" aria-busy={isPlanning} className="scroll-mt-24">
             <RouteResults
               planResult={planResult}
               selectedRouteId={selectedRouteId}
               setSelectedRouteId={setSelectedRouteId}
               onOpenFeedback={onOpenFeedback}
               maxBudgetRupees={formData.maxBudgetRupees}
+              onPreviewRoute={setPreviewRouteId}
             />
           </section>
-
-          {/* Context (saved commutes, alerts, next class) follows the task instead of delaying it */}
-          {showDashboardOverview && (
-            <DashboardOverview
-              savedCommutesCount={savedCommutesCount}
-              groupsCount={groupsCount}
-              reportsCount={reports.length}
-              isConnected={isConnected}
-              isLoading={isLoadingInitial}
-              loadError={loadError}
-              onRetryLoad={onRetryLoad}
-              recentSearches={recentSearches}
-              onSelectRecent={onSelectRecent}
-              onNavigate={(dest) => {
-                if (['mycommutes', 'transit', 'alerts'].includes(dest)) {
-                  setSubTab(dest);
-                } else if (onNavigate) {
-                  onNavigate(dest);
-                }
-              }}
-              onOpenCreateReport={onOpenCreateReport}
-              suggestedDeparture={planResult?.recommendation?.route?.estimatedDeparture || null}
-              arrivalTarget={formData.desiredArrivalTime || null}
-            />
-          )}
         </TabPanel>
       )}
 
@@ -258,6 +291,62 @@ export default function PlannerPage({
           onRefresh={onRefresh}
         />
         </TabPanel>
+      )}
+      </div>
+
+      {/* After the form in the DOM so keyboard order matches the desktop layout; on top on phones */}
+      {showMap && (
+        <aside
+          ref={mapRef}
+          aria-label="Trip map"
+          className={`order-first isolate w-full min-w-0 h-[300px] sm:h-[380px] rounded-3xl overflow-hidden border border-slate-200 dark:border-white/10 shadow-xl shadow-slate-900/5 bg-white dark:bg-slate-900 ${
+            isMapWide ? 'lg:h-[72vh]' : 'lg:order-none lg:sticky lg:top-28 lg:h-[calc(100vh-8.5rem)] lg:min-h-[480px]'
+          }`}
+        >
+          <TripMap
+            planResult={planResult}
+            selectedRouteId={selectedRouteId}
+            onSelectRoute={setSelectedRouteId}
+            previewRouteId={previewRouteId}
+            reports={reports}
+            draftOrigin={formData.origin}
+            draftDestination={formData.destination}
+            isStale={isPlanStale}
+            isPlanning={isPlanning}
+            onUpdate={updateRoutes}
+            pickMode={subTab === 'planner' ? pickMode : null}
+            onPick={handlePick}
+            onCancelPick={() => setPickMode(null)}
+            isWide={isMapWide}
+            onToggleWide={() => setIsMapWide((wide) => !wide)}
+          />
+        </aside>
+      )}
+      </div>
+
+      {/* Context (saved commutes, alerts, next class) follows the task instead of delaying it */}
+      {subTab === 'planner' && showDashboardOverview && (
+        <DashboardOverview
+          savedCommutesCount={savedCommutesCount}
+          groupsCount={groupsCount}
+          reportsCount={reports.length}
+          isConnected={isConnected}
+          isLoading={isLoadingInitial}
+          loadError={loadError}
+          onRetryLoad={onRetryLoad}
+          recentSearches={recentSearches}
+          onSelectRecent={onSelectRecent}
+          onNavigate={(dest) => {
+            if (['mycommutes', 'transit', 'alerts'].includes(dest)) {
+              setSubTab(dest);
+            } else if (onNavigate) {
+              onNavigate(dest);
+            }
+          }}
+          onOpenCreateReport={onOpenCreateReport}
+          suggestedDeparture={planResult?.recommendation?.route?.estimatedDeparture || null}
+          arrivalTarget={formData.desiredArrivalTime || null}
+        />
       )}
     </div>
   );

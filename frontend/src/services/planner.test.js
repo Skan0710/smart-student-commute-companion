@@ -131,3 +131,69 @@ describe('requestPlan', () => {
     expect(plan.recommendation.route.id).toBe('r1');
   });
 });
+
+describe('route paths from the personalized planner', () => {
+  const drawn = {
+    geometry: { type: 'LineString', coordinates: [[72.85, 19.22], [72.84, 19.1]] },
+    mapSegments: [{ mode: 'train', coordinates: [[72.85, 19.22], [72.84, 19.1]], approximate: false, source: 'track' }],
+    transitStations: [{ name: 'Borivali Station', lat: 19.22, lon: 72.85 }],
+  };
+  const mapPoints = { origin: { lat: 19.22, lon: 72.85 }, destination: { lat: 19.1, lon: 72.84 } };
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    readAuthToken.mockReturnValue('token');
+  });
+
+  it('draws each route from its own path and never borrows another plan', async () => {
+    fetchCommuteRecommendations.mockResolvedValue({
+      ...personalizedResponse,
+      alternativeRoutes: [{ journeyId: 'cand-other', primaryMode: 'train' }],
+      mapPoints,
+      mapRoutes: { 'cand-other': drawn },
+    });
+
+    const plan = await requestPlan(form);
+
+    expect(planCommute).not.toHaveBeenCalled();
+    expect(plan.recommendation.route.geometry).toBeNull();
+    expect(plan.recommendation.route.mapSegments).toBeNull();
+    expect(plan.alternatives[0].mapSegments).toEqual(drawn.mapSegments);
+    expect(plan.alternatives[0].transitStations).toEqual(drawn.transitStations);
+  });
+
+  it('places the pins at the coordinates the path was drawn from', async () => {
+    fetchCommuteRecommendations.mockResolvedValue({
+      ...personalizedResponse,
+      mapPoints,
+      mapRoutes: { 'cand-direct-auto-0815': drawn },
+    });
+
+    const plan = await requestPlan(form);
+
+    expect(plan.query.origin).toEqual(mapPoints.origin);
+    expect(plan.query.destination).toEqual(mapPoints.destination);
+    expect(plan.recommendation.route.geometry).toEqual(drawn.geometry);
+  });
+
+  it('names compared routes in words, not by their ids', async () => {
+    fetchCommuteRecommendations.mockResolvedValue({
+      ...personalizedResponse,
+      mapRoutes: { 'cand-other': { title: 'Metro Line 1 + Bus 398LTD (1 Transfer)' } },
+      tradeOffs: [
+        "'cand-direct-auto-0815' is faster by 6 mins (16m vs 22m)",
+        "'cand-other' is ₹10 cheaper (₹12 vs ₹22)",
+        "'cand-other' requires 1 fewer transfer(s) (0 vs 1)",
+      ],
+    });
+
+    const plan = await requestPlan(form);
+    const labels = plan.recommendation.route.tradeoffs.map((chip) => chip.label);
+
+    expect(labels.slice(0, 3)).toEqual([
+      'This route is faster by 6 min (16m vs 22m)',
+      'Metro Line 1 + Bus 398LTD is ₹10 cheaper (₹12 vs ₹22)',
+      'Metro Line 1 + Bus 398LTD has 1 fewer change (0 vs 1)',
+    ]);
+  });
+});

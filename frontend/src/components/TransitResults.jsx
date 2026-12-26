@@ -141,7 +141,7 @@ export default function TransitResults({
                     onClick={() => toggleStopDetails(stopId)}
                     aria-expanded={isExpanded}
                     aria-controls={detailsId}
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-300 px-1.5 py-0.5 rounded transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500/60"
+                    className="inline-flex min-h-6 items-center gap-1 text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-300 px-1.5 py-0.5 rounded transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500/60"
                   >
                     <span>{isExpanded ? 'Hide details' : 'Details'}</span>
                     <ChevronDown

@@ -50,7 +50,7 @@ export default function AboutPage() {
               className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm"
             >
               <span
-                className="inline-flex w-8 h-8 items-center justify-center rounded-full bg-[#800020] dark:bg-[#0047ff] text-white text-sm font-bold"
+                className="inline-flex w-8 h-8 items-center justify-center rounded-full bg-[#800020] dark:bg-blue-600 text-white text-sm font-bold"
                 aria-hidden="true"
               >
                 {index + 1}

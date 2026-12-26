@@ -54,6 +54,7 @@ export default function AccountPage({
   onDismissSubmitError,
   onSignOut,
   onProfileUpdated,
+  onPlanFromHome,
 }) {
   const user = session?.user || null;
   const [isConfirmingSignOut, setIsConfirmingSignOut] = useState(false);
@@ -99,7 +100,7 @@ export default function AccountPage({
       : 'Signed out — browsing as a guest.';
 
   return (
-    <div className="space-y-6 max-w-4xl mx-auto w-full font-sans pb-10">
+    <div className="space-y-5 max-w-5xl mx-auto w-full font-sans pb-10">
       <header className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between pb-3 border-b border-[#d8d3c5]/80 dark:border-slate-800">
         <div className="min-w-0">
           <div className="flex items-start gap-2.5">
@@ -120,7 +121,7 @@ export default function AccountPage({
             id="account-status"
             role="status"
             aria-live="polite"
-            className="text-[11px] text-slate-500 dark:text-slate-400 font-mono mt-0.5"
+            className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5"
           >
             {statusLine}
           </p>
@@ -160,6 +161,7 @@ export default function AccountPage({
           refreshError={hydrateError}
           onRequestSignOut={() => setIsConfirmingSignOut(true)}
           onProfileUpdated={onProfileUpdated}
+          onPlanFromHome={onPlanFromHome}
         />
       )}
 
@@ -198,7 +200,7 @@ export default function AccountPage({
         onCancel={() => setIsConfirmingSignOut(false)}
         onConfirm={handleConfirmSignOut}
         title="Sign out of your account?"
-        message="You'll browse as a guest on this device. Your saved commutes, preferences, and offline queue stay on this device."
+        message="You'll browse as a guest on this device. Your saved commutes, preferences, profile details and offline queue stay on this device."
         confirmLabel="Sign out"
         destructive
       />

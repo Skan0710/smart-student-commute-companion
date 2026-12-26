@@ -66,12 +66,32 @@ function buildRouteTitle(route) {
   return labels.length ? labels.join(' + ') : 'Recommended commute';
 }
 
+// A route's name without the parts every route has
+const shortRouteName = (title) =>
+  /auto|cab/i.test(title) ? 'The auto' : title.replace(/ \+ Walking$| \(\d+ Transfers?\)$/g, '');
+
+/**
+ * The engine compares routes by their ids ("'route-x' is faster by 6 mins").
+ * Students get the route's name instead.
+ */
+function inWords(line, primaryId, mapRoutes) {
+  return line
+    .replace(/^'([^']+)'/, (match, id) => {
+      if (id === primaryId) return 'This route';
+      return mapRoutes[id]?.title ? shortRouteName(mapRoutes[id].title) : 'Another option';
+    })
+    .replace(/requires (\d+) fewer transfer\(s\)/, (match, n) => `has ${n} fewer change${n === '1' ? '' : 's'}`)
+    .replace(/\bmins\b/g, 'min');
+}
+
 /**
  * Map one route from the personalized engine (`/commute/recommendations`) to the
  * shape the route cards render. Missing values stay null so the UI shows "—"
  * instead of presenting an invented duration, fare or reliability.
  */
-function mapPersonalizedRoute(route, index, { isPrimary = false, tradeOffs = [] } = {}) {
+function mapPersonalizedRoute(route, index, { isPrimary = false, tradeOffs = [], mapRoutes = {} } = {}) {
+  // The path drawn from this route's own legs
+  const drawn = mapRoutes[route.journeyId || route.id] || {};
   const weaknessLabels = (route.weaknesses || []).map((code) => ({
     label: FACTOR_LABELS[code] || titleCase(code),
     type: 'warning',
@@ -82,15 +102,19 @@ function mapPersonalizedRoute(route, index, { isPrimary = false, tradeOffs = [] 
     type: 'positive',
     category: 'strength',
   }));
+  const primaryId = route.journeyId || route.id;
   const tradeoffLabels = isPrimary
-    ? tradeOffs.map(toText).filter(Boolean).map((label) => ({ label, type: 'neutral', category: 'tradeoff' }))
+    ? tradeOffs
+        .map(toText)
+        .filter(Boolean)
+        .map((line) => ({ label: inWords(line, primaryId, mapRoutes), type: 'neutral', category: 'tradeoff' }))
     : [];
 
   const reliability = route.reliability;
   return {
     id: route.journeyId || route.id || `route-${index + 1}`,
-    title: route.title || route.summary || buildRouteTitle(route),
-    subtitle: route.subtitle || [route.origin, route.destination].filter(Boolean).join(' → '),
+    title: drawn.title || route.title || route.summary || buildRouteTitle(route),
+    subtitle: drawn.subtitle || route.subtitle || [route.origin, route.destination].filter(Boolean).join(' → '),
     origin: route.origin || null,
     destination: route.destination || null,
     primaryMode: route.primaryMode || route.mode || 'transit',
@@ -113,15 +137,17 @@ function mapPersonalizedRoute(route, index, { isPrimary = false, tradeOffs = [] 
     reliability: typeof reliability === 'string' ? reliability : null,
     disruptionAlerts: Array.isArray(route.disruptionAlerts) ? route.disruptionAlerts : [],
     tradeoffs: [...tradeoffLabels, ...strengthLabels, ...weaknessLabels],
-    legs: (route.segments || route.legs || []).map((seg, idx) => ({
+    // The engine's replies carry no steps of their own; the drawn route does
+    legs: (drawn.legs || route.segments || route.legs || []).map((seg, idx) => ({
       description: seg.description || seg.instruction || `${titleCase(seg.mode || 'Transit')} leg ${idx + 1}`,
       durationMinutes: pickNumber(seg.durationMinutes, seg.travelTimeMinutes),
       agency: seg.agency || seg.operator || null,
       fareRupees: seg.fareRupees,
       departureTime: seg.departureTime,
     })),
-    geometry: route.geometry || null,
-    transitStations: route.transitStations || route.stations || [],
+    geometry: drawn.geometry || route.geometry || null,
+    mapSegments: drawn.mapSegments || null,
+    transitStations: drawn.transitStations || route.transitStations || route.stations || [],
   };
 }
 
@@ -153,7 +179,8 @@ function normalizeCommuteResponse(rawResponse) {
   const data = rawResponse.data || rawResponse;
   const primary = data.primaryRecommendedRoute || data.selectedRoute || data.primaryRecommendation || null;
   const rawAlternatives = data.alternativeRoutes || data.meaningfulAlternatives || data.alternatives || [];
-  const alternatives = rawAlternatives.map((alt, idx) => mapPersonalizedRoute(alt, idx));
+  const mapRoutes = data.mapRoutes || {};
+  const alternatives = rawAlternatives.map((alt, idx) => mapPersonalizedRoute(alt, idx, { mapRoutes }));
   const reasonFromList = Array.isArray(data.recommendationReasons)
     ? toText(data.recommendationReasons[0])
     : null;
@@ -178,6 +205,7 @@ function normalizeCommuteResponse(rawResponse) {
       route: mapPersonalizedRoute(primary, 0, {
         isPrimary: true,
         tradeOffs: data.tradeOffs || data.routeTradeOffs || [],
+        mapRoutes,
       }),
       aiReasoning: {
         // `isAiEnhanced` is also set when the deterministic provider writes the text, so name
@@ -195,13 +223,15 @@ function normalizeCommuteResponse(rawResponse) {
         warnings,
       }
     } : null,
-    noRouteReason: data.fallbackReason || (Array.isArray(data.fallbackGuidance) ? toText(data.fallbackGuidance[0]) : null) || null,
+    // `fallbackReason` is an internal code (e.g. ARRIVAL_TOO_LATE), so show the guidance text
+    noRouteReason: (Array.isArray(data.fallbackGuidance) ? toText(data.fallbackGuidance[0]) : null) || null,
     allCandidatesCount: (primary ? 1 : 0) + alternatives.length,
     alternatives,
     weather: data.environmentalContext?.weather || null,
     scheduleContext: data.scheduleContext || null,
     departureAdvice: data.departureAdvice || null,
-    query,
+    // Coordinates for the pins, so they sit exactly where the drawn route starts and ends
+    query: query && data.mapPoints ? { ...query, ...data.mapPoints } : query,
   };
 }
 
@@ -222,46 +252,15 @@ export async function requestPlan(planData) {
         desiredArrivalTime: planData.desiredArrivalTime || '09:00',
         desiredDepartureTime: planData.desiredDepartureTime,
         preferredModes: planData.preferredModes,
+        // A mode left unticked on the form is left out, as it is for guests
+        allowedModes: planData.preferredModes,
         maxBudgetRupees: planData.maxBudgetRupees,
         walkingToleranceMinutes: planData.walkingToleranceMinutes,
         maxTransfers: planData.maxTransfers,
         useSchedule: true
       });
       if (res) {
-        const normalized = normalizeCommuteResponse(res);
-        if (normalized?.recommendation?.route && !normalized.recommendation.route.geometry) {
-          try {
-            const standardRes = await Promise.resolve(planCommute(planData)).catch(() => null);
-            if (standardRes?.recommendation?.route?.geometry) {
-              normalized.recommendation.route.geometry = standardRes.recommendation.route.geometry;
-            }
-            if ((!normalized.recommendation.route.transitStations || normalized.recommendation.route.transitStations.length === 0) &&
-                standardRes?.recommendation?.route?.transitStations?.length > 0) {
-              normalized.recommendation.route.transitStations = standardRes.recommendation.route.transitStations;
-            }
-            if (standardRes?.query) {
-              normalized.query = {
-                ...(normalized.query || {}),
-                origin: standardRes.query.origin || normalized.query?.origin,
-                destination: standardRes.query.destination || normalized.query?.destination
-              };
-            }
-            if (Array.isArray(normalized.alternatives) && Array.isArray(standardRes?.alternatives)) {
-              normalized.alternatives.forEach((alt, idx) => {
-                const matchedStandard = standardRes.alternatives[idx];
-                if (matchedStandard) {
-                  if (!alt.geometry && matchedStandard.geometry) alt.geometry = matchedStandard.geometry;
-                  if ((!alt.transitStations || alt.transitStations.length === 0) && matchedStandard.transitStations) {
-                    alt.transitStations = matchedStandard.transitStations;
-                  }
-                }
-              });
-            }
-          } catch {
-            // standard enrichment failure is non-critical
-          }
-        }
-        return normalized;
+        return normalizeCommuteResponse(res);
       }
     } catch (err) {
       // On any non-critical API failure or missing profile, seamlessly fall back to /plan

@@ -38,7 +38,7 @@ export default function AppShell({
   const isSplit = hasSidebar && layoutMode === 'split';
 
   return (
-    <div className={`min-h-screen app-backdrop text-slate-900 dark:text-slate-100 flex flex-col selection:bg-blue-500/20 selection:text-blue-900 dark:selection:bg-blue-400/30 dark:selection:text-blue-200 transition-colors duration-150 ${className}`}>
+    <div className={`min-h-screen app-backdrop text-slate-900 dark:text-slate-100 flex flex-col transition-colors duration-150 ${className}`}>
       {/* Accessibility: Skip to Content Anchor */}
       <a
         href="#main-content"
@@ -111,7 +111,7 @@ export default function AppShell({
                   <li key={link.href}>
                     <a
                       href={link.href}
-                      className="inline-flex items-center min-h-6 py-1 font-medium text-slate-600 dark:text-slate-300 underline-offset-2 hover:underline hover:text-blue-700 dark:hover:text-blue-300"
+                      className="inline-flex items-center justify-center min-h-6 min-w-6 py-1 font-medium text-slate-600 dark:text-slate-300 underline-offset-2 hover:underline hover:text-blue-700 dark:hover:text-blue-300"
                     >
                       {link.label}
                     </a>

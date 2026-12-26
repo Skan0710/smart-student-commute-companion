@@ -101,7 +101,7 @@ export default function TravelTogetherPage({
           onChange={setQuery}
           label="Search ride groups"
           placeholder="Search origin, college, or notes..."
-          className="flex-1 min-w-[180px]"
+          className="flex-1 min-w-[240px]"
         />
 
         <div className="flex flex-wrap gap-2.5">

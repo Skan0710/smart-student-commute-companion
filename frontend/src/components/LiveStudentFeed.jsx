@@ -52,7 +52,7 @@ export default function LiveStudentFeed({
   };
 
   return (
-    <div className="bg-white dark:bg-[#0a0c16] border border-[#d8d3c5] dark:border-[#1e2440] rounded-3xl p-6 sm:p-7 shadow-sm space-y-5 font-sans">
+    <div className="bg-white dark:bg-slate-900 border border-[#d8d3c5] dark:border-slate-800 rounded-3xl p-6 sm:p-7 shadow-sm space-y-5 font-sans">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
@@ -70,13 +70,16 @@ export default function LiveStudentFeed({
           </div>
         </div>
 
-        <button
-          onClick={onOpenCreateReport}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-md shadow-amber-500/20 transition-all active:scale-95"
-        >
-          <Plus className="w-3.5 h-3.5 stroke-[3]" />
-          <span>Post a report</span>
-        </button>
+        {safeFeedReports.length > 0 && (
+          <button
+            type="button"
+            onClick={onOpenCreateReport}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white transition-all active:scale-95"
+          >
+            <Plus className="w-3.5 h-3.5 stroke-[3]" aria-hidden="true" />
+            <span>Post a report</span>
+          </button>
+        )}
       </div>
 
       {/* Connection Indicator Bar */}
@@ -181,7 +184,7 @@ export default function LiveStudentFeed({
                 {rep.route_name && (
                   <div className="text-[11px] text-slate-500 dark:text-slate-400 font-medium mb-1.5">{rep.route_name}</div>
                 )}
-                <p className="text-xs text-slate-800 dark:text-slate-200 leading-relaxed bg-slate-50 dark:bg-[#0a0c16]/40 p-2 rounded-lg border border-slate-100 dark:border-slate-850">
+                <p className="text-xs text-slate-800 dark:text-slate-200 leading-relaxed bg-slate-50 dark:bg-slate-900/40 p-2 rounded-lg border border-slate-100 dark:border-slate-850">
                   "{rep.message}"
                 </p>
               </DataCard>

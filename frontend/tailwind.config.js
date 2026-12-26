@@ -1,3 +1,9 @@
+const SHADES = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
+// Read from CSS variables (index.css), so dark mode has its own warm palette
+// without a second set of classes
+const themed = (name) =>
+  Object.fromEntries(SHADES.map((shade) => [shade, `rgb(var(--${name}-${shade}) / <alpha-value>)`]));
+
 /** @type {import('tailwindcss').Config} */
 export default {
   darkMode: 'class',
@@ -8,6 +14,9 @@ export default {
   theme: {
     extend: {
       colors: {
+        slate: themed('slate'),
+        blue: themed('blue'),
+        gold: '#e6bd76',
         primary: {
           50: '#eff6ff',
           100: '#dbeafe',

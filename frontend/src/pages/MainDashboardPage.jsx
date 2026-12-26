@@ -26,10 +26,10 @@ import useCountUp from '../hooks/useCountUp';
 import { Alert, Button, SampleDataBanner } from '../components/ui';
 
 const CARD_SURFACE =
-  'bg-white dark:bg-[#0a0c16] border border-[#d8d3c5] dark:border-white/20 shadow-[0_1px_3px_rgba(31,36,33,0.06),0_12px_32px_-14px_rgba(31,36,33,0.12)] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.08)]';
+  'bg-white dark:bg-slate-900 border border-[#d8d3c5] dark:border-white/[0.09] shadow-[0_1px_3px_rgba(31,36,33,0.06),0_12px_32px_-14px_rgba(31,36,33,0.12)] dark:shadow-none';
 
 const FOCUS_RING =
-  'focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f7f5f0] dark:focus-visible:ring-offset-[#070b18]';
+  'focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f7f5f0] dark:focus-visible:ring-offset-slate-950';
 
 const STAT_ACCENTS = {
   blue: {
@@ -38,9 +38,9 @@ const STAT_ACCENTS = {
     hover: 'hover:border-blue-400 dark:hover:border-blue-500',
   },
   burgundy: {
-    chip: 'bg-[#800020]/10 dark:bg-[#0047ff]/20 text-[#800020] dark:text-[#ccff00]',
-    link: 'text-[#800020] dark:text-[#ccff00]',
-    hover: 'hover:border-[#800020]/40 dark:hover:border-[#0047ff]/50',
+    chip: 'bg-[#800020]/10 dark:bg-blue-500/15 text-[#800020] dark:text-blue-300',
+    link: 'text-[#800020] dark:text-blue-300',
+    hover: 'hover:border-[#800020]/40 dark:hover:border-blue-400/50',
   },
   emerald: {
     chip: 'bg-emerald-50 dark:bg-emerald-900/40 text-[#586953] dark:text-emerald-400',
@@ -128,7 +128,8 @@ function Panel({ icon: Icon, chipClass, title, action, onAction, actionClass, tr
       className={`rise card-glow p-5 sm:p-6 rounded-3xl ${CARD_SURFACE} space-y-4`}
       aria-label={title}
     >
-      <div className="flex items-center justify-between gap-3">
+      {/* On a narrow card the action drops below, rather than squeezing the title */}
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
         <div className="flex items-center gap-2.5 min-w-0">
           <div className={`p-2 rounded-xl shrink-0 ${chipClass}`}>
             <Icon className="w-5 h-5" aria-hidden="true" />
@@ -140,7 +141,7 @@ function Panel({ icon: Icon, chipClass, title, action, onAction, actionClass, tr
             <button
               type="button"
               onClick={onAction}
-              className={`shrink-0 inline-flex items-center gap-1 min-h-[44px] px-3 -mr-2 text-xs font-semibold rounded-xl hover:underline ${FOCUS_RING} ${actionClass}`}
+              className={`shrink-0 ml-auto inline-flex items-center gap-1 min-h-[44px] px-3 -mr-2 text-xs font-semibold rounded-xl hover:underline ${FOCUS_RING} ${actionClass}`}
             >
               {action}
               <ArrowRight className="w-3 h-3" aria-hidden="true" />
@@ -172,7 +173,7 @@ function EmptyNote({ children, actionLabel, onAction }) {
         <button
           type="button"
           onClick={onAction}
-          className={`inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-xl bg-white dark:bg-white/10 border border-slate-200 dark:border-white/20 text-xs font-bold text-slate-800 dark:text-slate-100 hover:border-[#800020] dark:hover:border-white active:scale-95 transition-all ${FOCUS_RING}`}
+          className={`inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-xl bg-white dark:bg-white/10 border border-slate-200 dark:border-white/[0.09] text-xs font-bold text-slate-800 dark:text-slate-100 hover:border-[#800020] dark:hover:border-white/25 active:scale-95 transition-all ${FOCUS_RING}`}
         >
           {actionLabel}
           <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -238,7 +239,7 @@ function TodayHero({ firstName, now, upNext, scheduleKnown, reportsCount, onNavi
   }
 
   return (
-    <div className="rise relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#800020] via-[#5c0017] to-[#38000e] dark:from-[#0047ff] dark:via-[#020d33] dark:to-[#030408] text-white p-6 sm:p-9 shadow-2xl shadow-[#800020]/20 dark:shadow-[#0047ff]/25 border border-white/10 dark:border-[#1e2440]">
+    <div className="rise relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#800020] via-[#5c0017] to-[#38000e] dark:from-[#561a29] dark:via-[#371520] dark:to-[#1e1917] text-white p-6 sm:p-9 shadow-2xl shadow-[#800020]/20 dark:shadow-black/30 border border-white/10 dark:border-slate-800">
       <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 w-80 h-80 rounded-full bg-white/10 blur-3xl" />
       <div aria-hidden="true" className="pointer-events-none absolute right-24 -bottom-32 w-72 h-72 rounded-full bg-sky-400/20 blur-3xl" />
       <RouteArt />
@@ -258,7 +259,7 @@ function TodayHero({ firstName, now, upNext, scheduleKnown, reportsCount, onNavi
             <button
               type="button"
               onClick={() => onNavigate?.('planner')}
-              className="btn-sheen inline-flex items-center gap-2 px-5 py-3 min-h-[44px] rounded-2xl bg-[#f7f5f0] text-[#800020] dark:bg-[#ccff00] dark:text-black font-extrabold text-sm shadow-lg hover:-translate-y-0.5 active:scale-95 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#800020] dark:focus-visible:ring-offset-[#0047ff]"
+              className="btn-sheen inline-flex items-center gap-2 px-5 py-3 min-h-[44px] rounded-2xl bg-[#f7f5f0] text-[#800020] font-extrabold text-sm shadow-lg hover:-translate-y-0.5 active:scale-95 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#800020] dark:focus-visible:ring-offset-slate-900"
             >
               <Compass className="w-4 h-4" aria-hidden="true" />
               <span>Plan today&apos;s commute</span>
@@ -267,7 +268,7 @@ function TodayHero({ firstName, now, upNext, scheduleKnown, reportsCount, onNavi
             <button
               type="button"
               onClick={() => onNavigate?.('academics')}
-              className="hover-lift inline-flex items-center gap-2 px-5 py-3 min-h-[44px] rounded-2xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm active:scale-95 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#800020] dark:focus-visible:ring-offset-[#0047ff]"
+              className="hover-lift inline-flex items-center gap-2 px-5 py-3 min-h-[44px] rounded-2xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm active:scale-95 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#800020] dark:focus-visible:ring-offset-slate-900"
             >
               <GraduationCap className="w-4 h-4" aria-hidden="true" />
               <span>Open Academics</span>
@@ -574,7 +575,7 @@ export default function MainDashboardPage({
                   className="flex-1 h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden"
                 >
                   <div
-                    className="bar-grow h-full rounded-full bg-gradient-to-r from-emerald-500 to-[#586953] dark:from-emerald-400 dark:to-[#ccff00]"
+                    className="bar-grow h-full rounded-full bg-gradient-to-r from-emerald-500 to-[#586953] dark:from-emerald-400 dark:to-gold"
                     style={{ width: `${(planDone / planItems.length) * 100}%` }}
                   />
                 </div>
@@ -632,7 +633,7 @@ export default function MainDashboardPage({
           onAction={() => onNavigate?.('planner')}
           actionClass="text-blue-700 dark:text-blue-400"
         >
-          <div className="p-4 rounded-2xl bg-gradient-to-r from-blue-50 to-sky-50 dark:from-slate-800 dark:to-slate-800/60 border border-blue-100 dark:border-slate-700/80 space-y-3">
+          <div className="p-4 rounded-2xl bg-gradient-to-r from-blue-50 to-slate-50 dark:from-slate-800 dark:to-slate-800/60 border border-blue-100 dark:border-slate-700/80 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="inline-flex items-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
                 <Radio className="w-3.5 h-3.5" aria-hidden="true" />
@@ -655,14 +656,14 @@ export default function MainDashboardPage({
               <button
                 type="button"
                 onClick={() => onNavigate?.('planner')}
-                className={`btn-sheen flex-1 py-2.5 px-4 min-h-[44px] rounded-xl bg-[#800020] hover:bg-[#68001a] text-white dark:bg-[#0047ff] dark:hover:bg-[#1e5cff] font-bold text-xs shadow-sm active:scale-[0.98] transition-all ${FOCUS_RING}`}
+                className={`btn-sheen flex-1 py-2.5 px-4 min-h-[44px] rounded-xl bg-[#800020] hover:bg-[#68001a] text-white dark:bg-blue-600 dark:hover:bg-blue-500 font-bold text-xs shadow-sm active:scale-[0.98] transition-all ${FOCUS_RING}`}
               >
                 Find the best route to college
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate?.('alerts')}
-                className={`py-2.5 px-4 min-h-[44px] rounded-xl bg-white dark:bg-white/10 border border-slate-200 dark:border-white/20 text-slate-800 dark:text-slate-100 font-bold text-xs hover:border-[#800020] dark:hover:border-white active:scale-[0.98] transition-all ${FOCUS_RING}`}
+                className={`py-2.5 px-4 min-h-[44px] rounded-xl bg-white dark:bg-white/10 border border-slate-200 dark:border-white/[0.09] text-slate-800 dark:text-slate-100 font-bold text-xs hover:border-[#800020] dark:hover:border-white/25 active:scale-[0.98] transition-all ${FOCUS_RING}`}
               >
                 View alerts
               </button>
@@ -673,11 +674,11 @@ export default function MainDashboardPage({
         <Panel
           index={3}
           icon={Target}
-          chipClass="bg-[#800020]/10 dark:bg-[#0047ff]/20 text-[#800020] dark:text-[#ccff00]"
+          chipClass="bg-[#800020]/10 dark:bg-blue-500/15 text-[#800020] dark:text-blue-300"
           title="Student Goals & Milestones"
           action="View All Goals"
           onAction={() => onNavigate?.('community')}
-          actionClass="text-[#800020] dark:text-[#ccff00]"
+          actionClass="text-[#800020] dark:text-blue-300"
         >
           {communityLoading ? (
             <RowSkeleton rows={2} />
@@ -694,7 +695,7 @@ export default function MainDashboardPage({
                 >
                   <div className="flex items-center justify-between gap-3">
                     <span className="font-semibold text-xs text-slate-900 dark:text-slate-100">{goal.title}</span>
-                    <span className="text-xs font-bold text-[#800020] dark:text-[#ccff00] tabular-nums">{goal.progress}%</span>
+                    <span className="text-xs font-bold text-[#800020] dark:text-blue-300 tabular-nums">{goal.progress}%</span>
                   </div>
                   <div
                     role="progressbar"
@@ -705,7 +706,7 @@ export default function MainDashboardPage({
                     className="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden"
                   >
                     <div
-                      className="bar-grow h-full bg-gradient-to-r from-[#800020] to-[#586953] dark:from-[#0047ff] dark:to-[#ccff00] rounded-full"
+                      className="bar-grow h-full bg-gradient-to-r from-[#800020] to-[#586953] dark:from-blue-500 dark:to-gold rounded-full"
                       style={{ width: `${goal.progress}%` }}
                     />
                   </div>
@@ -736,7 +737,7 @@ export default function MainDashboardPage({
           <button
             type="button"
             onClick={handleInstall}
-            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 min-h-[40px] rounded-xl bg-[#800020] hover:bg-[#68001a] text-white dark:bg-[#0047ff] dark:hover:bg-[#1e5cff] font-semibold text-xs shadow-sm active:scale-95 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#800020] dark:focus-visible:ring-[#0047ff]"
+            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 min-h-[40px] rounded-xl bg-[#800020] hover:bg-[#68001a] text-white dark:bg-blue-600 dark:hover:bg-blue-500 font-semibold text-xs shadow-sm active:scale-95 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#800020] dark:focus-visible:ring-blue-400"
           >
             <Download className="w-3.5 h-3.5" aria-hidden="true" />
             <span>{isInstalled ? 'Installed App' : 'Install App'}</span>

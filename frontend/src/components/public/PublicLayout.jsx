@@ -19,7 +19,7 @@ import LineHoverLink from '../ui/line-hover-link';
  */
 export default function PublicLayout({ children, breadcrumbs = null, stickyCta = null }) {
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+    <div className="min-h-screen flex flex-col bg-[#f7f5f0] dark:bg-slate-950 text-slate-900 dark:text-slate-100">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2.5 focus:bg-[#800020] focus:text-white focus:font-bold focus:rounded-xl focus:shadow-2xl"
@@ -33,7 +33,7 @@ export default function PublicLayout({ children, breadcrumbs = null, stickyCta =
             href="/"
             className="flex items-center gap-2 min-w-0 font-bold text-slate-900 dark:text-white rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
           >
-            <span className="w-8 h-8 shrink-0 rounded-lg bg-[#800020] dark:bg-[#0047ff] text-white flex items-center justify-center" aria-hidden="true">
+            <span className="w-8 h-8 shrink-0 rounded-lg bg-[#800020] dark:bg-blue-600 text-white flex items-center justify-center" aria-hidden="true">
               <RouteIcon className="w-4 h-4" />
             </span>
             <span className="truncate">{SITE_NAME}</span>

@@ -124,7 +124,7 @@ export default function CreateReportModal({
           <div className="bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-500/30 rounded-xl p-3 text-xs text-emerald-800 dark:text-emerald-300 flex items-start gap-2">
             <ShieldCheck className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
             <span>
-              Anonymous &amp; privacy-safe. Reports automatically decay over 120 minutes.
+              Anonymous &amp; privacy-safe. Reports disappear within 2 hours.
             </span>
           </div>
 
@@ -214,10 +214,10 @@ export default function CreateReportModal({
             <button
               type="submit"
               disabled={isSubmitting}
-              className="min-h-[44px] px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 shadow-lg shadow-amber-500/20 flex items-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed transition-all active:scale-95 focus:outline-none focus:ring-2 focus:ring-amber-400"
+              className="min-h-[44px] px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-blue-600 hover:bg-blue-500 text-white shadow-lg shadow-blue-600/20 flex items-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed transition-all active:scale-95 focus:outline-none focus:ring-2 focus:ring-amber-400"
             >
               <Send className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>{isSubmitting ? 'Broadcasting...' : 'Broadcast to Students'}</span>
+              <span>{isSubmitting ? 'Posting…' : 'Post report'}</span>
             </button>
           </div>
         </form>

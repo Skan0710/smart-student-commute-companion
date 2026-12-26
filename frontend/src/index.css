@@ -36,6 +36,31 @@ html {
   --radius-2xl: 1.5rem;   /* 24px */
   --radius-full: 9999px;
   
+  /* Tailwind's slate and blue, as variables so each theme can set them.
+     "blue" is the accent: burgundy by day, rose by night. */
+  --slate-50: 248 250 252;
+  --slate-100: 241 245 249;
+  --slate-200: 226 232 240;
+  --slate-300: 203 213 225;
+  --slate-400: 148 163 184;
+  --slate-500: 100 116 139;
+  --slate-600: 71 85 105;
+  --slate-700: 51 65 85;
+  --slate-800: 30 41 59;
+  --slate-900: 15 23 42;
+  --slate-950: 2 6 23;
+  --blue-50: 253 242 244;
+  --blue-100: 250 228 233;
+  --blue-200: 241 200 209;
+  --blue-300: 228 154 171;
+  --blue-400: 186 72 98;
+  --blue-500: 154 22 55;
+  --blue-600: 128 0 32;
+  --blue-700: 106 0 27;
+  --blue-800: 88 0 22;
+  --blue-900: 68 0 17;
+  --blue-950: 45 0 11;
+
   /* Surface Colors - Light Theme Default */
   --color-surface-base: #f7f5f0;      /* Page background: #F8FAFC */
   --color-surface-elevated: #ffffff;  /* Content surfaces: #FFFFFF */
@@ -55,21 +80,21 @@ html {
   --color-text-subtle: #cbd5e1;       /* slate-300 - Subtle */
   
   /* Brand & Accent Colors */
-  --color-brand-primary: #2563eb;     /* Primary accent: #2563EB */
-  --color-brand-hover: #1d4ed8;       /* blue-700 */
-  --color-brand-light: #dbeafe;       /* blue-100 */
+  --color-brand-primary: #800020;     /* Burgundy */
+  --color-brand-hover: #6a001b;
+  --color-brand-light: #fae4e9;
   --color-brand-secondary: #0d9488;   /* Secondary accent: #0D9488 */
   
   /* Semantic Colors */
   --color-success: #10b981;           /* emerald-500 */
   --color-warning: #f59e0b;           /* amber-500 */
   --color-error: #ef4444;             /* rose-500 */
-  --color-info: #2563eb;              /* blue-600 */
+  --color-info: #800020;
   
   /* Focus Ring */
   --focus-ring-width: 2px;
   --focus-ring-offset: 2px;
-  --focus-ring-color: rgba(37, 99, 235, 0.4); /* blue-600/40 */
+  --focus-ring-color: rgba(128, 0, 32, 0.4);
   
   /* Transitions */
   --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
@@ -80,38 +105,64 @@ html {
 .dark {
   color-scheme: dark;
 
-  /* Surface Colors - Dark Theme */
-  --color-surface-base: #070b18;      /* Page background */
-  --color-surface-elevated: #0f1629;  /* Content surfaces */
-  --color-surface-raised: #334155;    /* slate-700 - Nested items */
-  --color-surface-overlay: #475569;   /* slate-600 - Hover / active */
-  
+  /* Night palette: warm greys, and rose where light mode uses maroon */
+  --slate-50: 250 248 244;
+  --slate-100: 242 238 231;
+  --slate-200: 228 222 212;
+  --slate-300: 207 200 189;
+  --slate-400: 170 161 150;
+  --slate-500: 132 124 114;
+  --slate-600: 96 89 81;
+  --slate-700: 64 58 53;
+  --slate-800: 46 42 38;
+  --slate-900: 30 27 25;
+  --slate-950: 21 19 18;
+  --blue-50: 253 242 244;
+  --blue-100: 251 228 233;
+  --blue-200: 248 201 211;
+  --blue-300: 243 169 184;
+  --blue-400: 234 134 155;
+  --blue-500: 196 70 98;
+  --blue-600: 172 49 77;
+  --blue-700: 146 38 63;
+  --blue-800: 114 30 50;
+  --blue-900: 84 23 38;
+  --blue-950: 50 15 24;
+  --line: rgba(242, 238, 231, 0.09);
+  --line-strong: rgba(242, 238, 231, 0.18);
+
+  /* Surface Colors */
+  --color-surface-base: #151312;      /* Page background */
+  --color-surface-elevated: #1e1b19;  /* Content surfaces */
+  --color-surface-raised: #2e2a26;    /* Nested items */
+  --color-surface-overlay: #403a35;   /* Hover / active */
+
   /* Border Colors */
-  --color-border-subtle: rgba(255, 255, 255, 0.15);     /* subtle white */
-  --color-border-default: #ffffff;                       /* white */
-  --color-border-emphasis: #ffffff;                      /* crisp white */
-  
+  --color-border-subtle: rgba(242, 238, 231, 0.07);
+  --color-border-default: #322e2a;
+  --color-border-emphasis: #4a443e;
+
   /* Text Colors */
-  --color-text-primary: #f8fafc;      /* Primary text: #F8FAFC */
-  --color-text-secondary: #cbd5e1;    /* Secondary text: #CBD5E1 */
-  --color-text-tertiary: #94a3b8;     /* slate-400 - Secondary */
-  --color-text-muted: #64748b;        /* slate-500 - Muted */
-  --color-text-subtle: #475569;       /* slate-600 - Subtle */
-  
+  --color-text-primary: #f2eee7;
+  --color-text-secondary: #cfc8bd;
+  --color-text-tertiary: #aaa196;
+  --color-text-muted: #847c72;
+  --color-text-subtle: #60594f;
+
   /* Brand & Accent Colors */
-  --color-brand-primary: #93c5fd;     /* Primary accent: #93C5FD */
-  --color-brand-hover: #60a5fa;       /* blue-400 */
-  --color-brand-light: #1e3a8a;       /* blue-900 */
-  --color-brand-secondary: #5eead4;   /* Secondary accent: #5EEAD4 */
-  
+  --color-brand-primary: #ea869b;
+  --color-brand-hover: #f3a9b8;
+  --color-brand-light: #541726;
+  --color-brand-secondary: #e6bd76;
+
   /* Semantic Colors */
   --color-success: #34d399;           /* emerald-400 */
   --color-warning: #fbbf24;           /* amber-400 */
   --color-error: #f87171;             /* rose-400 */
-  --color-info: #60a5fa;              /* blue-400 */
-  
+  --color-info: #ea869b;
+
   /* Focus Ring */
-  --focus-ring-color: rgba(147, 197, 253, 0.4); /* blue-300/40 */
+  --focus-ring-color: rgba(243, 169, 184, 0.45);
 
   /* Tab & Navigation Spotlight in Dark Mode: Pure White */
   --tab-spotlight-dynamic: rgba(255, 255, 255, 0.22);
@@ -184,71 +235,22 @@ html.theme-transition [class*="bg-"] {
 }
 
 /* ============================================================
-   HIGH VISIBILITY BORDERS IN DARK MODE
-   Ensures card outlines, inner blocks, and tabs are distinctly visible
-   against midnight-dark surfaces and backgrounds.
+   DARK MODE HAIRLINES
+   :where() keeps these weak, so a card's own coloured border still wins.
    ============================================================ */
 
-html.dark .border-slate-800,
-html.dark .border-slate-800\/40,
-html.dark .border-slate-800\/50,
-html.dark .border-slate-800\/60,
-html.dark .border-slate-800\/70,
-html.dark .border-slate-800\/80,
-html.dark .border-slate-800\/90,
-html.dark .border-\[\#1e2440\],
-html.dark .border-\[\#1e2440\]\/80,
-html.dark .dark\:border-slate-800,
-html.dark .dark\:border-slate-800\/40,
-html.dark .dark\:border-slate-800\/50,
-html.dark .dark\:border-slate-800\/60,
-html.dark .dark\:border-slate-800\/70,
-html.dark .dark\:border-slate-800\/80,
-html.dark .dark\:border-slate-800\/90,
-html.dark .dark\:border-\[\#1e2440\] {
-  border-color: rgba(255, 255, 255, 0.18) !important;
+:where(.dark) *,
+:where(.dark) ::before,
+:where(.dark) ::after {
+  border-color: var(--line);
 }
 
-html.dark .border-slate-700,
-html.dark .border-slate-700\/60,
-html.dark .border-slate-700\/80,
-html.dark .dark\:border-slate-700,
-html.dark .dark\:border-slate-700\/60,
-html.dark .dark\:border-slate-700\/80 {
-  border-color: rgba(255, 255, 255, 0.22) !important;
+/* A light-theme border with no dark variant must not glare at night */
+:where(.dark) :is(.border-white, .border-slate-50, .border-slate-100, .border-slate-200, .border-slate-200\/80, .border-slate-300, .border-\[\#d8d3c5\]) {
+  border-color: var(--line);
 }
-
-html.dark .border-b.border-slate-100,
-html.dark .border-b.border-slate-200,
-html.dark .border-b.dark\:border-slate-800,
-html.dark .border-t.border-slate-100,
-html.dark .border-t.border-slate-200,
-html.dark .border-t.dark\:border-slate-800 {
-  border-color: rgba(255, 255, 255, 0.15) !important;
-}
-
-html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
-html.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]),
-html.dark .divide-slate-800 > :not([hidden]) ~ :not([hidden]),
-html.dark .dark\:divide-slate-800 > :not([hidden]) ~ :not([hidden]) {
-  border-color: rgba(255, 255, 255, 0.14) !important;
-}
-
-/* Card surfaces and containers in dark mode get crisp outline */
-html.dark section[class*="rounded-3xl"],
-html.dark section[class*="rounded-2xl"],
-html.dark div[class*="rounded-3xl"],
-html.dark div[class*="rounded-2xl"][class*="border"],
-html.dark li[class*="rounded-2xl"][class*="border"],
-html.dark aside[class*="rounded-3xl"] {
-  border-color: rgba(255, 255, 255, 0.18);
-}
-
-/* Subtle ring on dark card surfaces to give them distinct visual separation */
-html.dark .card,
-html.dark [class*="CARD_SURFACE"],
-html.dark section[class*="rounded-3xl"] {
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 8px 24px -4px rgba(0, 0, 0, 0.45);
+:where(.dark) :is(.divide-slate-100, .divide-slate-200) > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--line);
 }
 
 /* ============================================================
@@ -325,9 +327,9 @@ p {
 /* Dim and invert the OSM raster tiles in dark mode so the map does not glare
    against the dark UI. Only the tile pane is filtered: markers, routes and
    popups keep their own colors. */
-/* Map theme does not change in dark mode */
+/* The same map, turned down so it does not glare at night */
 .dark .leaflet-tile-pane {
-  filter: none;
+  filter: brightness(0.7) contrast(1.12) saturate(0.7);
 }
 
 /* Attribution links meet the 24px minimum target size (WCAG 2.5.8) */
@@ -362,8 +364,8 @@ input[type="range"]::-webkit-slider-runnable-track {
   background: #e2e8f0;
   border: 1px solid #cbd5e1;
 }
-.dark input[type="range"]::-webkit-slider-runnable-track { background: #1e293b; border-color: #334155; }
-.dark input[type="range"]::-moz-range-track { background: #1e293b; border-color: #334155; }
+.dark input[type="range"]::-webkit-slider-runnable-track { background: #2e2a26; border-color: #403a35; }
+.dark input[type="range"]::-moz-range-track { background: #2e2a26; border-color: #403a35; }
 
 input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
@@ -684,21 +686,21 @@ input[type="range"]:focus-visible {
     -webkit-backdrop-filter: blur(16px);
   }
   .dark .spotlight-nav-bg {
-    background-color: rgba(15, 23, 42, 0.85);
+    background-color: rgba(30, 27, 25, 0.9);
   }
 
   .glass-border {
     border: 1px solid rgba(226, 232, 240, 0.9);
   }
   .dark .glass-border {
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: 1px solid var(--line);
   }
 
   .spotlight-nav-shadow {
     box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
   }
   .dark .spotlight-nav-shadow {
-    box-shadow: 0 14px 35px -8px rgba(0, 0, 0, 0.5), 0 0 20px -2px rgba(255, 255, 255, 0.15);
+    box-shadow: 0 14px 35px -10px rgba(0, 0, 0, 0.55);
   }
 }
 
@@ -770,7 +772,7 @@ html.lenis, html.lenis body {
   background-image: none !important;
 }
 .dark .app-backdrop {
-  background-color: #070b18 !important;
+  background-color: #151312 !important;
   background-image: none !important;
 }
 /* Suppress accidental focus border/ring on mouse click while preserving keyboard focus */
@@ -790,35 +792,9 @@ select:focus:not(:focus-visible) {
 }
 
 
-/* Dark Mode Borders: Clean white borders for Navbar and card/content boxes */
 .dark header {
-  border-bottom-color: rgba(255, 255, 255, 0.2) !important;
+  border-bottom-color: var(--line) !important;
 }
-
-.dark .spotlight-nav,
-.dark .spotlight-nav-bg,
-.dark nav.spotlight-nav-bg {
-  border-color: rgba(255, 255, 255, 0.25) !important;
-}
-
-.dark .card,
-.dark [class*="rounded-2xl"][class*="border"],
-.dark [class*="rounded-3xl"][class*="border"],
-.dark [class*="rounded-xl"][class*="border"],
-.dark section[class*="border"],
-.dark fieldset[class*="border"],
-.dark [role="region"][class*="border"],
-.dark [role="dialog"][class*="border"] {
-  border-color: rgba(255, 255, 255, 0.2) !important;
-}
-
-.dark .card:hover,
-.dark [class*="rounded-2xl"][class*="border"]:hover,
-.dark [class*="rounded-3xl"][class*="border"]:hover,
-.dark [class*="rounded-xl"][class*="border"]:hover {
-  border-color: #ffffff !important;
-}
-
 
 /* ============================================================
    SCROLLABLE STRIPS (tabs, chips)
@@ -880,19 +856,23 @@ select:focus:not(:focus-visible) {
 .lift:active { transform: scale(0.985); }
 @media (hover: hover) {
   .lift:hover { transform: translateY(-3px); box-shadow: 0 18px 38px -18px rgba(31, 36, 33, 0.35); }
-  .dark .lift:hover { box-shadow: 0 18px 38px -16px rgba(0, 71, 255, 0.45); }
+  .dark .lift:hover { box-shadow: 0 18px 38px -16px rgba(0, 0, 0, 0.75); }
 }
 
 /* Pulsing dot used for "live" data: <span class="live-dot"><i/></span> */
 .live-dot { position: relative; display: inline-flex; width: 0.6rem; height: 0.6rem; }
 .live-dot::before, .live-dot > i { content: ''; border-radius: 9999px; background: currentColor; }
 .live-dot > i { position: relative; width: 100%; height: 100%; }
-/* Decorative motion stops within 5 seconds (WCAG 2.2.2) */
-.live-dot::before { position: absolute; inset: 0; animation: live-ping 1.8s cubic-bezier(0, 0, 0.2, 1) 2; }
+.live-dot::before { position: absolute; inset: 0; animation: live-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
 .live-dot[data-still='true']::before { animation: none; opacity: 0; }
 
 /* Dashed route line that "flows" - decorative */
-.route-flow { stroke-dasharray: 8 12; animation: route-flow 3.2s linear 1; }
+.route-flow { stroke-dasharray: 8 12; animation: route-flow 3.2s linear infinite; }
+
+/* Looping motion never runs for people who ask their device to reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  .route-flow, .live-dot::before { animation: none !important; }
+}
 
 /* Light sweep across a primary button on hover */
 .btn-sheen { position: relative; overflow: hidden; isolation: isolate; }
@@ -912,7 +892,7 @@ select:focus:not(:focus-visible) {
   .glass-panel { background: rgb(15, 23, 42); }
   .glass-panel-elevated { background: rgb(30, 41, 59); }
   .spotlight-nav-bg { background-color: rgb(255, 255, 255); }
-  .dark .spotlight-nav-bg { background-color: rgb(15, 23, 42); }
+  .dark .spotlight-nav-bg { background-color: rgb(30, 27, 25); }
 }
 
 /* One hover verb for primary controls: lift and glow, press back down */
@@ -929,7 +909,14 @@ html { scroll-behavior: smooth; overflow-x: clip; }
 body { text-rendering: optimizeLegibility; }
 
 ::selection { background: rgba(128, 0, 32, 0.18); color: inherit; }
-.dark ::selection { background: rgba(0, 71, 255, 0.4); }
+.dark ::selection { background: rgba(234, 134, 155, 0.35); }
+
+/* A slightly dragged click must not highlight letters inside a control */
+button, summary, nav a, header a, [role='tab'], [role='button'], [role='switch'] {
+  -webkit-user-select: none;
+  user-select: none;
+}
+nav a, header a { -webkit-user-drag: none; }
 
 /* Slim, quiet scrollbars */
 * { scrollbar-width: thin; scrollbar-color: rgba(100, 116, 139, 0.45) transparent; }
@@ -947,8 +934,8 @@ body { text-rendering: optimizeLegibility; }
   }
   .dark .app-backdrop {
     background-image:
-      radial-gradient(60rem 28rem at 12% -6%, rgba(0, 71, 255, 0.14), transparent 70%),
-      radial-gradient(48rem 24rem at 100% 4%, rgba(204, 255, 0, 0.04), transparent 70%) !important;
+      radial-gradient(60rem 28rem at 12% -6%, rgba(172, 49, 77, 0.13), transparent 70%),
+      radial-gradient(48rem 24rem at 100% 4%, rgba(230, 189, 118, 0.05), transparent 70%) !important;
   }
 }
 
@@ -956,7 +943,7 @@ body { text-rendering: optimizeLegibility; }
 .card-glow { transition: box-shadow 220ms ease, border-color 220ms ease, transform 220ms cubic-bezier(.2,.8,.2,1); }
 @media (hover: hover) {
   .card-glow:hover { box-shadow: 0 14px 34px -16px rgba(15, 23, 42, 0.28), 0 0 0 1px rgba(128, 0, 32, 0.08); border-color: rgba(128, 0, 32, 0.25); }
-  .dark .card-glow:hover { box-shadow: 0 14px 34px -16px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(0, 71, 255, 0.3); border-color: rgba(0, 71, 255, 0.4); }
+  .dark .card-glow:hover { box-shadow: 0 14px 34px -16px rgba(0, 0, 0, 0.7); border-color: rgba(234, 134, 155, 0.35); }
 }
 
 /* Toasts and modals ease in instead of popping */
@@ -969,19 +956,19 @@ html:not(.dark) .text-slate-500 { color: #5b677a; }
 
 html:not(.dark) input::placeholder,
 html:not(.dark) textarea::placeholder { color: #64748b; }
-html.dark :is(input, textarea):not(.never)::placeholder { color: #7c8ba3; }
+html.dark :is(input, textarea):not(.never)::placeholder { color: #948b80; }
 
 /* Field borders need 3:1 against their surface to be seen as fields */
 html:not(.dark) :is(input:not([type='checkbox'], [type='radio'], [type='range'], [type='file']), select, textarea):not(.border-none, .border-0, .border-transparent, :focus, [aria-invalid='true']) {
   border-color: #7f8a9d;
 }
 html.dark :is(input:not([type='checkbox'], [type='radio'], [type='range'], [type='file']), select, textarea):not(.border-none, .border-0, .border-transparent, :focus, [aria-invalid='true']) {
-  border-color: #64748b !important;
+  border-color: #7a7167 !important;
 }
 
 /* A focused field keeps a 3:1 border in dark mode */
 html.dark :is(input:not([type='checkbox'], [type='radio'], [type='range'], [type='file']), select, textarea):focus:not(.border-none, .border-0, .border-transparent, [aria-invalid='true']) {
-  border-color: #60a5fa !important;
+  border-color: #ea869b !important;
 }
 
 /* ---- Touch targets (WCAG 2.5.5) ---------------------------------------- */
@@ -1012,7 +999,7 @@ html.dark :is(input:not([type='checkbox'], [type='radio'], [type='range'], [type
 
 /* Keyboard focus: one consistent, visible ring everywhere */
 :focus-visible { outline: 2px solid #800020; outline-offset: 2px; }
-.dark :focus-visible { outline-color: #6b8cff; }
+.dark :focus-visible { outline-color: #f3a9b8; }
 
 /* Skeleton shimmer for loading placeholders */
 .skeleton { background: linear-gradient(100deg, rgba(148,163,184,.18) 30%, rgba(148,163,184,.34) 50%, rgba(148,163,184,.18) 70%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
