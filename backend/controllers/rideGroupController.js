@@ -46,7 +46,7 @@ function joinRideGroup(req, res, next) {
     const { id } = req.params;
     const userOrToken = req.user || getClientIdentity(req);
     const updated = rideGroupService.joinRideGroup(id, userOrToken);
-    return success(res, { message: 'Joined commute group successfully!', group: updated });
+    return success(res, { message: 'Joined ride group successfully!', group: updated });
   } catch (err) {
     next(err);
   }

@@ -1089,7 +1089,7 @@ if (fileExists('src/pages/AnalyticsPage.jsx')) pass('Analytics feature screen ex
 else fail('Analytics feature screen is missing');
 if (
   analyticsPage &&
-  analyticsPage.includes('PWA Analytics') &&
+  analyticsPage.includes('App diagnostics') &&
   analyticsPage.includes('Installation tracking') &&
   analyticsPage.includes('Offline usage') &&
   analyticsPage.includes('Cache performance') &&

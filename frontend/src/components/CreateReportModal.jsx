@@ -115,7 +115,7 @@ export default function CreateReportModal({
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title="Post a Student Commute Report"
+      title="Post a report"
       icon={<AlertTriangle className="w-5 h-5 text-amber-800 dark:text-amber-400" />}
       size="lg"
     >

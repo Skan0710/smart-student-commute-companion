@@ -887,11 +887,12 @@ select:focus:not(:focus-visible) {
 .live-dot { position: relative; display: inline-flex; width: 0.6rem; height: 0.6rem; }
 .live-dot::before, .live-dot > i { content: ''; border-radius: 9999px; background: currentColor; }
 .live-dot > i { position: relative; width: 100%; height: 100%; }
-.live-dot::before { position: absolute; inset: 0; animation: live-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
+/* Decorative motion stops within 5 seconds (WCAG 2.2.2) */
+.live-dot::before { position: absolute; inset: 0; animation: live-ping 1.8s cubic-bezier(0, 0, 0.2, 1) 2; }
 .live-dot[data-still='true']::before { animation: none; opacity: 0; }
 
 /* Dashed route line that "flows" - decorative */
-.route-flow { stroke-dasharray: 8 12; animation: route-flow 3.2s linear infinite; }
+.route-flow { stroke-dasharray: 8 12; animation: route-flow 3.2s linear 1; }
 
 /* Light sweep across a primary button on hover */
 .btn-sheen { position: relative; overflow: hidden; isolation: isolate; }
@@ -978,6 +979,11 @@ html.dark :is(input:not([type='checkbox'], [type='radio'], [type='range'], [type
   border-color: #64748b !important;
 }
 
+/* A focused field keeps a 3:1 border in dark mode */
+html.dark :is(input:not([type='checkbox'], [type='radio'], [type='range'], [type='file']), select, textarea):focus:not(.border-none, .border-0, .border-transparent, [aria-invalid='true']) {
+  border-color: #60a5fa !important;
+}
+
 /* ---- Touch targets (WCAG 2.5.5) ---------------------------------------- */
 @media (pointer: coarse) {
   button:not([role='checkbox'], .leaflet-marker-icon),
@@ -1012,3 +1018,8 @@ html.dark :is(input:not([type='checkbox'], [type='radio'], [type='range'], [type
 .skeleton { background: linear-gradient(100deg, rgba(148,163,184,.18) 30%, rgba(148,163,184,.34) 50%, rgba(148,163,184,.18) 70%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
 @keyframes shimmer { to { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) { .skeleton, [role="alert"].fixed, .toast-enter { animation: none; } }
+
+/* Keep the focused control clear of the fixed header and bottom bar (below lg) */
+@media (max-width: 1023px) {
+  html { scroll-padding-top: 5rem; scroll-padding-bottom: 5.5rem; }
+}

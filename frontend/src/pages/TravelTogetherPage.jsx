@@ -70,7 +70,7 @@ export default function TravelTogetherPage({
       <header className="pb-1 flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="text-2xl sm:text-3xl font-black text-slate-950 dark:text-white tracking-tight">
-            Travel Together
+            Ride groups
           </h1>
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 font-medium">
             Safe student grouping for auto-pooling and local train buddies
@@ -99,7 +99,7 @@ export default function TravelTogetherPage({
         <SearchInput
           value={query}
           onChange={setQuery}
-          label="Search commute groups"
+          label="Search ride groups"
           placeholder="Search origin, college, or notes..."
           className="flex-1 min-w-[180px]"
         />
@@ -130,17 +130,17 @@ export default function TravelTogetherPage({
         </div>
       </FilterBar>
 
-      <section aria-label="Commute groups" aria-busy={isLoading || isRefreshing}>
+      <section aria-label="Ride groups" aria-busy={isLoading || isRefreshing}>
         {isLoading ? (
           <LoadingState
             headingLevel={2}
-            title="Loading commute groups..."
+            title="Loading ride groups..."
             description="Fetching open student ride pools for your college routes."
           />
         ) : loadError ? (
           <ErrorState
             headingLevel={2}
-            title="Commute groups unavailable"
+            title="Ride groups unavailable"
             message={loadError}
             onRetry={onRetryLoad}
             retryLabel="Reload Groups"
@@ -150,7 +150,7 @@ export default function TravelTogetherPage({
             headingLevel={2}
             icon={<SearchIcon />}
             title="No groups match your filters"
-            description="Try a different search term, or clear the active filters to see all commute groups."
+            description="Try a different search term, or clear the active filters to see all ride groups."
             action={
               <button
                 type="button"

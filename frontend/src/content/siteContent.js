@@ -90,7 +90,7 @@ export const PAGES = {
 export const APP_LINKS = {
   planner: { href: '/', label: 'Plan a commute' },
   liveAlerts: { href: '/?tab=feed', label: 'Live student alerts' },
-  travelTogether: { href: '/?tab=together', label: 'Travel Together groups' },
+  travelTogether: { href: '/?tab=together', label: 'Ride groups' },
   transitSearch: { href: '/?tab=transit', label: 'Search transit options' },
 };
 
@@ -167,7 +167,7 @@ export const ABOUT = {
     },
     {
       title: 'Travel together',
-      body: 'Find or start a shared commute group. Groups use area-level meeting points, not home addresses.',
+      body: 'Find or start a ride group. Groups use area-level meeting points, not home addresses.',
       link: APP_LINKS.travelTogether,
     },
     {

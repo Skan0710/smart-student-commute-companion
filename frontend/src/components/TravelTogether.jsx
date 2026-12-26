@@ -24,7 +24,7 @@ export default function TravelTogether({ groups = [], onJoinGroup, onOpenCreateG
           </div>
           <div>
             <h2 className="text-lg sm:text-2xl font-black text-slate-950 dark:text-white tracking-tight">
-              TRAVEL TOGETHER (COMMUTE GROUPS)
+              OPEN RIDE GROUPS
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium mt-0.5">
               Safe student grouping for auto-pooling and local train buddies
@@ -37,7 +37,7 @@ export default function TravelTogether({ groups = [], onJoinGroup, onOpenCreateG
           className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-[#800020] hover:bg-[#68001a] dark:bg-[#0047ff] dark:hover:bg-[#1e5cff] text-white shadow-md transition-all active:scale-95 shrink-0"
         >
           <Plus className="w-4 h-4 stroke-[3]" />
-          <span>New Commute Group</span>
+          <span>New ride group</span>
         </button>
       </div>
 
@@ -80,14 +80,14 @@ export default function TravelTogether({ groups = [], onJoinGroup, onOpenCreateG
       {groups.length === 0 ? (
         <EmptyState
           icon={<Users className="w-8 h-8 text-blue-600 dark:text-blue-400" aria-hidden="true" />}
-          title="No commute groups currently active"
+          title="No ride groups yet"
           description="Be the first to create a safe student auto-pool or transit travel buddy group for your college route!"
           action={
             <button
               onClick={onOpenCreateGroup}
               className="touch-target px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-[#800020] hover:bg-[#68001a] dark:bg-[#0047ff] dark:hover:bg-[#1e5cff] text-white transition-all shadow-md active:scale-95"
             >
-              Start a Commute Group
+              Start a ride group
             </button>
           }
         />
@@ -135,7 +135,7 @@ export default function TravelTogether({ groups = [], onJoinGroup, onOpenCreateG
                         className={`touch-target px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 shadow-sm active:scale-95 ${
                           isFull
                             ? 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 cursor-not-allowed border border-slate-200 dark:border-white/10'
-                            : 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-emerald-600/20 hover:shadow-md'
+                            : 'bg-emerald-700 hover:bg-emerald-800 text-white shadow-emerald-600/20 hover:shadow-md'
                         }`}
                       >
                         {isFull ? (

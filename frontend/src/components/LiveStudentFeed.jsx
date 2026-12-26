@@ -57,7 +57,7 @@ export default function LiveStudentFeed({
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="relative">
-            <Radio className="w-5 h-5 text-amber-500 dark:text-amber-400 animate-pulse" />
+            <Radio className="w-5 h-5 text-amber-500 dark:text-amber-400" />
             <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-amber-500 dark:bg-amber-400"></span>
           </div>
           <div>
@@ -75,17 +75,17 @@ export default function LiveStudentFeed({
           className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-md shadow-amber-500/20 transition-all active:scale-95"
         >
           <Plus className="w-3.5 h-3.5 stroke-[3]" />
-          <span>Post Report</span>
+          <span>Post a report</span>
         </button>
       </div>
 
       {/* Connection Indicator Bar */}
       <div className="flex items-center justify-between text-[11px] px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800">
         <span className="text-slate-500 dark:text-slate-400">
-          Sync Status: <strong className={isConnected ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}>{isConnected ? 'Live Socket Stream Active' : 'Connecting to Stream...'}</strong>
+          <strong className={isConnected ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}>{isConnected ? 'Live updates on' : 'Reconnecting…'}</strong>
         </span>
         <span className="text-slate-500 dark:text-slate-400">
-          Decay window: <strong>120 min max</strong>
+          Reports disappear within 2 hours
         </span>
       </div>
 
@@ -100,7 +100,7 @@ export default function LiveStudentFeed({
               onClick={onOpenCreateReport}
               className="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 transition-colors"
             >
-              Post a Report
+              Post a report
             </button>
           }
         />
@@ -130,9 +130,6 @@ export default function LiveStudentFeed({
                         <Clock className="w-3 h-3 text-slate-500 dark:text-slate-400" aria-hidden="true" />
                         {rep.ageFormatted || 'Recent'}
                       </span>
-                      <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">
-                        (w: {typeof rep.freshnessWeight === 'number' ? rep.freshnessWeight.toFixed(2) : (Number(rep.freshnessWeight) ? Number(rep.freshnessWeight).toFixed(2) : '1.0')})
-                      </span>
                     </div>
                   </>
                 }
@@ -160,7 +157,7 @@ export default function LiveStudentFeed({
                     <button
                       onClick={() => handleVote(rep.id, 'confirm')}
                       disabled={isConfirming}
-                      className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-xs hover:shadow-md hover:scale-105 active:scale-95 transition-all duration-150 flex items-center gap-1.5 disabled:opacity-50"
+                      className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-700 hover:bg-emerald-800 text-white shadow-xs hover:shadow-md hover:scale-105 active:scale-95 transition-all duration-150 flex items-center gap-1.5 disabled:opacity-50"
                       title="Vote: Disruption is still active"
                     >
                       <Check className="w-3.5 h-3.5 text-white stroke-[2.5]" />

@@ -32,6 +32,7 @@ export default function UnreadCountBadge({
   if (!Number.isFinite(count) || count <= 0) return null;
 
   const display = count > max ? `${max}+` : String(count);
+  const spokenLabel = count === 1 ? srLabel?.replace(/notifications$/, 'notification') : srLabel;
   const sizeClasses =
     size === 'md'
       ? 'min-w-6 px-1.5 py-0.5 text-xs'
@@ -48,7 +49,7 @@ export default function UnreadCountBadge({
       className={`inline-flex shrink-0 items-center justify-center rounded-full border font-bold tabular-nums ${sizeClasses} ${variantClasses} ${className}`}
     >
       <span aria-hidden="true">{display}</span>
-      {srLabel ? <span className="sr-only">{`${count} ${srLabel}`}</span> : null}
+      {spokenLabel ? <span className="sr-only">{`${count} ${spokenLabel}`}</span> : null}
     </span>
   );
 }

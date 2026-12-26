@@ -13,7 +13,6 @@ import {
   Monitor,
   MapPin,
   Building,
-  BookmarkCheck,
   Compass,
   Sparkles,
   LogOut,
@@ -58,17 +57,27 @@ export default function AccountProfileCard({
   const [isEditing, setIsEditing] = useState(false);
   const [fullName, setFullName] = useState(user?.full_name || '');
   const [profilePicture, setProfilePicture] = useState(user?.profile_picture || user?.avatar_url || '');
-  const [collegeName, setCollegeName] = useState(user?.college_name || 'Dwarkadas J. Sanghvi College of Engineering');
-  const [department, setDepartment] = useState(user?.department || 'Computer Engineering');
+  const [collegeName, setCollegeName] = useState(user?.college_name || '');
+  const [department, setDepartment] = useState(user?.department || '');
   const [studentId, setStudentId] = useState(user?.student_id || user?.roll_no || '');
-  const [corridor, setCorridor] = useState(user?.preferred_corridor || 'Western Railway (Churchgate - Dahanu)');
-  const [homeStation, setHomeStation] = useState(user?.home_station || 'Vile Parle');
-  const [walkingTolerance, setWalkingTolerance] = useState(user?.max_walking_minutes || 15);
+  const [corridor, setCorridor] = useState(user?.preferred_corridor || '');
+  const [homeStation, setHomeStation] = useState(user?.home_station || '');
+  const [walkingTolerance, setWalkingTolerance] = useState(user?.max_walking_minutes || null);
   const [selectedTheme, setSelectedTheme] = useState(() => readThemePreference());
   const [isSaving, setIsSaving] = useState(false);
   const [saveSuccess, setSaveSuccess] = useState(false);
   const [saveError, setSaveError] = useState(null);
   const fileInputRef = useRef(null);
+  const nameInputRef = useRef(null);
+  const editButtonRef = useRef(null);
+  const wasEditingRef = useRef(false);
+
+  // Keep keyboard focus with the student as the form opens and closes
+  useEffect(() => {
+    if (isEditing) nameInputRef.current?.focus();
+    else if (wasEditingRef.current) editButtonRef.current?.focus();
+    wasEditingRef.current = isEditing;
+  }, [isEditing]);
 
   // Synchronize theme state whenever theme preference changes across the app
   useEffect(() => {
@@ -204,13 +213,14 @@ export default function AccountProfileCard({
       ...user,
       full_name: fullName.trim(),
       profile_picture: profilePicture || null,
-      college_name: collegeName.trim() || 'Dwarkadas J. Sanghvi College of Engineering',
+      // The server rejects a blank college name, so leave it out instead
+      college_name: collegeName.trim() || undefined,
       department: department.trim(),
       student_id: studentId.trim(),
       roll_no: studentId.trim(),
       preferred_corridor: corridor,
-      home_station: homeStation.trim() || 'Vile Parle',
-      max_walking_minutes: Number(walkingTolerance) || 15
+      home_station: homeStation.trim(),
+      max_walking_minutes: Number(walkingTolerance) || undefined
     };
 
     try {
@@ -254,7 +264,7 @@ export default function AccountProfileCard({
                 onClick={() => fileInputRef.current?.click()}
                 className="block relative rounded-2xl cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-400 overflow-hidden"
                 title="Click to add or change profile picture"
-                aria-label="Change profile picture"
+                aria-label={`${profilePicture ? '' : `${initials} `}Change profile picture`}
               >
                 <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-slate-900 border border-white/20 dark:border-white/20 overflow-hidden flex items-center justify-center transition-transform group-hover:scale-105">
                   {profilePicture ? (
@@ -306,16 +316,20 @@ export default function AccountProfileCard({
 
               <p className="text-xs sm:text-sm text-white/95 font-medium flex items-center gap-2 truncate">
                 <Building className="w-4 h-4 text-amber-300 dark:text-sky-300 shrink-0 drop-shadow-sm" />
-                <span className="drop-shadow-sm">{collegeName}</span>
+                <span className="drop-shadow-sm">{collegeName || 'College not added'}</span>
               </p>
 
               <div className="flex items-center gap-3 text-xs text-white/90 flex-wrap pt-0.5">
                 <span className="flex items-center gap-1.5 text-white/90 font-medium">
                   <Mail className="w-3.5 h-3.5 text-white/75" />
-                  {user?.email || 'student@djsanghvi.edu'}
+                  {user?.email || 'Email not added'}
                 </span>
-                <span className="text-white/40">•</span>
-                <span className="text-teal-200 dark:text-[#ccff00] font-bold">{department}</span>
+                {department && (
+                  <>
+                    <span className="text-white/40">•</span>
+                    <span className="text-teal-200 dark:text-[#ccff00] font-bold">{department}</span>
+                  </>
+                )}
                 {studentId && (
                   <>
                     <span className="text-white/40">•</span>
@@ -331,6 +345,7 @@ export default function AccountProfileCard({
           {/* Action Triggers */}
           <div className="flex items-center gap-3 self-end md:self-auto shrink-0">
             <button
+              ref={editButtonRef}
               type="button"
               onClick={() => setIsEditing(!isEditing)}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white/20 hover:bg-white/30 text-white text-xs sm:text-sm font-bold border border-white/35 backdrop-blur-md transition-all shadow-md active:scale-95"
@@ -438,8 +453,10 @@ export default function AccountProfileCard({
                 Full Name *
               </label>
               <input
+                ref={nameInputRef}
                 id="edit-full-name"
                 type="text"
+                autoComplete="name"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="e.g. Anirudh"
@@ -472,6 +489,7 @@ export default function AccountProfileCard({
                 onChange={(e) => setDepartment(e.target.value)}
                 className="w-full px-4 py-3 rounded-2xl border border-slate-200 dark:border-white/20 bg-slate-50/50 dark:bg-slate-900 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
               >
+                <option value="">Not added</option>
                 {DEPARTMENTS.map((d) => (
                   <option key={d} value={d}>
                     {d}
@@ -518,6 +536,7 @@ export default function AccountProfileCard({
                 onChange={(e) => setCorridor(e.target.value)}
                 className="w-full px-4 py-3 rounded-2xl border border-slate-200 dark:border-white/20 bg-slate-50/50 dark:bg-slate-900 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
               >
+                <option value="">Not added</option>
                 {TRANSIT_CORRIDORS.map((c) => (
                   <option key={c} value={c}>
                     {c}
@@ -555,7 +574,7 @@ export default function AccountProfileCard({
                 <GraduationCap className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                 <span>Academic Profile</span>
               </h3>
-              <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+              <span className="text-[11px] font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider">
                 Enrollment
               </span>
             </div>
@@ -567,19 +586,15 @@ export default function AccountProfileCard({
               </div>
               <div className="flex items-center justify-between py-1.5 border-b border-slate-100 dark:border-white/10">
                 <dt className="text-slate-600 dark:text-slate-300 font-medium">Registered Email</dt>
-                <dd className="font-semibold text-slate-950 dark:text-white">{user?.email || 'student@djsanghvi.edu'}</dd>
+                <dd className="font-semibold text-slate-950 dark:text-white">{user?.email || 'Not added'}</dd>
               </div>
               <div className="flex items-center justify-between py-1.5 border-b border-slate-100 dark:border-white/10">
                 <dt className="text-slate-600 dark:text-slate-300 font-medium">Department</dt>
-                <dd className="font-bold text-teal-700 dark:text-teal-300">{department}</dd>
-              </div>
-              <div className="flex items-center justify-between py-1.5 border-b border-slate-100 dark:border-white/10">
-                <dt className="text-slate-600 dark:text-slate-300 font-medium">Student Roll / ID</dt>
-                <dd className="font-mono font-bold text-slate-950 dark:text-white px-2 py-0.5 rounded bg-slate-100 dark:bg-white/10">{studentId || 'Not added'}</dd>
+                <dd className="font-bold text-teal-700 dark:text-teal-300">{department || 'Not added'}</dd>
               </div>
               <div className="flex items-center justify-between py-1.5">
-                <dt className="text-slate-600 dark:text-slate-300 font-medium">Campus Destination</dt>
-                <dd className="font-semibold text-slate-900 dark:text-white">Vile Parle (West), Mumbai</dd>
+                <dt className="text-slate-600 dark:text-slate-300 font-medium">Student Roll / ID</dt>
+                <dd className="font-mono font-bold text-slate-950 dark:text-white px-2 py-0.5 rounded bg-slate-100 dark:bg-white/10">{studentId || 'Not added'}</dd>
               </div>
             </dl>
           </div>
@@ -601,24 +616,19 @@ export default function AccountProfileCard({
                 <dt className="text-slate-600 dark:text-slate-300 font-medium">Home / Base Station</dt>
                 <dd className="font-bold text-blue-800 dark:text-blue-300 flex items-center gap-1.5">
                   <MapPin className="w-3.5 h-3.5" />
-                  {homeStation}
+                  {homeStation || 'Not added'}
                 </dd>
               </div>
               <div className="flex items-center justify-between py-1.5 border-b border-slate-100 dark:border-white/10">
                 <dt className="text-slate-600 dark:text-slate-300 font-medium">Primary Corridor</dt>
-                <dd className="font-semibold text-slate-900 dark:text-white">{corridor}</dd>
+                <dd className="font-semibold text-slate-900 dark:text-white">{corridor || 'Not added'}</dd>
               </div>
-              <div className="flex items-center justify-between py-1.5 border-b border-slate-100 dark:border-white/10">
-                <dt className="text-slate-600 dark:text-slate-300 font-medium">Max Walking Tolerance</dt>
-                <dd className="font-bold text-slate-950 dark:text-white">{walkingTolerance} minutes</dd>
-              </div>
-              <div className="flex items-center justify-between py-1.5">
-                <dt className="text-slate-600 dark:text-slate-300 font-medium">Railway Concession</dt>
-                <dd className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700/60 shadow-sm">
-                  <BookmarkCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                  Eligible (Admin Office)
-                </dd>
-              </div>
+              {walkingTolerance && (
+                <div className="flex items-center justify-between py-1.5">
+                  <dt className="text-slate-600 dark:text-slate-300 font-medium">Max Walking Tolerance</dt>
+                  <dd className="font-bold text-slate-950 dark:text-white">{walkingTolerance} minutes</dd>
+                </div>
+              )}
             </dl>
           </div>
 
@@ -629,14 +639,14 @@ export default function AccountProfileCard({
                 <Sparkles className="w-4 h-4 text-[#800020] dark:text-[#ccff00]" />
                 <span>App Theme &amp; Personalization</span>
               </h3>
-              <span className="text-xs text-slate-400">Device Local</span>
+              <span className="text-xs text-slate-600 dark:text-slate-400">Device Local</span>
             </div>
 
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <p className="text-xs font-semibold text-slate-900 dark:text-white">Color Appearance</p>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                  Choose between Cream Beige default light mode, dark mode, or system automatic
+                  Light, dark, or match your device
                 </p>
               </div>
 

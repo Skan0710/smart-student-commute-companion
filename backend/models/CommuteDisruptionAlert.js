@@ -13,6 +13,7 @@
  * - Never falsely claims live disruption telemetry when relying on estimated or synthetic data.
  */
 
+const { disruptionLabel } = require('../utils/modeLabel');
 const { z } = require('zod');
 const {
   disruptionTypeEnum,
@@ -396,7 +397,7 @@ class CommuteDisruptionAlert {
       provenance: disruption.provenance
         ? (typeof disruption.provenance.toJSON === 'function' ? disruption.provenance.toJSON() : disruption.provenance)
         : undefined,
-      title: `[${modeName} Alert] ${disruption.type.replace(/_/g, ' ')} near ${areaName}`,
+      title: `${disruptionLabel(disruption.affectedMode, disruption.type)} near ${areaName}`,
       message: disruption.description || `Disruption reported on ${disruption.affectedMode} near ${areaName}.`,
       relevanceReason,
       recommendedAction: {

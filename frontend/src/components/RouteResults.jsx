@@ -507,7 +507,7 @@ export default function RouteResults({
         {/* Map selection trigger & feedback button */}
         <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
           <span className="flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
+            <span className="w-2 h-2 rounded-full bg-blue-600"></span>
             <span>Inspecting on map view</span>
           </span>
           <button

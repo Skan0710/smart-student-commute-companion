@@ -504,7 +504,7 @@ async function runTests() {
     assert.strictEqual(alert.severity, 'moderate');
     assert.strictEqual(alert.scope.mode, 'train');
     assert.strictEqual(alert.scope.area, 'Vile Parle');
-    assert.ok(alert.title.includes('TRAIN Alert'));
+    assert.ok(alert.title.startsWith('Train '));
     assert.strictEqual(alert.recommendedAction.suggestedDepartureAdjustmentMinutes, 18);
     assert.strictEqual(alert.recommendedAction.actionType, 'depart_earlier');
   });

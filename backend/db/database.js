@@ -636,7 +636,12 @@ function initDb(overrideDb) {
     const { transportRepository } = require('../repositories/TransportRepository');
     transportRepository.seedInitialTransportData();
     const { disruptionRepository } = require('../repositories/DisruptionRepository');
-    disruptionRepository.seedInitialDisruptions();
+    // Sample disruptions are for demos only: students must never read them as real
+    if (process.env.SEED_SAMPLE_DATA === 'true') {
+      disruptionRepository.seedInitialDisruptions();
+    } else {
+      disruptionRepository.removeSampleDisruptions();
+    }
   } catch (seedErr) {
     // Non-fatal if isolated context
   }

@@ -510,7 +510,7 @@ export default function MainDashboardPage({
           index={3}
           accent="sage"
           icon={Users}
-          label="Student Travel Pools"
+          label="Shared Journeys"
           value={show(communityLoading, journeyCount)}
           caption={journeyCount === 1 ? 'active journey' : 'active journeys'}
           action="Join or coordinate journeys"
@@ -649,7 +649,7 @@ export default function MainDashboardPage({
               </span>
             </div>
             <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-              Western Line local trains, Metro Line 1 &amp; 2A/7 delays, reported and confirmed by fellow students.
+              {reportsCount > 0 ? 'Reported by students. Open Live Alerts for details.' : 'Nothing reported right now.'}
             </p>
             <div className="pt-1 flex flex-col sm:flex-row gap-2">
               <button

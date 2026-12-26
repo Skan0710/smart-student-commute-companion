@@ -826,7 +826,7 @@ export default function AcademicsPage({ onNavigate, onNotify }) {
                           <span>{day.slice(0, 3)}</span>
                           {isToday && (
                             <span className={`text-[10px] px-1 py-0.2 rounded-full font-bold ${
-                              isSelected ? 'bg-blue-500 text-white' : 'bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300'
+                              isSelected ? 'bg-blue-800 text-white' : 'bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300'
                             }`}>
                               Today
                             </span>
@@ -881,7 +881,7 @@ export default function AcademicsPage({ onNavigate, onNotify }) {
                         <button
                           type="button"
                           onClick={() => setOpenForm('session')}
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-xs transition-all active:scale-95"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-xs transition-all active:scale-95"
                         >
                           <Plus className="w-4 h-4" />
                           <span>Schedule Study Session</span>
@@ -1210,7 +1210,7 @@ export default function AcademicsPage({ onNavigate, onNotify }) {
                               <div className="min-w-0">
                                 <span className="font-bold text-xs sm:text-sm block break-words">{subjectTitle}</span>
                                 {course.code && course.code !== subjectTitle && (
-                                  <span className="text-[10px] text-slate-500 font-mono">{course.code}</span>
+                                  <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">{course.code}</span>
                                 )}
                               </div>
                             </button>
@@ -1239,8 +1239,8 @@ export default function AcademicsPage({ onNavigate, onNotify }) {
                       <span>{isGeneratingPlan ? 'Generating Study Plan…' : 'Generate Personalized Study Plan'}</span>
                     </button>
                     {(!aiExamHas || !aiStudyHours.trim() || !aiSleepHours.trim() || aiSelectedSubjects.length === 0) && (
-                      <p className="text-[11px] text-amber-600 dark:text-amber-400 text-center mt-2 font-medium">
-                        * Please answer all 5 questions above to calculate your study plan.
+                      <p className="text-[11px] text-amber-800 dark:text-amber-400 text-center mt-2 font-medium">
+                        * Answer every question to get your plan.
                       </p>
                     )}
                   </div>

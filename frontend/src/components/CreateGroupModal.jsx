@@ -83,7 +83,7 @@ export default function CreateGroupModal({ isOpen, onClose, onSubmit, isSubmitti
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title="Create Commute Coordination Group"
+      title="Start a ride group"
       icon={<Users className="w-5 h-5 text-blue-700 dark:text-blue-400" />}
       size="lg"
     >

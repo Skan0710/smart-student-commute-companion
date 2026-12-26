@@ -63,8 +63,8 @@ export const NAV_ITEMS = [
   },
   {
     id: 'together',
-    label: 'Travel Together',
-    shortLabel: 'Together',
+    label: 'Ride Groups',
+    shortLabel: 'Rides',
     icon: Users,
     description: 'Student ride groups, carpools & shared commutes'
   },
@@ -135,8 +135,8 @@ export const SECONDARY_SCREENS = [
   },
   {
     id: 'together',
-    label: 'Travel Together',
-    shortLabel: 'Together',
+    label: 'Ride Groups',
+    shortLabel: 'Rides',
     icon: Users,
     description: 'Open ride groups from other students',
     route: { tab: 'together' }
@@ -167,7 +167,7 @@ export const SECONDARY_SCREENS = [
   },
   {
     id: 'analytics',
-    label: 'Analytics',
+    label: 'App diagnostics',
     shortLabel: 'Stats',
     icon: BarChart3,
     description: 'Install, offline and cache metrics on this device',
@@ -276,7 +276,7 @@ export default function Navbar({
     id: item.id,
     label: item.label,
     shortLabel: item.shortLabel,
-    compactLabel: item.id === 'community' ? 'Community' : (item.id === 'together' ? 'Together' : undefined),
+    compactLabel: item.id === 'community' ? 'Community' : (item.id === 'together' ? 'Rides' : undefined),
     href: `#${item.id}`,
     icon: item.icon,
   }));
@@ -344,8 +344,8 @@ export default function Navbar({
                 onClick={() => setIsNotificationsOpen((prev) => !prev)}
                 aria-expanded={isNotificationsOpen}
                 aria-haspopup="dialog"
-                aria-label={unreadNotificationsCount > 0 ? `${unreadNotificationsCount} unread notifications` : 'Notifications'}
-                title={unreadNotificationsCount > 0 ? `${unreadNotificationsCount} unread notifications` : 'Notifications'}
+                aria-label={unreadNotificationsCount === 1 ? '1 unread notification' : unreadNotificationsCount > 0 ? `${unreadNotificationsCount} unread notifications` : 'Notifications'}
+                title={unreadNotificationsCount === 1 ? '1 unread notification' : unreadNotificationsCount > 0 ? `${unreadNotificationsCount} unread notifications` : 'Notifications'}
                 className={`relative flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full transition-all border focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
                   isNotificationsOpen
                     ? 'bg-[#800020] text-white border-[#800020] shadow-md shadow-[#800020]/25 dark:bg-[#0047ff] dark:border-[#0047ff] dark:text-white dark:shadow-[#0047ff]/40'
@@ -467,7 +467,7 @@ export default function Navbar({
             <button
               type="button"
               onClick={() => handleSelectTab('account')}
-              aria-label={effectiveUser ? `Signed in as ${profileLabel}. Open profile` : 'Open student account and profile'}
+              aria-label={effectiveUser ? `${userPhoto ? '' : `${userInitials} `}${profileLabel}, open profile` : 'Open student account and profile'}
               aria-current={activeTab === 'account' ? 'page' : undefined}
               className={`flex items-center gap-2 p-1.5 sm:pl-2 sm:pr-4 rounded-full text-xs sm:text-sm font-bold transition-all border focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
                 activeTab === 'account'
@@ -583,6 +583,8 @@ export default function Navbar({
                 <button
                   type="button"
                   onClick={() => {
+                    // This button closes with the menu, so the dialog returns focus to the menu button
+                    menuButtonRef.current?.focus();
                     setMobileMenuOpen(false);
                     onOpenPreferences();
                   }}

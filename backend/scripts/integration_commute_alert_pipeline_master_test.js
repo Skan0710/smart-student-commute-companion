@@ -285,7 +285,7 @@ async function runMasterSuite() {
       assert.strictEqual(gen.isGenerated, true);
       assert.ok(gen.alert);
       assert.strictEqual(gen.alert.severity, 'severe');
-      assert.ok(gen.alert.title.includes('WR-SLOW') || gen.alert.title.includes('TRAIN'));
+      assert.ok(gen.alert.title.includes('WR-SLOW') || gen.alert.title.includes('Train'));
       assert.ok(gen.alert.message.includes('reported delayed') && gen.alert.message.includes('20 minutes'));
 
       // Full Processing and Delivery
@@ -302,7 +302,7 @@ async function runMasterSuite() {
 
       // Verify delivered in-app notification exists in database
       const notifs = notificationRepository.findByUserId(studentA.id);
-      const matchedNotif = notifs.find(n => n.title.includes('WR-SLOW') || n.title.includes('TRAIN'));
+      const matchedNotif = notifs.find(n => n.title.includes('WR-SLOW') || n.title.includes('Train'));
       assert.ok(matchedNotif, 'Delivered in-app notification must exist in database');
     });
 

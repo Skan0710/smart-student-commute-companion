@@ -10,9 +10,7 @@
   "display": "standalone",
   "display_override": ["standalone", "browser"],
   "background_color": "#020617",
-  "theme_color": "#10b981",
-  "orientation": "portrait-primary",
-  "categories": ["education", "travel", "navigation"],
+  "theme_color": "#10b981",  "categories": ["education", "travel", "navigation"],
   "icons": [
     {
       "src": "/icons/icon-72x72.svg",

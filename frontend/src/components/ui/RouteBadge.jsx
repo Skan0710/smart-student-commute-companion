@@ -47,7 +47,7 @@ const MODE_CONFIG = {
     label: 'Auto',
     icon: Car,
     bg: 'bg-yellow-500/15',
-    text: 'text-yellow-700 dark:text-yellow-300',
+    text: 'text-yellow-800 dark:text-yellow-300',
     border: 'border-yellow-500/30'
   },
   walk: {

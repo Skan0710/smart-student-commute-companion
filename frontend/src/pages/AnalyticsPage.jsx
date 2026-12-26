@@ -231,7 +231,7 @@ export default function AnalyticsPage({
         <div className="min-w-0">
           <h1 className="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
             <BarChart3 className="h-5 w-5 text-emerald-700 dark:text-emerald-400 shrink-0" aria-hidden="true" />
-            PWA Analytics
+            App diagnostics
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400">
             How this app is installed, how often it runs offline, how well the service-worker

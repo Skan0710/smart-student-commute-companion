@@ -31,7 +31,7 @@ export async function listGroups(filters = {}) {
   const res = await fetchRideGroups(filters);
   if (res?.success === false) {
     throw new FrontendApiError(
-      res.message || 'Commute groups could not be loaded right now. Please try again.',
+      res.message || 'Ride groups could not be loaded right now. Please try again.',
       null
     );
   }

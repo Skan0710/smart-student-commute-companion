@@ -80,6 +80,7 @@ export default function StatusIndicator({
           <span
             className={`absolute inline-flex h-full w-full rounded-full opacity-75 animate-ping ${config.pulseBg}`}
             aria-hidden="true"
+            style={{ animationIterationCount: 3 }}
           />
         )}
         <span

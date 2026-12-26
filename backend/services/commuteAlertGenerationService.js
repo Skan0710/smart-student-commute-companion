@@ -21,6 +21,7 @@ const {
   PROVENANCE_TIERS,
   normalizeDisruptionSeverity
 } = require('../models');
+const { modeLabel } = require('../utils/modeLabel');
 const { commuteDisruptionDetectionService } = require('./commuteDisruptionDetectionService');
 const { routeConstraintFilteringService } = require('./routeConstraintFilteringService');
 
@@ -35,7 +36,7 @@ const { routeConstraintFilteringService } = require('./routeConstraintFilteringS
  * @returns {string}
  */
 function buildDeterministicAlertTitle({ mode, lineOrRoute, area, disruptionType, severity, estimatedDelayMinutes }) {
-  const modeLabel = String(mode || 'transit').toUpperCase();
+  const label = modeLabel(mode);
   const lineOrArea = lineOrRoute || area || 'Mumbai transit corridor';
   const delayStr = estimatedDelayMinutes ? ` (~${estimatedDelayMinutes} min delay)` : '';
 
@@ -43,17 +44,17 @@ function buildDeterministicAlertTitle({ mode, lineOrRoute, area, disruptionType,
     case 'cancellation':
     case 'service_suspension':
     case 'route_closure':
-      return `[${modeLabel} Notice] ${lineOrArea} service suspended`;
+      return `${label}: ${lineOrArea} service suspended`;
     case 'waterlogging':
-      return `[${modeLabel} Advisory] Waterlogging reported near ${area || lineOrArea}`;
+      return `${label}: Waterlogging reported near ${area || lineOrArea}`;
     case 'traffic':
-      return `[${modeLabel} Notice] Road congestion near ${area || lineOrArea}${delayStr}`;
+      return `${label}: Road congestion near ${area || lineOrArea}${delayStr}`;
     case 'delay':
     default:
       if (severity === 'severe' || severity === 'critical') {
-        return `[${modeLabel} Advisory] Major delays reported on ${lineOrArea}${delayStr}`;
+        return `${label}: Major delays reported on ${lineOrArea}${delayStr}`;
       }
-      return `[${modeLabel} Notice] ${lineOrArea} reported delayed${delayStr}`;
+      return `${label}: ${lineOrArea} reported delayed${delayStr}`;
   }
 }
 

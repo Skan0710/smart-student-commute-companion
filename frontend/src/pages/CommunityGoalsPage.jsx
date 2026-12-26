@@ -244,7 +244,7 @@ export default function CommunityGoalsPage({ onNavigate, onNotify }) {
 
   const tabs = [
     { id: 'goals', label: 'Goals & Milestones', icon: Target, count: goals.length },
-    { id: 'sharedtravel', label: 'Shared Travel Journeys', icon: Users, count: myJourneyCount },
+    { id: 'sharedtravel', label: 'Shared journeys', icon: Users, count: myJourneyCount },
   ];
 
   // ── Forms ─────────────────────────────────────────────────────────────────
@@ -290,7 +290,7 @@ export default function CommunityGoalsPage({ onNavigate, onNotify }) {
             Community &amp; Student Goals
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-xl">
-            Set and track milestone targets, pair with fellow students for shared rides, and coordinate campus commutes.
+            Set and track milestone targets, pair with fellow students on shared journeys, and coordinate campus commutes.
           </p>
         </div>
 
@@ -413,7 +413,7 @@ export default function CommunityGoalsPage({ onNavigate, onNotify }) {
                 <div>
                   <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
                     <Car className="w-5 h-5 text-blue-700 dark:text-blue-400" aria-hidden="true" />
-                    <span>Student commute pools &amp; shared journeys</span>
+                    <span>Shared journeys</span>
                   </h2>
                   <p className="text-xs text-slate-600 dark:text-slate-400">
                     Students travelling along common Mumbai routes to college. Voluntary, pseudonymous, areas only.

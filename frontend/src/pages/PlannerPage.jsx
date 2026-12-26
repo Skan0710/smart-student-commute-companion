@@ -125,7 +125,7 @@ export default function PlannerPage({
               className="flex items-center gap-1.5 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-blue-600 hover:bg-blue-500 text-white shadow-sm shadow-blue-500/25 transition-all focus:outline-none focus:ring-2 focus:ring-blue-500 font-sans active:scale-95"
             >
               <Plus className="w-4 h-4" aria-hidden="true" />
-              <span>Post a disruption</span>
+              <span>Post a report</span>
             </button>
           )}
         </div>

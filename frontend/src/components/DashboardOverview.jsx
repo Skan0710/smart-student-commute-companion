@@ -112,7 +112,7 @@ export default function DashboardOverview({
           label="Ride groups"
           icon={<Users className="w-4 h-4" aria-hidden="true" />}
           variant="sky"
-          hint={isLoading ? 'Loading groups' : 'Student travel pools'}
+          hint={isLoading ? 'Loading groups' : 'From other students'}
         />
         <StatTile
           value={isLoading ? '—' : isConnected ? 'Live' : 'Reconnecting'}

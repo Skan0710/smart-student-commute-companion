@@ -177,7 +177,7 @@ export default function NotificationsPage({
               />
             </div>
             <p role="status" aria-live="polite" className="mt-3 text-xs text-slate-500 dark:text-slate-400">
-              Showing {visibleReports.length} of {reports.length} notifications
+              Showing {visibleReports.length} of {reports.length} {reports.length === 1 ? 'notification' : 'notifications'}
             </p>
             {visibleReports.length === 0 ? (
               view === 'unread' && unread === 0 && !query.trim() ? (

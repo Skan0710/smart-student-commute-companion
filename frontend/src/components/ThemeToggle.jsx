@@ -43,7 +43,9 @@ export default function ThemeToggle({
   }, [theme]);
 
   const isDark = effectiveDark;
-  const label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+  // A switch keeps one name; aria-checked carries the on/off state
+  const label = 'Dark theme';
+  const hint = isDark ? 'Switch to light theme' : 'Switch to dark theme';
 
   const handleToggleClick = () => {
     onToggle?.();
@@ -55,7 +57,7 @@ export default function ThemeToggle({
       role="switch"
       aria-checked={isDark}
       aria-label={label}
-      title={label}
+      title={hint}
       onClick={handleToggleClick}
       className={`hover-lift relative inline-flex items-center h-9 w-[68px] rounded-full p-1 cursor-pointer transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-[#800020] dark:focus:ring-[#0047ff] focus:ring-offset-2 focus:ring-offset-[#f7f5f0] dark:focus:ring-offset-[#030408] ${
         isDark
@@ -94,7 +96,6 @@ export default function ThemeToggle({
         )}
       </span>
 
-      <span className="sr-only">{label}</span>
     </button>
   );
 }

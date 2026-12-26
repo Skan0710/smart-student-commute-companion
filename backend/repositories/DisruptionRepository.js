@@ -200,6 +200,13 @@ class DisruptionRepository {
     return count;
   }
 
+  /** Delete sample rows left by an earlier run that seeded them. */
+  removeSampleDisruptions() {
+    // Alerts already raised from a sample would otherwise stay listed until they expire
+    this.database.prepare("DELETE FROM commute_disruption_alerts WHERE disruption_id LIKE 'disr-seed-%'").run();
+    return this.database.prepare("DELETE FROM commute_disruptions WHERE id LIKE 'disr-seed-%'").run().changes;
+  }
+
   /**
    * Seeds realistic prototype disruptions illustrating all 4 provenance tiers.
    * @param {boolean} [force=false]

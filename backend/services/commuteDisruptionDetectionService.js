@@ -28,6 +28,7 @@ const {
   PROVENANCE_TIERS,
   CommuteDisruption
 } = require('../models');
+const { disruptionLabel } = require('../utils/modeLabel');
 const { disruptionImpactService } = require('./disruptionImpactService');
 const { routeConstraintFilteringService } = require('./routeConstraintFilteringService');
 
@@ -714,7 +715,7 @@ class CommuteDisruptionDetectionService {
           validUntil: Number(disruption.endTime || (now + 3600000)),
           status: 'active',
           provenance: prov,
-          title: `[${String(disruption.affectedMode || 'Transit').toUpperCase()} Alert] ${String(disruption.type || 'Disruption').replace(/_/g, ' ')}`,
+          title: disruptionLabel(disruption.affectedMode, disruption.type),
           message: disruption.description || 'Commute disruption reported.',
           relevanceReason,
           recommendedAction,

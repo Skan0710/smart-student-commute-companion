@@ -203,6 +203,14 @@ export default function App() {
     const screen = [...NAV_ITEMS, ...SECONDARY_SCREENS].find((item) => item.id === screenId);
     document.title =
       screen && screenId !== 'dashboard' ? `${screen.label} | Smart Student Companion` : defaultTitleRef.current;
+
+    // Keep the address in step with the screen, so a refresh stays where the student is
+    const url = new URL(window.location.href);
+    if (screenId === 'dashboard') url.searchParams.delete('tab');
+    else url.searchParams.set('tab', screenId);
+    if (url.href !== window.location.href) {
+      window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
+    }
   }, [activeTab, plannerSubTab]);
 
   // Page views for in-app screens (no-op unless analytics is configured and accepted)
@@ -257,7 +265,7 @@ export default function App() {
   // Ride Groups — async resource
   const groupsResource = useAsyncResource(
     () => listGroups(),
-    { errorMessage: 'Unable to load commute groups. Please check your connection and try again.' }
+    { errorMessage: 'Unable to load ride groups. Please check your connection and try again.' }
   );
 
   // Transit Search — on-demand resource (request params are supplied per search)
@@ -972,7 +980,7 @@ export default function App() {
       await createGroup(groupData);
       setIsGroupModalOpen(false);
       await groupsResource.load();
-      showToast('Commute coordination group created!');
+      showToast('Ride group created.');
     } catch (err) {
       showToast(err.message, 'error');
     } finally {
@@ -984,7 +992,7 @@ export default function App() {
     try {
       await joinGroup(groupId);
       await groupsResource.load();
-      showToast('Successfully joined commute group!');
+      showToast('You joined the ride group.');
     } catch (err) {
       showToast(err.message, 'error');
     }
@@ -1003,7 +1011,7 @@ export default function App() {
   const handleRefreshGroups = async () => {
     const result = await groupsResource.load();
     if (!result?.ok && result?.keptData) {
-      showToast('Could not refresh commute groups — showing the previously loaded groups.', 'warning');
+      showToast('Could not refresh ride groups — showing the previously loaded groups.', 'warning');
     }
     return result;
   };
@@ -1037,7 +1045,7 @@ export default function App() {
       const session = await signIn(credentials);
       sessionResource.setData(session);
       setLastVerifiedAt(new Date().toISOString());
-      showToast('Signed in — your student profile is verified.', 'success');
+      showToast('Signed in.', 'success');
     } catch (err) {
       setAuthSubmitError(err?.message || 'Unable to sign in right now. Please try again.');
     } finally {
@@ -1053,7 +1061,7 @@ export default function App() {
       const session = await signInWithGoogle(credential);
       sessionResource.setData(session);
       setLastVerifiedAt(new Date().toISOString());
-      showToast('Signed in with Google — your student profile is verified.', 'success');
+      showToast('Signed in with Google.', 'success');
     } catch (err) {
       setAuthSubmitError(err?.message || 'Unable to sign in with Google right now. Please try again.');
     } finally {
@@ -1182,13 +1190,13 @@ export default function App() {
   const handleUseAsOrigin = (place) => {
     setFormData((prev) => ({ ...prev, origin: place }));
     navigateToScreen('planner');
-    showToast(`Starting point set to "${place}". Press Plan Route to recalculate.`);
+    showToast(`Starting point set to "${place}". Press Plan My Commute to update the route.`);
   };
 
   const handleUseAsDestination = (place) => {
     setFormData((prev) => ({ ...prev, destination: place }));
     navigateToScreen('planner');
-    showToast(`Destination set to "${place}". Press Plan Route to recalculate.`);
+    showToast(`Destination set to "${place}". Press Plan My Commute to update the route.`);
   };
 
   // ─── My Commutes (saved commute setups, stored on this device) ───────────

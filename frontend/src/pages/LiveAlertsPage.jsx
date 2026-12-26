@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { Search as SearchIcon, RefreshCw, AlertTriangle, AlertCircle, MapPin, ShieldAlert, CheckCircle2, X, Clock, Trash2 } from 'lucide-react';
 import LiveStudentFeed from '../components/LiveStudentFeed';
 import { LoadingState, ErrorState, EmptyState, SearchInput, FilterBar, Select, StatTile, Alert, RouteBadge, StatusIndicator } from '../components/ui';
@@ -46,6 +46,11 @@ export default function LiveAlertsPage({
   const [dismissError, setDismissError] = useState(null);
   const [isClearing, setIsClearing] = useState(false);
   const [clearMsg, setClearMsg] = useState(null);
+  const [announcement, setAnnouncement] = useState('');
+  const advisoriesRef = useRef(null);
+  const controlsRef = useRef(null);
+  // Position of the advisory just dismissed, so focus can move to its neighbour
+  const refocusIndexRef = useRef(null);
 
   const handleClearPastReports = async () => {
     setIsClearing(true);
@@ -72,12 +77,28 @@ export default function LiveAlertsPage({
     return () => { isMounted = false; };
   }, []);
 
+  useEffect(() => {
+    const index = refocusIndexRef.current;
+    if (index === null || dismissingId) return;
+    refocusIndexRef.current = null;
+    // Leave focus alone if the student has already moved somewhere else
+    if (document.activeElement && document.activeElement !== document.body) return;
+    const buttons = advisoriesRef.current?.querySelectorAll('[data-dismiss]');
+    const target = buttons?.length
+      ? buttons[Math.min(index, buttons.length - 1)]
+      : controlsRef.current?.querySelector('input, select, button');
+    target?.focus();
+  }, [officialAlerts, dismissingId]);
+
   const handleDismissOfficial = async (alertId) => {
     setDismissingId(alertId);
     setDismissError(null);
+    setAnnouncement('');
+    refocusIndexRef.current = officialAlerts.findIndex((a) => a.id === alertId);
     try {
       await dismissAlert(alertId);
       setOfficialAlerts((prev) => prev.filter((a) => a.id !== alertId));
+      setAnnouncement('Alert dismissed.');
     } catch (err) {
       setDismissError(err?.message || 'Could not dismiss this advisory. Please try again.');
     } finally {
@@ -191,13 +212,16 @@ export default function LiveAlertsPage({
         </Alert>
       )}
 
-      {/* Official Corridor Advisories & Verified Disruptions */}
+      {/* Stays mounted so screen readers hear it even after the last advisory goes */}
+      <p role="status" className="sr-only">{announcement}</p>
+
+      {/* Advisories */}
       {officialAlerts.length > 0 && (
-        <section aria-label="Official transit corridor advisories" className="space-y-3">
+        <section ref={advisoriesRef} aria-label="Transit advisories" className="space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
               <ShieldAlert className="w-3.5 h-3.5 text-amber-800 dark:text-amber-400" />
-              <span>Official Corridor Advisories ({officialAlerts.length})</span>
+              <span>Advisories ({officialAlerts.length})</span>
             </h2>
             
           </div>
@@ -243,6 +267,7 @@ export default function LiveAlertsPage({
                     </div>
                     <button
                       type="button"
+                      data-dismiss
                       onClick={() => handleDismissOfficial(alert.id)}
                       disabled={isDismissing}
                       className="p-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 shrink-0"
@@ -278,6 +303,7 @@ export default function LiveAlertsPage({
       )}
 
       {/* Search / filter / sort controls */}
+      <div ref={controlsRef}>
       <FilterBar
         activeFilters={activeFilters}
         onClearAll={handleClearAll}
@@ -328,6 +354,7 @@ export default function LiveAlertsPage({
           />
         </div>
       </FilterBar>
+      </div>
 
       <section aria-label="Live disruption reports" aria-busy={isLoading || isRefreshing}>
         {isRefreshing && !isLoading && !loadError && (

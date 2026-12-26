@@ -82,7 +82,7 @@ export default function QueueReportItem({
           </span>
         )}
         {area && <span>{area}</span>}
-        {attempts > 0 && <span>{attempts} send attempt(s)</span>}
+        {attempts > 0 && <span>Tried {attempts === 1 ? 'once' : `${attempts} times`}</span>}
       </div>
       {error && <p className="mt-1 text-xs text-rose-700 dark:text-rose-300/90 break-words">{error}</p>}
       {children && <div className="mt-2 flex flex-wrap items-center gap-2">{children}</div>}
