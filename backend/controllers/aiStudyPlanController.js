@@ -10,6 +10,7 @@
  */
 
 const { success, badRequest } = require('../utils/apiResponse');
+const { groqModel } = require('../utils/groqModel');
 
 function generateLocalPlan({ hasExam, examTimeframe, dailyStudyHours, sleepHours, selectedSubjects }) {
   const subjectsStr = (selectedSubjects && selectedSubjects.length > 0)
@@ -102,7 +103,7 @@ Do NOT output raw unbroken walls of text. Make it visually clean, well-spaced, a
             'Authorization': `Bearer ${groqKey}`
           },
           body: JSON.stringify({
-            model: 'llama-3.3-70b-versatile',
+            ...groqModel(),
             messages: [
               {
                 role: 'system',
@@ -114,7 +115,7 @@ Do NOT output raw unbroken walls of text. Make it visually clean, well-spaced, a
               }
             ],
             temperature: 0.6,
-            max_tokens: 1500
+            max_tokens: 4000
           })
         });
 

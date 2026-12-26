@@ -208,8 +208,12 @@ export default function LiveAlertsPage({
           )}
           <div className="space-y-2.5">
             {officialAlerts.map((alert) => {
-              const isCritical = alert.severity === 'CRITICAL';
-              const isHigh = alert.severity === 'HIGH';
+              const severity = String(alert.severity || '').toUpperCase();
+              const isCritical = severity === 'CRITICAL';
+              const isHigh = severity === 'SEVERE';
+              const advice = alert.recommendedAction?.summary || alert.recommendedAction?.guidance || '';
+              const delayMinutes = alert.recommendedAction?.suggestedDepartureAdjustmentMinutes || 0;
+              const mode = alert.scope?.mode;
               const isDismissing = dismissingId === alert.id;
 
               return (
@@ -234,8 +238,8 @@ export default function LiveAlertsPage({
                       }`}>
                         {alert.severity || 'ADVISORY'}
                       </span>
-                      {alert.mode && <RouteBadge mode={alert.mode} size="xs" />}
-                      <span className="font-bold text-sm text-slate-900 dark:text-white">{alert.title || alert.corridor}</span>
+                      {mode && <RouteBadge mode={mode} size="xs" />}
+                      <span className="font-bold text-sm text-slate-900 dark:text-white">{alert.title}</span>
                     </div>
                     <button
                       type="button"
@@ -243,7 +247,7 @@ export default function LiveAlertsPage({
                       disabled={isDismissing}
                       className="p-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 shrink-0"
                       title="Dismiss alert"
-                      aria-label={`Dismiss alert: ${alert.title || alert.corridor}`}
+                      aria-label={`Dismiss alert: ${alert.title}`}
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
@@ -251,17 +255,17 @@ export default function LiveAlertsPage({
                   <p className="text-xs text-slate-600 dark:text-slate-300 mb-2 leading-relaxed">
                     {alert.message}
                   </p>
-                  {(alert.recommendedAction || alert.estimatedDelayMinutes) && (
+                  {(advice || delayMinutes > 0) && (
                     <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200 dark:border-slate-800/60 text-xs">
-                      {alert.recommendedAction && (
+                      {advice && (
                         <span className="text-emerald-700 dark:text-emerald-300 font-medium flex items-center gap-1">
                           <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400 shrink-0" />
-                          <span>Detour advice: {alert.recommendedAction}</span>
+                          <span>Detour advice: {advice}</span>
                         </span>
                       )}
-                      {alert.estimatedDelayMinutes > 0 && (
+                      {delayMinutes > 0 && (
                         <span className="text-amber-800 dark:text-amber-400 font-mono text-[11px] ml-auto">
-                          +{alert.estimatedDelayMinutes}m delay
+                          +{delayMinutes}m delay
                         </span>
                       )}
                     </div>

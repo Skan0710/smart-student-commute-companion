@@ -522,9 +522,13 @@ export function applyTheme(theme = 'light') {
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (!isInitial && !prefersReduced && typeof document.startViewTransition === 'function') {
-    document.startViewTransition(() => {
+    const transition = document.startViewTransition(() => {
       updateDom();
     });
+    // A newer transition skips this one, which rejects these promises
+    transition?.ready?.catch(() => {});
+    transition?.finished?.catch(() => {});
+    transition?.updateCallbackDone?.catch(() => {});
   } else if (!isInitial && !prefersReduced) {
     root.classList.add('theme-transition');
     updateDom();

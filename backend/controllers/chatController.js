@@ -5,6 +5,8 @@
  * Falls back to generalized Mumbai transit & campus knowledge if GROQ_API_KEY is not provided.
  */
 
+const { groqModel } = require('../utils/groqModel');
+
 const KNOWLEDGE_BASE = [
   {
     triggers: ['djsce', 'dj sanghvi', 'sanghvi', 'vile parle', 'mithibai', 'nmims'],
@@ -120,10 +122,10 @@ Formatting: Clear markdown bullet points and bolding. Keep answers crisp, accura
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({
-        model: 'llama-3.3-70b-versatile',
+        ...groqModel(),
         messages,
         temperature: 0.5,
-        max_tokens: 650
+        max_tokens: 1500
       }),
       signal: controller.signal
     });

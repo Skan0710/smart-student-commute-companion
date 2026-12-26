@@ -137,7 +137,8 @@ function normalizeTime24(timeStr) {
   return parseTime24(timeStr) || '09:00';
 }
 
-const GROQ_MODEL = () => process.env.GROQ_TIMETABLE_MODEL || 'llama-3.3-70b-versatile';
+const { groqModel } = require('../utils/groqModel');
+const GROQ_MODEL = () => groqModel(process.env.GROQ_TIMETABLE_MODEL);
 
 /**
  * Pulls the first JSON array/object out of an LLM reply (handles <think> blocks,
@@ -243,7 +244,7 @@ Return ONLY the JSON.`;
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({
-        model: GROQ_MODEL(),
+        ...GROQ_MODEL(),
         messages: [
           { role: 'system', content: 'You are an accurate JSON-only timetable parser.' },
           { role: 'user', content: prompt }
@@ -293,7 +294,8 @@ function parseTimetableTextDeterministic(rawInput) {
 
   const dayRegex = /\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|Mon|Tue|Wed|Thu|Fri|Sat)\b/i;
   const timeRangeRegex = /(\d{1,2}[:.]\d{2}(?:\s*[AaPp][Mm])?|\b\d{4}\b)\s*(?:-|to|–|—)\s*(\d{1,2}[:.]\d{2}(?:\s*[AaPp][Mm])?|\b\d{4}\b)/i;
-  const locationRegex = /\b(?:Lab|Room|Hall|Audi|Auditorium|CR|Classroom)\s*[-_#]?\s*[A-Za-z0-9]+/i;
+  // A room needs a number or a single letter after the keyword
+  const locationRegex = /\b(?:Lab|Room|Hall|Audi|Auditorium|CR|Classroom)\s*[-_#]?\s*(?:[A-Za-z]{0,3}\d[A-Za-z0-9]*|[A-Za-z]\b)/i;
   const codeRegex = /\b(?!(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|Mon|Tue|Wed|Thu|Fri|Sat|AM|PM|Lab|Room|Hall|Audi|CR|Time|Day|Recess|Break)\b)([A-Z]{1,5}\s*[-_]?\s*\d{2,4}[A-Z]?|(?:DWM|YPOO|AI|ML|DS|DSA|DLDA|ECCF|MATHS?|PYTHON|WEB|TCS|SPCC|SE|CG|OOPM|AOA|DBMS|OS|CN|COA|MP|MPI|CSS|CNS|BDA|MC|IOT|IOE|CC|EM|AM))\b/i;
 
   let currentDay = 'Monday';
@@ -364,14 +366,25 @@ function parseTimetableTextDeterministic(rawInput) {
       const locMatch = line.match(locationRegex);
       const lineWithoutLocation = locMatch ? line.replace(locMatch[0], '') : line;
       const codeMatch = lineWithoutLocation.match(codeRegex);
+      // Without a known code, whatever is left of the line is the subject name
+      const plainName = codeMatch ? '' : lineWithoutLocation
+        .replace(timeRangeRegex, ' ')
+        .replace(dayRegex, ' ')
+        .replace(/\((?:lecture|lab|practical|tutorial|theory)\)/gi, ' ')
+        .replace(/[|,;:–—-]+/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      const isClassName = /[A-Za-z]{3}/.test(plainName) && !/\b(?:recess|break|lunch)\b/i.test(plainName);
 
-      if (codeMatch) {
-        const code = codeMatch[1].trim().toUpperCase();
+      if (codeMatch || isClassName) {
+        const code = codeMatch
+          ? codeMatch[1].trim().toUpperCase()
+          : plainName.split(' ').map(word => word[0]).join('').toUpperCase().slice(0, 6);
         const lineDay = dayMatch
           ? DAYS_OF_WEEK.find(x => x.toLowerCase().startsWith(dayMatch[1].toLowerCase().slice(0, 3))) || currentDay
           : currentDay;
 
-        const cleanTitle = lineWithoutLocation
+        const cleanTitle = plainName || lineWithoutLocation
           .replace(timeRangeRegex, '')
           .replace(dayRegex, '')
           .replace(codeRegex, '')
@@ -379,7 +392,8 @@ function parseTimetableTextDeterministic(rawInput) {
           .replace(/\s+/g, ' ')
           .trim();
 
-        const title = COMMON_SUBJECT_NAMES[code] || COMMON_SUBJECT_NAMES[code.replace(/\s+/g, '')] || cleanTitle || code;
+        // Initials of a written-out name must not be read as a subject code
+        const title = plainName || COMMON_SUBJECT_NAMES[code] || COMMON_SUBJECT_NAMES[code.replace(/\s+/g, '')] || cleanTitle || code;
 
         const dedupeKey = `${lineDay}-${startTime}-${code}`;
         if (!seenKeys.has(dedupeKey)) {

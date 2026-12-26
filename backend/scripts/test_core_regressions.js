@@ -17,6 +17,7 @@ const { calendarEventRepository: events } = require('../repositories/CalendarEve
 const { ReportRepository } = require('../repositories/ReportRepository');
 const { userRepository } = require('../repositories');
 const { aiStudyPlanSchema } = require('../validators/aiValidators');
+const { parseTimetableText } = require('../services/timetableOcrService');
 const { geocodeArea, MUMBAI_KNOWN_LOCATIONS: known } = require('../services/geocodingService');
 
 async function run() {
@@ -65,6 +66,17 @@ async function run() {
   add('yesterday-ist', Date.parse('2026-03-09T17:30:00Z')); // 23:00 IST yesterday
   assert.deepStrictEqual(repo.findActive(now).map(r => r.id), ['early-ist']);
   console.log('PASS report day boundary is midnight IST');
+
+  const classes = parseTimetableText([
+    'Monday 09:00-10:00 Data Structures (Lecture) Room 301',
+    'Wednesday 11:00-12:00 DBMS Lab - Lab 402',
+    'Friday 13:00-14:00 Lunch Break'
+  ].join('\n'));
+  assert.deepStrictEqual(classes.map(c => [c.title, c.location]), [
+    ['Data Structures', 'Room 301'],
+    ['Database Management Systems', 'Lab 402']
+  ]);
+  console.log('PASS pasted timetable keeps classes without a course code');
 }
 
 run().then(() => process.exit(0), err => { console.error('FAIL', err); process.exit(1); });
