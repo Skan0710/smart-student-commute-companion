@@ -29,6 +29,16 @@ import {
 
 // Default request timeout in milliseconds
 const DEFAULT_TIMEOUT_MS = 15000;
+// Calls that fan out to routing, geocoding, email or auth providers
+export const SLOW_TIMEOUT_MS = 30000;
+// Language-model calls
+export const AI_TIMEOUT_MS = 90000;
+// Image OCR (several Tesseract passes) followed by a language-model call
+export const OCR_TIMEOUT_MS = 180000;
+
+// Statuses a proxy or host returns when the backend itself is unreachable
+// (the Vite dev proxy answers with an empty 500)
+const GATEWAY_STATUSES = new Set([500, 502, 503, 504]);
 
 /**
  * FrontendApiError — wraps API failures with a user-friendly message.
@@ -69,8 +79,9 @@ export async function request(path, options = {}, timeoutMs = DEFAULT_TIMEOUT_MS
   // Credential endpoints authenticate through their request body, so they
   // never carry a (possibly stale) Bearer header; while signed out this is
   // a no-op and no Authorization header is sent at all.
+  // `cookieOnly` lets sign-in check that the session cookie works on its own.
   const isCredentialEndpoint =
-    path.startsWith('/auth/login') || path.startsWith('/auth/register');
+    Boolean(options.cookieOnly) || path.startsWith('/auth/login') || path.startsWith('/auth/register');
   const hasSession = !isCredentialEndpoint && Boolean(readAuthToken());
   const authToken = isCredentialEndpoint ? null : readBearerToken();
 
@@ -112,10 +123,27 @@ export async function request(path, options = {}, timeoutMs = DEFAULT_TIMEOUT_MS
 
       const friendlyMessage = toFriendlyHttpError(response.status, serverMessage);
       logger.warn(`[API] ${options.method || 'GET'} ${path} → ${response.status}`, { serverMessage });
-      throw new FrontendApiError(friendlyMessage, response.status, false);
+      // A gateway error with no message of ours never reached the app: treat it
+      // like a lost connection so callers can retry (e.g. the offline queue).
+      const unreachable = !serverMessage && GATEWAY_STATUSES.has(response.status);
+      throw new FrontendApiError(friendlyMessage, response.status, unreachable);
     }
 
-    return response.json();
+    if (response.status === 204) return null;
+
+    // Awaited here so the timeout also covers the body and a non-JSON reply
+    // (e.g. an HTML page from a misconfigured host) is reported properly.
+    try {
+      return await response.json();
+    } catch (parseErr) {
+      if (parseErr.name === 'AbortError') throw parseErr;
+      logger.warn(`[API] ${path} returned a non-JSON response`);
+      throw new FrontendApiError(
+        'The server sent an unreadable response. Please try again in a moment.',
+        response.status,
+        false
+      );
+    }
   } catch (err) {
     if (err instanceof FrontendApiError) throw err;
 
@@ -200,7 +228,7 @@ export async function planCommute(planData) {
   return request('/plan', {
     method: 'POST',
     body: JSON.stringify(planData)
-  });
+  }, SLOW_TIMEOUT_MS);
 }
 
 /**
@@ -211,7 +239,7 @@ export async function fetchCommuteCandidates(candidateData) {
   return request('/commute/candidates', {
     method: 'POST',
     body: JSON.stringify(candidateData)
-  });
+  }, SLOW_TIMEOUT_MS);
 }
 
 /**
@@ -222,7 +250,7 @@ export async function fetchCommuteRecommendations(params) {
   return request('/commute/recommendations', {
     method: 'POST',
     body: JSON.stringify(params)
-  });
+  }, SLOW_TIMEOUT_MS);
 }
 
 /**

@@ -30,6 +30,7 @@ const originOf = (value) => {
 export function buildContentSecurityPolicy(env = {}) {
   const apiOrigin = originOf(env.VITE_API_BASE_URL);
   const socketOrigin = originOf(env.VITE_SOCKET_URL);
+  const supabaseOrigin = originOf(env.VITE_SUPABASE_URL);
   const analytics = Boolean(env.VITE_GA_MEASUREMENT_ID);
   const googleSignIn = Boolean(env.VITE_GOOGLE_CLIENT_ID);
 
@@ -60,12 +61,16 @@ export function buildContentSecurityPolicy(env = {}) {
       'blob:',
       'https://*.tile.openstreetmap.org',
       'https://unpkg.com',
+      // Profile pictures from Google sign-in and Supabase storage
+      'https://*.googleusercontent.com',
+      ...(supabaseOrigin ? [supabaseOrigin] : []),
       ...(analytics ? ['https://www.google-analytics.com', 'https://www.googletagmanager.com'] : [])
     ],
     'connect-src': [
       "'self'",
       ...(apiOrigin ? [apiOrigin] : []),
       ...(socketOrigin ? [socketOrigin, ...socketWs] : []),
+      ...(supabaseOrigin ? [supabaseOrigin, supabaseOrigin.replace(/^http/, 'ws')] : []),
       ...(analytics
         ? [
             'https://www.google-analytics.com',

@@ -112,7 +112,7 @@ CRITICAL INTEGRITY & GENERALIZATION INSTRUCTIONS:
     }
 
     if (GoogleGenAI) {
-      const ai = new GoogleGenAI({ apiKey: this.apiKey });
+      const ai = new GoogleGenAI({ apiKey: this.apiKey, httpOptions: { timeout } });
       const response = await ai.models.generateContent({
         model: this.model,
         contents: [

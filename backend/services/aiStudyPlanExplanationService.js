@@ -79,7 +79,7 @@ Please respond strictly in valid JSON format with the following keys:
 
       // Try @google/genai first if available
       if (GoogleGenAI) {
-        const ai = new GoogleGenAI({ apiKey });
+        const ai = new GoogleGenAI({ apiKey, httpOptions: { timeout: 20000 } });
         const res = await ai.models.generateContent({
           model: 'gemini-1.5-flash',
           contents: [{ role: 'user', parts: [{ text: prompt }] }],
@@ -92,6 +92,7 @@ Please respond strictly in valid JSON format with the following keys:
         const restUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey.trim()}`;
         const restRes = await fetch(restUrl, {
           method: 'POST',
+          signal: AbortSignal.timeout(20000),
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             contents: [{ parts: [{ text: prompt }] }],

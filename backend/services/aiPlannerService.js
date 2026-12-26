@@ -144,7 +144,7 @@ CRITICAL INSTRUCTIONS:
 }`;
 
     if (GoogleGenAI) {
-      const ai = new GoogleGenAI({ apiKey });
+      const ai = new GoogleGenAI({ apiKey, httpOptions: { timeout: 7000 } });
       const response = await ai.models.generateContent({
         model: 'gemini-2.5-flash',
         contents: [

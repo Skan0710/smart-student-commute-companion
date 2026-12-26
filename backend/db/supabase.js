@@ -12,6 +12,11 @@ const config = require('../config');
 
 let supabaseInstance = null;
 
+// An unreachable project must not stall sign-in past the browser's own timeout
+const REQUEST_TIMEOUT_MS = 8000;
+const fetchWithTimeout = (input, init = {}) =>
+  fetch(input, { ...init, signal: init.signal || AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
+
 /**
  * Initializes and returns the singleton Supabase client.
  * Returns null if Supabase is not configured in the environment.
@@ -40,6 +45,7 @@ function getSupabaseClient() {
         autoRefreshToken: false,
         persistSession: false,
       },
+      global: { fetch: fetchWithTimeout },
     });
     return supabaseInstance;
   } catch (err) {

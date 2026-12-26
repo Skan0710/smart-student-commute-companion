@@ -1,4 +1,5 @@
-import { request, FrontendApiError } from './api.js';
+import { request, FrontendApiError, SLOW_TIMEOUT_MS } from './api.js';
+import { API_BASE_URL } from '../config/index.js';
 import {
   readAuthSession,
   writeAuthSession,
@@ -35,15 +36,34 @@ import {
  * when the server issued an HttpOnly cookie (preferred; the JWT is then
  * discarded), otherwise the bearer token for cross-site setups without cookies.
  */
-function sessionCredential(data) {
-  return data.session_transport === 'cookie' ? COOKIE_SESSION_MARKER : data.token;
+async function sessionCredential(data) {
+  if (data.session_transport !== 'cookie') return data.token;
+  if (!isCrossOriginApi()) return COOKIE_SESSION_MARKER;
+
+  // On another origin the browser may refuse or withhold the cookie (SameSite,
+  // third-party cookie blocking). Trust it only after it has actually worked.
+  try {
+    await request('/auth/me', { cookieOnly: true });
+    return COOKIE_SESSION_MARKER;
+  } catch {
+    return data.token;
+  }
+}
+
+function isCrossOriginApi() {
+  if (typeof window === 'undefined' || !window.location?.origin) return false;
+  try {
+    return new URL(API_BASE_URL, window.location.origin).origin !== window.location.origin;
+  } catch {
+    return false;
+  }
 }
 
 export async function signIn({ email, password }) {
   const data = await request('/auth/login', {
     method: 'POST',
     body: JSON.stringify({ email, password }),
-  });
+  }, SLOW_TIMEOUT_MS);
 
   if (!data?.token || !data?.user) {
     throw new FrontendApiError(
@@ -53,7 +73,7 @@ export async function signIn({ email, password }) {
     );
   }
 
-  writeAuthSession({ token: sessionCredential(data), user: data.user });
+  writeAuthSession({ token: await sessionCredential(data), user: data.user });
   return readAuthSession();
 }
 
@@ -71,7 +91,7 @@ export async function signInWithGoogle(credential) {
   const data = await request('/auth/google', {
     method: 'POST',
     body: JSON.stringify({ credential }),
-  });
+  }, SLOW_TIMEOUT_MS);
 
   if (!data?.token || !data?.user) {
     throw new FrontendApiError(
@@ -81,7 +101,7 @@ export async function signInWithGoogle(credential) {
     );
   }
 
-  writeAuthSession({ token: sessionCredential(data), user: data.user });
+  writeAuthSession({ token: await sessionCredential(data), user: data.user });
   return readAuthSession();
 }
 
@@ -95,7 +115,7 @@ export async function signInWithSupabaseToken(accessToken) {
   const data = await request('/auth/supabase-session', {
     method: 'POST',
     body: JSON.stringify({ access_token: accessToken }),
-  });
+  }, SLOW_TIMEOUT_MS);
 
   if (!data?.token || !data?.user) {
     throw new FrontendApiError(
@@ -105,7 +125,7 @@ export async function signInWithSupabaseToken(accessToken) {
     );
   }
 
-  writeAuthSession({ token: sessionCredential(data), user: data.user });
+  writeAuthSession({ token: await sessionCredential(data), user: data.user });
   return readAuthSession();
 }
 
@@ -124,7 +144,7 @@ export async function registerAccount(payload) {
   const data = await request('/auth/register', {
     method: 'POST',
     body: JSON.stringify(payload),
-  });
+  }, SLOW_TIMEOUT_MS);
 
   if (!data?.user) {
     throw new FrontendApiError(

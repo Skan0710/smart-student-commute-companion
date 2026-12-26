@@ -272,6 +272,12 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Other origins (map tiles, fonts, a separate API host) are never cached, and
+  // fetching them from the worker would be blocked by its connect-src policy.
+  if (url.origin !== self.location.origin) {
+    return;
+  }
+
   // Skip caching for excluded paths (API calls, WebSockets, etc.)
   if (EXCLUDED_PATHS.some(path => url.pathname.startsWith(path))) {
     return; // Let browser handle these normally

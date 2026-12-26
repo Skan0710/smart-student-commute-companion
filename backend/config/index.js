@@ -270,7 +270,8 @@ const resolvedDbPath = validatedConfig.DATABASE_PATH
   : defaultDbPath;
 
 // Build allowed CORS origins array from CLIENT_URL
-const allowedOrigins = [validatedConfig.CLIENT_URL];
+// Browsers send a bare origin, so drop any trailing slash or path
+const allowedOrigins = [new URL(validatedConfig.CLIENT_URL).origin];
 if (validatedConfig.NODE_ENV !== 'production') {
   // Local dev servers are only trusted origins outside production
   allowedOrigins.push('http://localhost:5173', 'http://127.0.0.1:5173');

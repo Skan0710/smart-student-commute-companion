@@ -156,12 +156,15 @@ async function closeServer() {
     };
 
     if (server.listening) {
+      // Live sockets and idle keep-alive connections would hold close() open
+      io.disconnectSockets(true);
       server.close((err) => {
         if (err) {
           console.error('[Server] Error while closing HTTP server:', err.message);
         }
         finalize();
       });
+      server.closeIdleConnections?.();
     } else {
       finalize();
     }
@@ -173,6 +176,9 @@ setupGracefulShutdown();
 
 // 6. Only auto-start listener if executed directly as script (e.g. node server.js)
 if (require.main === module) {
+  process.on('unhandledRejection', (reason) => {
+    console.error('[Server] Unhandled promise rejection:', reason?.message || reason);
+  });
   startServer().catch(() => {
     process.exit(1);
   });

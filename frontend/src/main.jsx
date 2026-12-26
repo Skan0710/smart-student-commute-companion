@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom/client';
 import ConsentBanner from './components/ConsentBanner.jsx';
 import { initAnalytics } from './services/analytics.js';
 import PublicSite from './PublicSite.jsx';
+import ErrorBoundary from './components/ErrorBoundary.jsx';
 import { resolveRoute } from './utils/publicRoutes.js';
 import './index.css';
 import { validateConfig } from './config/index.js';
@@ -70,9 +71,11 @@ initAnalytics();
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     {route.id === 'app' ? (
-      <Suspense fallback={<HomeShell />}>
-        <App />
-      </Suspense>
+      <ErrorBoundary fullPage>
+        <Suspense fallback={<HomeShell />}>
+          <App />
+        </Suspense>
+      </ErrorBoundary>
     ) : (
       <PublicSite
         route={route}

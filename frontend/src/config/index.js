@@ -16,7 +16,7 @@
  */
 function getEnv(key, defaultValue) {
   const value = import.meta.env[key];
-  return value !== undefined ? value : defaultValue;
+  return value !== undefined && value !== '' ? value : defaultValue;
 }
 
 /**
@@ -32,7 +32,7 @@ function getBoolEnv(key, defaultValue) {
 }
 
 // API Configuration
-export const API_BASE_URL = getEnv('VITE_API_BASE_URL', '/api');
+export const API_BASE_URL = getEnv('VITE_API_BASE_URL', '/api').replace(/\/+$/, '');
 
 // WebSocket Configuration
 export const SOCKET_URL = getEnv('VITE_SOCKET_URL', '/');

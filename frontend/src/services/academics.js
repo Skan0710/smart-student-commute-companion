@@ -1,4 +1,4 @@
-import { request } from './api';
+import { request, AI_TIMEOUT_MS, OCR_TIMEOUT_MS } from './api';
 import { readAuthToken } from '../utils/authSession';
 import {
   formatDueDate,
@@ -386,19 +386,19 @@ export function generateStudyPlan(preferences) {
   return request('/student/study-plans/generate', {
     method: 'POST',
     body: JSON.stringify(preferences || {}),
-  });
+  }, AI_TIMEOUT_MS);
 }
 
 export function generateInteractiveAiStudyPlan(params) {
   return request('/academic/ai-study-plan', {
     method: 'POST',
     body: JSON.stringify(params),
-  });
+  }, AI_TIMEOUT_MS);
 }
 
 export function scanTimetableOcr(payload) {
   return request('/academic/timetable/scan', {
     method: 'POST',
     body: JSON.stringify(payload)
-  });
+  }, OCR_TIMEOUT_MS);
 }

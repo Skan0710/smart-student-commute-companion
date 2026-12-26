@@ -200,9 +200,9 @@ export async function syncQueue() {
       updatedById.set(item.id, null); // delivered — remove from the queue
     } catch (err) {
       const attempts = (item.attempts || 0) + 1;
-      if (err?.isNetwork) {
-        // Connection died mid-flush: keep this item and everything after it
-        // pending for the next online event; stop trying.
+      if (err?.isNetwork || err?.status === 429) {
+        // Connection died (or the server asked us to slow down): keep this item
+        // and everything after it pending for the next sync; stop trying.
         stop = true;
         updatedById.set(item.id, { ...item, attempts });
         continue;

@@ -1,8 +1,15 @@
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
 import securityHeaders from './vite-plugins/securityHeaders.js';
 import envGuard from './vite-plugins/envGuard.js';
+
+// The backend reads backend/.env first, then the root .env: follow the same order
+const backendEnv = {
+  ...loadEnv('development', path.resolve(__dirname, '..'), ''),
+  ...loadEnv('development', path.resolve(__dirname, '../backend'), '')
+};
+const backendUrl = `http://127.0.0.1:${backendEnv.PORT || 5000}`;
 
 export default defineConfig({
   plugins: [react(), securityHeaders(), envGuard()],
@@ -14,13 +21,15 @@ export default defineConfig({
   },
   server: {
     port: 5173,
+    // The backend only trusts :5173, so moving to another port would break sign-in
+    strictPort: true,
     proxy: {
       '/api': {
-        target: 'http://localhost:5000',
+        target: backendUrl,
         changeOrigin: true
       },
       '/socket.io': {
-        target: 'http://localhost:5000',
+        target: backendUrl,
         ws: true
       }
     }

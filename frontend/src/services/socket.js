@@ -7,8 +7,8 @@ export function getSocket() {
   if (!socket) {
     socket = io(SOCKET_URL, {
       transports: ['websocket', 'polling'],
-      reconnectionAttempts: 10,
-      reconnectionDelay: 2000
+      reconnectionDelay: 2000,
+      reconnectionDelayMax: 30000
     });
   }
   return socket;

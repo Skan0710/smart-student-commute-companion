@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import MainLayout from './layouts/MainLayout';
+import ErrorBoundary from './components/ErrorBoundary';
 import Toast from './components/Toast';
 import NotFound from './components/NotFound';
 import MapView from './components/MapView';
@@ -87,7 +88,7 @@ import {
   fetchCurrentUser,
   signOut,
 } from './services/auth';
-import { AUTH_SESSION_EXPIRED_EVENT, readAuthSession } from './utils/authSession';
+import { AUTH_SESSION_EXPIRED_EVENT, AUTH_SESSION_KEY, readAuthSession } from './utils/authSession';
 import {
   clearShareTargetData,
   getShareTargetData,
@@ -448,6 +449,10 @@ export default function App() {
       // Day 11 — deliver reports that were queued while offline (no-op when
       // the queue is empty; the sync ref prevents double-flush).
       handleSyncQueue();
+      reportsResource.load();
+      groupsResource.load();
+      const socket = getSocket();
+      if (!socket.connected) socket.connect();
     };
     window.addEventListener('offline', handleOffline);
     window.addEventListener('online', handleOnline);
@@ -705,27 +710,37 @@ export default function App() {
 
     // 2. Setup Socket.IO
     const socket = getSocket();
-    let hasConnected = false;
+    let needsResync = false;
+    let isLive = false;
 
     socket.on('connect', () => {
-      // Events sent while disconnected are gone, so re-read the feed
-      if (hasConnected) reportsResource.load();
-      hasConnected = true;
+      // Events sent while disconnected are gone, and a failed first load stays
+      // failed, so re-read once the server is reachable again
+      if (needsResync) {
+        reportsResource.load();
+        groupsResource.load();
+        handleSyncQueue();
+      }
+      needsResync = false;
+      isLive = true;
       setIsConnected(true);
       setIsConnectionLost(false);
       socket.emit('join_commute_channel', { area: 'mumbai_general' });
     });
 
-    socket.on('disconnect', () => {
-      setIsConnected((wasConnected) => {
-        // Only notify on a real transition — never on first paint or repeats
-        if (wasConnected) showToast('Live updates disconnected — reconnecting automatically.', 'warning');
-        return false;
-      });
+    socket.on('disconnect', (reason) => {
+      needsResync = true;
+      // Only notify on a real transition — never on first paint or repeats
+      if (isLive) showToast('Live updates disconnected — reconnecting automatically.', 'warning');
+      isLive = false;
+      setIsConnected(false);
       setIsConnectionLost(true);
+      // socket.io does not retry by itself when the server closed the connection
+      if (reason === 'io server disconnect') socket.connect();
     });
 
     socket.on('connect_error', () => {
+      needsResync = true;
       setIsConnected(false);
       setIsConnectionLost(true);
     });
@@ -829,6 +844,8 @@ export default function App() {
     setIsSubmittingReport(true);
     try {
       await createReport(reportData);
+      // Without the live stream the new report would not appear by itself
+      reportsResource.load();
       setIsReportModalOpen(false);
       announceThankYou('alert');
       return true;
@@ -930,6 +947,7 @@ export default function App() {
   const handleConfirmReport = async (id) => {
     try {
       await voteStillHappening(id);
+      reportsResource.load();
       showToast('Thank you! Marked report as still active.');
     } catch (err) {
       showToast(err.message, 'error');
@@ -939,6 +957,7 @@ export default function App() {
   const handleContradictReport = async (id) => {
     try {
       await voteCleared(id);
+      reportsResource.load();
       showToast('Thank you! Noted that disruption has cleared.');
     } catch (err) {
       showToast(err.message, 'error');
@@ -1085,6 +1104,17 @@ export default function App() {
     };
     window.addEventListener(AUTH_SESSION_EXPIRED_EVENT, handleSessionExpired);
     return () => window.removeEventListener(AUTH_SESSION_EXPIRED_EVENT, handleSessionExpired);
+  }, []);
+
+  // Follow sign-in and sign-out made in another tab, so this one never keeps
+  // showing an account whose session is gone
+  useEffect(() => {
+    const handleStorage = (event) => {
+      if (event.key !== AUTH_SESSION_KEY && event.key !== null) return;
+      sessionResource.setData(readAuthSession());
+    };
+    window.addEventListener('storage', handleStorage);
+    return () => window.removeEventListener('storage', handleStorage);
   }, []);
 
   // Day 10 — clear recorded analytics after the screen's confirmation dialog
@@ -1495,7 +1525,9 @@ export default function App() {
         />
         {/* Keyed per screen so each one eases in; the planner's aliases share one key to keep its state */}
         <div key={['alerts', 'feed', 'livealerts'].includes(activeTab) ? 'planner' : activeTab} className="page-enter">
-          {renderTabContent()}
+          <ErrorBoundary resetKey={activeTab} onHome={() => navigateToScreen('dashboard')}>
+            {renderTabContent()}
+          </ErrorBoundary>
         </div>
       </MainLayout>
 

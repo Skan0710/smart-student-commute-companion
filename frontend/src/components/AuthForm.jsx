@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { supabase, isSupabaseConfigured } from '../config/supabase.js';
 import { GOOGLE_CLIENT_ID } from '../config/index.js';
+import { request } from '../services/api.js';
 import { Tabs, TabPanel } from './ui';
 import { Checkbox } from './ui/checkbox';
 import {
@@ -166,12 +167,10 @@ export default function AuthForm({
     setEmailCheckStatus('checking');
     emailValidationTimerRef.current = setTimeout(async () => {
       try {
-        const res = await fetch('/api/auth/validate-email', {
+        const data = await request('/auth/validate-email', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email: trimmed }),
         });
-        const data = await res.json();
         if (data?.isLegit) {
           setEmailCheckStatus('legit');
           setEmailCheckMsg('Authentic email verified via Supabase & MX servers');
@@ -202,8 +201,6 @@ export default function AuthForm({
         if (data?.url) {
           window.location.assign(data.url);
         }
-      } else if (onSubmitGoogleCredential) {
-        await onSubmitGoogleCredential('demo-google-oauth-token');
       }
     } catch (err) {
       console.warn('Google sign-in error:', err);
@@ -247,6 +244,8 @@ export default function AuthForm({
           },
         });
         if (error) throw error;
+      } else {
+        throw new Error('Sign-in links are not available on this server. Use your password instead.');
       }
       setMagicLinkSent(true);
       setMagicLinkCountdown(60);
@@ -277,6 +276,8 @@ export default function AuthForm({
           redirectTo: window.location.origin,
         });
         if (error) throw error;
+      } else {
+        throw new Error('Password reset emails are not available on this server.');
       }
       setResetEmailSent(true);
     } catch (err) {
@@ -299,6 +300,15 @@ export default function AuthForm({
             if (response?.credential) googleCallbackRef.current?.(response.credential);
           },
         });
+        // Without Supabase there is no redirect flow: Google draws the button
+        // and hands back an ID token the backend verifies.
+        if (!isSupabaseConfigured && googleButtonRef.current) {
+          google.accounts.id.renderButton(googleButtonRef.current, {
+            theme: 'outline',
+            size: 'large',
+            text: 'continue_with',
+          });
+        }
       })
       .catch(() => {
         if (!cancelled) setGoogleFailed(true);
@@ -425,6 +435,8 @@ export default function AuthForm({
         {/* Google OAuth Login (Fitts's & Hick's Law: Prominent top 1-click action) */}
         {googleEnabled && (
           <div className="space-y-4">
+            {!isSupabaseConfigured && <div ref={googleButtonRef} className="flex justify-center min-h-[44px]" />}
+            {isSupabaseConfigured && (
             <button
               type="button"
               onClick={handleGoogleClick}
@@ -460,6 +472,7 @@ export default function AuthForm({
                 </>
               )}
             </button>
+            )}
 
             {/* OR Divider */}
             <div className="flex items-center my-3">

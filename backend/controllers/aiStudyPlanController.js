@@ -96,6 +96,7 @@ Do NOT output raw unbroken walls of text. Make it visually clean, well-spaced, a
 
         const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
           method: 'POST',
+          signal: AbortSignal.timeout(30000),
           headers: {
             'Content-Type': 'application/json',
             'Authorization': `Bearer ${groqKey}`
@@ -130,7 +131,7 @@ Do NOT output raw unbroken walls of text. Make it visually clean, well-spaced, a
       // If Gemini key is available and Groq wasn't used, try Gemini
       try {
         const { GoogleGenAI } = require('@google/genai');
-        const ai = new GoogleGenAI({ apiKey: geminiKey });
+        const ai = new GoogleGenAI({ apiKey: geminiKey, httpOptions: { timeout: 30000 } });
         const response = await ai.models.generateContent({
           model: 'gemini-2.5-flash',
           contents: `Create a personalized study plan for a student with: Exam: ${hasExam}, Time: ${examTimeframe}, Study: ${dailyStudyHours}h/day, Sleep: ${sleepHours}h, Subjects: ${(selectedSubjects || []).join(', ')}. Use clear headings, bold text, and spaced bullet points.`
