@@ -7,7 +7,7 @@
  * - Metro Line 1 (Versova - Ghatkopar)
  * - Metro Line 2A (Dahisar East - Andheri West)
  * - Metro Line 7 (Dahisar East - Gundavali)
- * - Metro Line 3 (Aarey JVLR - BKC)
+ * - Metro Line 3 (Aarey JVLR - Cuffe Parade)
  */
 const { getConnection } = require('../db/connection');
 const fs = require('fs');
@@ -29,7 +29,7 @@ const RAIL_METRO_ROUTES = [
   { route_id: 'METRO_1', agency_id: 'MMOPL', route_short_name: 'Line 1', route_long_name: 'Metro Line 1 (Versova ↔ Andheri ↔ Ghatkopar)', route_type: 1, route_color: '059669', route_text_color: 'FFFFFF' },
   { route_id: 'METRO_2A', agency_id: 'MMMOCL', route_short_name: 'Line 2A', route_long_name: 'Metro Line 2A (Dahisar East ↔ Andheri West)', route_type: 1, route_color: 'F59E0B', route_text_color: '000000' },
   { route_id: 'METRO_7', agency_id: 'MMMOCL', route_short_name: 'Line 7', route_long_name: 'Metro Line 7 (Dahisar East ↔ Gundavali)', route_type: 1, route_color: 'EF4444', route_text_color: 'FFFFFF' },
-  { route_id: 'METRO_3', agency_id: 'MMMOCL', route_short_name: 'Line 3', route_long_name: 'Metro Line 3 Aqua Line (Aarey JVLR ↔ BKC)', route_type: 1, route_color: '06B6D4', route_text_color: 'FFFFFF' }
+  { route_id: 'METRO_3', agency_id: 'MMMOCL', route_short_name: 'Line 3', route_long_name: 'Metro Line 3 Aqua Line (Aarey JVLR ↔ Cuffe Parade)', route_type: 1, route_color: '06B6D4', route_text_color: 'FFFFFF' }
 ];
 
 const WR_STATIONS = [
@@ -174,16 +174,33 @@ const METRO_7_STATIONS = [
 ];
 
 const METRO_3_STATIONS = [
-  { id: 'STN_M3_AAR', name: 'Aarey JVLR Metro Station', lat: 19.1412, lon: 72.8752 },
-  { id: 'STN_M3_SPZ', name: 'SEEPZ Metro Station', lat: 19.1228, lon: 72.8744 },
-  { id: 'STN_M3_MIDC', name: 'MIDC - Andheri Metro Station', lat: 19.1154, lon: 72.8708 },
-  { id: 'STN_M3_MRL', name: 'Marol Naka Metro Station (Aqua Line)', lat: 19.1082, lon: 72.8809 },
-  { id: 'STN_M3_T2', name: 'CSMIA T2 Metro Station', lat: 19.0965, lon: 72.8748 },
-  { id: 'STN_M3_SHR', name: 'Sahar Road Metro Station', lat: 19.0912, lon: 72.8632 },
-  { id: 'STN_M3_T1', name: 'CSMIA T1 Metro Station', lat: 19.0886, lon: 72.8524 },
-  { id: 'STN_M3_STC', name: 'Santacruz Metro Station', lat: 19.0805, lon: 72.8462 },
-  { id: 'STN_M3_VDN', name: 'Vidyanagari Metro Station (MU Kalina)', lat: 19.0728, lon: 72.8605 },
-  { id: 'STN_M3_BKC', name: 'BKC Metro Station', lat: 19.0645, lon: 72.8680 }
+  { id: 'STN_M3_AAR', name: 'Aarey JVLR Metro Station', lat: 19.13108, lon: 72.88421 },
+  { id: 'STN_M3_SPZ', name: 'SEEPZ Metro Station', lat: 19.12623, lon: 72.87378 },
+  { id: 'STN_M3_MIDC', name: 'MIDC - Andheri Metro Station', lat: 19.11743, lon: 72.87309 },
+  { id: 'STN_M3_MRL', name: 'Marol Naka Metro Station (Aqua Line)', lat: 19.10926, lon: 72.87843 },
+  { id: 'STN_M3_T2', name: 'CSMIA T2 Metro Station', lat: 19.10245, lon: 72.87526 },
+  { id: 'STN_M3_SHR', name: 'Sahar Road Metro Station', lat: 19.10226, lon: 72.86562 },
+  { id: 'STN_M3_T1', name: 'CSMIA T1 Metro Station', lat: 19.09423, lon: 72.85405 },
+  { id: 'STN_M3_STC', name: 'Santacruz Metro Station', lat: 19.07961, lon: 72.84706 },
+  { id: 'STN_M3_VDN', name: 'Vidyanagari Metro Station (MU Kalina)', lat: 19.07031, lon: 72.84903 },
+  { id: 'STN_M3_BKC', name: 'BKC Metro Station', lat: 19.06108, lon: 72.85431 },
+  { id: 'STN_M3_DHR', name: 'Dharavi Metro Station', lat: 19.04636, lon: 72.85006 },
+  { id: 'STN_M3_SDM', name: 'Shitala Devi Mandir Metro Station', lat: 19.03869, lon: 72.84187 },
+  { id: 'STN_M3_DDR', name: 'Dadar Metro Station (Aqua Line)', lat: 19.02385, lon: 72.83939 },
+  { id: 'STN_M3_SVT', name: 'Siddhivinayak Temple Metro Station', lat: 19.0158, lon: 72.83134 },
+  { id: 'STN_M3_WOR', name: 'Worli Metro Station', lat: 19.00862, lon: 72.81925 },
+  { id: 'STN_M3_AAC', name: 'Acharya Atre Chowk Metro Station', lat: 18.99781, lon: 72.8177 },
+  { id: 'STN_M3_SCM', name: 'Science Museum Metro Station', lat: 18.99087, lon: 72.82135 },
+  { id: 'STN_M3_MHL', name: 'Mahalaxmi Metro Station (Aqua Line)', lat: 18.97947, lon: 72.82541 },
+  { id: 'STN_M3_MMCT', name: 'Mumbai Central Metro Station (Aqua Line)', lat: 18.96999, lon: 72.82118 },
+  { id: 'STN_M3_GTR', name: 'Grant Road Metro Station (Aqua Line)', lat: 18.96322, lon: 72.81804 },
+  { id: 'STN_M3_GIR', name: 'Girgaon Metro Station', lat: 18.95206, lon: 72.82219 },
+  { id: 'STN_M3_KBD', name: 'Kalbadevi Metro Station', lat: 18.94631, lon: 72.8272 },
+  { id: 'STN_M3_CSMT', name: 'CSMT Metro Station (Aqua Line)', lat: 18.94078, lon: 72.83185 },
+  { id: 'STN_M3_HTC', name: 'Hutatma Chowk Metro Station', lat: 18.93418, lon: 72.83251 },
+  { id: 'STN_M3_CCG', name: 'Churchgate Metro Station (Aqua Line)', lat: 18.93149, lon: 72.82693 },
+  { id: 'STN_M3_VDB', name: 'Vidhan Bhavan Metro Station', lat: 18.92475, lon: 72.82544 },
+  { id: 'STN_M3_CUF', name: 'Cuffe Parade Metro Station', lat: 18.91358, lon: 72.82069 }
 ];
 
 function formatTime(totalMinutes) {
@@ -346,7 +363,7 @@ async function ingestRailAndMetro() {
       startMin: 6 * 60 + 30,
       endMin: 22 * 60 + 30,
       dwellMin: 2.1,
-      headsign0: 'BKC Metro (Aqua Line)',
+      headsign0: 'Cuffe Parade Metro (Aqua Line)',
       headsign1: 'Aarey JVLR Metro (Aqua Line)'
     }
   ];

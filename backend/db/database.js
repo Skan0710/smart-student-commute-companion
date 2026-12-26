@@ -480,13 +480,16 @@ function initDb(overrideDb) {
   const stopsCount = activeDb.prepare('SELECT COUNT(*) as cnt FROM gtfs_stops').get().cnt;
   if (stopsCount === 0) {
     seedGtfsData(activeDb);
+  } else {
+    completeMetroLine3(activeDb);
   }
 
   // Note: Demo reports disabled so student cleared state is permanently respected
 
-  // Seed Demo Ride Groups if empty
-  const groupsCount = activeDb.prepare('SELECT COUNT(*) as cnt FROM ride_groups').get().cnt;
-  if (groupsCount === 0) {
+  // Sample ride groups are for demos only: students must never read them as real
+  if (process.env.SEED_SAMPLE_DATA !== 'true') {
+    removeSampleRideGroups(activeDb);
+  } else if (activeDb.prepare('SELECT COUNT(*) as cnt FROM ride_groups').get().cnt === 0) {
     seedDemoRideGroups(activeDb);
   }
 
@@ -681,7 +684,22 @@ function parseCsv(content) {
   return rows;
 }
 
-function seedGtfsData(targetDb = db) {
+/** A database filled before Metro Line 3 was completed still holds only its first ten stations. */
+function completeMetroLine3(targetDb) {
+  const has = (sql) => Boolean(targetDb.prepare(sql).get());
+  if (!has("SELECT 1 FROM gtfs_routes WHERE route_id = 'METRO_3'")) return;
+  if (has("SELECT 1 FROM gtfs_stops WHERE stop_id = 'STN_M3_CUF'")) return;
+  if (!fs.existsSync(path.join(__dirname, '../../data/gtfs/stop_times.txt'))) return;
+
+  targetDb.transaction(() => {
+    targetDb.prepare("DELETE FROM gtfs_stop_times WHERE trip_id IN (SELECT trip_id FROM gtfs_trips WHERE route_id = 'METRO_3')").run();
+    targetDb.prepare("DELETE FROM gtfs_trips WHERE route_id = 'METRO_3'").run();
+    seedGtfsData(targetDb, 'METRO_3');
+  })();
+}
+
+/** Loads the GTFS files; with `onlyRoute`, only that route's trips and stop times. */
+function seedGtfsData(targetDb = db, onlyRoute = null) {
   const gtfsDir = path.join(__dirname, '../../data/gtfs');
   if (!fs.existsSync(gtfsDir)) return;
 
@@ -729,7 +747,7 @@ function seedGtfsData(targetDb = db) {
   // Trips
   const tripsFile = path.join(gtfsDir, 'trips.txt');
   if (fs.existsSync(tripsFile)) {
-    const rows = parseCsv(fs.readFileSync(tripsFile, 'utf-8'));
+    const rows = parseCsv(fs.readFileSync(tripsFile, 'utf-8')).filter((r) => !onlyRoute || r.route_id === onlyRoute);
     const stmt = targetDb.prepare('INSERT OR REPLACE INTO gtfs_trips VALUES (?, ?, ?, ?, ?)');
     const insertMany = targetDb.transaction((list) => {
       for (const r of list) {
@@ -742,7 +760,8 @@ function seedGtfsData(targetDb = db) {
   // Stop Times
   const stopTimesFile = path.join(gtfsDir, 'stop_times.txt');
   if (fs.existsSync(stopTimesFile)) {
-    const rows = parseCsv(fs.readFileSync(stopTimesFile, 'utf-8'));
+    const rows = parseCsv(fs.readFileSync(stopTimesFile, 'utf-8'))
+      .filter((r) => !onlyRoute || r.trip_id.startsWith(`TRIP_${onlyRoute}_`));
     const stmt = targetDb.prepare('INSERT OR REPLACE INTO gtfs_stop_times VALUES (?, ?, ?, ?, ?)');
     const insertMany = targetDb.transaction((list) => {
       for (const r of list) {
@@ -828,6 +847,14 @@ function seedDemoReports(targetDb = db) {
 
   for (const r of demoReports) {
     stmt.run(r.id, r.pseudonym, r.area, r.route_name, r.route_id, r.mode, r.message, r.impact, r.status, r.created_at, r.expires_at, r.confirmation_count, r.contradiction_count);
+  }
+}
+
+/** Removes the made-up groups that earlier versions added to every database. */
+function removeSampleRideGroups(targetDb) {
+  const remove = targetDb.prepare('DELETE FROM ride_groups WHERE id = ? AND creator_pseudonym = ?');
+  for (const [id, creator] of [['group-1', 'Samir_IITB'], ['group-2', 'Tanvi_Ruia'], ['group-3', 'Advait_VJTI']]) {
+    remove.run(id, creator);
   }
 }
 

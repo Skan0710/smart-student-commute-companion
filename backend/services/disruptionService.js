@@ -1,5 +1,5 @@
 const { reportRepository } = require('../repositories');
-const { MUMBAI_KNOWN_LOCATIONS } = require('./geocodingService');
+const { knownPlace } = require('./geocodingService');
 
 /**
  * Calculates freshness multiplier based on age in milliseconds
@@ -47,13 +47,8 @@ function extractSpecificLocationTokens(str) {
 
 function getReportCoordinates(report) {
   if (report.lat && report.lon) return { lat: report.lat, lon: report.lon };
-  const areaLower = (report.area || '').toLowerCase();
-  for (const [key, loc] of Object.entries(MUMBAI_KNOWN_LOCATIONS)) {
-    if (areaLower.includes(key)) {
-      return { lat: loc.lat, lon: loc.lon };
-    }
-  }
-  return null;
+  const place = knownPlace(report.area);
+  return place ? { lat: place.lat, lon: place.lon } : null;
 }
 
 function getActiveReports() {

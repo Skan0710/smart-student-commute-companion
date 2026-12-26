@@ -268,6 +268,9 @@ class PersonalizedRouteRecommendationService {
       });
     }
 
+    // Evaluation drops the journeys' legs, which are needed to draw them on the map
+    const drawable = [...acceptedCandidates];
+
     // -------------------------------------------------------------------------
     // STAGE 3: EVALUATE CANDIDATES AGAINST CONTEXT (Disruptions, Traffic, Weather)
     // -------------------------------------------------------------------------
@@ -307,6 +310,7 @@ class PersonalizedRouteRecommendationService {
             const rawAlts = alternateJourneys.map(a => a.journey || a);
             const filteredAlts = this.constraintFilteringService.filterCandidates(rawAlts, filterOptions);
             const validAlts = filteredAlts.accepted.map(e => e.journey || e.candidate || e);
+            drawable.push(...validAlts);
             const evaluatedAlts = this.routeEvaluationService.evaluateRoutes(validAlts, context, evalOptions)
               .filter(ev => Boolean(ev.isFeasible));
             evaluations.push(...evaluatedAlts);
@@ -335,7 +339,7 @@ class PersonalizedRouteRecommendationService {
     // -------------------------------------------------------------------------
     // STAGE 6: PERSONALIZED DETERMINISTIC SCORING & RANKING
     // -------------------------------------------------------------------------
-    return await this._recommendFromEvaluations(uniqueEvaluations, {
+    const recommendation = await this._recommendFromEvaluations(uniqueEvaluations, {
       studentId,
       origin,
       destination,
@@ -346,6 +350,11 @@ class PersonalizedRouteRecommendationService {
       context,
       options
     });
+    // Not part of toJSON(): the response shape is unchanged
+    recommendation.journeyLegs = new Map(
+      drawable.map((journey) => [journey.journeyId || journey.id, journey.segments || []])
+    );
+    return recommendation;
   }
 
   /**
@@ -557,7 +566,8 @@ class PersonalizedRouteRecommendationService {
         primaryRoute,
         alternatives: distinctAlternatives,
         context,
-        departureTime,
+        // When the student did not choose a time, advise on the route's own
+        departureTime: (options.useRouteDeparture && primaryRoute.departureTime) || departureTime,
         targetArrivalTime,
         date: options.date || options.dayOfWeek || 'Mon',
         preferences,

@@ -55,6 +55,26 @@ const MUMBAI_RAILWAY_STATIONS = [
 
 const { db } = require('../db/database');
 const { haversineDistance } = require('./routingService');
+const rail = require('./railNetworkService');
+
+/** The feed's rail and metro coordinates are approximate (some by a kilometre); use the real ones. */
+function stationPosition(stopId, lat, lon) {
+  const station = rail.getStation(stopId);
+  return station ? { lat: station.lat, lon: station.lon } : { lat, lon };
+}
+
+// Straight-line walking to and from the stops, both ends together
+const MAX_DIRECT_WALK_METRES = 3000;
+
+// The BEST timetable has rides faster than any bus in Mumbai traffic (one implies
+// 300 km/h), so no bus is taken to average more than this between its stops
+const MAX_BUS_KMH = 15;
+
+/** The timetabled minutes of a bus ride, or longer when those are not possible. */
+function busRideMinutes(scheduled, stops) {
+  const km = stops.slice(1).reduce((total, stop, i) => total + haversineDistance(stops[i].lat, stops[i].lon, stop.lat, stop.lon), 0);
+  return Math.max(scheduled, Math.ceil((km / MAX_BUS_KMH) * 60));
+}
 
 /**
  * 1. findNearbyStops(lat, lon, radiusMeters)
@@ -75,7 +95,9 @@ function findNearbyStops(lat, lon, radiusMeters = 3500) {
 
   // Calculate exact haversine distance and sort
   const results = candidateStops
-    .map(stop => {
+    .map(row => {
+      const position = stationPosition(row.stop_id, row.stop_lat, row.stop_lon);
+      const stop = { ...row, stop_lat: position.lat, stop_lon: position.lon };
       const distKm = haversineDistance(lat, lon, stop.stop_lat, stop.stop_lon);
       return {
         ...stop,
@@ -174,12 +196,310 @@ function timeToMinutes(timeStr) {
 }
 
 function minutesToTime(mins) {
-  const h = Math.floor(mins / 60) % 24;
-  const m = Math.floor(mins % 60);
+  const ofDay = ((mins % 1440) + 1440) % 1440; // a long trip can start the day before
+  const h = Math.floor(ofDay / 60);
+  const m = Math.floor(ofDay % 60);
   const pad = n => (n < 10 ? '0' + n : '' + n);
   const ampm = h >= 12 ? 'PM' : 'AM';
   const displayH = h % 12 === 0 ? 12 : h % 12;
   return `${pad(displayH)}:${pad(m)} ${ampm}`;
+}
+
+/** When to leave for an arrival written like "09:00 AM". */
+function departureFor(arrivalLabel, durationMinutes) {
+  const [, h, m, half] = /(\d+):(\d+)\s*(AM|PM)/.exec(arrivalLabel);
+  return minutesToTime((Number(h) % 12) * 60 + Number(m) + (half === 'PM' ? 720 : 0) - durationMinutes);
+}
+
+const at = (stop) => ({ lat: stop.stop_lat, lon: stop.stop_lon });
+const kmBetween = (a, b) => haversineDistance(a.lat, a.lon, b.lat, b.lon);
+const walkMinutes = (km) => Math.round(km * 13.5);
+const fareFor = (mode, km) => estimateTransitFare(mode === 'metro' ? 1 : mode === 'train' ? 2 : 3, km);
+
+/** How to draw a single-line trip: walk, ride, walk. */
+function directPathLegs(originCoords, destCoords, mode, trip, tripStations) {
+  const board = { lat: trip.orig_stop_lat, lon: trip.orig_stop_lon };
+  const alight = { lat: trip.dest_stop_lat, lon: trip.dest_stop_lon };
+  const from = rail.getStation(trip.orig_stop_id);
+  const to = rail.getStation(trip.dest_stop_id);
+  const ride = { mode, from: board, to: alight };
+  if (from && to && from.line === to.line) {
+    ride.rail = { line: from.line, fromIndex: from.index, toIndex: to.index };
+  } else if (mode === 'bus') {
+    ride.bus = { ref: trip.route_short_name, stops: tripStations };
+  } else {
+    ride.via = tripStations;
+  }
+  return [{ mode: 'walk', from: originCoords, to: board }, ride, { mode: 'walk', from: alight, to: destCoords }];
+}
+
+/** One rail or metro ride between two stations of a line, ready to use in a journey. */
+function railRide(lineKey, board, alight) {
+  const line = rail.getLine(lineKey);
+  const track = rail.trackBetween(lineKey, board.index, alight.index);
+  const km = +rail.pathKm(track.coordinates).toFixed(2);
+  const minutes = rail.minutesBetween(lineKey, board.index, alight.index);
+  const fare = fareFor(line.mode, km);
+  return {
+    mode: line.mode,
+    lineName: line.name,
+    stations: track.stations,
+    fare,
+    minutes,
+    km,
+    leg: {
+      type: 'TRANSIT',
+      description: `Board ${line.name} at ${board.name}, get off at ${alight.name}`,
+      from: board.name,
+      to: alight.name,
+      agency: line.name,
+      routeShortName: line.name,
+      mode: line.mode,
+      fareRupees: fare,
+      distanceKm: km,
+      durationMinutes: minutes
+    },
+    path: {
+      mode: line.mode,
+      from: { lat: board.lat, lon: board.lon },
+      to: { lat: alight.lat, lon: alight.lon },
+      rail: { line: lineKey, fromIndex: board.index, toIndex: alight.index }
+    }
+  };
+}
+
+function walkStep(from, to, fromName, toName, type = 'WALK', minimumMinutes = 0) {
+  const km = +kmBetween(from, to).toFixed(2);
+  const minutes = Math.max(minimumMinutes, walkMinutes(km));
+  return {
+    minutes,
+    km,
+    leg: {
+      type,
+      description: type === 'TRANSFER' ? `Change from ${fromName} to ${toName}` : `Walk to ${toName}`,
+      from: fromName,
+      to: toName,
+      distanceKm: km,
+      durationMinutes: minutes,
+      mode: 'walk'
+    },
+    path: { mode: 'walk', from: { lat: from.lat, lon: from.lon }, to: { lat: to.lat, lon: to.lon } }
+  };
+}
+
+/** Assembles walk and ride steps into a candidate shaped like the others. */
+function journeyCandidate({ id, title, subtitle, steps, rides, targetArrivalMin }) {
+  const walks = steps.filter((s) => s.leg.mode === 'walk');
+  const duration = steps.reduce((total, s) => total + s.minutes, 0) + 5; // platform buffer
+  return {
+    id,
+    title,
+    subtitle,
+    primaryMode: rides[0].mode,
+    modesIncluded: Array.from(new Set([...rides.map((r) => r.mode), 'walk'])),
+    durationMinutes: duration,
+    walkingDurationMinutes: walks.reduce((total, s) => total + s.minutes, 0),
+    totalWalkingDistanceKm: +walks.reduce((total, s) => total + s.km, 0).toFixed(2),
+    fareRupees: rides.reduce((total, r) => total + r.fare, 0),
+    transfers: rides.length - 1,
+    estimatedDeparture: minutesToTime(targetArrivalMin - duration),
+    estimatedArrival: minutesToTime(targetArrivalMin),
+    legs: steps.map((s) => s.leg),
+    stopsCount: rides.reduce((total, r) => total + r.stations.length, 0),
+    transitStations: rides.flatMap((r) => r.stations),
+    sourceLabel: 'Scheduled lines, estimated change',
+    pathLegs: steps.map((s) => s.path)
+  };
+}
+
+/**
+ * Replace a candidate's straight-line walk estimates with the lengths of the
+ * footpaths drawn for it.
+ *
+ * @param {object} candidate - one leg per pathLeg
+ * @param {Array<number|null>} walkKm - per leg; null where there is nothing to measure
+ */
+function withMeasuredWalks(candidate, walkKm) {
+  if (candidate.legs.length !== walkKm.length) return candidate;
+  let addedMinutes = 0;
+  const legs = candidate.legs.map((leg, i) => {
+    if (leg.mode !== 'walk' || walkKm[i] === null) return leg;
+    const km = +walkKm[i].toFixed(2);
+    // Changing lines takes its time however short the walk is
+    const minutes = Math.max(leg.type === 'TRANSFER' ? rail.INTERCHANGE_MINUTES : 0, walkMinutes(km));
+    addedMinutes += minutes - leg.durationMinutes;
+    return {
+      ...leg,
+      description: leg.description.replace(/\([\d.]+ km\)/, `(${km} km)`),
+      distanceKm: km,
+      durationMinutes: minutes
+    };
+  });
+  const walks = legs.filter((leg) => leg.mode === 'walk');
+  const durationMinutes = candidate.durationMinutes + addedMinutes;
+  return {
+    ...candidate,
+    legs,
+    durationMinutes,
+    walkingDurationMinutes: walks.reduce((total, leg) => total + leg.durationMinutes, 0),
+    totalWalkingDistanceKm: +walks.reduce((total, leg) => total + leg.distanceKm, 0).toFixed(2),
+    estimatedDeparture: departureFor(candidate.estimatedArrival, durationMinutes)
+  };
+}
+
+// A journey that rides much further than the crow flies is not worth offering
+const MAX_DETOUR = 1.8;
+
+/** Up to two rail or metro journeys with real interchanges. */
+function findRailTransferCandidates({ originCoords, destCoords, allowedModes, targetArrivalMin }) {
+  const modes = ['train', 'metro'].filter((m) => allowedModes.includes(m));
+  const directKm = kmBetween(originCoords, destCoords);
+  if (!modes.length || directKm <= 1.5) return [];
+
+  const found = [];
+  const excluded = [[]];
+  while (excluded.length && found.length < 2) {
+    const excludeLines = excluded.shift();
+    const journey = rail.findTransferJourney(originCoords, destCoords, { modes, excludeLines });
+    if (!journey) continue;
+
+    const rides = journey.rides.map((r) => railRide(r.line, r.board, r.alight));
+    const riddenKm = journey.rides.reduce((total, r) => total + kmBetween(r.board, r.alight), 0);
+    // For the alternative, try again without each line used here
+    if (!excludeLines.length) excluded.push(...journey.rides.map((r) => [r.line]));
+    if ((riddenKm + journey.accessKm + journey.egressKm) / directKm > MAX_DETOUR) continue;
+
+    const id = `route-transfer-${journey.rides.map((r) => `${r.line}-${r.board.index}-${r.alight.index}`).join('-')}`;
+    if (found.some((c) => c.id === id)) continue;
+
+    const first = journey.rides[0].board;
+    const last = journey.rides[journey.rides.length - 1].alight;
+    const steps = [walkStep(originCoords, first, 'Origin', first.name)];
+    journey.rides.forEach((r, i) => {
+      if (i > 0) {
+        const previous = journey.rides[i - 1].alight;
+        steps.push(walkStep(previous, r.board, previous.name, r.board.name, 'TRANSFER', rail.INTERCHANGE_MINUTES));
+      }
+      steps.push(rides[i]);
+    });
+    steps.push(walkStep(last, destCoords, last.name, 'Destination College'));
+
+    found.push(journeyCandidate({
+      id,
+      title: `${rides.map((r) => r.lineName).join(' + ')} (${journey.changes} Transfer${journey.changes > 1 ? 's' : ''})`,
+      subtitle: [first.name, ...journey.rides.slice(1).map((r) => r.board.name), last.name].join(' → '),
+      steps,
+      rides,
+      targetArrivalMin
+    }));
+  }
+  return found;
+}
+
+/** The quickest "train or metro, then a real BEST or municipal bus" journey, if one exists. */
+function findRailThenBusCandidate({ originCoords, destCoords, allowedModes, targetArrivalMin, destNearbyStops }) {
+  const modes = ['train', 'metro'].filter((m) => allowedModes.includes(m));
+  const directKm = kmBetween(originCoords, destCoords);
+  if (!modes.length || !allowedModes.includes('bus') || directKm <= 3) return null;
+
+  const stations = rail.listStations().filter((s) => modes.includes(s.mode));
+  const boardable = stations.filter((s) => kmBetween(originCoords, s) <= 2.5);
+  const destStops = destNearbyStops.filter((s) => s.distanceMeters <= 700).slice(0, 40);
+  if (!boardable.length || !destStops.length) return null;
+
+  // Stations near the college that one of the boardable lines reaches
+  const hubs = stations
+    .filter((s) => {
+      const km = kmBetween(s, destCoords);
+      return km > 1 && km <= 8 && boardable.some((b) => b.line === s.line && b.index !== s.index);
+    })
+    .sort((a, b) => kmBetween(a, destCoords) - kmBetween(b, destCoords))
+    .slice(0, 6);
+
+  let best = null;
+  for (const hub of hubs) {
+    const board = boardable
+      .filter((b) => b.line === hub.line && b.index !== hub.index)
+      .sort((a, b) => kmBetween(originCoords, a) - kmBetween(originCoords, b))[0];
+    const hubStops = findNearbyStops(hub.lat, hub.lon, 450)
+      .filter((s) => s.distanceMeters <= 450 && !rail.getStation(s.stop_id))
+      .slice(0, 40);
+    if (!hubStops.length) continue;
+
+    const oPlaceholders = hubStops.map(() => '?').join(',');
+    const dPlaceholders = destStops.map(() => '?').join(',');
+    const trip = db.prepare(`
+      SELECT t.trip_id, r.route_short_name, a.agency_name,
+             st1.stop_id as from_id, st2.stop_id as to_id,
+             st1.stop_sequence as from_seq, st2.stop_sequence as to_seq,
+             st1.departure_time as dep_time, st2.arrival_time as arr_time
+      FROM gtfs_stop_times st1
+      JOIN gtfs_stop_times st2 ON st1.trip_id = st2.trip_id AND st1.stop_sequence < st2.stop_sequence
+      JOIN gtfs_trips t ON st1.trip_id = t.trip_id
+      JOIN gtfs_routes r ON t.route_id = r.route_id
+      JOIN gtfs_agency a ON r.agency_id = a.agency_id
+      WHERE r.route_type = 3 AND st1.stop_id IN (${oPlaceholders}) AND st2.stop_id IN (${dPlaceholders})
+      ORDER BY (st2.stop_sequence - st1.stop_sequence) ASC
+      LIMIT 1
+    `).get(...hubStops.map((s) => s.stop_id), ...destStops.map((s) => s.stop_id));
+    if (!trip) continue;
+
+    const busFrom = hubStops.find((s) => s.stop_id === trip.from_id);
+    const busTo = destStops.find((s) => s.stop_id === trip.to_id);
+    const stops = db.prepare(`
+      SELECT s.stop_name as name, s.stop_lat as lat, s.stop_lon as lon
+      FROM gtfs_stop_times st JOIN gtfs_stops s ON st.stop_id = s.stop_id
+      WHERE st.trip_id = ? AND st.stop_sequence BETWEEN ? AND ?
+      ORDER BY st.stop_sequence ASC
+    `).all(trip.trip_id, trip.from_seq, trip.to_seq);
+
+    const km = +stops.slice(1).reduce((total, stop, i) => total + kmBetween(stops[i], stop), 0).toFixed(2);
+    if ((kmBetween(originCoords, board) + kmBetween(board, hub) + km) / directKm > MAX_DETOUR) continue;
+
+    const scheduled = timeToMinutes(trip.arr_time) - timeToMinutes(trip.dep_time);
+    const busMinutes = busRideMinutes(scheduled > 0 ? scheduled : Math.round(km * 3), stops);
+    const busName = `Bus ${trip.route_short_name}`;
+    const fare = fareFor('bus', km);
+    const ride = railRide(hub.line, board, hub);
+    const busRide = {
+      mode: 'bus',
+      fare,
+      km,
+      minutes: busMinutes,
+      stations: stops,
+      lineName: busName,
+      leg: {
+        type: 'TRANSIT',
+        description: `Board ${busName} at ${busFrom.stop_name}, get off at ${busTo.stop_name}`,
+        from: busFrom.stop_name,
+        to: busTo.stop_name,
+        agency: trip.agency_name,
+        routeShortName: trip.route_short_name,
+        mode: 'bus',
+        fareRupees: fare,
+        distanceKm: km,
+        durationMinutes: busMinutes
+      },
+      path: { mode: 'bus', from: at(busFrom), to: at(busTo), bus: { ref: trip.route_short_name, stops } }
+    };
+
+    const candidate = journeyCandidate({
+      id: `route-transfer-${hub.line}-${board.index}-${hub.index}-${trip.route_short_name}`.toLowerCase(),
+      title: `${ride.lineName} + ${busName} (1 Transfer)`,
+      subtitle: `${board.name} → ${hub.name} → ${busTo.stop_name}`,
+      steps: [
+        walkStep(originCoords, board, 'Origin', board.name),
+        ride,
+        walkStep(hub, at(busFrom), hub.name, busFrom.stop_name, 'TRANSFER', rail.INTERCHANGE_MINUTES),
+        busRide,
+        walkStep(at(busTo), destCoords, busTo.stop_name, 'Destination College')
+      ],
+      rides: [ride, busRide],
+      targetArrivalMin
+    });
+    if (!best || candidate.durationMinutes < best.durationMinutes) best = candidate;
+  }
+  return best;
 }
 
 /**
@@ -191,8 +511,11 @@ function findTransitCandidates(originCoords, destCoords, arrivalTime = '09:00', 
   const originNearbyStops = findNearbyStops(originCoords.lat, originCoords.lon, 4500);
   const destNearbyStops = findNearbyStops(destCoords.lat, destCoords.lon, 4500);
 
-  const topOriginStops = originNearbyStops.slice(0, 80);
-  const topDestStops = destNearbyStops.slice(0, 80);
+  // The nearest stops, plus every station in reach: in busy areas bus stops alone
+  // would fill the list and no train or metro would ever be considered
+  const withStations = (stops) => [...stops.slice(0, 80), ...stops.slice(80).filter((s) => rail.getStation(s.stop_id))];
+  const topOriginStops = withStations(originNearbyStops);
+  const topDestStops = withStations(destNearbyStops);
 
   const directPairsByRoute = new Map();
 
@@ -219,7 +542,7 @@ function findTransitCandidates(originCoords, destCoords, arrivalTime = '09:00', 
         s1.stop_lat as orig_stop_lat,
         s1.stop_lon as orig_stop_lon,
         st2.stop_id as dest_stop_id,
-        st2.arrival_time as arr_time,
+        MAX(st2.arrival_time) as arr_time,
         st2.stop_sequence as dest_seq,
         s2.stop_name as dest_stop_name,
         s2.stop_lat as dest_stop_lat,
@@ -232,8 +555,10 @@ function findTransitCandidates(originCoords, destCoords, arrivalTime = '09:00', 
       JOIN gtfs_stops s1 ON st1.stop_id = s1.stop_id
       JOIN gtfs_stops s2 ON st2.stop_id = s2.stop_id
       WHERE st1.stop_id IN (${oPlaceholders}) AND st2.stop_id IN (${dPlaceholders})
-      ORDER BY st2.arrival_time DESC
-      LIMIT 300
+      -- One trip for every route and pair of stops; a row limit here would drop
+      -- whole lines, such as a metro that stops running before the buses do
+      GROUP BY t.route_id, st1.stop_id, st2.stop_id
+      ORDER BY arr_time DESC
     `);
 
     const directTrips = directStmt.all(...oIds, ...dIds);
@@ -244,6 +569,10 @@ function findTransitCandidates(originCoords, destCoords, arrivalTime = '09:00', 
 
       const totalWalkMeters = (oStop.distanceMeters || 0) + (dStop.distanceMeters || 0);
       const routeKey = (trip.route_short_name || trip.route_id).toLowerCase().trim();
+      trip.orig_stop_lat = oStop.stop_lat;
+      trip.orig_stop_lon = oStop.stop_lon;
+      trip.dest_stop_lat = dStop.stop_lat;
+      trip.dest_stop_lon = dStop.stop_lon;
 
       // Keep the best stop pair for this route line (lowest walking distance)
       const existing = directPairsByRoute.get(routeKey);
@@ -258,7 +587,20 @@ function findTransitCandidates(originCoords, destCoords, arrivalTime = '09:00', 
     }
   }
 
-  const directPairs = Array.from(directPairsByRoute.values()).sort((a, b) => a.totalWalkMeters - b.totalWalkMeters).slice(0, 6);
+  const byWalk = Array.from(directPairsByRoute.values()).sort((a, b) => a.totalWalkMeters - b.totalWalkMeters);
+  // A ride that leaves a very long walk is only offered when every ride does
+  const walkable = byWalk.filter((p) => p.totalWalkMeters <= MAX_DIRECT_WALK_METRES);
+  const directPairs = (walkable.length ? walkable : byWalk).slice(0, 6);
+  // A direct train or metro is worth offering even when six buses stop closer
+  const extras = new Set();
+  for (const routeType of [1, 2]) {
+    if (directPairs.some((p) => p.trip.route_type === routeType)) continue;
+    const best = walkable.find((p) => p.trip.route_type === routeType);
+    if (best) {
+      directPairs.push(best);
+      extras.add(best);
+    }
+  }
   const candidates = [];
 
   // Build Route Candidates based on available direct routes
@@ -280,6 +622,21 @@ function findTransitCandidates(originCoords, destCoords, arrivalTime = '09:00', 
     const arrMin = timeToMinutes(trip.arr_time);
     let transitDurationMin = arrMin - depMin;
     if (transitDurationMin <= 0) transitDurationMin = Math.round(transitDistKm * 2.2);
+
+    // Retrieve all intermediate transit stops along this trip segment to form the track
+    const minSeq = Math.min(trip.orig_seq, trip.dest_seq);
+    const maxSeq = Math.max(trip.orig_seq, trip.dest_seq);
+    const intermediateStops = db.prepare(`
+      SELECT s.stop_id as id, s.stop_name as name, s.stop_lat as lat, s.stop_lon as lon
+      FROM gtfs_stop_times st
+      JOIN gtfs_stops s ON st.stop_id = s.stop_id
+      WHERE st.trip_id = ? AND st.stop_sequence BETWEEN ? AND ?
+      ORDER BY st.stop_sequence ASC
+    `).all(trip.trip_id, minSeq, maxSeq)
+      .map(({ id, name, lat, lon }) => ({ name, ...stationPosition(id, lat, lon) }));
+
+    const published = transitDurationMin;
+    if (modeName === 'bus') transitDurationMin = busRideMinutes(transitDurationMin, intermediateStops);
 
     const totalDurationMin = firstMileWalkMin + transitDurationMin + lastMileWalkMin + 5; // 5 min platform buffer
     const fare = estimateTransitFare(trip.route_type, transitDistKm);
@@ -336,17 +693,6 @@ function findTransitCandidates(originCoords, destCoords, arrivalTime = '09:00', 
       }
     ];
 
-    // Retrieve all intermediate transit stops along this trip segment to form the track
-    const minSeq = Math.min(trip.orig_seq, trip.dest_seq);
-    const maxSeq = Math.max(trip.orig_seq, trip.dest_seq);
-    const intermediateStops = db.prepare(`
-      SELECT s.stop_name as name, s.stop_lat as lat, s.stop_lon as lon
-      FROM gtfs_stop_times st
-      JOIN gtfs_stops s ON st.stop_id = s.stop_id
-      WHERE st.trip_id = ? AND st.stop_sequence BETWEEN ? AND ?
-      ORDER BY st.stop_sequence ASC
-    `).all(trip.trip_id, minSeq, maxSeq);
-
     const tripStations = intermediateStops.length >= 2
       ? (trip.orig_seq <= trip.dest_seq ? intermediateStops : intermediateStops.reverse())
       : [
@@ -370,165 +716,30 @@ function findTransitCandidates(originCoords, destCoords, arrivalTime = '09:00', 
       legs: routeLegs,
       stopsCount: Math.abs(trip.dest_seq - trip.orig_seq) + 1,
       transitStations: tripStations,
-      sourceLabel: 'Verified GTFS Schedule'
+      sourceLabel: transitDurationMin === published ? 'Verified GTFS Schedule' : 'GTFS route, estimated journey time',
+      pathLegs: directPathLegs(originCoords, destCoords, modeName, trip, tripStations),
+      isExtra: extras.has(pair)
     });
   });
 
   
   // Note: Direct suburban train & metro lines are now queried directly from gtfs_* tables in SQLite
 
-  // If no direct single-line connection was found or we have room for viable alternatives,
-  // construct multimodal multi-leg connections via key interchange hubs matching allowedModes
-  if (candidates.length < 4) {
-    const interchangeHubs = [
-      { 
-        name: 'Andheri Station Hub', 
-        modes: ['train', 'metro', 'bus'], 
-        lat: 19.1197, lon: 72.8464,
-        firstLegAgency: 'WR Line', firstLegMode: 'train',
-        secondLegAgency: 'BEST / Metro', secondLegMode: allowedModes.includes('bus') ? 'bus' : 'metro'
-      },
-      { 
-        name: 'Ghatkopar Interchange', 
-        modes: ['train', 'metro'], 
-        lat: 19.0864, lon: 72.9081,
-        firstLegAgency: 'CR Line', firstLegMode: 'train',
-        secondLegAgency: 'Metro Line 1', secondLegMode: 'metro'
-      },
-      { 
-        name: 'Dadar Junction', 
-        modes: ['train'], 
-        lat: 19.0180, lon: 72.8435,
-        firstLegAgency: 'WR Fast', firstLegMode: 'train',
-        secondLegAgency: 'CR Fast', secondLegMode: 'train'
-      },
-      { 
-        name: 'Saki Naka / Powai Gate', 
-        modes: ['metro', 'bus'], 
-        lat: 19.1037, lon: 72.8878,
-        firstLegAgency: 'Metro Line 1', firstLegMode: 'metro',
-        secondLegAgency: 'BEST Feeder', secondLegMode: 'bus'
-      }
-    ];
-
-    for (const hub of interchangeHubs) {
-      // Check if both leg modes are allowed by the student
-      if (!allowedModes.includes(hub.firstLegMode) || !allowedModes.includes(hub.secondLegMode)) {
-        continue;
-      }
-
-      const origStop = originNearbyStops[0];
-      const destStop = destNearbyStops[0];
-      if (!origStop || !destStop) continue;
-
-      const totalDirectDist = haversineDistance(originCoords.lat, originCoords.lon, destCoords.lat, destCoords.lon);
-      if (totalDirectDist > 1.5) {
-        const leg1Dist = +(haversineDistance(origStop.stop_lat, origStop.stop_lon, hub.lat, hub.lon)).toFixed(1);
-        const leg2Dist = +(haversineDistance(hub.lat, hub.lon, destStop.stop_lat, destStop.stop_lon)).toFixed(1);
-
-        // Discard irrational retrograde detours (e.g. going north to Ghatkopar when traveling south from Dadar to CSMT)
-        const detourRatio = (leg1Dist + leg2Dist) / Math.max(1, totalDirectDist);
-        if (detourRatio > 1.65) {
-          continue;
-        }
-
-        const leg1Duration = Math.max(12, Math.round(leg1Dist * 2.3));
-        const leg2Duration = Math.max(10, Math.round(leg2Dist * 2.5));
-        const walk1 = Math.round(origStop.distanceMeters / 1000 * 13);
-        const walk2 = Math.round(destStop.distanceMeters / 1000 * 13);
-        const transferMin = 7; // Mumbai station interchange walk/wait
-        const totalDuration = walk1 + leg1Duration + transferMin + leg2Duration + walk2;
-
-        const estDepMin = targetArrivalMin - totalDuration;
-        const estArrMin = estDepMin + totalDuration;
-
-        const leg1Fare = hub.firstLegMode === 'train' ? 10 : (hub.firstLegMode === 'metro' ? 20 : 10);
-        const leg2Fare = hub.secondLegMode === 'train' ? 10 : (hub.secondLegMode === 'metro' ? 20 : 15);
-        const totalFare = leg1Fare + leg2Fare;
-
-        candidates.push({
-          id: `route-gtfs-transfer-${hub.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
-          title: `Transit via ${hub.name} (1 Transfer)`,
-          subtitle: `${origStop.stop_name} → ${hub.name} → ${destStop.stop_name}`,
-          primaryMode: hub.firstLegMode,
-          modesIncluded: Array.from(new Set([hub.firstLegMode, hub.secondLegMode, 'walk'])),
-          durationMinutes: totalDuration,
-          walkingDurationMinutes: walk1 + walk2 + transferMin,
-          totalWalkingDistanceKm: +((origStop.distanceMeters + destStop.distanceMeters) / 1000 + 0.4).toFixed(2),
-          fareRupees: totalFare,
-          transfers: 1,
-          estimatedDeparture: minutesToTime(estDepMin),
-          estimatedArrival: minutesToTime(estArrMin),
-          legs: [
-            {
-              type: 'WALK',
-              description: `Walk to ${origStop.stop_name}`,
-              from: 'Origin',
-              to: origStop.stop_name,
-              distanceKm: +(origStop.distanceMeters / 1000).toFixed(2),
-              durationMinutes: walk1,
-              mode: 'walk'
-            },
-            {
-              type: 'TRANSIT',
-              description: `Board ${hub.firstLegAgency} towards ${hub.name}`,
-              from: origStop.stop_name,
-              to: hub.name,
-              agency: hub.firstLegAgency,
-              routeShortName: `${hub.firstLegMode.toUpperCase()} Link`,
-              mode: hub.firstLegMode,
-              fareRupees: leg1Fare,
-              distanceKm: leg1Dist,
-              durationMinutes: leg1Duration
-            },
-            {
-              type: 'TRANSFER',
-              description: `Platform change & transfer at ${hub.name}`,
-              from: hub.name,
-              to: hub.name,
-              distanceKm: 0.3,
-              durationMinutes: transferMin,
-              mode: 'walk'
-            },
-            {
-              type: 'TRANSIT',
-              description: `Connecting ${hub.secondLegAgency} to ${destStop.stop_name}`,
-              from: hub.name,
-              to: destStop.stop_name,
-              agency: hub.secondLegAgency,
-              routeShortName: `${hub.secondLegMode.toUpperCase()} Feeder`,
-              mode: hub.secondLegMode,
-              fareRupees: leg2Fare,
-              distanceKm: leg2Dist,
-              durationMinutes: leg2Duration
-            },
-            {
-              type: 'WALK',
-              description: `Walk to college campus`,
-              from: destStop.stop_name,
-              to: 'Destination College',
-              distanceKm: +(destStop.distanceMeters / 1000).toFixed(2),
-              durationMinutes: walk2,
-              mode: 'walk'
-            }
-          ],
-          stopsCount: 8,
-          transitStations: [
-            { name: origStop.stop_name, lat: origStop.stop_lat, lon: origStop.stop_lon },
-            { name: hub.name, lat: hub.lat, lon: hub.lon },
-            { name: destStop.stop_name, lat: destStop.stop_lat, lon: destStop.stop_lon }
-          ],
-          sourceLabel: 'Verified GTFS Multi-Agency Network'
-        });
-        if (candidates.filter(c => c.transfers > 0).length >= 2) break;
-      }
-    }
+  // Journeys with a change, built only from lines and buses that exist. A train
+  // or metro with one change is often much quicker than any direct bus, so
+  // those are always worked out; the bus connection only when little goes direct.
+  const context = { originCoords, destCoords, allowedModes, targetArrivalMin, originNearbyStops, destNearbyStops };
+  const fewDirect = candidates.filter((c) => !c.isExtra).length < 4;
+  candidates.push(...findRailTransferCandidates(context));
+  if (fewDirect) {
+    const feeder = findRailThenBusCandidate(context);
+    if (feeder) candidates.push(feeder);
   }
 
   // Include Road / Auto alternative ONLY IF allowedModes includes 'auto'
   const roadDistKm = +(haversineDistance(originCoords.lat, originCoords.lon, destCoords.lat, destCoords.lon) * 1.3).toFixed(2);
   if (allowedModes.includes('auto')) {
-    const autoDurationMin = Math.max(15, Math.round(roadDistKm * 2.8 + 8));
+    const autoDurationMin = Math.max(10, Math.round(roadDistKm * 2.8 + 8));
     const autoFareRupees = Math.max(28, Math.round(roadDistKm * 18));
     const autoDepMin = targetArrivalMin - autoDurationMin;
 
@@ -537,47 +748,30 @@ function findTransitCandidates(originCoords, destCoords, arrivalTime = '09:00', 
       title: 'Shared Auto / Metered Cab (Road)',
       subtitle: 'Direct Road Arterial Connection',
       primaryMode: 'auto',
-      modesIncluded: ['auto', 'walk'],
+      modesIncluded: ['auto'],
       durationMinutes: autoDurationMin,
-      walkingDurationMinutes: 4,
-      totalWalkingDistanceKm: 0.3,
+      walkingDurationMinutes: 0,
+      totalWalkingDistanceKm: 0,
       fareRupees: autoFareRupees,
       transfers: 0,
       estimatedDeparture: minutesToTime(autoDepMin),
       estimatedArrival: minutesToTime(targetArrivalMin),
       legs: [
         {
-          type: 'WALK',
-          description: 'Walk to nearest auto/cab stand',
-          from: 'Origin',
-          to: 'Auto Stand',
-          distanceKm: 0.2,
-          durationMinutes: 3,
-          mode: 'walk'
-        },
-        {
           type: 'ROAD',
           description: `Direct auto/cab ride via main arterial link (${roadDistKm} km)`,
-          from: 'Origin Stand',
-          to: 'College Gate',
+          from: 'Origin',
+          to: 'Destination College',
           mode: 'auto',
           fareRupees: autoFareRupees,
           distanceKm: roadDistKm,
-          durationMinutes: autoDurationMin - 4
-        },
-        {
-          type: 'WALK',
-          description: 'Walk into college gate',
-          from: 'Drop Point',
-          to: 'College Gate',
-          distanceKm: 0.1,
-          durationMinutes: 1,
-          mode: 'walk'
+          durationMinutes: autoDurationMin
         }
       ],
       stopsCount: 2,
       transitStations: [],
-      sourceLabel: 'Estimated Road Routing'
+      sourceLabel: 'Estimated Road Routing',
+      pathLegs: [{ mode: 'auto', from: originCoords, to: destCoords }]
     });
   }
 
@@ -610,7 +804,8 @@ function findTransitCandidates(originCoords, destCoords, arrivalTime = '09:00', 
       ],
       stopsCount: 0,
       transitStations: [],
-      sourceLabel: 'Estimated Footpath'
+      sourceLabel: 'Estimated Footpath',
+      pathLegs: [{ mode: 'walk', from: originCoords, to: destCoords }]
     });
   }
 
@@ -632,5 +827,7 @@ module.exports = {
   findNearbyStops,
   findRoutesServingStops,
   findTrips,
-  findTransitCandidates
+  findTransitCandidates,
+  withMeasuredWalks,
+  departureFor
 };

@@ -52,19 +52,50 @@ function setCache(key, data) {
 function getCache(key) {
   const cached = routeGeometryCache.get(key);
   if (!cached) return null;
-  // Valid for 2 hours
-  if (Date.now() - cached.timestamp > 2 * 60 * 60 * 1000) {
+  // Valid for 2 hours; streets and footpaths change rarely, so those keep for a day
+  const hours = key.startsWith('walking:') ? 24 : 2;
+  if (Date.now() - cached.timestamp > hours * 60 * 60 * 1000) {
     routeGeometryCache.delete(key);
     return null;
   }
   return cached.data;
 }
 
+const DRIVING_URL = 'https://router.project-osrm.org/route/v1/driving';
+// The OSRM demo server above ignores its walking profile and returns car routes,
+// so footpaths come from FOSSGIS, which asks for at most one request a second.
+const FOOT_URL = 'https://routing.openstreetmap.de/routed-foot/route/v1/foot';
+const ROUTING_HEADERS = { 'User-Agent': 'SmartStudentCommute/1.0 (contact@smartstudentcommute.local)' };
+const FOOT_SPACING_MS = 1100;
+const FOOT_MAX_WAIT_MS = 8000;
+
+let nextFootSlot = 0;
+
+/** Resolves when this request may be sent, or false if the queue is too long. */
+function waitForFootSlot() {
+  const now = Date.now();
+  const at = Math.max(now, nextFootSlot);
+  if (at - now > FOOT_MAX_WAIT_MS) return Promise.resolve(false);
+  nextFootSlot = at + FOOT_SPACING_MS;
+  return new Promise((resolve) => setTimeout(() => resolve(true), at - now));
+}
+
+// Requests already on their way, so routes that share a leg share one call
+const inFlight = new Map();
+
 /**
  * Fetches routing geometry and estimated travel duration using OSRM.
  * mode: 'driving' or 'walking'
  */
-async function getOsrmRoute(origin, destination, mode = 'driving') {
+function getOsrmRoute(origin, destination, mode = 'driving') {
+  const key = `${mode}:${origin.lon},${origin.lat};${destination.lon},${destination.lat}`;
+  if (!inFlight.has(key)) {
+    inFlight.set(key, requestOsrmRoute(origin, destination, mode).finally(() => inFlight.delete(key)));
+  }
+  return inFlight.get(key);
+}
+
+async function requestOsrmRoute(origin, destination, mode) {
   const profile = mode === 'walking' ? 'walking' : 'driving';
   const coordsKey = `${origin.lon.toFixed(5)},${origin.lat.toFixed(5)};${destination.lon.toFixed(5)},${destination.lat.toFixed(5)}`;
   const cacheKey = getCacheKey(profile, coordsKey);
@@ -74,10 +105,14 @@ async function getOsrmRoute(origin, destination, mode = 'driving') {
     return cached;
   }
 
-  const url = `https://router.project-osrm.org/route/v1/${profile}/${coordsKey}?overview=full&geometries=geojson&steps=true`;
+  const base = profile === 'walking' ? FOOT_URL : DRIVING_URL;
+  const url = `${base}/${coordsKey}?overview=full&geometries=geojson&steps=false`;
 
   try {
-    const response = await axios.get(url, { timeout: 4500 });
+    if (profile === 'walking' && !(await waitForFootSlot())) {
+      throw new Error('footpath queue is busy');
+    }
+    const response = await axios.get(url, { timeout: 4500, headers: ROUTING_HEADERS });
     if (response.data && response.data.routes && response.data.routes.length > 0) {
       const route = response.data.routes[0];
       const distanceKm = +(route.distance / 1000).toFixed(2);
@@ -125,39 +160,68 @@ async function getOsrmRoute(origin, destination, mode = 'driving') {
 }
 
 /**
- * Fetches road/street geometry following actual road networks through multiple waypoints.
- * points: Array of { lat, lon }
- * mode: 'driving' or 'walking'
+ * The road path through a list of points, with the driven length of each hop.
+ * @param {Array<{lat:number, lon:number}>} points
+ * @returns {Promise<{coordinates: Array, km: number, hopKm: number[]} | null>}
  */
-async function getOsrmRouteThroughWaypoints(points, mode = 'driving') {
+async function getRoadPath(points) {
   if (!points || points.length < 2) return null;
-  const profile = mode === 'walking' ? 'walking' : 'driving';
-  const coordsStr = points.map(p => `${p.lon.toFixed(5)},${p.lat.toFixed(5)}`).join(';');
-  const cacheKey = getCacheKey(profile, coordsStr);
-
+  const coordsStr = points.map((p) => `${p.lon.toFixed(5)},${p.lat.toFixed(5)}`).join(';');
+  const cacheKey = getCacheKey('road-path', coordsStr);
   const cached = getCache(cacheKey);
-  if (cached) {
-    return cached.geometry;
-  }
-
-  const url = `https://router.project-osrm.org/route/v1/${profile}/${coordsStr}?overview=full&geometries=geojson&steps=false`;
+  if (cached) return cached;
 
   try {
-    const response = await axios.get(url, { timeout: 6000 });
-    if (response.data && response.data.routes && response.data.routes.length > 0) {
-      const geometry = response.data.routes[0].geometry;
-      setCache(cacheKey, { geometry });
-      return geometry;
+    const url = `${DRIVING_URL}/${coordsStr}?overview=full&geometries=geojson&steps=false`;
+    const response = await axios.get(url, { timeout: 6000, headers: ROUTING_HEADERS });
+    const route = response.data?.routes?.[0];
+    if (route) {
+      const result = {
+        coordinates: route.geometry.coordinates,
+        km: route.distance / 1000,
+        hopKm: (route.legs || []).map((leg) => leg.distance / 1000),
+      };
+      setCache(cacheKey, result);
+      return result;
     }
   } catch (err) {
-    console.warn(`OSRM multi-waypoint ${mode} failed: ${err.message}`);
+    console.warn(`OSRM road path failed: ${err.message}`);
   }
   return null;
 }
 
+/**
+ * A road path through a bus trip's stops, for routes with no mapped path.
+ * A stop recorded on the far side of a divided road makes the router drive
+ * round in a loop to reach it, so such stops are left out of the drawing.
+ */
+async function getBusRoadPath(stops) {
+  // The public server limits how many points one request may carry
+  const step = Math.ceil((stops.length || 1) / 80);
+  let kept = stops.filter((_, i) => i % step === 0 || i === stops.length - 1);
+  let result = await getRoadPath(kept);
+
+  for (let pass = 0; pass < 2 && result; pass += 1) {
+    const straight = (a, b) => haversineDistance(a.lat, a.lon, b.lat, b.lon);
+    const looping = new Set(
+      result.hopKm
+        .map((km, i) => (km > straight(kept[i], kept[i + 1]) * 2 + 0.25 ? i + 1 : -1))
+        .filter((i) => i > 0 && i < kept.length - 1)
+    );
+    if (!looping.size) break;
+    const fewer = kept.filter((_, i) => !looping.has(i));
+    const retry = await getRoadPath(fewer);
+    if (!retry || retry.km >= result.km) break;
+    kept = fewer;
+    result = retry;
+  }
+  return result;
+}
+
 module.exports = {
   getOsrmRoute,
-  getOsrmRouteThroughWaypoints,
+  getRoadPath,
+  getBusRoadPath,
   haversineDistance,
   generateFallbackGeometry
 };

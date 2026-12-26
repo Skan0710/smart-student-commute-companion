@@ -7505,136 +7505,153 @@ VVMT_1205,Mhada No. 7,19.443359,72.807198,0
 VVMT_1207,Fire Bridge,19.444693,72.804436,0
 VVMT_1208,HP Gas Office,19.448507,72.802994,0
 VVMT_1209,Jakat Naka,19.450048,72.805061,0
-STN_WR_CCG,Churchgate Station,18.9322,72.8264,0
-STN_WR_MEL,Marine Lines Station,18.9442,72.8242,0
-STN_WR_CYR,Charni Road Station,18.9515,72.8188,0
-STN_WR_GTR,Grant Road Station,18.9632,72.8159,0
-STN_WR_MMCT,Mumbai Central Station,18.9712,72.8193,0
-STN_WR_MX,Mahalaxmi Station,18.9827,72.8236,0
-STN_WR_PL,Lower Parel Station,18.9954,72.8302,0
-STN_WR_PBHD,Prabhadevi Station,19.0112,72.8375,0
-STN_WR_DDR,Dadar Station (WR),19.0178,72.8432,0
-STN_WR_MRU,Matunga Road Station,19.0274,72.8451,0
-STN_WR_MM,Mahim Junction Station,19.0409,72.8417,0
-STN_WR_BA,Bandra Station,19.0544,72.8406,0
-STN_WR_KHAR,Khar Road Station,19.0699,72.8394,0
-STN_WR_STC,Santacruz Station,19.0827,72.8415,0
-STN_WR_VLP,Vile Parle Station,19.0999,72.8439,0
-STN_WR_ADH,Andheri Station (WR),19.1197,72.8464,0
-STN_WR_JOS,Jogeshwari Station,19.1362,72.8488,0
-STN_WR_RMAR,Ram Mandir Station,19.1517,72.8491,0
-STN_WR_GMN,Goregaon Station,19.1646,72.8494,0
-STN_WR_MDD,Malad Station,19.1866,72.8486,0
-STN_WR_KILE,Kandivali Station,19.2045,72.8522,0
-STN_WR_BVI,Borivali Station,19.2294,72.8567,0
-STN_WR_DIC,Dahisar Station,19.2501,72.8592,0
-STN_WR_MIRA,Mira Road Station,19.2809,72.856,0
-STN_WR_BYR,Bhayandar Station,19.3023,72.8519,0
-STN_WR_NIG,Naigaon Station,19.3512,72.8461,0
-STN_WR_BSR,Vasai Road Station,19.382,72.8322,0
-STN_WR_NSP,Nallasopara Station,19.4162,72.8214,0
-STN_WR_VR,Virar Station,19.4674,72.8115,0
-STN_CR_CSMT,CSMT Station,18.94,72.8354,0
-STN_CR_MSD,Masjid Station,18.9528,72.837,0
-STN_CR_SNRD,Sandhurst Road Station,18.9614,72.8389,0
-STN_CR_BY,Byculla Station,18.9774,72.8336,0
-STN_CR_CHG,Chinchpokli Station,18.9897,72.8331,0
-STN_CR_CRD,Currey Road Station,18.9967,72.8347,0
-STN_CR_PR,Parel Station,19.0069,72.8384,0
-STN_CR_DR,Dadar Station (CR),19.018,72.8435,0
-STN_CR_MTN,Matunga Station (CR),19.027,72.854,0
-STN_CR_SIN,Sion Station,19.039,72.8617,0
-STN_CR_CLA,Kurla Station,19.0657,72.8794,0
-STN_CR_VVH,Vidyavihar Station,19.0798,72.8973,0
-STN_CR_GC,Ghatkopar Station,19.0864,72.9081,0
-STN_CR_VK,Vikhroli Station,19.1106,72.9288,0
-STN_CR_KJMG,Kanjurmarg Station,19.1302,72.9351,0
-STN_CR_BND,Bhandup Station,19.1438,72.9372,0
-STN_CR_NHU,Nahur Station,19.1557,72.9431,0
-STN_CR_MLND,Mulund Station,19.1726,72.9563,0
-STN_CR_TNA,Thane Station,19.186,72.9757,0
-STN_CR_KLVA,Kalva Station,19.1989,72.9936,0
-STN_CR_MBQ,Mumbra Station,19.1906,73.0232,0
-STN_CR_DIVA,Diva Junction Station,19.1887,73.0428,0
-STN_CR_KOPR,Kopar Station,19.2081,73.0801,0
-STN_CR_DI,Dombivli Station,19.2184,73.0867,0
-STN_CR_THK,Thakurli Station,19.2272,73.1042,0
-STN_CR_KYN,Kalyan Junction Station,19.2364,73.1302,0
-STN_HR_CSMT,CSMT Station (Harbour),18.94,72.8354,0
-STN_HR_MSD,Masjid Station,18.9528,72.837,0
-STN_HR_SNRD,Sandhurst Road Station,18.9614,72.8389,0
-STN_HR_DKRD,Dockyard Road Station,18.9675,72.8442,0
-STN_HR_RRD,Reay Road Station,18.9772,72.8465,0
-STN_HR_CTGN,Cotton Green Station,18.9863,72.8488,0
-STN_HR_SVE,Sewri Station,18.9996,72.8543,0
-STN_HR_VDLR,Vadala Road Station,19.0163,72.8587,0
-STN_HR_GTBN,GTB Nagar Station,19.0336,72.8647,0
-STN_HR_CHF,Chunabhatti Station,19.0494,72.8711,0
-STN_HR_CLA,Kurla Station (Harbour),19.0657,72.8794,0
-STN_HR_TKNG,Tilak Nagar Station,19.0682,72.8931,0
-STN_HR_CMBR,Chembur Station,19.0624,72.9029,0
-STN_HR_GV,Govandi Station,19.0558,72.915,0
-STN_HR_MNKD,Mankhurd Station,19.0506,72.9317,0
-STN_HR_VSH,Vashi Station,19.0645,72.9978,0
-STN_HR_SNPD,Sanpada Station,19.0664,73.0097,0
-STN_HR_JNJ,Juinagar Station,19.0573,73.0183,0
-STN_HR_NEU,Nerul Station,19.0338,73.0177,0
-STN_HR_SWDV,Seawoods-Darave Station,19.0202,73.0179,0
-STN_HR_BEPR,Belapur CBD Station,19.0194,73.0396,0
-STN_HR_KHAG,Kharghar Station,19.0282,73.0673,0
-STN_HR_MANR,Mansarovar Station,19.0098,73.0901,0
-STN_HR_KNDS,Khandeshwar Station,18.9957,73.1039,0
-STN_HR_PNVL,Panvel Station,18.9894,73.1215,0
-STN_M1_VER,Versova Metro Station,19.1317,72.8174,0
-STN_M1_DN,D.N. Nagar Metro Station,19.1306,72.8344,0
-STN_M1_AZD,Azad Nagar Metro Station,19.1287,72.8407,0
-STN_M1_ADH,Andheri Metro Station,19.1197,72.8464,0
-STN_M1_WEH,WEH Metro Station,19.1158,72.8569,0
-STN_M1_CHK,Chakala (J.B. Nagar) Metro Station,19.1115,72.8661,0
-STN_M1_ARP,Airport Road Metro Station,19.1085,72.8749,0
-STN_M1_MRL,Marol Naka Metro Station,19.1082,72.8809,0
-STN_M1_SAK,Saki Naka Metro Station,19.1037,72.8878,0
-STN_M1_ASL,Asalpha Metro Station,19.0975,72.8953,0
-STN_M1_JAG,Jagruti Nagar Metro Station,19.0917,72.9018,0
-STN_M1_GC,Ghatkopar Metro Station,19.0864,72.9081,0
-STN_M2A_DH,Dahisar East Metro Station,19.2568,72.8601,0
-STN_M2A_AND,Anand Nagar Metro Station,19.252,72.8523,0
-STN_M2A_KND,Kandarpada Metro Station,19.2443,72.8471,0
-STN_M2A_MND,Mandapeshwar Metro Station,19.2372,72.8443,0
-STN_M2A_EKS,Eksar Metro Station,19.2295,72.8415,0
-STN_M2A_BVW,Borivali West Metro Station,19.2223,72.8398,0
-STN_M2A_PHE,Pahadi Eksar Metro Station,19.2139,72.8389,0
-STN_M2A_KNW,Kandivali West Metro Station,19.2065,72.8385,0
-STN_M2A_DHN,Dahanukarwadi Metro Station,19.1988,72.8378,0
-STN_M2A_VLN,Valnai Metro Station,19.1912,72.8371,0
-STN_M2A_MLW,Malad West Metro Station,19.1834,72.8365,0
-STN_M2A_LML,Lower Malad Metro Station,19.1751,72.836,0
-STN_M2A_PHG,Pahadi Goregaon Metro Station,19.1672,72.8354,0
-STN_M2A_GOW,Goregaon West Metro Station,19.1589,72.8349,0
-STN_M2A_OSH,Oshiwara Metro Station,19.1498,72.8345,0
-STN_M2A_LOS,Lower Oshiwara Metro Station,19.1402,72.8343,0
-STN_M2A_ADW,Andheri West Metro Station,19.1306,72.8344,0
-STN_M7_DH,Dahisar East Metro Station,19.2568,72.8601,0
-STN_M7_OVR,Ovaripada Metro Station,19.2486,72.8624,0
-STN_M7_NP,Rashtriya Udyan Metro Station,19.2392,72.8638,0
-STN_M7_DEV,Devipada Metro Station,19.2311,72.8647,0
-STN_M7_MAG,Magathane Metro Station,19.2215,72.8659,0
-STN_M7_POI,Poisar Metro Station,19.2132,72.8668,0
-STN_M7_AKR,Akurli Metro Station,19.2045,72.8679,0
-STN_M7_KUR,Kurar Metro Station,19.1923,72.8687,0
-STN_M7_DIN,Dindoshi Metro Station,19.1784,72.8698,0
-STN_M7_AAR,Aarey Metro Station,19.1631,72.8685,0
-STN_M7_GOE,Goregaon East Metro Station,19.1524,72.8662,0
-STN_M7_JOE,Jogeshwari East Metro Station,19.1378,72.8631,0
-STN_M7_MOG,Mogra Metro Station,19.1272,72.8604,0
-STN_M7_GUND,Gundavali Metro Station,19.1165,72.8575,0
-STN_M3_AAR,Aarey JVLR Metro Station,19.1412,72.8752,0
-STN_M3_SPZ,SEEPZ Metro Station,19.1228,72.8744,0
-STN_M3_MIDC,MIDC - Andheri Metro Station,19.1154,72.8708,0
-STN_M3_MRL,Marol Naka Metro Station (Aqua Line),19.1082,72.8809,0
-STN_M3_T2,CSMIA T2 Metro Station,19.0965,72.8748,0
-STN_M3_SHR,Sahar Road Metro Station,19.0912,72.8632,0
-STN_M3_T1,CSMIA T1 Metro Station,19.0886,72.8524,0
-STN_M3_STC,Santacruz Metro Station,19.0805,72.8462,0
-STN_M3_VDN,Vidyanagari Metro Station (MU Kalina),19.0728,72.8605,0
-STN_M3_BKC,BKC Metro Station,19.0645,72.868,0
+STN_WR_CCG,Churchgate Station,18.93439,72.82721,0
+STN_WR_MEL,Marine Lines Station,18.94657,72.82305,0
+STN_WR_CYR,Charni Road Station,18.95279,72.81685,0
+STN_WR_GTR,Grant Road Station,18.96328,72.81595,0
+STN_WR_MMCT,Mumbai Central Station,18.9707,72.81869,0
+STN_WR_MX,Mahalaxmi Station,18.98223,72.82394,0
+STN_WR_PL,Lower Parel Station,18.99554,72.83006,0
+STN_WR_PBHD,Prabhadevi Station,19.00737,72.83576,0
+STN_WR_DDR,Dadar Station (WR),19.01904,72.84281,0
+STN_WR_MRU,Matunga Road Station,19.02816,72.84673,0
+STN_WR_MM,Mahim Junction Station,19.0407,72.8467,0
+STN_WR_BA,Bandra Station,19.05464,72.84046,0
+STN_WR_KHAR,Khar Road Station,19.06907,72.84006,0
+STN_WR_STC,Santacruz Station,19.08162,72.84153,0
+STN_WR_VLP,Vile Parle Station,19.1,72.84393,0
+STN_WR_ADH,Andheri Station (WR),19.11932,72.8466,0
+STN_WR_JOS,Jogeshwari Station,19.13612,72.84879,0
+STN_WR_RMAR,Ram Mandir Station,19.15138,72.85009,0
+STN_WR_GMN,Goregaon Station,19.16486,72.84941,0
+STN_WR_MDD,Malad Station,19.18681,72.84876,0
+STN_WR_KILE,Kandivali Station,19.20425,72.85183,0
+STN_WR_BVI,Borivali Station,19.22828,72.85651,0
+STN_WR_DIC,Dahisar Station,19.24932,72.8593,0
+STN_WR_MIRA,Mira Road Station,19.28128,72.85584,0
+STN_WR_BYR,Bhayandar Station,19.31107,72.85237,0
+STN_WR_NIG,Naigaon Station,19.35206,72.84584,0
+STN_WR_BSR,Vasai Road Station,19.38266,72.83176,0
+STN_WR_NSP,Nallasopara Station,19.41836,72.81867,0
+STN_WR_VR,Virar Station,19.45456,72.81183,0
+STN_CR_CSMT,CSMT Station,18.94062,72.83527,0
+STN_CR_MSD,Masjid Station,18.95183,72.83821,0
+STN_CR_SNRD,Sandhurst Road Station,18.96184,72.83936,0
+STN_CR_BY,Byculla Station,18.97655,72.83268,0
+STN_CR_CHG,Chinchpokli Station,18.98741,72.83275,0
+STN_CR_CRD,Currey Road Station,18.99364,72.8328,0
+STN_CR_PR,Parel Station,19.00957,72.83751,0
+STN_CR_DR,Dadar Station (CR),19.01746,72.84273,0
+STN_CR_MTN,Matunga Station (CR),19.02748,72.8501,0
+STN_CR_SIN,Sion Station,19.04751,72.86383,0
+STN_CR_CLA,Kurla Station,19.06533,72.8789,0
+STN_CR_VVH,Vidyavihar Station,19.07952,72.89722,0
+STN_CR_GC,Ghatkopar Station,19.08572,72.90797,0
+STN_CR_VK,Vikhroli Station,19.11178,72.92812,0
+STN_CR_KJMG,Kanjurmarg Station,19.12864,72.92809,0
+STN_CR_BND,Bhandup Station,19.14298,72.93789,0
+STN_CR_NHU,Nahur Station,19.1547,72.94657,0
+STN_CR_MLND,Mulund Station,19.17252,72.95693,0
+STN_CR_TNA,Thane Station,19.18636,72.9759,0
+STN_CR_KLVA,Kalva Station,19.19536,72.99677,0
+STN_CR_MBQ,Mumbra Station,19.18993,73.02347,0
+STN_CR_DIVA,Diva Junction Station,19.18889,73.04206,0
+STN_CR_KOPR,Kopar Station,19.21096,73.07713,0
+STN_CR_DI,Dombivli Station,19.218,73.08644,0
+STN_CR_THK,Thakurli Station,19.2263,73.09817,0
+STN_CR_KYN,Kalyan Junction Station,19.23547,73.13022,0
+STN_HR_CSMT,CSMT Station (Harbour),18.9406,72.83508,0
+STN_HR_MSD,Masjid Station,18.95183,72.83807,0
+STN_HR_SNRD,Sandhurst Road Station,18.96087,72.83954,0
+STN_HR_DKRD,Dockyard Road Station,18.96645,72.84425,0
+STN_HR_RRD,Reay Road Station,18.97743,72.84422,0
+STN_HR_CTGN,Cotton Green Station,18.9865,72.84322,0
+STN_HR_SVE,Sewri Station,18.99875,72.85452,0
+STN_HR_VDLR,Vadala Road Station,19.01614,72.85885,0
+STN_HR_GTBN,GTB Nagar Station,19.03805,72.86428,0
+STN_HR_CHF,Chunabhatti Station,19.05183,72.86899,0
+STN_HR_CLA,Kurla Station (Harbour),19.06493,72.87923,0
+STN_HR_TKNG,Tilak Nagar Station,19.06572,72.89049,0
+STN_HR_CMBR,Chembur Station,19.06261,72.90138,0
+STN_HR_GV,Govandi Station,19.05497,72.9158,0
+STN_HR_MNKD,Mankhurd Station,19.04815,72.93191,0
+STN_HR_VSH,Vashi Station,19.06321,72.99896,0
+STN_HR_SNPD,Sanpada Station,19.0659,73.00957,0
+STN_HR_JNJ,Juinagar Station,19.0559,73.0183,0
+STN_HR_NEU,Nerul Station,19.03355,73.01822,0
+STN_HR_SWDV,Seawoods-Darave Station,19.02196,73.01931,0
+STN_HR_BEPR,Belapur CBD Station,19.01914,73.039,0
+STN_HR_KHAG,Kharghar Station,19.02598,73.0592,0
+STN_HR_MANR,Mansarovar Station,19.01651,73.08067,0
+STN_HR_KNDS,Khandeshwar Station,19.00742,73.09525,0
+STN_HR_PNVL,Panvel Station,18.99028,73.12132,0
+STN_M1_VER,Versova Metro Station,19.13028,72.82139,0
+STN_M1_DN,D.N. Nagar Metro Station,19.12818,72.83081,0
+STN_M1_AZD,Azad Nagar Metro Station,19.12681,72.83827,0
+STN_M1_ADH,Andheri Metro Station,19.12004,72.84948,0
+STN_M1_WEH,WEH Metro Station,19.11556,72.85698,0
+STN_M1_CHK,Chakala (J.B. Nagar) Metro Station,19.11191,72.86824,0
+STN_M1_ARP,Airport Road Metro Station,19.10992,72.8748,0
+STN_M1_MRL,Marol Naka Metro Station,19.10795,72.88011,0
+STN_M1_SAK,Saki Naka Metro Station,19.10322,72.88851,0
+STN_M1_ASL,Asalpha Metro Station,19.0961,72.89541,0
+STN_M1_JAG,Jagruti Nagar Metro Station,19.09217,72.9026,0
+STN_M1_GC,Ghatkopar Metro Station,19.08629,72.90812,0
+STN_M2A_DH,Dahisar East Metro Station,19.25158,72.86732,0
+STN_M2A_AND,Anand Nagar Metro Station,19.25724,72.86599,0
+STN_M2A_KND,Kandarpada Metro Station,19.2566,72.85065,0
+STN_M2A_MND,Mandapeshwar Metro Station,19.24958,72.84576,0
+STN_M2A_EKS,Eksar Metro Station,19.24041,72.84352,0
+STN_M2A_BVW,Borivali West Metro Station,19.23139,72.84088,0
+STN_M2A_PHE,Pahadi Eksar Metro Station,19.22283,72.84096,0
+STN_M2A_KNW,Kandivali West Metro Station,19.21398,72.83733,0
+STN_M2A_DHN,Dahanukarwadi Metro Station,19.2062,72.83482,0
+STN_M2A_VLN,Valnai Metro Station,19.19682,72.83383,0
+STN_M2A_MLW,Malad West Metro Station,19.18529,72.83588,0
+STN_M2A_LML,Lower Malad Metro Station,19.17309,72.83649,0
+STN_M2A_PHG,Pahadi Goregaon Metro Station,19.16175,72.83489,0
+STN_M2A_GOW,Goregaon West Metro Station,19.15303,72.83573,0
+STN_M2A_OSH,Oshiwara Metro Station,19.14602,72.83396,0
+STN_M2A_LOS,Lower Oshiwara Metro Station,19.14072,72.83173,0
+STN_M2A_ADW,Andheri West Metro Station,19.12917,72.83147,0
+STN_M7_DH,Dahisar East Metro Station,19.25064,72.86662,0
+STN_M7_OVR,Ovaripada Metro Station,19.24295,72.86415,0
+STN_M7_NP,Rashtriya Udyan Metro Station,19.23462,72.86311,0
+STN_M7_DEV,Devipada Metro Station,19.22433,72.86419,0
+STN_M7_MAG,Magathane Metro Station,19.21711,72.86675,0
+STN_M7_POI,Poisar Metro Station,19.20379,72.8633,0
+STN_M7_AKR,Akurli Metro Station,19.19832,72.8606,0
+STN_M7_KUR,Kurar Metro Station,19.1871,72.85849,0
+STN_M7_DIN,Dindoshi Metro Station,19.17976,72.85827,0
+STN_M7_AAR,Aarey Metro Station,19.16954,72.85879,0
+STN_M7_GOE,Goregaon East Metro Station,19.15242,72.85656,0
+STN_M7_JOE,Jogeshwari East Metro Station,19.14295,72.85516,0
+STN_M7_MOG,Mogra Metro Station,19.12845,72.85542,0
+STN_M7_GUND,Gundavali Metro Station,19.11452,72.85513,0
+STN_M3_AAR,Aarey JVLR Metro Station,19.13108,72.88421,0
+STN_M3_SPZ,SEEPZ Metro Station,19.12623,72.87378,0
+STN_M3_MIDC,MIDC - Andheri Metro Station,19.11743,72.87309,0
+STN_M3_MRL,Marol Naka Metro Station (Aqua Line),19.10926,72.87843,0
+STN_M3_T2,CSMIA T2 Metro Station,19.10244,72.87526,0
+STN_M3_SHR,Sahar Road Metro Station,19.10226,72.86562,0
+STN_M3_T1,CSMIA T1 Metro Station,19.09423,72.85405,0
+STN_M3_STC,Santacruz Metro Station,19.07961,72.84706,0
+STN_M3_VDN,Vidyanagari Metro Station (MU Kalina),19.07031,72.84903,0
+STN_M3_BKC,BKC Metro Station,19.06108,72.85431,0
+STN_M3_DHR,Dharavi Metro Station,19.04636,72.85006,0
+STN_M3_SDM,Shitala Devi Mandir Metro Station,19.03869,72.84187,0
+STN_M3_DDR,Dadar Metro Station (Aqua Line),19.02385,72.83939,0
+STN_M3_SVT,Siddhivinayak Temple Metro Station,19.01581,72.83134,0
+STN_M3_WOR,Worli Metro Station,19.00862,72.81925,0
+STN_M3_AAC,Acharya Atre Chowk Metro Station,18.99781,72.8177,0
+STN_M3_SCM,Science Museum Metro Station,18.99087,72.82135,0
+STN_M3_MHL,Mahalaxmi Metro Station (Aqua Line),18.97947,72.82541,0
+STN_M3_MMCT,Mumbai Central Metro Station (Aqua Line),18.96999,72.82118,0
+STN_M3_GTR,Grant Road Metro Station (Aqua Line),18.96322,72.81804,0
+STN_M3_GIR,Girgaon Metro Station,18.95206,72.82219,0
+STN_M3_KBD,Kalbadevi Metro Station,18.94631,72.8272,0
+STN_M3_CSMT,CSMT Metro Station (Aqua Line),18.94078,72.83185,0
+STN_M3_HTC,Hutatma Chowk Metro Station,18.93418,72.83251,0
+STN_M3_CCG,Churchgate Metro Station (Aqua Line),18.93149,72.82693,0
+STN_M3_VDB,Vidhan Bhavan Metro Station,18.92475,72.82544,0
+STN_M3_CUF,Cuffe Parade Metro Station,18.91358,72.82069,0

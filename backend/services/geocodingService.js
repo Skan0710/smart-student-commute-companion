@@ -2,63 +2,60 @@ const axios = require('axios');
 const { geocodingRepository } = require('../repositories');
 const { db } = require('../db/database');
 
-// Mumbai Landmark / College / Hub instant lookup table
-const MUMBAI_KNOWN_LOCATIONS = {
-  'dj sanghvi': { lat: 19.1075, lon: 72.8372, display_name: 'D. J. Sanghvi College of Engineering (DJSCE), Vile Parle West, Mumbai' },
-  'd j sanghvi': { lat: 19.1075, lon: 72.8372, display_name: 'D. J. Sanghvi College of Engineering (DJSCE), Vile Parle West, Mumbai' },
-  'd. j. sanghvi': { lat: 19.1075, lon: 72.8372, display_name: 'D. J. Sanghvi College of Engineering (DJSCE), Vile Parle West, Mumbai' },
-  'd.j. sanghvi': { lat: 19.1075, lon: 72.8372, display_name: 'D. J. Sanghvi College of Engineering (DJSCE), Vile Parle West, Mumbai' },
-  'sanghvi': { lat: 19.1075, lon: 72.8372, display_name: 'D. J. Sanghvi College of Engineering (DJSCE), Vile Parle West, Mumbai' },
-  'sanghvi college': { lat: 19.1075, lon: 72.8372, display_name: 'D. J. Sanghvi College of Engineering (DJSCE), Vile Parle West, Mumbai' },
-  'djsce': { lat: 19.1075, lon: 72.8372, display_name: 'D. J. Sanghvi College of Engineering, Vile Parle West, Mumbai' },
-  'd.j.s.c.e': { lat: 19.1075, lon: 72.8372, display_name: 'D. J. Sanghvi College of Engineering, Vile Parle West, Mumbai' },
-  'svkm': { lat: 19.1030, lon: 72.8370, display_name: 'SVKM Campus, Vile Parle West, Mumbai' },
-  'mukesh patel': { lat: 19.1078, lon: 72.8365, display_name: 'Mukesh Patel School of Technology (MPSTME), Vile Parle, Mumbai' },
-  'iit bombay': { lat: 19.1334, lon: 72.9133, display_name: 'IIT Bombay, Powai, Mumbai' },
-  'iit bombay powai': { lat: 19.1334, lon: 72.9133, display_name: 'IIT Bombay, Powai, Mumbai' },
-  'powai': { lat: 19.1197, lon: 72.9051, display_name: 'Powai, Mumbai' },
-  'vjti': { lat: 19.0223, lon: 72.8561, display_name: 'VJTI College, Matunga, Mumbai' },
-  'vjti matunga': { lat: 19.0223, lon: 72.8561, display_name: 'VJTI College, Matunga, Mumbai' },
-  'matunga': { lat: 19.0270, lon: 72.8540, display_name: 'Matunga, Mumbai' },
-  'ruia': { lat: 19.0238, lon: 72.8524, display_name: 'Ramnarain Ruia College, Matunga, Mumbai' },
-  'ruia college': { lat: 19.0238, lon: 72.8524, display_name: 'Ramnarain Ruia College, Matunga, Mumbai' },
-  'nmims': { lat: 19.1025, lon: 72.8375, display_name: 'NMIMS / Mithibai, Vile Parle West, Mumbai' },
-  'mithibai': { lat: 19.1025, lon: 72.8375, display_name: 'Mithibai College, Vile Parle West, Mumbai' },
-  'vile parle': { lat: 19.0999, lon: 72.8439, display_name: 'Vile Parle, Mumbai' },
-  'spit': { lat: 19.1232, lon: 72.8361, display_name: 'SPIT / Bhavans Campus, Andheri West, Mumbai' },
-  'bhavans andheri': { lat: 19.1232, lon: 72.8361, display_name: 'Bhavans Campus, Andheri West, Mumbai' },
-  'hr college': { lat: 18.9310, lon: 72.8275, display_name: 'HR College of Commerce, Churchgate, Mumbai' },
-  'kc college': { lat: 18.9310, lon: 72.8275, display_name: 'KC College, Churchgate, Mumbai' },
-  'churchgate': { lat: 18.9322, lon: 72.8264, display_name: 'Churchgate, Mumbai' },
-  'st xaviers': { lat: 18.9430, lon: 72.8315, display_name: "St. Xavier's College, Fort, Mumbai" },
-  'st xaviers college': { lat: 18.9430, lon: 72.8315, display_name: "St. Xavier's College, Fort, Mumbai" },
-  'csmt': { lat: 18.9400, lon: 72.8354, display_name: 'Chhatrapati Shivaji Maharaj Terminus (CSMT), Mumbai' },
-  'andheri': { lat: 19.1197, lon: 72.8464, display_name: 'Andheri, Mumbai' },
-  'andheri east': { lat: 19.1165, lon: 72.8575, display_name: 'Andheri East, Mumbai' },
-  'andheri west': { lat: 19.1306, lon: 72.8344, display_name: 'Andheri West, Mumbai' },
-  'borivali': { lat: 19.2294, lon: 72.8567, display_name: 'Borivali, Mumbai' },
-  'borivali west': { lat: 19.2294, lon: 72.8467, display_name: 'Borivali West, Mumbai' },
-  'dadar': { lat: 19.0178, lon: 72.8432, display_name: 'Dadar, Mumbai' },
-  'bandra': { lat: 19.0544, lon: 72.8406, display_name: 'Bandra, Mumbai' },
-  'ghatkopar': { lat: 19.0864, lon: 72.9081, display_name: 'Ghatkopar, Mumbai' },
-  'kurla': { lat: 19.0657, lon: 72.8794, display_name: 'Kurla, Mumbai' },
-  'thane': { lat: 19.1860, lon: 72.9757, display_name: 'Thane, Mumbai' },
-  'goregaon': { lat: 19.1646, lon: 72.8494, display_name: 'Goregaon, Mumbai' },
-  'malad': { lat: 19.1866, lon: 72.8486, display_name: 'Malad, Mumbai' },
-  'kandivali': { lat: 19.2045, lon: 72.8522, display_name: 'Kandivali, Mumbai' },
-  'versova': { lat: 19.1317, lon: 72.8174, display_name: 'Versova, Andheri West, Mumbai' },
-  'versova metro': { lat: 19.1317, lon: 72.8174, display_name: 'Versova Metro Station, Mumbai' },
-  'dn nagar': { lat: 19.1306, lon: 72.8344, display_name: 'D.N. Nagar Metro Station, Mumbai' },
-  'd.n. nagar': { lat: 19.1306, lon: 72.8344, display_name: 'D.N. Nagar Metro Station, Mumbai' },
-  'bkc': { lat: 19.0645, lon: 72.8680, display_name: 'Bandra Kurla Complex (BKC), Mumbai' },
-  'seepz': { lat: 19.1228, lon: 72.8744, display_name: 'SEEPZ, Andheri East, Mumbai' },
-  'dahisar': { lat: 19.2568, lon: 72.8601, display_name: 'Dahisar, Mumbai' },
-  'kalyan': { lat: 19.2364, lon: 73.1302, display_name: 'Kalyan, Mumbai Suburban' },
-  'dombivli': { lat: 19.2184, lon: 73.0867, display_name: 'Dombivli, Mumbai Suburban' },
-  'vashi': { lat: 19.0645, lon: 72.9978, display_name: 'Vashi, Navi Mumbai' },
-  'panvel': { lat: 18.9894, lon: 73.1215, display_name: 'Panvel, Navi Mumbai' },
-  'chembur': { lat: 19.0624, lon: 72.9029, display_name: 'Chembur, Mumbai' }
-};
+// The places the planner knows by name, shared with the map so that the pin shown
+// while typing is the pin the route starts from. Positions are from OpenStreetMap.
+const PLACES = require('../../frontend/src/data/places.json');
+
+const MUMBAI_KNOWN_LOCATIONS = {};
+for (const place of PLACES) {
+  const point = { lat: place.lat, lon: place.lon, display_name: place.name };
+  for (const alias of place.aliases) MUMBAI_KNOWN_LOCATIONS[alias] = point;
+}
+
+const clean = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+// Names that are a college or campus, which win over a neighbourhood named beside them
+const CAMPUS_NAMES = new Set(PLACES.filter((p) => p.campus).map((p) => p.name));
+
+/**
+ * A known place named by the query: exactly, or by a known name found in it as
+ * whole words ("andheri east station" is Andheri East; "NMIMS Vile Parle" is
+ * NMIMS; "cooper hospital" is not SPIT). A college beats a neighbourhood, and
+ * otherwise the longest name wins. null if the query names none.
+ */
+function knownPlace(query) {
+  const words = clean(String(query || ''));
+  if (!words) return null;
+  const joined = words.replace(/ /g, '');
+  const padded = ` ${words} `;
+  let best = null;
+  for (const [key, point] of Object.entries(MUMBAI_KNOWN_LOCATIONS)) {
+    const name = clean(key);
+    if (name.replace(/ /g, '') === joined) return point;
+    if (!padded.includes(` ${name} `)) continue;
+    const rank = (CAMPUS_NAMES.has(point.display_name) ? 1000 : 0) + name.length;
+    if (!best || rank > best.rank) best = { rank, point };
+  }
+  return best?.point || null;
+}
+
+/**
+ * A transit stop whose name starts with the query, or merely contains it. A
+ * railway or metro station wins over a bus stop: it is the landmark people mean.
+ */
+function namedStop(query, { anywhere = false } = {}) {
+  const words = clean(query);
+  if (words.length < 3) return null;
+  const match = db.prepare(`
+    SELECT stop_name, stop_lat, stop_lon
+    FROM gtfs_stops
+    WHERE stop_name LIKE ?
+    ORDER BY substr(stop_id, 1, 4) = 'STN_' DESC, length(stop_name)
+    LIMIT 1
+  `).get(anywhere ? `%${words}%` : `${words}%`);
+  if (!match?.stop_lat || !match?.stop_lon) return null;
+  return { lat: match.stop_lat, lon: match.stop_lon, display_name: `${match.stop_name}, Mumbai` };
+}
 
 /**
  * Geocodes an area query to { lat, lon, display_name }
@@ -73,54 +70,15 @@ async function geocodeArea(query) {
   }
 
   const normalized = query.trim().toLowerCase();
-  const cleanNormalized = normalized.replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
-  const collapsedNormalized = cleanNormalized.replace(/\s+/g, '');
 
-  // 1. Direct match in local dictionary
-  if (MUMBAI_KNOWN_LOCATIONS[normalized]) {
-    return MUMBAI_KNOWN_LOCATIONS[normalized];
-  }
-  if (MUMBAI_KNOWN_LOCATIONS[cleanNormalized]) {
-    return MUMBAI_KNOWN_LOCATIONS[cleanNormalized];
-  }
-  if (MUMBAI_KNOWN_LOCATIONS[collapsedNormalized]) {
-    return MUMBAI_KNOWN_LOCATIONS[collapsedNormalized];
-  }
+  // 1. A known place
+  const known = knownPlace(normalized);
+  if (known) return known;
 
-  // Whole-word match in local dictionary, most specific name first
-  // ("andheri east station" is Andheri East; "cooper hospital" is not SPIT).
-  const clean = s => s.replace(/[^a-z0-9]+/g, ' ').trim();
-  const padded = ` ${cleanNormalized} `;
-  let best = null;
-  for (const [key, val] of Object.entries(MUMBAI_KNOWN_LOCATIONS)) {
-    const cleanKey = clean(key);
-    if (collapsedNormalized === cleanKey.replace(/ /g, '')) return val;
-    if (padded.includes(` ${cleanKey} `) && (!best || cleanKey.length > best.length)) {
-      best = { length: cleanKey.length, val };
-    }
-  }
-  if (best) return best.val;
-
-  // 2. Direct match in Real Mumbai GTFS stops database
+  // 2. A transit stop of that name
   try {
-    const words = cleanNormalized.split(/\s+/).filter(w => w.length > 2);
-    if (words.length > 0) {
-      const firstWord = words[0];
-      const match = db.prepare(`
-        SELECT stop_name, stop_lat, stop_lon
-        FROM gtfs_stops
-        WHERE stop_name LIKE ?
-        LIMIT 1
-      `).get(`%${firstWord}%`);
-
-      if (match && match.stop_lat && match.stop_lon) {
-        return {
-          lat: match.stop_lat,
-          lon: match.stop_lon,
-          display_name: `${match.stop_name}, Mumbai`
-        };
-      }
-    }
+    const stop = namedStop(normalized);
+    if (stop) return stop;
   } catch (dbErr) {
     // Non-fatal, proceed to cache / web fallback
   }
@@ -185,15 +143,25 @@ async function geocodeArea(query) {
     console.warn(`Nominatim geocoding failed for "${query}": ${apiErr.message}. Using Mumbai center fallback.`);
   }
 
-  // Fallback if not found: Default to central Mumbai
+  // Last, a stop with the query somewhere in its name ("Lal Baug" in "Nr. Lal Baug Market")
+  try {
+    const stop = namedStop(normalized, { anywhere: true });
+    if (stop) return stop;
+  } catch (dbErr) {
+    // Non-fatal
+  }
+
+  // Not found. Central Mumbai, flagged so that no route is planned from a guess
   return {
     lat: 19.0760,
     lon: 72.8777,
-    display_name: `${query} (Estimated Mumbai Area)`
+    display_name: `${query} (Estimated Mumbai Area)`,
+    estimated: true
   };
 }
 
 module.exports = {
   geocodeArea,
+  knownPlace,
   MUMBAI_KNOWN_LOCATIONS
 };

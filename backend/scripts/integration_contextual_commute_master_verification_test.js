@@ -225,7 +225,8 @@ async function runMasterVerification() {
         body: {
           origin: 'Borivali West',
           destination: 'D.J. Sanghvi College of Engineering',
-          desiredDepartureTime: '08:00',
+          // Early enough for Borivali West at a real bus speed and on foot to the station
+          desiredDepartureTime: '07:30',
           desiredArrivalTime: '09:00',
           routePreference: 'fastest',
           preferredModes: ['train', 'metro']

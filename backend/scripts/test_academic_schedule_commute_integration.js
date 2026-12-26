@@ -564,7 +564,8 @@ async function runTests() {
         req.on('error', reject);
         req.write(JSON.stringify({
           origin: 'Borivali West',
-          desiredDepartureTime: '08:00',
+          // Early enough for Borivali West at a real bus speed and on foot to the station
+          desiredDepartureTime: '07:30',
           desiredArrivalTime: '09:00'
         }));
         req.end();

@@ -86,9 +86,11 @@ class DepartureAdviceService {
     // 1. Normalize Route Timing & Disruption Metrics
     const baseDuration = Number(
       primaryRoute.baselineDurationMinutes ??
+      primaryRoute.baselineTravelTime ??
       primaryRoute.baselineTravel?.durationMinutes ??
       primaryRoute.totalDurationMinutes ??
       primaryRoute.totalTravelTimeMinutes ??
+      primaryRoute.totalTravelTime ??
       30
     );
 

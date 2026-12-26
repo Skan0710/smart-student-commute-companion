@@ -17,6 +17,8 @@ const {
   commuteContextService,
   contextualPersonalizationService
 } = require('../services');
+const { describeJourneys } = require('../services/routePathService');
+const { buildRealJourneys } = require('../services/realJourneyService');
 const { success } = require('../utils/apiResponse');
 const { ValidationError, ForbiddenError } = require('../errors');
 const { findForbiddenPrivacyFields } = require('../models/CommutePlanInputDTO');
@@ -113,7 +115,32 @@ async function getPersonalizedRecommendation(req, res, next) {
     context.academicContext = studentContext?.academicContext || null;
     context.workloadContext = studentContext?.workloadContext || null;
 
-    // 9. Execute recommendation engine pipeline
+    // 9. The real routes guest planning would show; the engine only filters and ranks them.
+    // Candidates a client supplies are used as given.
+    const supplied = req.body.candidates || req.body.candidateRoutes || req.body.evaluations;
+    let real = null;
+    const chosenDeparture =
+      resolved.departureTimeSource === 'EXPLICIT_INPUT' || !targetArrivalTime ? departureTime : null;
+    if (!supplied) {
+      try {
+        real = await buildRealJourneys({
+          origin,
+          destination,
+          arriveBy: targetArrivalTime,
+          leaveAt: chosenDeparture,
+          // Allowed modes limit the routes; preferred modes only rank them, in the engine
+          preferredModes: req.body.allowedModes,
+          preference: resolved.effectiveRoutePreference,
+          walkingToleranceMinutes: req.body.walkingToleranceMinutes ?? constraints.maxWalkingMinutes,
+          maxBudgetRupees: req.body.maxBudgetRupees ?? constraints.maxBudgetRupees
+        });
+      } catch (planErr) {
+        if (planErr.unknownPlace) throw planErr;
+        console.warn(`Real route planning failed, using the campus network: ${planErr.message}`);
+      }
+    }
+
+    // 10. Execute recommendation engine pipeline
     const recommendation = await personalizedRouteRecommendationService.getRecommendation({
       studentId,
       origin,
@@ -125,7 +152,7 @@ async function getPersonalizedRecommendation(req, res, next) {
       constraints,
       preferences,
       context,
-      candidates: req.body.candidates || req.body.candidateRoutes || null,
+      candidates: req.body.candidates || req.body.candidateRoutes || real?.journeys || null,
       evaluations: req.body.evaluations || null
     }, {
       studentId,
@@ -136,7 +163,9 @@ async function getPersonalizedRecommendation(req, res, next) {
       date,
       dayOfWeek,
       currentTime: req.body.currentTime || context?.currentTime,
-      useAiExplanation: req.body.useAiExplanation !== undefined ? req.body.useAiExplanation : undefined
+      useAiExplanation: req.body.useAiExplanation !== undefined ? req.body.useAiExplanation : undefined,
+      // The synthetic network's alternates would mix invented routes into real ones
+      ...(real ? { includeAlternates: false, useRouteDeparture: !chosenDeparture } : {})
     });
 
     const recJson = typeof recommendation.toJSON === 'function'
@@ -272,6 +301,15 @@ async function getPersonalizedRecommendation(req, res, next) {
     const primaryRecommendedRoute = recJson.selectedRoute;
     const meaningfulAlternatives = recJson.alternativeRoutes || [];
 
+    // Keyed by journeyId so the path is sent once, not on every alias of the route
+    const { mapPoints, mapRoutes } = real || await describeJourneys(
+      [primaryRecommendedRoute, ...meaningfulAlternatives].filter(Boolean).map((route) => ({
+        journeyId: route.journeyId,
+        segments: route.segments?.length ? route.segments : recommendation.journeyLegs?.get(route.journeyId),
+      })),
+      { origin, destination }
+    );
+
     return success(res, {
       hasFeasibleRoute: true,
       hasSuccessfulRecommendation: true,
@@ -283,6 +321,8 @@ async function getPersonalizedRecommendation(req, res, next) {
       primaryRecommendedRoute,
       selectedRoute: primaryRecommendedRoute,
       primaryRoute: primaryRecommendedRoute,
+      mapPoints,
+      mapRoutes,
       alternativeRoutes: meaningfulAlternatives,
       meaningfulAlternatives,
       alternatives: meaningfulAlternatives,

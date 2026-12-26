@@ -942,4 +942,4 @@ HR_MAIN,CR,HR-SL,Harbour Line (CSMT ↔ Panvel),2,D97706,FFFFFF
 METRO_1,MMOPL,Line 1,Metro Line 1 (Versova ↔ Andheri ↔ Ghatkopar),1,059669,FFFFFF
 METRO_2A,MMMOCL,Line 2A,Metro Line 2A (Dahisar East ↔ Andheri West),1,F59E0B,000000
 METRO_7,MMMOCL,Line 7,Metro Line 7 (Dahisar East ↔ Gundavali),1,EF4444,FFFFFF
-METRO_3,MMMOCL,Line 3,Metro Line 3 Aqua Line (Aarey JVLR ↔ BKC),1,06B6D4,FFFFFF
+METRO_3,MMMOCL,Line 3,Metro Line 3 Aqua Line (Aarey JVLR ↔ Cuffe Parade),1,06B6D4,FFFFFF
