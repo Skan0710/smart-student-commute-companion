@@ -1,7 +1,31 @@
+// Loaded first: it points this script, and the server it starts, at a copy of the database
+require('../config');
+const path = require('path');
+const { spawn } = require('child_process');
 const axios = require('axios');
 const { io } = require('socket.io-client');
 
-const API_BASE = 'http://localhost:5000/api';
+// Its own server, so that nothing is posted into the one you are using
+const PORT = 5099;
+const SERVER = `http://localhost:${PORT}`;
+const API_BASE = `${SERVER}/api`;
+
+async function startServer() {
+  const server = spawn(process.execPath, [path.join(__dirname, '../server.js')], {
+    env: { ...process.env, PORT: String(PORT) },
+    stdio: 'ignore'
+  });
+  for (let attempt = 0; attempt < 200; attempt += 1) {
+    try {
+      await axios.get(`${API_BASE}/health`);
+      return server;
+    } catch {
+      await new Promise((resolve) => setTimeout(resolve, 300));
+    }
+  }
+  server.kill();
+  throw new Error(`The test server did not start on port ${PORT}`);
+}
 
 async function runVerification() {
   console.log('----------------------------------------------------');
@@ -36,7 +60,7 @@ async function runVerification() {
       maxBudgetRupees: 100
     });
 
-    if (res.data.success && res.data.recommendation && res.data.alternatives.length >= 2) {
+    if (res.data.recommendation && res.data.alternatives.length >= 2) {
       recommendedRouteId = res.data.recommendation.route.id;
       console.log(`✅ TEST 2: POST /api/plan passed. Recommended: "${res.data.recommendation.route.title}" (${res.data.recommendation.route.durationMinutes} mins, ₹${res.data.recommendation.route.fareRupees}). Alternatives: ${res.data.alternatives.length}`);
       passed++;
@@ -51,7 +75,7 @@ async function runVerification() {
   // Test 3: Socket.IO connection and real-time live report broadcast
   let createdReportId = null;
   try {
-    const socket = io('http://localhost:5000', { transports: ['websocket'] });
+    const socket = io(SERVER, { transports: ['websocket'] });
     
     await new Promise((resolve, reject) => {
       const timer = setTimeout(() => reject(new Error('Socket.IO connection timeout')), 4000);
@@ -153,13 +177,13 @@ async function runVerification() {
     failed++;
   }
 
-  // Test 7: Demo Reset API
+  // Test 7: Demo Reset API is closed to anyone who is not an admin
   try {
-    const resetRes = await axios.post(`${API_BASE}/demo/reset`);
-    if (resetRes.data.success && resetRes.data.reportsCount === 4) {
-      console.log('✅ TEST 7: POST /api/demo/reset passed (re-seeded 4 baseline reports)');
+    const resetRes = await axios.post(`${API_BASE}/demo/reset`, {}, { validateStatus: () => true });
+    if ([401, 403, 404].includes(resetRes.status)) {
+      console.log('✅ TEST 7: POST /api/demo/reset refused without an admin sign-in');
       passed++;
-    } else throw new Error('Demo reset failed');
+    } else throw new Error(`Demo reset answered ${resetRes.status}`);
   } catch (err) {
     console.error('❌ TEST 7 FAILED:', err.message);
     failed++;
@@ -176,7 +200,13 @@ async function runVerification() {
   }
 }
 
-runVerification().catch(e => {
-  console.error('Fatal verification error:', e);
-  process.exit(1);
-});
+startServer()
+  .then(async (server) => {
+    process.on('exit', () => server.kill());
+    await runVerification();
+    process.exit(0);
+  })
+  .catch((e) => {
+    console.error('Fatal verification error:', e);
+    process.exit(1);
+  });

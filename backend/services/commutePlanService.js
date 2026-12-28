@@ -11,7 +11,8 @@
  * - Multiple alternative route selection (Fastest, Lowest-Cost, Rain-Safe, Alternatives)
  */
 
-const { NotFoundError } = require('../errors');
+const { NotFoundError, ValidationError } = require('../errors');
+const { haversineDistance } = require('./routingService');
 const { geocodeArea } = require('./geocodingService');
 const { buildRoutePath } = require('./routePathService');
 const { pathKm } = require('./railNetworkService');
@@ -21,6 +22,10 @@ const { getActiveReports, evaluateRouteDisruptions } = require('./disruptionServ
 const { scoreRoutes } = require('./scoringService');
 const { generateAiRecommendation } = require('./aiPlannerService');
 const { trafficService } = require('./trafficService');
+
+// Ends closer than this are the same place
+const SAME_PLACE_KM = 0.1;
+const SLOWER_THAN_WALKING = 15;
 
 class CommutePlanService {
   /**
@@ -115,6 +120,15 @@ class CommutePlanService {
       );
     }
 
+    // There is no journey to plan from a place to itself. Flagged like an unknown
+    // place, so the signed-in planner shows it rather than trying its fallback
+    if (haversineDistance(originGeo.lat, originGeo.lon, destGeo.lat, destGeo.lon) < SAME_PLACE_KM) {
+      throw Object.assign(
+        new ValidationError('Your start and destination are the same place. Choose a different one.'),
+        { unknownPlace: true }
+      );
+    }
+
     // 2. Fetch live weather, active community reports & live Mumbai traffic concurrently
     const [weather, activeReports, liveTraffic] = await Promise.all([
       getMumbaiWeather(originGeo.lat, originGeo.lon),
@@ -159,7 +173,11 @@ class CommutePlanService {
 
     // 6. Real footpaths for the routes on screen. Measured walks can change the
     // ranking, which can bring a new route on screen, so repeat until it settles.
-    let ranked = enrichedCandidates;
+    // Where walking is possible, a ride that takes far longer is no help to anyone
+    const walk = enrichedCandidates.find((c) => c.id === 'route-pure-walk');
+    let ranked = enrichedCandidates.filter(
+      (c) => !walk || c.primaryMode === 'auto' || c.durationMinutes <= walk.durationMinutes + SLOWER_THAN_WALKING
+    );
     const measured = new Set();
     const measure = async (shownRoutes) => {
       const pending = shownRoutes.filter(({ route }) => !measured.has(route.id));

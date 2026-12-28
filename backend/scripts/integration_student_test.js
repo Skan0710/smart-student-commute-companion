@@ -63,6 +63,8 @@ function makeRequest(server, { method, path, headers = {}, body = null }) {
 }
 
 async function runStudentIntegrationTests() {
+  let student1Headers;
+  let student2Headers;
   console.log('====================================================');
   console.log(' Running Student Workflow Integration Test Suite');
   console.log('====================================================\n');

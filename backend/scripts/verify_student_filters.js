@@ -114,7 +114,7 @@ async function run() {
 
   // 2. Populate Saved Routes for student1
   console.log('Testing Saved Route Filtering...');
-  studentRoute1 = savedRouteService.createSavedRoute(student1.id, {
+  const studentRoute1 = savedRouteService.createSavedRoute(student1.id, {
     name: 'Metro Fast Track',
     origin: 'Andheri Metro',
     destination: 'Ghatkopar',

@@ -139,7 +139,7 @@ async function runPrivacyCommuteInputTests() {
     assert.throws(() => commutePlanRequestSchema.parse({
       origin: 'Vile Parle',
       destination: 'vile parle'
-    }), /Destination cannot be identical to origin/);
+    }), /start and destination are the same place/);
   });
 
   // --------------------------------------------------------------------------

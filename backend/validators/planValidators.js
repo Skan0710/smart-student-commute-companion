@@ -56,7 +56,7 @@ const planCommuteSchema = z.object({
     ctx.addIssue({
       code: z.ZodIssueCode.custom,
       path: ['destination'],
-      message: 'Destination cannot be identical to origin'
+      message: 'Your start and destination are the same place. Choose a different one.'
     });
   }
 });

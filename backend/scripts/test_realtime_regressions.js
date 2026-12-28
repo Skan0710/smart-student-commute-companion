@@ -4,6 +4,8 @@
 const dbFile = require('path').join(require('os').tmpdir(), `commute-realtime-test-${process.pid}.db`);
 process.env.DATABASE_PATH = dbFile;
 process.on('exit', () => {
+  // Windows will not delete a file that is still open
+  try { require('../db/connection').closeConnection(); } catch {}
   for (const suffix of ['', '-wal', '-shm']) {
     try { require('fs').unlinkSync(dbFile + suffix); } catch {}
   }

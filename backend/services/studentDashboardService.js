@@ -12,6 +12,7 @@ const { savedRouteRepository } = require('../repositories/SavedRouteRepository')
 const { rideGroupMemberRepository } = require('../repositories/RideGroupMemberRepository');
 const { reportRepository } = require('../repositories/ReportRepository');
 const { studentContextService } = require('./studentContextService');
+const { mentionsCampus } = require('./geocodingService');
 const { NotFoundError, ForbiddenError } = require('../errors');
 
 class StudentDashboardService {
@@ -101,7 +102,8 @@ class StudentDashboardService {
       const route = (report.route_name || '').toLowerCase();
 
       const matchesHome = studentHome && (area.includes(studentHome) || message.includes(studentHome));
-      const matchesCollege = studentCollege && (area.includes(studentCollege) || route.includes(studentCollege) || message.includes(studentCollege));
+      // Students write "DJSCE" or "DJ Sanghvi" as often as the full name
+      const matchesCollege = studentCollege && [area, route, message].some((text) => mentionsCampus(text, studentCollege));
 
       return matchesHome || matchesCollege;
     });

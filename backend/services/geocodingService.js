@@ -161,8 +161,19 @@ async function geocodeArea(query) {
   };
 }
 
+/** Whether text names a campus by any of its names ("DJSCE" is D.J. Sanghvi College). */
+function mentionsCampus(text, college) {
+  const point = knownPlace(college);
+  const aliases = point && CAMPUS_NAMES.has(point.display_name)
+    ? PLACES.filter((place) => place.name === point.display_name).flatMap((place) => place.aliases)
+    : [];
+  const padded = ` ${clean(String(text || ''))} `;
+  return [college, ...aliases].some((name) => clean(String(name || '')) && padded.includes(` ${clean(String(name))} `));
+}
+
 module.exports = {
   geocodeArea,
   knownPlace,
+  mentionsCampus,
   MUMBAI_KNOWN_LOCATIONS
 };

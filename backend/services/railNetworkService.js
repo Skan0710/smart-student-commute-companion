@@ -15,19 +15,6 @@ const INTERCHANGE_MINUTES = 7;
 // Lines drawn from OpenStreetMap that the GTFS feed has no trips or stops for
 const UNTIMETABLED_LINES = ['TH', 'THV', 'HRG', 'URN', 'URB', 'NM1'];
 
-/** Metro tickets are sold per line; Navi Mumbai's has its own table. */
-function metroFare(lineKey, distanceKm) {
-  if (lineKey === 'NM1') {
-    if (distanceKm <= 2) return 10;
-    if (distanceKm <= 4) return 15;
-    if (distanceKm <= 6) return 20;
-    return distanceKm <= 8 ? 25 : 30;
-  }
-  if (distanceKm <= 3) return 10;
-  if (distanceKm <= 12) return 20;
-  return distanceKm <= 18 ? 30 : 40;
-}
-
 let network = null;
 
 function load() {
@@ -116,6 +103,18 @@ function pathKm(coordinates) {
   return km;
 }
 
+const rideLengths = new Map();
+
+/** Track distance between two stations of a line, which is what fares are charged on. */
+function rideKm(lineKey, fromIndex, toIndex) {
+  const key = `${lineKey}:${Math.min(fromIndex, toIndex)}:${Math.max(fromIndex, toIndex)}`;
+  if (!rideLengths.has(key)) {
+    const track = trackBetween(lineKey, fromIndex, toIndex);
+    rideLengths.set(key, track ? +pathKm(track.coordinates).toFixed(2) : 0);
+  }
+  return rideLengths.get(key);
+}
+
 function minutesBetween(lineKey, fromIndex, toIndex) {
   const line = getLine(lineKey);
   const [low, high] = fromIndex < toIndex ? [fromIndex, toIndex] : [toIndex, fromIndex];
@@ -135,8 +134,8 @@ module.exports = {
   trackBetween,
   minutesBetween,
   pathKm,
+  rideKm,
   INTERCHANGE_KM,
   INTERCHANGE_MINUTES,
   UNTIMETABLED_LINES,
-  metroFare,
 };

@@ -265,9 +265,39 @@ function resolveJwtSecret(data) {
 
 // Default database path preservation (backend/db/commute.db)
 const defaultDbPath = path.resolve(__dirname, '../db/commute.db');
-const resolvedDbPath = validatedConfig.DATABASE_PATH
-  ? path.resolve(process.cwd(), validatedConfig.DATABASE_PATH)
-  : defaultDbPath;
+/**
+ * Test scripts work on a throwaway copy of the database, so that running one
+ * never adds test students, reports or rides to the app itself.
+ */
+function testCopyOfDatabase(script) {
+  const copy = path.join(require('os').tmpdir(), `commute-${path.basename(script, '.js')}.db`);
+  for (const suffix of ['', '-wal', '-shm']) fs.rmSync(copy + suffix, { force: true });
+  if (fs.existsSync(defaultDbPath)) {
+    const { DatabaseSync } = require('node:sqlite');
+    const source = new DatabaseSync(defaultDbPath, { readOnly: true });
+    source.prepare('VACUUM INTO ?').run(copy);
+    source.close();
+  }
+  // Handed on to any server the script starts
+  process.env.DATABASE_PATH = copy;
+  // The copy is as large as the database, so it goes when the script ends
+  process.on('exit', () => {
+    try {
+      require('../db/connection').closeConnection();
+      for (const suffix of ['', '-wal', '-shm']) fs.rmSync(copy + suffix, { force: true });
+    } catch {
+      // Still open elsewhere; the next run of this script replaces it
+    }
+  });
+  return copy;
+}
+
+const entryScript = process.argv[1] || '';
+const isTestScript = /[\\/]scripts[\\/](?:test|verify|integration|smoke)_[^\\/]*$/.test(entryScript);
+
+let resolvedDbPath = defaultDbPath;
+if (validatedConfig.DATABASE_PATH) resolvedDbPath = path.resolve(process.cwd(), validatedConfig.DATABASE_PATH);
+else if (isTestScript) resolvedDbPath = testCopyOfDatabase(entryScript);
 
 // Build allowed CORS origins array from CLIENT_URL
 // Browsers send a bare origin, so drop any trailing slash or path

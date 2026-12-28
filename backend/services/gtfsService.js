@@ -56,6 +56,7 @@ const MUMBAI_RAILWAY_STATIONS = [
 const { db } = require('../db/database');
 const { haversineDistance } = require('./routingService');
 const rail = require('./railNetworkService');
+const { busFare, ticketRides } = require('./fareService');
 const { findJourneyOptions, sharedVehicle } = require('./railOptionsService');
 
 /** The feed's rail and metro coordinates are approximate (some by a kilometre); use the real ones. */
@@ -168,26 +169,6 @@ function findTrips(routeIds, timeWindow = '08:00:00') {
 }
 
 /**
- * Helper to calculate fare based on mode and distance
- */
-function estimateTransitFare(routeType, distanceKm) {
-  // 1: Metro, 2: Rail/Train, 3: Bus
-  if (routeType === 2) {
-    // Mumbai local railway 2nd class: flat ₹5 to ₹10 for most college trips
-    return distanceKm > 15 ? 10 : 5;
-  } else if (routeType === 1) {
-    // Mumbai Metro: ₹10 (0-3km), ₹20 (3-12km), ₹30 (12-18km), ₹40+
-    if (distanceKm <= 3) return 10;
-    if (distanceKm <= 12) return 20;
-    if (distanceKm <= 18) return 30;
-    return 40;
-  } else {
-    // BEST Bus (AC / Non-AC): ₹6 to ₹25
-    return distanceKm <= 5 ? 6 : (distanceKm <= 12 ? 12 : 20);
-  }
-}
-
-/**
  * Helper to parse time string HH:MM into minutes from midnight
  */
 function timeToMinutes(timeStr) {
@@ -215,7 +196,6 @@ function departureFor(arrivalLabel, durationMinutes) {
 const at = (stop) => ({ lat: stop.stop_lat, lon: stop.stop_lon });
 const kmBetween = (a, b) => haversineDistance(a.lat, a.lon, b.lat, b.lon);
 const walkMinutes = (km) => Math.round(km * 13.5);
-const fareFor = (mode, km) => estimateTransitFare(mode === 'metro' ? 1 : mode === 'train' ? 2 : 3, km);
 
 /** How to draw a single-line trip: walk, ride, walk. */
 function directPathLegs(originCoords, destCoords, mode, trip, tripStations) {
@@ -240,7 +220,7 @@ function railRide(lineKey, board, alight) {
   const track = rail.trackBetween(lineKey, board.index, alight.index);
   const km = +rail.pathKm(track.coordinates).toFixed(2);
   const minutes = rail.minutesBetween(lineKey, board.index, alight.index);
-  const fare = line.mode === 'metro' ? rail.metroFare(lineKey, km) : fareFor(line.mode, km);
+  const [{ fare }] = ticketRides([{ mode: line.mode, line: lineKey, km, fromIndex: board.index, toIndex: alight.index }]);
   return {
     mode: line.mode,
     lineName: line.name,
@@ -367,6 +347,7 @@ function sharedStep(from, to, fromName, toName, link) {
       distanceKm: km,
       durationMinutes: link.minutes,
       fareRupees: link.fare,
+      fareApprox: true,
       mode: 'auto'
     },
     path: { mode: 'auto', from: { lat: from.lat, lon: from.lon }, to: { lat: to.lat, lon: to.lon } }
@@ -382,7 +363,8 @@ function findRailOptionCandidates({ originCoords, destCoords, allowedModes, targ
   return options.map((option) => {
     const rides = option.rides.map((r) => {
       const ride = railRide(r.line, r.board, r.alight);
-      return { ...ride, fare: r.fare, leg: { ...ride.leg, fareRupees: r.fare } };
+      const ticketNote = r.onSameTicket ? { fareNote: 'Same ticket as the ride before' } : {};
+      return { ...ride, fare: r.fare, leg: { ...ride.leg, fareRupees: r.fare, ...ticketNote } };
     });
     const first = option.rides[0].board;
     const last = option.rides[option.rides.length - 1].alight;
@@ -466,7 +448,7 @@ function findRailThenBusCandidate({ originCoords, destCoords, allowedModes, targ
     const oPlaceholders = hubStops.map(() => '?').join(',');
     const dPlaceholders = destStops.map(() => '?').join(',');
     const trip = db.prepare(`
-      SELECT t.trip_id, r.route_short_name, a.agency_name,
+      SELECT t.trip_id, r.route_short_name, r.agency_id, a.agency_name,
              st1.stop_id as from_id, st2.stop_id as to_id,
              st1.stop_sequence as from_seq, st2.stop_sequence as to_seq,
              st1.departure_time as dep_time, st2.arrival_time as arr_time
@@ -496,7 +478,7 @@ function findRailThenBusCandidate({ originCoords, destCoords, allowedModes, targ
     const scheduled = timeToMinutes(trip.arr_time) - timeToMinutes(trip.dep_time);
     const busMinutes = busRideMinutes(scheduled > 0 ? scheduled : Math.round(km * 3), stops);
     const busName = `Bus ${trip.route_short_name}`;
-    const fare = fareFor('bus', km);
+    const { fare, approximate, note } = busFare(trip.agency_id, km);
     const ride = railRide(hub.line, board, hub);
     const busRide = {
       mode: 'bus',
@@ -514,6 +496,8 @@ function findRailThenBusCandidate({ originCoords, destCoords, allowedModes, targ
         routeShortName: trip.route_short_name,
         mode: 'bus',
         fareRupees: fare,
+        fareApprox: approximate,
+        fareNote: note,
         distanceKm: km,
         durationMinutes: busMinutes
       },
@@ -571,6 +555,7 @@ function findTransitCandidates(originCoords, destCoords, arrivalTime = '09:00', 
         r.route_long_name,
         r.route_type,
         r.route_color,
+        r.agency_id,
         a.agency_name,
         st1.stop_id as orig_stop_id,
         st1.departure_time as dep_time,
@@ -676,7 +661,20 @@ function findTransitCandidates(originCoords, destCoords, arrivalTime = '09:00', 
     if (modeName === 'bus') transitDurationMin = busRideMinutes(transitDurationMin, intermediateStops);
 
     const totalDurationMin = firstMileWalkMin + transitDurationMin + lastMileWalkMin + 5; // 5 min platform buffer
-    const fare = estimateTransitFare(trip.route_type, transitDistKm);
+    // Fares follow the distance travelled, which is longer than the straight line
+    const from = rail.getStation(trip.orig_stop_id);
+    const to = rail.getStation(trip.dest_stop_id);
+    const sameLine = modeName !== 'bus' && from && to && from.line === to.line && from.index !== to.index;
+    const stopsKm = intermediateStops.slice(1).reduce((total, stop, i) => total + kmBetween(intermediateStops[i], stop), 0);
+    const rideKm = +(sameLine ? rail.rideKm(from.line, from.index, to.index) : Math.max(stopsKm, transitDistKm)).toFixed(2);
+    let priced;
+    if (modeName === 'bus') {
+      priced = busFare(trip.agency_id, rideKm);
+    } else {
+      const line = sameLine ? from.line : null;
+      priced = ticketRides([{ mode: modeName, line, km: rideKm, fromIndex: from?.index, toIndex: to?.index }])[0];
+    }
+    const fare = priced.fare;
 
     const estDepMin = targetArrivalMin - totalDurationMin;
     const estArrMin = estDepMin + totalDurationMin;
@@ -714,7 +712,8 @@ function findTransitCandidates(originCoords, destCoords, arrivalTime = '09:00', 
         routeShortName: trip.route_short_name,
         mode: modeName,
         fareRupees: fare,
-        distanceKm: transitDistKm,
+        ...(priced.note ? { fareApprox: priced.approximate, fareNote: priced.note } : {}),
+        distanceKm: rideKm,
         durationMinutes: transitDurationMin,
         departureTime: trip.dep_time ? trip.dep_time.substring(0, 5) : '08:15',
         arrivalTime: trip.arr_time ? trip.arr_time.substring(0, 5) : '08:45'
@@ -801,6 +800,7 @@ function findTransitCandidates(originCoords, destCoords, arrivalTime = '09:00', 
           to: 'Destination College',
           mode: 'auto',
           fareRupees: autoFareRupees,
+          fareApprox: true,
           distanceKm: roadDistKm,
           durationMinutes: autoDurationMin
         }

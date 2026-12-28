@@ -9,6 +9,7 @@
  */
 const { haversineDistance } = require('./routingService');
 const rail = require('./railNetworkService');
+const { metroFare, ticketRides } = require('./fareService');
 
 const MAX_RIDES = 4;
 const MAX_OPTIONS = 6;
@@ -28,11 +29,6 @@ const SAME_PLACE_KM = 0.25;
 const BRANCHES = [['TH', 'THV'], ['URN', 'URB']];
 
 const km = (a, b) => haversineDistance(a.lat, a.lon, b.lat, b.lon);
-
-/** Suburban second class is one ticket however many trains it takes. */
-function trainFare(distanceKm) {
-  return distanceKm > 15 ? 10 : 5;
-}
 
 /** Autos may not enter the island city; taxis do that work there. */
 const sharedVehicle = (place) => (place.lat < 19.043 && place.lon < 72.9 ? 'taxi' : 'rickshaw');
@@ -129,7 +125,8 @@ function bestAlong(chain, lines, access, egress, rupeeWeight) {
       boarding.forEach((state, i) => {
         if (!state || i === j) return;
         const distance = Math.abs(line.along[j] - line.along[i]);
-        const fare = line.mode === 'metro' ? rail.metroFare(line.key, distance) : distance * 0.25;
+        // Trains share one ticket, so their price is only roughly known until the whole journey is
+        const fare = line.mode === 'metro' ? metroFare(line.key, distance, i, j) : distance * 0.25;
         const score = state.score + Math.abs(line.clock[j] - line.clock[i]) + rupeeWeight * fare;
         if (!found || score < found.score) found = { score, board: state, i, j };
       });
@@ -194,28 +191,31 @@ const placeName = (station) => station.name.replace(/\(.*?\)|\b(Metro|Station|Ju
 /** Totals the way the planner will present them. */
 function describe(journey) {
   const { rides, access, egress } = journey;
-  let fare = access.fare + egress.fare;
-  let trainKm = 0;
   let minutes = access.minutes + egress.minutes + rail.INTERCHANGE_MINUTES * (rides.length - 1) + 5;
-  const priced = rides.map((ride) => {
-    const distance = Math.abs(ride.line.along[ride.to] - ride.line.along[ride.from]);
-    minutes += Math.abs(ride.line.clock[ride.to] - ride.line.clock[ride.from]);
-    if (ride.line.mode === 'metro') {
-      const ticket = rail.metroFare(ride.line.key, distance);
-      fare += ticket;
-      return { ...ride, fare: ticket };
-    }
-    // The one suburban ticket is shown on the first train and grows with the distance
-    const paid = trainKm ? trainFare(trainKm) : 0;
-    trainKm += distance;
-    fare += trainFare(trainKm) - paid;
-    return { ...ride, fare: trainFare(trainKm) - paid };
-  });
+  for (const ride of rides) minutes += Math.abs(ride.line.clock[ride.to] - ride.line.clock[ride.from]);
+  const tickets = ticketRides(
+    rides.map((ride) => ({
+      mode: ride.line.mode,
+      line: ride.line.key,
+      km: rail.rideKm(ride.line.key, ride.from, ride.to),
+      fromIndex: ride.from,
+      toIndex: ride.to,
+    }))
+  );
+  const priced = rides.map((ride, i) => ({ ...ride, ...tickets[i] }));
+  const fare = access.fare + egress.fare + tickets.reduce((total, t) => total + t.fare, 0);
 
   return {
     access,
     egress,
-    rides: priced.map((r) => ({ line: r.line.key, lineName: r.line.name, board: r.board, alight: r.alight, fare: r.fare })),
+    rides: priced.map((r) => ({
+      line: r.line.key,
+      lineName: r.line.name,
+      board: r.board,
+      alight: r.alight,
+      fare: r.fare,
+      onSameTicket: r.onSameTicket,
+    })),
     minutes,
     fare,
     changes: rides.length - 1 + (access.kind === 'shared' ? 1 : 0) + (egress.kind === 'shared' ? 1 : 0),
@@ -252,7 +252,7 @@ function choose(options, directKm, oneTrain) {
         (other) =>
           other.changes <= o.changes &&
           ((other.minutes <= o.minutes - 8 && other.fare <= o.fare) ||
-            (other.minutes <= o.minutes + 2 && other.fare <= o.fare - 25))
+            (other.minutes <= o.minutes + 2 && other.fare <= o.fare - 35))
       )
   );
 
