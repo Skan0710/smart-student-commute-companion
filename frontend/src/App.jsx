@@ -17,8 +17,8 @@ import InstallPromoBanner from './components/InstallPromoBanner';
 import { 
   MainDashboardPage,
   AcademicsPage,
+  StudyPlannerPage,
   PlannerPage, 
-  CommunityPage,
   MyCommutesPage, 
   TravelTogetherPage, 
   LiveAlertsPage, 
@@ -115,7 +115,9 @@ import { AlertCircle, CheckCircle2 } from 'lucide-react';
  * tab that renders it plus, for Plan Route, the sub-tab to open. Returns null
  * for unknown ids so callers fall back to the default screen.
  */
-function resolveScreen(screenId) {
+function resolveScreen(requestedId) {
+  // The Community screen is now the Matched Journeys tab of Travel Together
+  const screenId = requestedId === 'community' ? 'journeys' : requestedId;
   if (!screenId) return null;
   if (NAV_ITEMS.some((item) => item.id === screenId)) {
     return { tab: screenId, subTab: 'planner' };
@@ -179,7 +181,8 @@ export default function App() {
       if (hasAuthHash || params.get('code') || params.get('tab') === 'account') {
         return { tab: 'account', subTab: 'planner' };
       }
-      const resolved = resolveScreen(params.get('tab'));
+      // Nav links used to point at #community, which can sit on top of any ?tab=
+      const resolved = resolveScreen(window.location.hash === '#community' ? 'community' : params.get('tab'));
       if (resolved) return resolved;
       if (params.get('share-target')) return { tab: 'installshare', subTab: 'planner' };
     } catch {
@@ -192,6 +195,7 @@ export default function App() {
   const [plannerSubTab, setPlannerSubTab] = useState(initialScreen.tab === 'planner' ? initialScreen.subTab : 'planner');
   // Academics remembers its sub-tab; /?tab=goals opens the Schedule, where the goals are
   const [academicsSubTab, setAcademicsSubTab] = useState(initialScreen.subTab === 'calendar' ? 'calendar' : 'courses');
+  const [travelSubTab, setTravelSubTab] = useState(initialScreen.subTab === 'journeys' ? 'journeys' : 'groups');
 
   // Move to any screen id: a core tab, or a secondary screen that may live
   // inside Plan Route (feed → Live Alerts, transit → Transit Search, …).
@@ -200,6 +204,7 @@ export default function App() {
     if (!resolved) return;
     if (resolved.tab === 'planner') setPlannerSubTab(resolved.subTab);
     if (resolved.subTab === 'calendar') setAcademicsSubTab('calendar');
+    if (resolved.tab === 'together') setTravelSubTab(resolved.subTab === 'journeys' ? 'journeys' : 'groups');
     setActiveTab(resolved.tab);
   };
   // A button that leaves with its screen (e.g. "Sign in" on a sample-data
@@ -223,7 +228,8 @@ export default function App() {
   const defaultTitleRef = useRef(typeof document !== 'undefined' ? document.title : '');
   useEffect(() => {
     const subScreens = { mycommutes: 'mycommutes', transit: 'transit', alerts: 'livealerts' };
-    const screenId = activeTab === 'planner' ? subScreens[plannerSubTab] || 'planner' : activeTab;
+    let screenId = activeTab === 'planner' ? subScreens[plannerSubTab] || 'planner' : activeTab;
+    if (activeTab === 'together' && travelSubTab === 'journeys') screenId = 'journeys';
     const screen = [...NAV_ITEMS, ...SECONDARY_SCREENS].find((item) => item.id === screenId);
     document.title =
       screen && screenId !== 'dashboard' ? `${screen.label} | Smart Student Companion` : defaultTitleRef.current;
@@ -232,10 +238,11 @@ export default function App() {
     const url = new URL(window.location.href);
     if (screenId === 'dashboard') url.searchParams.delete('tab');
     else url.searchParams.set('tab', screenId);
+    if (url.hash === '#community') url.hash = '';
     if (url.href !== window.location.href) {
       window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
     }
-  }, [activeTab, plannerSubTab]);
+  }, [activeTab, plannerSubTab, travelSubTab]);
 
   // Page views for in-app screens (no-op unless analytics is configured and accepted)
   useEffect(() => {
@@ -1358,17 +1365,12 @@ export default function App() {
           />
         );
 
-      case 'community':
-        return (
-          <CommunityPage
-            onNavigate={navigateToScreen}
-            onNotify={showToast}
-          />
-        );
-
       case 'alerts':
       case 'feed':
       case 'livealerts':
+      case 'studyplanner':
+        return <StudyPlannerPage onNavigate={navigateToScreen} onNotify={showToast} />;
+
       case 'planner':
         return (
           <PlannerPage
@@ -1440,6 +1442,10 @@ export default function App() {
             onRetryLoad={groupsResource.load}
             isRefreshing={groupsResource.isRefreshing}
             onRefresh={handleRefreshGroups}
+            subTab={travelSubTab}
+            onSubTabChange={setTravelSubTab}
+            onNavigate={navigateToScreen}
+            onNotify={showToast}
           />
         );
 

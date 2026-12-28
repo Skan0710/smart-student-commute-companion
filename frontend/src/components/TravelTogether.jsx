@@ -34,7 +34,7 @@ export default function TravelTogether({ groups = [], onJoinGroup, onOpenCreateG
 
         <button
           onClick={onOpenCreateGroup}
-          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-[#800020] hover:bg-[#68001a] dark:bg-blue-600 dark:hover:bg-blue-500 text-white shadow-md transition-all active:scale-95 shrink-0"
+          className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-[#800020] hover:bg-[#68001a] dark:bg-blue-600 dark:hover:bg-blue-500 text-white shadow-md transition-all active:scale-95 shrink-0"
         >
           <Plus className="w-4 h-4 stroke-[3]" />
           <span>New ride group</span>

@@ -90,7 +90,7 @@ export const PAGES = {
 export const APP_LINKS = {
   planner: { href: '/', label: 'Plan a commute' },
   liveAlerts: { href: '/?tab=feed', label: 'Live student alerts' },
-  travelTogether: { href: '/?tab=together', label: 'Ride groups' },
+  travelTogether: { href: '/?tab=together', label: 'Travel Together' },
   transitSearch: { href: '/?tab=transit', label: 'Search transit options' },
 };
 

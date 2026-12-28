@@ -43,7 +43,7 @@ export function getTerms({ contactEmail = '' } = {}) {
         heading: 'Accounts',
         items: [
           'You can use the planner, read alerts and search transit without an account.',
-          'Some features (saved commutes, notifications, the timetable scanner and AI study plans) need a student account. Give accurate details and keep your password private; you are responsible for activity under your account.',
+          'Some features (saved commutes, notifications, the timetable scanner and the study planner) need a student account. Give accurate details and keep your password private; you are responsible for activity under your account.',
           'Tell the operator if you believe your account has been used without your permission.',
         ],
       },

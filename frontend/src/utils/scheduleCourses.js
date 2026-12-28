@@ -14,10 +14,10 @@ const CLASS_WORD = /\s+(?:lecture|lab|practical|tutorial|class)$/i;
 /** A title that names no subject. */
 const ONLY_CLASS_WORD = /^(?:lecture|lab|practical|tutorial|class)$/i;
 
-const key = (text) => String(text || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+export const subjectKey = (text) => String(text || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 
 /** "SE: Software Engineering (I1-1)" → { code: 'SE', name: 'Software Engineering' } */
-function readTitle(title) {
+export function subjectOfTitle(title) {
   const text = String(title || '').replace(TAG, '').trim();
   const coded = text.match(/^([^:]{1,20}):\s*(.+)$/);
   const code = coded ? coded[1].trim() : '';
@@ -31,24 +31,24 @@ function readTitle(title) {
  * @returns {Array} courses the schedule has and `saved` does not, by name
  */
 export function coursesFromSchedule(events, saved) {
-  const taken = new Set(saved.flatMap((course) => [key(course.code), key(course.name)]).filter(Boolean));
+  const taken = new Set(saved.flatMap((course) => [subjectKey(course.code), subjectKey(course.name)]).filter(Boolean));
   const found = new Map();
 
   for (const event of events) {
     if (!CLASS_TYPES.has(event.eventType) || event.courseId) continue;
-    const { code, name } = readTitle(event.title);
-    const id = key(code || name);
+    const { code, name } = subjectOfTitle(event.title);
+    const id = subjectKey(code || name);
     if (!id || name.length < 2 || ONLY_CLASS_WORD.test(name)) continue;
 
     const course = found.get(id) || { code, name, rooms: new Set() };
     // A title that spells the subject out beats one that only repeats its code
-    if (key(course.name) === id && key(name) !== id) course.name = name;
+    if (subjectKey(course.name) === id && subjectKey(name) !== id) course.name = name;
     if (event.location) course.rooms.add(event.location);
     found.set(id, course);
   }
 
   return [...found]
-    .filter(([id, course]) => !taken.has(id) && !taken.has(key(course.name)))
+    .filter(([id, course]) => !taken.has(id) && !taken.has(subjectKey(course.name)))
     .map(([id, { code, name, rooms }]) => ({
       id: `${SCHEDULE_COURSE_PREFIX}${id}`,
       code,

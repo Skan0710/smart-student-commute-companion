@@ -64,8 +64,8 @@ describe('requestPlan', () => {
     const route = plan.recommendation.route;
 
     expect(route.durationMinutes).toBe(16);
-    expect(route.estimatedDeparture).toBe('08:15');
-    expect(route.estimatedArrival).toBe('08:31');
+    expect(route.estimatedDeparture).toBe('08:15 AM');
+    expect(route.estimatedArrival).toBe('08:31 AM');
     expect(route.fareRupees).toBe(61);
     expect(route.walkingDurationMinutes).toBe(0);
     expect(route.reliability).toBe('LOW');

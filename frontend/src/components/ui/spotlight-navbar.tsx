@@ -140,7 +140,7 @@ export function SpotlightNavbar({
                                     handleItemClick(item, idx);
                                 }}
                                 className={cn(
-                                    "px-3 xl:px-4 py-2 text-sm sm:text-[15px] font-semibold transition-colors duration-200 rounded-full flex items-center gap-2 whitespace-nowrap",
+                                    "px-3 xl:px-4 py-2 max-[1179px]:px-2.5 text-sm min-[1180px]:text-[15px] font-semibold transition-colors duration-200 rounded-full flex items-center gap-2 whitespace-nowrap",
                                     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#800020] dark:focus-visible:ring-blue-400",
                                     // Active vs Inactive Text
                                     activeIndex === idx
@@ -148,7 +148,7 @@ export function SpotlightNavbar({
                                         : "text-[#586953] hover:text-[#1f2421] dark:text-slate-300 dark:hover:text-white"
                                 )}
                             >
-                                {item.icon && React.createElement(item.icon, { className: "w-3.5 h-3.5 shrink-0", "aria-hidden": true } as React.ComponentProps<"svg">)}
+                                {item.icon && React.createElement(item.icon, { className: "w-3.5 h-3.5 shrink-0 max-[1179px]:hidden", "aria-hidden": true } as React.ComponentProps<"svg">)}
                                 {item.compactLabel ? (
                                     <>
                                         <span className="2xl:hidden">{item.compactLabel}</span>

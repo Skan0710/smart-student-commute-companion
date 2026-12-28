@@ -1136,16 +1136,36 @@ if (
 } else {
   fail('Navigation is missing the analytics tab entry');
 }
-// The primary nav is five tabs; every other screen lives behind the "More" menu.
+// The primary nav is five tabs; other screens are reached by link or from inside a tab.
 if (
   navContent &&
-  navContent.includes("PRIMARY_NAV_IDS = ['dashboard', 'academics', 'planner', 'community', 'notifications']") &&
-  navContent.includes('SECONDARY_SCREENS') &&
-  navContent.includes('MoreMenu')
+  navContent.includes("export const PRIMARY_NAV_IDS = ['dashboard', 'academics', 'planner', 'together', 'studyplanner'];") &&
+  navContent.includes('SECONDARY_SCREENS')
 ) {
-  pass('Five primary tabs stay compact; secondary screens are reachable from the More menu');
+  pass('Five primary tabs; secondary screens have their own deep links');
 } else {
-  fail('Navigation is missing the five-tab primary set or the More menu for secondary screens');
+  fail('Navigation is missing the five-tab primary set or the secondary screens');
+}
+
+// Travel Together holds ride groups and shared journeys; old Community links still land there
+const travelPage = readFile('src/pages/TravelTogetherPage.jsx') || '';
+if (travelPage.includes("label: 'Open Ride Groups'") && travelPage.includes("label: 'Matched Journeys'") && travelPage.includes('<MatchedJourneys')) {
+  pass('Travel Together has the Open Ride Groups and Matched Journeys tabs');
+} else {
+  fail('Travel Together is missing one of its two tabs');
+}
+if ((readFile('src/App.jsx') || '').includes("requestedId === 'community' ? 'journeys' : requestedId")) {
+  pass('Old Community links open Travel Together');
+} else {
+  fail('Old Community links are not mapped to Travel Together');
+}
+
+// The Study Planner is its own screen and plans one day: no AI-written advice
+const studyPage = readFile('src/pages/StudyPlannerPage.jsx') || '';
+if (studyPage.includes('buildDayPlan(') && !studyPage.includes('AiFormattedText') && !(readFile('src/pages/AcademicsPage.jsx') || '').includes("id: 'studyplans'")) {
+  pass('Study Planner is a separate screen that plans one day without AI-written text');
+} else {
+  fail('Study Planner is not the separate day-planner screen');
 }
 
 const eventLogList = readFile('src/components/ui/EventLogList.jsx');

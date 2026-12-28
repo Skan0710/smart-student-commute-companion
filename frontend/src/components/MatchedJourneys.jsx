@@ -26,7 +26,7 @@ import {
   SampleDataBanner,
   EntityFormModal,
   Input
-} from '../components/ui';
+} from './ui';
 
 const CARD_SURFACE =
   'bg-white dark:bg-slate-900 border border-[#d8d3c5] dark:border-white/[0.09] shadow-[0_1px_3px_rgba(31,36,33,0.06),0_12px_32px_-14px_rgba(31,36,33,0.12)] dark:shadow-none';
@@ -62,7 +62,7 @@ function PrimaryButton({ onClick, icon: Icon, children, tone = 'burgundy', disab
       onClick={onClick}
       disabled={disabled}
       title={title}
-      className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl ${tones[tone]} text-white text-xs font-bold shadow-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-950`}
+      className={`inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-xl ${tones[tone]} text-white text-xs font-bold shadow-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-950`}
     >
       {Icon && <Icon className="w-4 h-4" aria-hidden="true" />}
       <span>{children}</span>
@@ -135,7 +135,7 @@ function CardActionButton({ onClick, disabled, tone = 'blue', children, title, '
       disabled={disabled}
       title={title}
       aria-label={ariaLabel}
-      className={`px-3.5 py-1.5 rounded-xl ${tones[tone]} text-xs font-bold transition-all disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2`}
+      className={`min-h-[44px] px-3.5 py-1.5 rounded-xl ${tones[tone]} text-xs font-bold transition-all disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2`}
     >
       {children}
     </button>
@@ -143,13 +143,13 @@ function CardActionButton({ onClick, disabled, tone = 'blue', children, title, '
 }
 
 /**
- * CommunityPage - voluntary shared-travel coordination.
+ * MatchedJourneys - voluntary shared-travel coordination, shown as a tab of Travel Together.
  *
  * Shared travel is opt-in: a signed-in student must explicitly consent before
  * journeys, discovery and meeting points are available. Guests see labelled
  * sample content.
  */
-export default function CommunityPage({ onNavigate, onNotify }) {
+export default function MatchedJourneys({ onNavigate, onNotify }) {
   const [openForm, setOpenForm] = useState(null); // 'journey' | null
 
   const travelRes = useAsyncResource(loadSharedTravel, {
@@ -249,20 +249,7 @@ export default function CommunityPage({ onNavigate, onNotify }) {
   ];
 
   return (
-    <div className="max-w-[1650px] mx-auto px-4 sm:px-6 py-6 space-y-6 font-sans">
-      {/* Top Banner */}
-      <div className={`p-6 rounded-3xl ${CARD_SURFACE}`}>
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-            Community
-          </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-xl">
-            Pair with fellow students on shared journeys and coordinate campus commutes.
-          </p>
-        </div>
-
-      </div>
-
+    <div className="space-y-6 font-sans">
       {/* Shared journeys */}
       <div className="space-y-6">
           {travelRes.isLoading && <ListSkeleton rows={3} label="Loading shared travel" />}
@@ -299,7 +286,7 @@ export default function CommunityPage({ onNavigate, onNotify }) {
                       type="button"
                       onClick={() => handleConsent(false)}
                       disabled={isSavingConsent}
-                      className="inline-flex min-h-6 items-center text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white underline underline-offset-2 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 disabled:opacity-50"
+                      className="inline-flex min-h-[44px] items-center text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white underline underline-offset-2 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 disabled:opacity-50"
                     >
                       Turn off sharing
                     </button>
@@ -320,12 +307,12 @@ export default function CommunityPage({ onNavigate, onNotify }) {
                     <li>Only coarse areas like &ldquo;Andheri East&rdquo; are shared — never an address or live location.</li>
                     <li>You can leave any journey, or turn sharing off, at any time.</li>
                   </ul>
-                  <label className="flex items-start gap-3 text-sm text-slate-800 dark:text-slate-200 cursor-pointer">
+                  <label className="flex items-center gap-3 min-h-[44px] text-sm text-slate-800 dark:text-slate-200 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={consentChecked}
                       onChange={(event) => setConsentChecked(event.target.checked)}
-                      className="mt-0.5 h-4 w-4 rounded border-slate-400 text-blue-700 focus:ring-blue-500"
+                      className="h-4 w-4 shrink-0 rounded border-slate-400 text-blue-700 focus:ring-blue-500"
                     />
                     <span>I understand, and I voluntarily agree to take part in shared travel.</span>
                   </label>

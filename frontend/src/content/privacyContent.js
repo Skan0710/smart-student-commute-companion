@@ -30,7 +30,7 @@ export const THIRD_PARTIES = {
   ],
   optional: [
     { name: 'Google Gemini', purpose: 'word the explanation of a route, only when the operator has configured it', receives: 'route facts such as modes, times and fares: no names, emails, account ids or tokens', code: 'generativelanguage.googleapis.com' },
-    { name: 'Groq', purpose: 'answer campus chatbot questions, read scanned timetables and write AI study plans, only when the operator has configured it', receives: 'the message you type, your pasted timetable text, the text read from your timetable image (or the image itself when its table lines cannot be followed), or your study-plan answers: no account names, emails, ids or tokens', code: 'api.groq.com' },
+    { name: 'Groq', purpose: 'answer campus chatbot questions, read scanned timetables, only when the operator has configured it', receives: 'the message you type, your pasted timetable text, the text read from your timetable image (or the image itself when its table lines cannot be followed): no account names, emails, ids or tokens', code: 'api.groq.com' },
     { name: 'Google Sign-In', purpose: 'let you sign in with your Google account, only when the operator has configured it', receives: 'your sign-in request; we receive your verified email address and name from Google', code: 'accounts.google.com/gsi/client' },
     { name: 'Microsoft (import from Teams)', purpose: 'let you pick study files from your own Microsoft account, only when the operator has configured it', receives: 'your Microsoft sign-in and requests to list your teams, folders and file names; this app saves only the names and links of the files you pick', code: 'graph.microsoft.com' },
   ],
@@ -41,6 +41,7 @@ export const DEVICE_STORAGE = [
   { key: 'smart_commute_auth_session', holds: 'your profile and a marker that you are signed in (the sign-in token itself is kept in an HttpOnly cookie that page scripts cannot read)' },
   { key: 'smart_commute_user_token', holds: 'a random anonymous identifier used when you vote on community reports' },
   { key: 'smart_commute_saved_commutes', holds: 'commutes you saved' },
+  { key: 'smart_commute_profile_', holds: 'details you add on this device, such as department, home station and your study planner answers' },
   { key: 'smart_commute_recent_transit_searches', holds: 'your recent transit searches' },
   { key: 'smart_commute_app_preferences', holds: 'display and alert preferences' },
   { key: 'smart_commute_theme_preference', holds: 'light or dark theme' },

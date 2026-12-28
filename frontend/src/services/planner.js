@@ -84,6 +84,14 @@ function inWords(line, primaryId, mapRoutes) {
     .replace(/\bmins\b/g, 'min');
 }
 
+/** The signed-in engine writes "23:00" and the guest one "11:00 PM"; show both the second way. */
+function clockLabel(value) {
+  const match = /^([01]?\d|2[0-3]):([0-5]\d)$/.exec(value || '');
+  if (!match) return value || null;
+  const hours = Number(match[1]);
+  return `${String(hours % 12 || 12).padStart(2, '0')}:${match[2]} ${hours < 12 ? 'AM' : 'PM'}`;
+}
+
 /**
  * Map one route from the personalized engine (`/commute/recommendations`) to the
  * shape the route cards render. Missing values stay null so the UI shows "—"
@@ -124,8 +132,8 @@ function mapPersonalizedRoute(route, index, { isPrimary = false, tradeOffs = [],
       route.durationMinutes,
       route.travelTimeMinutes
     ),
-    estimatedDeparture: route.departureTime || route.estimatedDeparture || null,
-    estimatedArrival: route.estimatedArrivalTime || route.arrivalTime || route.estimatedArrival || null,
+    estimatedDeparture: clockLabel(route.departureTime || route.estimatedDeparture),
+    estimatedArrival: clockLabel(route.estimatedArrivalTime || route.arrivalTime || route.estimatedArrival),
     fareRupees: pickNumber(route.estimatedCostRupees, route.fareRupees, route.cost),
     walkingDurationMinutes: pickNumber(route.walkingTimeMinutes, route.walkingDurationMinutes, route.walkingMinutes),
     totalWalkingDistanceKm: pickNumber(route.totalWalkingDistanceKm),
@@ -143,7 +151,9 @@ function mapPersonalizedRoute(route, index, { isPrimary = false, tradeOffs = [],
       durationMinutes: pickNumber(seg.durationMinutes, seg.travelTimeMinutes),
       agency: seg.agency || seg.operator || null,
       fareRupees: seg.fareRupees,
-      departureTime: seg.departureTime,
+      fareApprox: Boolean(seg.fareApprox),
+      fareNote: seg.fareNote || null,
+      departureTime: clockLabel(seg.departureTime) || undefined,
     })),
     geometry: drawn.geometry || route.geometry || null,
     mapSegments: drawn.mapSegments || null,

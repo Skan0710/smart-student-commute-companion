@@ -145,7 +145,8 @@ function RouteDetail({ route, isBest, aiReasoning, allRoutes, maxBudgetRupees, d
                   </div>
                   <div className="flex flex-wrap gap-x-2 text-[11px] text-slate-600 dark:text-slate-400">
                     {leg.agency && <span>{leg.agency}</span>}
-                    {leg.fareRupees !== undefined && <span>₹{leg.fareRupees}</span>}
+                    {leg.fareRupees !== undefined && <span>{leg.fareApprox ? '≈' : ''}₹{leg.fareRupees}</span>}
+                    {leg.fareNote && <span>{leg.fareNote}</span>}
                     {leg.departureTime && <span className="tabular-nums">Around {leg.departureTime}</span>}
                   </div>
                 </div>
@@ -385,7 +386,7 @@ export default function RouteResults({
                       <span className="text-xs font-semibold text-slate-600 dark:text-slate-400"> min</span>
                     </span>
                     <span className="block mt-1 text-sm font-extrabold text-amber-800 dark:text-amber-300 tabular-nums">
-                      {Number.isFinite(route.fareRupees) ? `₹${route.fareRupees}` : 'Fare —'}
+                      {Number.isFinite(route.fareRupees) ? `${route.legs?.some((leg) => leg.fareApprox) ? '≈' : ''}₹${route.fareRupees}` : 'Fare —'}
                     </span>
                   </span>
                 </span>

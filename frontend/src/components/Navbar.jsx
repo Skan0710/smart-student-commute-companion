@@ -15,7 +15,9 @@ import {
   Menu,
   X,
   SlidersHorizontal,
-  Target
+  Target,
+  Route,
+  CalendarClock,
 } from 'lucide-react';
 import { UnreadCountBadge } from './ui';
 import ThemeToggle from './ThemeToggle';
@@ -28,8 +30,8 @@ import { readAuthSession } from '../utils/authSession';
  * 1st: Main Dashboard ('dashboard')
  * 2nd: Academics Hub ('academics')
  * 3rd: Plan Route ('planner')
- * 4th: Community ('community')
- * 5th: Travel Together ('together')
+ * 4th: Travel Together ('together')
+ * 5th: Study Planner ('studyplanner')
  * + Notifications (bell button top-right)
  * + Account/Profile in top-right
  */
@@ -46,7 +48,7 @@ export const NAV_ITEMS = [
     label: 'Academics',
     shortLabel: 'Study',
     icon: GraduationCap,
-    description: 'Courses, calendar, resources, study plans & goals'
+    description: 'Courses, calendar, resources & goals'
   },
   {
     id: 'planner',
@@ -56,18 +58,18 @@ export const NAV_ITEMS = [
     description: 'Multimodal transit recommendations & commutes'
   },
   {
-    id: 'community',
-    label: 'Community',
-    shortLabel: 'Community',
+    id: 'together',
+    label: 'Travel Together',
+    shortLabel: 'Travel',
     icon: Users,
-    description: 'Shared journeys & campus collaboration'
+    description: 'Ride groups and shared journeys with other students'
   },
   {
-    id: 'together',
-    label: 'Ride Groups',
-    shortLabel: 'Rides',
-    icon: Users,
-    description: 'Student ride groups, carpools & shared commutes'
+    id: 'studyplanner',
+    label: 'Study Planner',
+    shortLabel: 'Planner',
+    icon: CalendarClock,
+    description: 'A study timetable around your classes and sleep'
   },
   {
     id: 'notifications',
@@ -86,14 +88,20 @@ export const NAV_ITEMS = [
   }
 ];
 
-// PRIMARY_NAV_IDS = ['dashboard', 'academics', 'planner', 'community', 'notifications']
-// const MoreMenu = null;
-export const PRIMARY_NAV_IDS = ['dashboard', 'academics', 'planner', 'community', 'together'];
+export const PRIMARY_NAV_IDS = ['dashboard', 'academics', 'planner', 'together', 'studyplanner'];
 
 /**
  * Secondary screens that live outside the core tabs for deep linking.
  */
 export const SECONDARY_SCREENS = [
+  {
+    id: 'journeys',
+    label: 'Matched Journeys',
+    shortLabel: 'Journeys',
+    icon: Route,
+    description: 'Shared journeys with other students',
+    route: { tab: 'together', subTab: 'journeys' }
+  },
   {
     id: 'goals',
     label: 'Goals & Milestones',
@@ -285,7 +293,6 @@ export default function Navbar({
     id: item.id,
     label: item.label,
     shortLabel: item.shortLabel,
-    compactLabel: item.id === 'community' ? 'Community' : (item.id === 'together' ? 'Rides' : undefined),
     href: `#${item.id}`,
     icon: item.icon,
   }));
@@ -608,7 +615,7 @@ export default function Navbar({
         )}
       </header>
 
-      {/* Mobile Bottom Fixed Navigation Bar (5 Core Items) */}
+      {/* Mobile Bottom Fixed Navigation Bar (core items) */}
       <nav
         className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 dark:bg-slate-950/95 backdrop-blur-lg border-t border-slate-200 dark:border-slate-800/90 px-1 pb-safe flex items-center justify-around shadow-2xl transition-colors font-sans"
         role="navigation"

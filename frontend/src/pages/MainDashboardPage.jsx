@@ -504,8 +504,8 @@ export default function MainDashboardPage({
           suffix={planPercent !== null ? '%' : ''}
           ring={!academicLoading && planPercent !== null ? planPercent : undefined}
           caption={plan ? 'of this week done' : 'no plan yet'}
-          action="Open Academics"
-          onClick={() => onNavigate?.('academics')}
+          action="Open Study Planner"
+          onClick={() => onNavigate?.('studyplanner')}
         />
         <StatCard
           index={3}
@@ -515,11 +515,11 @@ export default function MainDashboardPage({
           value={show(communityLoading, journeyCount)}
           caption={journeyCount === 1 ? 'active journey' : 'active journeys'}
           action="Join or coordinate journeys"
-          onClick={() => onNavigate?.('community')}
+          onClick={() => onNavigate?.('journeys')}
         />
       </div>
 
-      {/* Middle Grid: Today's Schedule & Study Plan */}
+      {/* Middle Grid: Today's Schedule & Commute */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Panel
           index={0}
@@ -543,6 +543,56 @@ export default function MainDashboardPage({
 
         <Panel
           index={1}
+          icon={Compass}
+          chipClass="bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400"
+          title="Transit & Route Planner"
+          action="Open Full Planner"
+          onAction={() => onNavigate?.('planner')}
+          actionClass="text-blue-700 dark:text-blue-400"
+        >
+          <div className="p-4 rounded-2xl bg-gradient-to-r from-blue-50 to-slate-50 dark:from-slate-800 dark:to-slate-800/60 border border-blue-100 dark:border-slate-700/80 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                <Radio className="w-3.5 h-3.5" aria-hidden="true" />
+                Live transit alerts
+              </span>
+              <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${
+                reportsCount > 0
+                  ? 'bg-amber-500/20 text-amber-800 dark:text-amber-300'
+                  : 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300'
+              }`}>
+                {reportsCount > 0
+                  ? `${reportsCount} active ${reportsCount === 1 ? 'disruption' : 'disruptions'}`
+                  : 'No disruptions reported'}
+              </span>
+            </div>
+            <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+              {reportsCount > 0 ? 'Reported by students. Open Live Alerts for details.' : 'Nothing reported right now.'}
+            </p>
+            <div className="pt-1 flex flex-col sm:flex-row gap-2">
+              <button
+                type="button"
+                onClick={() => onNavigate?.('planner')}
+                className={`btn-sheen flex-1 py-2.5 px-4 min-h-[44px] rounded-xl bg-[#800020] hover:bg-[#68001a] text-white dark:bg-blue-600 dark:hover:bg-blue-500 font-bold text-xs shadow-sm active:scale-[0.98] transition-all ${FOCUS_RING}`}
+              >
+                Find the best route to college
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate?.('alerts')}
+                className={`py-2.5 px-4 min-h-[44px] rounded-xl bg-white dark:bg-white/10 border border-slate-200 dark:border-white/[0.09] text-slate-800 dark:text-slate-100 font-bold text-xs hover:border-[#800020] dark:hover:border-white/25 active:scale-[0.98] transition-all ${FOCUS_RING}`}
+              >
+                View alerts
+              </button>
+            </div>
+          </div>
+        </Panel>
+      </div>
+
+      {/* Bottom Grid: Study Plan & Active Student Goals */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <Panel
+          index={2}
           icon={Zap}
           chipClass="bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400"
           title="Study Plan & Focus Tasks"
@@ -553,15 +603,15 @@ export default function MainDashboardPage({
               </span>
             ) : null
           }
-          action={plan ? null : 'Open Academics'}
-          onAction={() => onNavigate?.('academics')}
+          action={plan ? null : 'Open Study Planner'}
+          onAction={() => onNavigate?.('studyplanner')}
           actionClass="text-emerald-700 dark:text-emerald-400"
         >
           {academicLoading ? (
             <RowSkeleton />
           ) : !plan || planItems.length === 0 ? (
-            <EmptyNote actionLabel="Build a study plan" onAction={() => onNavigate?.('academics')}>
-              No study plan yet. Generate one from your assignments and goals in Academics.
+            <EmptyNote actionLabel="Build a study plan" onAction={() => onNavigate?.('studyplanner')}>
+              No study plan saved. Make a study timetable in Study Planner.
             </EmptyNote>
           ) : (
             <div className="space-y-3">
@@ -619,56 +669,6 @@ export default function MainDashboardPage({
               </ul>
             </div>
           )}
-        </Panel>
-      </div>
-
-      {/* Bottom Grid: Commute Overview & Active Student Goals */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Panel
-          index={2}
-          icon={Compass}
-          chipClass="bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400"
-          title="Transit & Route Planner"
-          action="Open Full Planner"
-          onAction={() => onNavigate?.('planner')}
-          actionClass="text-blue-700 dark:text-blue-400"
-        >
-          <div className="p-4 rounded-2xl bg-gradient-to-r from-blue-50 to-slate-50 dark:from-slate-800 dark:to-slate-800/60 border border-blue-100 dark:border-slate-700/80 space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
-                <Radio className="w-3.5 h-3.5" aria-hidden="true" />
-                Live transit alerts
-              </span>
-              <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${
-                reportsCount > 0
-                  ? 'bg-amber-500/20 text-amber-800 dark:text-amber-300'
-                  : 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300'
-              }`}>
-                {reportsCount > 0
-                  ? `${reportsCount} active ${reportsCount === 1 ? 'disruption' : 'disruptions'}`
-                  : 'No disruptions reported'}
-              </span>
-            </div>
-            <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-              {reportsCount > 0 ? 'Reported by students. Open Live Alerts for details.' : 'Nothing reported right now.'}
-            </p>
-            <div className="pt-1 flex flex-col sm:flex-row gap-2">
-              <button
-                type="button"
-                onClick={() => onNavigate?.('planner')}
-                className={`btn-sheen flex-1 py-2.5 px-4 min-h-[44px] rounded-xl bg-[#800020] hover:bg-[#68001a] text-white dark:bg-blue-600 dark:hover:bg-blue-500 font-bold text-xs shadow-sm active:scale-[0.98] transition-all ${FOCUS_RING}`}
-              >
-                Find the best route to college
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate?.('alerts')}
-                className={`py-2.5 px-4 min-h-[44px] rounded-xl bg-white dark:bg-white/10 border border-slate-200 dark:border-white/[0.09] text-slate-800 dark:text-slate-100 font-bold text-xs hover:border-[#800020] dark:hover:border-white/25 active:scale-[0.98] transition-all ${FOCUS_RING}`}
-              >
-                View alerts
-              </button>
-            </div>
-          </div>
         </Panel>
 
         <Panel

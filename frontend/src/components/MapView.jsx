@@ -448,7 +448,7 @@ export default function MapView({
         {/* Origin Marker */}
         {originCoord && (
           <Marker
-            key={originName}
+            key={`origin-${originName}`}
             position={originCoord}
             icon={originIcon}
             title={`Starting area: ${originName}`}
@@ -468,7 +468,7 @@ export default function MapView({
         {/* Destination Marker */}
         {destCoord && (
           <Marker
-            key={destName}
+            key={`destination-${destName}`}
             position={destCoord}
             icon={destIcon}
             title={`Destination college: ${destName}`}

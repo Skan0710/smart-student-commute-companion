@@ -164,6 +164,8 @@ function normalizeEvent(event) {
     title: event.title,
     time: formatTimeRange(event.startTime, event.endTime),
     startTime: event.startTime,
+    endTime: event.endTime,
+    repeatsWeekly: event.repeatsWeekly,
     location: event.location || '',
     type: event.eventType,
   };
@@ -375,13 +377,6 @@ export function generateStudyPlan(preferences) {
   return request('/student/study-plans/generate', {
     method: 'POST',
     body: JSON.stringify(preferences || {}),
-  }, AI_TIMEOUT_MS);
-}
-
-export function generateInteractiveAiStudyPlan(params) {
-  return request('/academic/ai-study-plan', {
-    method: 'POST',
-    body: JSON.stringify(params),
   }, AI_TIMEOUT_MS);
 }
 

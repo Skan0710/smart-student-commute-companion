@@ -117,6 +117,8 @@ export async function request(path, options = {}, timeoutMs = DEFAULT_TIMEOUT_MS
       try {
         const body = await response.json();
         serverMessage = body?.message || body?.error || null;
+        // A rejected form says only this; the reason is in the field-by-field details
+        if (serverMessage === 'Validation failed') serverMessage = validationReason(body.details) || serverMessage;
       } catch {
         // Ignore JSON parse errors on error bodies
       }
@@ -166,6 +168,31 @@ export async function request(path, options = {}, timeoutMs = DEFAULT_TIMEOUT_MS
   } finally {
     clearTimeout(timeoutId);
   }
+}
+
+/**
+ * The first reason in the server's field-by-field validation report.
+ *
+ * @param {Object} details - { _errors: [], <field>: { _errors: [] } }
+ * @returns {string|null}
+ */
+function validationReason(details, field = '') {
+  if (!details || typeof details !== 'object') return null;
+  const own = Array.isArray(details._errors) ? details._errors[0] : null;
+  if (own) {
+    // The checker's stock wording ("Required") does not say which field it means
+    if (field && /^(Required$|String must|Number must|Array must|Expected |Invalid input$|Invalid enum|Invalid type)/.test(own)) {
+      const name = field.replace(/_/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase();
+      return `Please check the ${name} field.`;
+    }
+    return own;
+  }
+  for (const [key, value] of Object.entries(details)) {
+    if (key === '_errors') continue;
+    const found = validationReason(value, /^\d+$/.test(key) ? field : key);
+    if (found) return found;
+  }
+  return null;
 }
 
 /**
