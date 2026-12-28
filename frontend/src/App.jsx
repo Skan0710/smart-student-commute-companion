@@ -190,8 +190,8 @@ export default function App() {
   const [activeTab, setActiveTab] = useState(initialScreen.tab);
   // Plan Route hosts My Commutes / Transit Search / Live Alerts as sub-tabs
   const [plannerSubTab, setPlannerSubTab] = useState(initialScreen.tab === 'planner' ? initialScreen.subTab : 'planner');
-  // Academics remembers its sub-tab; /?tab=goals opens straight on Goals & Milestones
-  const [academicsSubTab, setAcademicsSubTab] = useState(initialScreen.subTab === 'goals' ? 'goals' : 'courses');
+  // Academics remembers its sub-tab; /?tab=goals opens the Schedule, where the goals are
+  const [academicsSubTab, setAcademicsSubTab] = useState(initialScreen.subTab === 'calendar' ? 'calendar' : 'courses');
 
   // Move to any screen id: a core tab, or a secondary screen that may live
   // inside Plan Route (feed → Live Alerts, transit → Transit Search, …).
@@ -199,7 +199,7 @@ export default function App() {
     const resolved = resolveScreen(screenId);
     if (!resolved) return;
     if (resolved.tab === 'planner') setPlannerSubTab(resolved.subTab);
-    if (screenId === 'goals') setAcademicsSubTab('goals');
+    if (resolved.subTab === 'calendar') setAcademicsSubTab('calendar');
     setActiveTab(resolved.tab);
   };
   // A button that leaves with its screen (e.g. "Sign in" on a sample-data

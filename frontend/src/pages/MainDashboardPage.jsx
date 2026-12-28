@@ -504,7 +504,7 @@ export default function MainDashboardPage({
           suffix={planPercent !== null ? '%' : ''}
           ring={!academicLoading && planPercent !== null ? planPercent : undefined}
           caption={plan ? 'of this week done' : 'no plan yet'}
-          action="Check scheduled sessions"
+          action="Open Academics"
           onClick={() => onNavigate?.('academics')}
         />
         <StatCard

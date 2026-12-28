@@ -33,6 +33,7 @@ export function buildContentSecurityPolicy(env = {}) {
   const supabaseOrigin = originOf(env.VITE_SUPABASE_URL);
   const analytics = Boolean(env.VITE_GA_MEASUREMENT_ID);
   const googleSignIn = Boolean(env.VITE_GOOGLE_CLIENT_ID);
+  const microsoft = Boolean(env.VITE_MICROSOFT_CLIENT_ID);
 
   const socketWs = socketOrigin
     ? [socketOrigin.replace(/^http/, 'ws')]
@@ -79,9 +80,18 @@ export function buildContentSecurityPolicy(env = {}) {
             'https://www.googletagmanager.com'
           ]
         : []),
-      ...(googleSignIn ? ['https://accounts.google.com/gsi/'] : [])
+      ...(googleSignIn ? ['https://accounts.google.com/gsi/'] : []),
+      // Teams import: Microsoft sign-in and the file lists
+      ...(microsoft ? ['https://login.microsoftonline.com', 'https://graph.microsoft.com'] : [])
     ],
-    'frame-src': googleSignIn ? ['https://accounts.google.com/gsi/'] : ["'none'"],
+    'frame-src':
+      googleSignIn || microsoft
+        ? [
+            ...(googleSignIn ? ['https://accounts.google.com/gsi/'] : []),
+            // the sign-in library renews a session in a hidden frame
+            ...(microsoft ? ['https://login.microsoftonline.com'] : [])
+          ]
+        : ["'none'"],
     'worker-src': ["'self'"],
     'manifest-src': ["'self'"],
     'object-src': ["'none'"],

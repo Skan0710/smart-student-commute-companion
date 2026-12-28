@@ -37,7 +37,6 @@ describe('academics service', () => {
         expect.stringContaining('/academic/courses'),
         expect.stringContaining('/academic/assignments'),
         expect.stringContaining('/calendar/range'),
-        expect.stringContaining('/calendar/study-sessions'),
         expect.stringContaining('/student/resources'),
         '/student/study-plans/current',
       ])
@@ -51,7 +50,6 @@ describe('academics service', () => {
       '/academic/courses': { courses: [course, { ...course, id: 'old', archived: true }] },
       '/academic/assignments': { assignments: [{ id: 'a1', courseId: 'c1', title: 'Problem set', dueDate: due, priority: 'high', status: 'pending' }] },
       '/calendar/range': { events: [{ id: 'e1', title: 'Lecture', location: 'Hall 402', eventType: 'lecture', startTime: due, endTime: due + 5400000 }] },
-      '/calendar/study-sessions': { studySessions: [{ id: 's1', courseId: 'c1', title: 'Revision', plannedDurationMinutes: 90, status: 'planned' }] },
       '/student/resources': { resources: [{ id: 'r1', courseId: 'c1', title: 'Notes', resourceType: 'link', url: 'https://example.edu', fileSize: 4400000 }] },
       '/student/study-plans/current': {
         plan: { id: 'p1', title: 'Sprint', status: 'active' },
@@ -74,14 +72,26 @@ describe('academics service', () => {
     expect(hub.assignments[0]).toMatchObject({ title: 'Problem set', courseCode: 'CS301', priority: 'high' });
     expect(hub.assignments[0].dueDate).toMatch(/Thu, 29 Oct/);
     expect(hub.events[0].time).toBe('11:59 PM – 01:29 AM');
-    expect(hub.sessions[0]).toMatchObject({ subject: 'CS301', topic: 'Revision', plannedDuration: '1 h 30 min' });
     expect(hub.resources[0]).toMatchObject({ type: 'Link', size: '4.2 MB', course: 'CS301', link: 'https://example.edu' });
     expect(hub.plan).toMatchObject({ title: 'Sprint', allocatedHours: 2, completedHours: 1, targetCompletion: 50 });
   });
 
+  it('loads every page of resources, so a large import is not cut off', async () => {
+    readAuthToken.mockReturnValue('token');
+    request.mockImplementation((path) => {
+      const page = path.match(/^\/student\/resources\?limit=50&page=(\d)/)?.[1];
+      if (!page) return Promise.resolve({});
+      return Promise.resolve({ resources: [{ id: `r${page}`, title: `File ${page}` }], pagination: { totalPages: 3 } });
+    });
+
+    const hub = await loadAcademicHub();
+
+    expect(hub.resources.map((r) => r.id)).toEqual(['r1', 'r2', 'r3']);
+  });
+
   it('reports no plan (not a made-up one) when the student has none', async () => {
     readAuthToken.mockReturnValue('token');
-    request.mockResolvedValue({ plan: null, items: [], courses: [], assignments: [], events: [], studySessions: [], resources: [] });
+    request.mockResolvedValue({ plan: null, items: [], courses: [], assignments: [], events: [], resources: [] });
 
     const hub = await loadAcademicHub();
 

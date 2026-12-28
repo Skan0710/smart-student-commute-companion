@@ -19,6 +19,15 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src')
     }
   },
+  build: {
+    rollupOptions: {
+      // The second page is where Microsoft's sign-in window returns (Teams import)
+      input: {
+        index: path.resolve(__dirname, 'index.html'),
+        'ms-redirect': path.resolve(__dirname, 'ms-redirect.html')
+      }
+    }
+  },
   server: {
     port: 5173,
     // The backend only trusts :5173, so moving to another port would break sign-in

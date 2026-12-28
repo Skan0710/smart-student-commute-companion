@@ -17,6 +17,7 @@ export { default as Alert } from './Alert';
 export { default as EmptyState } from './EmptyState';
 export { default as Card } from './Card';
 export { default as SampleDataBanner } from './SampleDataBanner';
+export { default as AddButton } from './AddButton';
 export { default as EntityFormModal } from './EntityFormModal';
 export { default as AiFormattedText } from './AiFormattedText';
 

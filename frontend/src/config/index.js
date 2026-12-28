@@ -41,6 +41,11 @@ export const SOCKET_URL = getEnv('VITE_SOCKET_URL', '/');
 // verifies every credential server-side). Empty = Google sign-in is hidden.
 export const GOOGLE_CLIENT_ID = getEnv('VITE_GOOGLE_CLIENT_ID', '');
 
+// Import from Microsoft Teams (public app id from a Microsoft Entra app
+// registration). Empty = students paste links instead of signing in.
+export const MICROSOFT_CLIENT_ID = getEnv('VITE_MICROSOFT_CLIENT_ID', '');
+export const MICROSOFT_TENANT_ID = getEnv('VITE_MICROSOFT_TENANT_ID', 'organizations');
+
 // App Metadata
 export const APP_TITLE = getEnv('VITE_APP_TITLE', 'Smart Student Companion');
 export const APP_DESCRIPTION = getEnv(

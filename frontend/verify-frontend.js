@@ -2818,7 +2818,7 @@ if (
   const webApp = homeLd.find((d) => d['@type'] === 'WebApplication');
   const faqPageLd = buildPageJsonLd('faq', '').find((d) => d['@type'] === 'FAQPage');
   if (
-    webApp && webApp.areaServed?.name === 'Mumbai' && webApp.url === 'https://example.org/' &&
+    webApp && webApp.areaServed?.map((area) => area.name).join() === 'Mumbai,Navi Mumbai' && webApp.url === 'https://example.org/' &&
     buildPageJsonLd('home', '').length === 0 &&
     faqPageLd && faqPageLd.mainEntity.length === 5 &&
     buildPageJsonLd('faq', 'https://example.org').some((d) => d['@type'] === 'BreadcrumbList') &&

@@ -32,6 +32,7 @@ export const THIRD_PARTIES = {
     { name: 'Google Gemini', purpose: 'word the explanation of a route, only when the operator has configured it', receives: 'route facts such as modes, times and fares: no names, emails, account ids or tokens', code: 'generativelanguage.googleapis.com' },
     { name: 'Groq', purpose: 'answer campus chatbot questions, read scanned timetables and write AI study plans, only when the operator has configured it', receives: 'the message you type, your pasted timetable text, the text read from your timetable image (or the image itself when its table lines cannot be followed), or your study-plan answers: no account names, emails, ids or tokens', code: 'api.groq.com' },
     { name: 'Google Sign-In', purpose: 'let you sign in with your Google account, only when the operator has configured it', receives: 'your sign-in request; we receive your verified email address and name from Google', code: 'accounts.google.com/gsi/client' },
+    { name: 'Microsoft (import from Teams)', purpose: 'let you pick study files from your own Microsoft account, only when the operator has configured it', receives: 'your Microsoft sign-in and requests to list your teams, folders and file names; this app saves only the names and links of the files you pick', code: 'graph.microsoft.com' },
   ],
 };
 
@@ -46,6 +47,7 @@ export const DEVICE_STORAGE = [
   { key: 'smart_commute_notification_read_state', holds: 'which notifications you have read' },
   { key: 'smart_commute_offline_queue', holds: 'community reports waiting to be sent when you are back online' },
   { key: 'smart_commute_pwa_analytics', holds: 'install and offline-use counters that stay on your device' },
+  { key: 'msal.*', holds: 'your Microsoft sign-in, if you use import from Teams; kept only until you close the tab' },
 ];
 
 /**

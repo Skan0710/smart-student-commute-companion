@@ -26,6 +26,19 @@ const LIST_LIMIT = 50; // backend page-size cap for list endpoints
 
 const isSignedIn = () => Boolean(readAuthToken());
 
+/** Every saved resource: the API gives at most one page at a time, and an import can exceed it. */
+async function loadResources() {
+  const resources = [];
+  let response;
+  let page = 0;
+  do {
+    page += 1;
+    response = await request(`/student/resources?limit=${LIST_LIMIT}&page=${page}`);
+    resources.push(...(response?.resources || []));
+  } while (page < Math.min(response?.pagination?.totalPages || 1, 20));
+  return resources;
+}
+
 const RESOURCE_TYPE_LABELS = {
   note: 'Note',
   link: 'Link',
@@ -53,11 +66,6 @@ const SAMPLE_EVENTS = [
   { id: 'sample-e1', title: 'Algorithms Lecture & Analysis', time: '09:00 AM – 10:30 AM', location: 'Hall 402', type: 'lecture' },
   { id: 'sample-e2', title: 'DBMS Practical Lab & Tuning', time: '11:00 AM – 01:00 PM', location: 'Lab 312', type: 'lab' },
   { id: 'sample-e3', title: 'Peer Study Group: Operating Systems', time: '03:30 PM – 05:00 PM', location: 'Central Library Room 4', type: 'study' },
-];
-
-const SAMPLE_SESSIONS = [
-  { id: 'sample-s1', subject: 'Algorithms', topic: 'Greedy Heuristics & Dynamic Trees', plannedDuration: '1 h 30 min', status: 'planned' },
-  { id: 'sample-s2', subject: 'Databases', topic: 'B+ Tree indexing and concurrency', plannedDuration: '1 h', status: 'completed' },
 ];
 
 const SAMPLE_RESOURCES = [
@@ -161,17 +169,6 @@ function normalizeEvent(event) {
   };
 }
 
-function normalizeSession(session, courseMap) {
-  return {
-    id: session.id,
-    subject: courseLabelOf(courseMap, session.courseId),
-    topic: session.title,
-    plannedDuration: formatDuration(session.plannedDurationMinutes),
-    plannedAt: session.plannedStartTime,
-    status: session.status,
-  };
-}
-
 function normalizeResource(resource, courseMap) {
   const course = courseMap.get(resource.courseId);
   const subjectName = course?.name || (resource.course && !resource.course.startsWith('CS') ? resource.course : '') || courseLabelOf(courseMap, resource.courseId) || 'General Study Resources';
@@ -231,7 +228,7 @@ const activeCourses = (response) => (response?.courses || []).filter((course) =>
 /**
  * Everything the Academic Hub screen shows, in one call.
  *
- * @returns {Promise<{courses: Array, assignments: Array, events: Array, sessions: Array,
+ * @returns {Promise<{courses: Array, assignments: Array, events: Array,
  *   resources: Array, plan: Object|null, isSample: boolean}>}
  */
 export async function loadAcademicHub() {
@@ -240,19 +237,17 @@ export async function loadAcademicHub() {
       courses: SAMPLE_COURSES,
       assignments: SAMPLE_ASSIGNMENTS,
       events: SAMPLE_EVENTS,
-      sessions: SAMPLE_SESSIONS,
       resources: SAMPLE_RESOURCES,
       plan: SAMPLE_PLAN,
       isSample: true,
     };
   }
 
-  const [coursesRes, assignmentsRes, timetableEvents, sessionsRes, resourcesRes, planRes] = await Promise.all([
+  const [coursesRes, assignmentsRes, timetableEvents, resources, planRes] = await Promise.all([
     request(`/academic/courses?limit=${LIST_LIMIT}`),
     request(`/academic/assignments?limit=${LIST_LIMIT}`),
     loadTimetableEvents(),
-    request(`/calendar/study-sessions?limit=${LIST_LIMIT}`),
-    request(`/student/resources?limit=${LIST_LIMIT}`),
+    loadResources(),
     request('/student/study-plans/current'),
   ]);
 
@@ -272,15 +267,14 @@ export async function loadAcademicHub() {
       .sort((a, b) => (a.dueDate ?? 0) - (b.dueDate ?? 0))
       .map((assignment) => normalizeAssignment(assignment, courseMap)),
     events: timetableEvents.map(normalizeEvent),
-    sessions: (sessionsRes?.studySessions || []).map((session) => normalizeSession(session, courseMap)),
-    resources: (resourcesRes?.resources || []).map((resource) => normalizeResource(resource, courseMap)),
+    resources: resources.map((resource) => normalizeResource(resource, courseMap)),
     plan: normalizeStudyPlan(planRes),
     isSample: false,
   };
 }
 
 /**
- * The academic slice the main dashboard summarises (no sessions/resources).
+ * The academic slice the main dashboard summarises (no resources).
  *
  * @returns {Promise<{courses: Array, assignments: Array, events: Array, plan: Object|null, isSample: boolean}>}
  */
@@ -371,17 +365,6 @@ export function deleteCalendarEvent(id) {
 
 export function createCalendarEvent(eventData) {
   return request('/calendar/events', { method: 'POST', body: JSON.stringify(eventData) });
-}
-
-export function createStudySession(sessionData) {
-  const payload = {
-    title: sessionData.title,
-    course_id: sessionData.courseId || sessionData.course_id || null,
-    planned_start_time: sessionData.startTime ? new Date(sessionData.startTime).getTime() : Date.now(),
-    planned_duration_minutes: Number(sessionData.durationMinutes || 60),
-    notes: sessionData.notes || '',
-  };
-  return request('/calendar/study-sessions', { method: 'POST', body: JSON.stringify(payload) });
 }
 
 export function createStudyResource(resourceData) {

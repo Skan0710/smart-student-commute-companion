@@ -100,7 +100,7 @@ export const SECONDARY_SCREENS = [
     shortLabel: 'Goals',
     icon: Target,
     description: 'Your goals and their progress',
-    route: { tab: 'academics', subTab: 'goals' }
+    route: { tab: 'academics', subTab: 'calendar' }
   },
   {
     id: 'mycommutes',

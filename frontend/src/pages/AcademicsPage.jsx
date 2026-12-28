@@ -5,9 +5,7 @@ import {
   Calendar,
   Zap,
   FileText,
-  Clock,
   CheckCircle2,
-  Plus,
   ExternalLink,
   Sparkles,
   Link2,
@@ -21,7 +19,7 @@ import {
   Square,
   MapPin,
   UserRound,
-  Target
+  Download
 } from 'lucide-react';
 import {
   loadAcademicHub,
@@ -35,16 +33,17 @@ import {
   deleteAssignment,
   createCalendarEvent,
   createStudyResource,
-  createStudySession
 } from '../services/academics';
 import useAsyncResource from '../hooks/useAsyncResource';
 import TimetableScannerModal from '../components/TimetableScannerModal';
 import GoalsPanel from '../components/GoalsPanel';
+import TeamsImportModal from '../components/TeamsImportModal';
 import { loadGoals } from '../services/communityGoals';
 import { announceThankYou } from '../utils/thankYou';
 import { formatStatus } from '../utils/formatters';
 import { SCHEDULE_COURSE_PREFIX } from '../utils/scheduleCourses';
 import {
+  AddButton,
   Tabs,
   TabPanel,
   EmptyState,
@@ -116,22 +115,9 @@ function assignmentBadge(assignment) {
   };
 }
 
-function AddButton({ onClick, children }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-700 hover:bg-blue-600 text-white text-xs font-bold shadow-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-950"
-    >
-      <Plus className="w-4 h-4" aria-hidden="true" />
-      <span>{children}</span>
-    </button>
-  );
-}
-
 /**
  * AcademicsPage (ABC Combined + D)
- * Courses & assignments, calendar & study sessions, study resources,
+ * Courses & assignments, timetable and goals, study resources,
  * and the AI study-plan engine.
  *
  * Signed-in students see (and can add) their own records; guests see labelled
@@ -140,12 +126,13 @@ function AddButton({ onClick, children }) {
 export default function AcademicsPage({
   onNavigate,
   onNotify,
-  subTab: activeSubTab = 'courses', // 'courses' | 'calendar' | 'resources' | 'studyplans' | 'goals'
+  subTab: activeSubTab = 'courses', // 'courses' | 'calendar' | 'resources' | 'studyplans'
   onSubTabChange: setActiveSubTab,
 }) {
-  const [openForm, setOpenForm] = useState(null); // 'course' | 'assignment' | 'event' | 'resource' | 'session' | null
+  const [openForm, setOpenForm] = useState(null); // 'course' | 'assignment' | 'event' | 'resource' | null
   const [isGeneratingPlan, setIsGeneratingPlan] = useState(false);
   const [isScannerOpen, setIsScannerOpen] = useState(false);
+  const [isImportOpen, setIsImportOpen] = useState(false);
   const [scannedEvents, setScannedEvents] = useState([]);
 
   // AI Questionnaire Consultation State
@@ -175,7 +162,6 @@ export default function AcademicsPage({
   const courses = data?.courses || [];
   const assignments = data?.assignments || [];
   const events = [...(data?.events || []), ...scannedEvents];
-  const sessions = data?.sessions || [];
   const resources = data?.resources || [];
   const plan = data?.plan || null;
   const isSample = Boolean(data?.isSample);
@@ -436,6 +422,27 @@ export default function AcademicsPage({
     onNotify?.(successMessage, 'success');
   };
 
+  // One save per resource, so a bad one does not stop the rest; returns those that failed
+  const handleImportResources = async (rows) => {
+    const failed = [];
+    for (const row of rows) {
+      try {
+        await createStudyResource({
+          title: row.title,
+          resource_type: row.resourceType,
+          url: row.url,
+          ...(row.courseId ? { course_id: await resolveCourseId(row.courseId) } : {}),
+        });
+      } catch (err) {
+        failed.push({ ...row, error: err?.message || '' });
+      }
+    }
+    await hub.load();
+    const saved = rows.length - failed.length;
+    if (saved) onNotify?.(`Imported ${saved} resource${saved === 1 ? '' : 's'}.`, 'success');
+    return failed;
+  };
+
   const handleGeneratePlan = async () => {
     if (!canEdit) return;
     setIsGeneratingPlan(true);
@@ -525,7 +532,6 @@ export default function AcademicsPage({
     { id: 'calendar', label: 'Schedule', icon: Calendar, count: events.length },
     { id: 'resources', label: 'Study Resources', icon: BookOpen, count: resources.length },
     { id: 'studyplans', label: 'Study Planner', icon: Sparkles },
-    { id: 'goals', label: 'Goals & Milestones', icon: Target, count: goalsRes.data?.goals.length || 0 },
   ];
 
   // ── Create forms ──────────────────────────────────────────────────────────
@@ -574,14 +580,6 @@ export default function AcademicsPage({
     { name: 'description', label: 'Notes (optional)', type: 'textarea', rows: 2, maxLength: 1000 },
   ];
 
-  const sessionFields = [
-    { name: 'title', label: 'Session title', required: true, maxLength: 120, placeholder: 'e.g. Graph Algorithms Revision' },
-    { name: 'courseId', label: 'Course', type: 'select', options: courseOptions, half: true },
-    { name: 'durationMinutes', label: 'Duration (minutes)', type: 'number', half: true, min: 15, max: 360, placeholder: '60' },
-    { name: 'startTime', label: 'Scheduled date & time', type: 'datetime-local', required: true },
-    { name: 'notes', label: 'Topics / goals for this session', maxLength: 300, placeholder: 'e.g. Solve 5 dynamic programming questions' },
-  ];
-
   return (
     <div className="max-w-[1650px] mx-auto px-4 sm:px-6 py-6 space-y-6 font-sans">
       {/* Academics Hub Header */}
@@ -604,16 +602,9 @@ export default function AcademicsPage({
         />
       </div>
 
-      {/* Goals load on their own, so they show even if the rest of the hub cannot */}
-      {activeSubTab === 'goals' && (
-        <TabPanel idPrefix="academics" tabId="goals" className="space-y-6">
-          <GoalsPanel goalsRes={goalsRes} onNavigate={onNavigate} onNotify={onNotify} />
-        </TabPanel>
-      )}
+      {hub.isLoading && <ListSkeleton rows={4} label="Loading your academic data" />}
 
-      {activeSubTab !== 'goals' && hub.isLoading && <ListSkeleton rows={4} label="Loading your academic data" />}
-
-      {activeSubTab !== 'goals' && hub.loadError && (
+      {hub.loadError && (
         <ErrorState
           headingLevel={2}
           title="Academic data unavailable"
@@ -623,10 +614,10 @@ export default function AcademicsPage({
         />
       )}
 
-      {activeSubTab !== 'goals' && data && (
+      {data && (
         <>
           {isSample && (
-            <SampleDataBanner onSignIn={() => onNavigate?.('account')} what="courses, timetable, resources and study plans" />
+            <SampleDataBanner onSignIn={() => onNavigate?.('account')} what="courses, timetable, resources, study plans and goals" />
           )}
 
           {/* Courses & Assignments */}
@@ -924,50 +915,7 @@ export default function AcademicsPage({
                   )}
                 </section>
 
-                <section className={`p-6 rounded-3xl ${CARD_SURFACE} space-y-4`} aria-label="Study sessions">
-                  <div className="flex items-center justify-between gap-3">
-                    <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                      <Clock className="w-5 h-5 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
-                      <span>Dedicated Study Sessions</span>
-                    </h2>
-                    {canEdit && <AddButton onClick={() => setOpenForm('session')}>Add session</AddButton>}
-                  </div>
-                  {sessions.length === 0 ? (
-                    <div className="text-center py-6 px-4 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-dashed border-slate-300 dark:border-slate-700 space-y-3">
-                      <p className="text-sm text-slate-600 dark:text-slate-400">
-                        No study sessions planned yet.
-                      </p>
-                      {canEdit && (
-                        <button
-                          type="button"
-                          onClick={() => setOpenForm('session')}
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-xs transition-all active:scale-95"
-                        >
-                          <Plus className="w-4 h-4" />
-                          <span>Schedule Study Session</span>
-                        </button>
-                      )}
-                    </div>
-                  ) : (
-                    <ul className="space-y-3 list-none">
-                      {sessions.map((session) => (
-                        <li key={session.id} className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-3">
-                          <div className="space-y-1 min-w-0">
-                            <div className="font-bold text-sm text-slate-900 dark:text-slate-100">
-                              {session.subject ? `${session.subject}: ${session.topic}` : session.topic}
-                            </div>
-                            {session.plannedDuration && (
-                              <div className="text-xs text-slate-600 dark:text-slate-400">Duration: {session.plannedDuration}</div>
-                            )}
-                          </div>
-                          <span className="shrink-0 px-2.5 py-1 rounded-xl text-xs font-bold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300">
-                            {formatStatus(session.status)}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </section>
+                <GoalsPanel goalsRes={goalsRes} onNotify={onNotify} className={CARD_SURFACE} />
               </div>
             </TabPanel>
           )}
@@ -982,7 +930,19 @@ export default function AcademicsPage({
                     Organised into individual subject rows to help distinguish between subjects and focus study
                   </p>
                 </div>
-                {canEdit && <AddButton onClick={() => setOpenForm('resource')}>Add resource</AddButton>}
+                {canEdit && (
+                  <div className="flex flex-wrap items-center justify-end gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setIsImportOpen(true)}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-blue-700 dark:border-blue-400 text-blue-700 dark:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-950/40 text-xs font-bold focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                    >
+                      <Download className="w-4 h-4" aria-hidden="true" />
+                      <span>Import from Teams</span>
+                    </button>
+                    <AddButton onClick={() => setOpenForm('resource')}>Add resource</AddButton>
+                  </div>
+                )}
               </div>
 
               {resources.length === 0 ? (
@@ -990,7 +950,7 @@ export default function AcademicsPage({
                   headingLevel={3}
                   icon={<BookOpen className="w-6 h-6" aria-hidden="true" />}
                   title="No study resources yet"
-                  description="Save notes, links and references so they are one tap away when you study."
+                  description="Import your files from Teams, or add notes and links one at a time."
                   action={canEdit ? <AddButton onClick={() => setOpenForm('resource')}>Add a resource</AddButton> : null}
                 />
               ) : (
@@ -1427,29 +1387,14 @@ export default function AcademicsPage({
         }
       />
 
-      {/* Schedule Dedicated Study Session Modal */}
-      <EntityFormModal
-        isOpen={openForm === 'session'}
-        onClose={() => setOpenForm(null)}
-        title="Schedule Study Session"
-        icon={<Clock className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />}
-        fields={sessionFields}
-        initialValues={{ durationMinutes: 60, startTime: toLocalInput(new Date()) }}
-        submitLabel="Schedule Session"
-        onSubmit={(values) =>
-          saveAndRefresh(
-            createStudySession,
-            {
-              title: values.title.trim(),
-              startTime: values.startTime,
-              durationMinutes: Number(values.durationMinutes) || 60,
-              ...(values.courseId ? { courseId: values.courseId } : {}),
-              ...(values.notes?.trim() ? { notes: values.notes.trim() } : {}),
-            },
-            'Study session scheduled!'
-          )
-        }
-      />
+      {isImportOpen && (
+        <TeamsImportModal
+          onClose={() => setIsImportOpen(false)}
+          courses={courses}
+          savedLinks={new Set(resources.map((resource) => resource.link).filter(Boolean))}
+          onImport={handleImportResources}
+        />
+      )}
 
       {/* Timetable OCR Scanner Modal */}
       <TimetableScannerModal
