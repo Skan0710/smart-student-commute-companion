@@ -46,7 +46,7 @@ const MEETING_POINT_SAFETY_DISCLAIMER = Object.freeze(
 );
 
 /**
- * Verified public meeting points knowledge base across Mumbai suburban network.
+ * Verified public meeting points knowledge base across the Mumbai and Navi Mumbai suburban network.
  * Grounded in physical railway stations, metro concourses, and campus gates.
  */
 const VERIFIED_PUBLIC_MEETING_POINTS = Object.freeze([
@@ -255,6 +255,78 @@ const VERIFIED_PUBLIC_MEETING_POINTS = Object.freeze([
     approxDistanceToHubMeters: 70,
     estimatedWalkingTimeMinutes: 2,
     corridor: 'METRO_LINE_1'
+  },
+  {
+    id: 'mp-nm-vashi',
+    name: 'Vashi Station Main Entrance',
+    area: 'Vashi',
+    landmark: 'Station main entrance',
+    type: 'station_gate',
+    transportMode: TRANSPORT_MODES.TRAIN,
+    convenienceReason: 'Public station entrance, a common meeting spot in Navi Mumbai.',
+    approxDistanceToHubMeters: 0,
+    estimatedWalkingTimeMinutes: 1,
+    corridor: 'HARBOUR_RAILWAY'
+  },
+  {
+    id: 'mp-nm-nerul',
+    name: 'Nerul Station Main Entrance',
+    area: 'Nerul',
+    landmark: 'Station main entrance',
+    type: 'station_gate',
+    transportMode: TRANSPORT_MODES.TRAIN,
+    convenienceReason: 'Public station entrance, a common meeting spot in Navi Mumbai.',
+    approxDistanceToHubMeters: 0,
+    estimatedWalkingTimeMinutes: 1,
+    corridor: 'HARBOUR_RAILWAY'
+  },
+  {
+    id: 'mp-nm-belapur',
+    name: 'Belapur Station Main Entrance',
+    area: 'Belapur',
+    landmark: 'Station main entrance',
+    type: 'station_gate',
+    transportMode: TRANSPORT_MODES.TRAIN,
+    convenienceReason: 'Public station entrance, a common meeting spot in Navi Mumbai.',
+    approxDistanceToHubMeters: 0,
+    estimatedWalkingTimeMinutes: 1,
+    corridor: 'HARBOUR_RAILWAY'
+  },
+  {
+    id: 'mp-nm-kharghar',
+    name: 'Kharghar Station Main Entrance',
+    area: 'Kharghar',
+    landmark: 'Station main entrance',
+    type: 'station_gate',
+    transportMode: TRANSPORT_MODES.TRAIN,
+    convenienceReason: 'Public station entrance, a common meeting spot in Navi Mumbai.',
+    approxDistanceToHubMeters: 0,
+    estimatedWalkingTimeMinutes: 1,
+    corridor: 'HARBOUR_RAILWAY'
+  },
+  {
+    id: 'mp-nm-panvel',
+    name: 'Panvel Station Main Entrance',
+    area: 'Panvel',
+    landmark: 'Station main entrance',
+    type: 'station_gate',
+    transportMode: TRANSPORT_MODES.TRAIN,
+    convenienceReason: 'Public station entrance, a common meeting spot in Navi Mumbai.',
+    approxDistanceToHubMeters: 0,
+    estimatedWalkingTimeMinutes: 1,
+    corridor: 'HARBOUR_RAILWAY'
+  },
+  {
+    id: 'mp-nm-airoli',
+    name: 'Airoli Station Main Entrance',
+    area: 'Airoli',
+    landmark: 'Station main entrance',
+    type: 'station_gate',
+    transportMode: TRANSPORT_MODES.TRAIN,
+    convenienceReason: 'Public station entrance, a common meeting spot in Navi Mumbai.',
+    approxDistanceToHubMeters: 0,
+    estimatedWalkingTimeMinutes: 1,
+    corridor: 'HARBOUR_RAILWAY'
   },
   // College Campus Gates (Destination rendezvous)
   {

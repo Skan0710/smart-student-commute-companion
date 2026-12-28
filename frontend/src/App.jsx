@@ -18,7 +18,7 @@ import {
   MainDashboardPage,
   AcademicsPage,
   PlannerPage, 
-  CommunityGoalsPage,
+  CommunityPage,
   MyCommutesPage, 
   TravelTogetherPage, 
   LiveAlertsPage, 
@@ -189,7 +189,9 @@ export default function App() {
   });
   const [activeTab, setActiveTab] = useState(initialScreen.tab);
   // Plan Route hosts My Commutes / Transit Search / Live Alerts as sub-tabs
-  const [plannerSubTab, setPlannerSubTab] = useState(initialScreen.subTab);
+  const [plannerSubTab, setPlannerSubTab] = useState(initialScreen.tab === 'planner' ? initialScreen.subTab : 'planner');
+  // Academics remembers its sub-tab; /?tab=goals opens straight on Goals & Milestones
+  const [academicsSubTab, setAcademicsSubTab] = useState(initialScreen.subTab === 'goals' ? 'goals' : 'courses');
 
   // Move to any screen id: a core tab, or a secondary screen that may live
   // inside Plan Route (feed → Live Alerts, transit → Transit Search, …).
@@ -197,6 +199,7 @@ export default function App() {
     const resolved = resolveScreen(screenId);
     if (!resolved) return;
     if (resolved.tab === 'planner') setPlannerSubTab(resolved.subTab);
+    if (screenId === 'goals') setAcademicsSubTab('goals');
     setActiveTab(resolved.tab);
   };
   // Each screen gets its own document title (WCAG 2.4.2); the home screen keeps
@@ -1318,7 +1321,7 @@ export default function App() {
               if (typeof navigator !== 'undefined' && navigator.share) {
                 navigator.share({
                   title: 'Smart Student Companion',
-                  text: 'All-in-one student platform for Mumbai academics, commute routes, and peer travel.',
+                  text: 'All-in-one student platform for Mumbai and Navi Mumbai academics, commute routes, and peer travel.',
                   url: window.location.origin
                 }).catch(() => {});
               } else if (typeof navigator !== 'undefined' && navigator.clipboard) {
@@ -1330,11 +1333,18 @@ export default function App() {
         );
 
       case 'academics':
-        return <AcademicsPage onNavigate={navigateToScreen} onNotify={showToast} />;
+        return (
+          <AcademicsPage
+            onNavigate={navigateToScreen}
+            onNotify={showToast}
+            subTab={academicsSubTab}
+            onSubTabChange={setAcademicsSubTab}
+          />
+        );
 
       case 'community':
         return (
-          <CommunityGoalsPage
+          <CommunityPage
             onNavigate={navigateToScreen}
             onNotify={showToast}
           />

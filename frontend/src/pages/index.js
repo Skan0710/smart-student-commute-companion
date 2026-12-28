@@ -6,7 +6,7 @@
 export { default as MainDashboardPage } from './MainDashboardPage';
 export { default as AcademicsPage } from './AcademicsPage';
 export { default as PlannerPage } from './PlannerPage';
-export { default as CommunityGoalsPage } from './CommunityGoalsPage';
+export { default as CommunityPage } from './CommunityPage';
 export { default as MyCommutesPage } from './MyCommutesPage';
 export { default as TravelTogetherPage } from './TravelTogetherPage';
 export { default as LiveAlertsPage } from './LiveAlertsPage';

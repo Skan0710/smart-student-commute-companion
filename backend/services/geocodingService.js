@@ -54,7 +54,7 @@ function namedStop(query, { anywhere = false } = {}) {
     LIMIT 1
   `).get(anywhere ? `%${words}%` : `${words}%`);
   if (!match?.stop_lat || !match?.stop_lon) return null;
-  return { lat: match.stop_lat, lon: match.stop_lon, display_name: `${match.stop_name}, Mumbai` };
+  return { lat: match.stop_lat, lon: match.stop_lon, display_name: match.stop_name };
 }
 
 /**
@@ -62,7 +62,7 @@ function namedStop(query, { anywhere = false } = {}) {
  * 1. Checks local Mumbai lookup
  * 2. Checks real Mumbai GTFS stops database (7,500+ stops)
  * 3. Checks SQLite cache
- * 4. Queries OpenStreetMap Nominatim with Mumbai bounding box
+ * 4. Queries OpenStreetMap Nominatim within Mumbai, Navi Mumbai and Thane
  */
 async function geocodeArea(query) {
   if (!query || typeof query !== 'string') {
@@ -97,17 +97,18 @@ async function geocodeArea(query) {
     console.error('Geocoding cache read error:', err.message);
   }
 
-  // 4. Query Nominatim (with Mumbai bounding box [72.75, 18.85, 73.15, 19.35])
+  // 4. Query Nominatim, held to the region [72.75, 18.80, 73.25, 19.35]. Adding
+  // "Mumbai" to the words would lose places that are in Navi Mumbai
   try {
     const url = 'https://nominatim.openstreetmap.org/search';
-    const searchQuery = normalized.includes('mumbai') ? normalized : `${normalized}, Mumbai, India`;
     const response = await axios.get(url, {
       params: {
-        q: searchQuery,
+        q: normalized,
+        countrycodes: 'in',
         format: 'json',
         limit: 1,
         addressdetails: 1,
-        viewbox: '72.75,19.35,73.15,18.85',
+        viewbox: '72.75,19.35,73.25,18.80',
         bounded: 1
       },
       headers: {

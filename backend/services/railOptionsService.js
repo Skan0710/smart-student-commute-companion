@@ -24,23 +24,14 @@ const NO_STAND_PENALTY = 10;
 const STREET_CHANGE_PENALTY_PER_KM = 40;
 // Same station under two lines
 const SAME_PLACE_KM = 0.25;
-// Lines the GTFS feed has no trips for, so nothing else offers them on their own
-const UNTIMETABLED = ['TH', 'THV', 'HRG'];
-// The two Trans-Harbour branches share their first half; changing between them gains nothing
-const BRANCHES = [['TH', 'THV']];
+// Branches of one line share most of their length; changing between them gains nothing
+const BRANCHES = [['TH', 'THV'], ['URN', 'URB']];
 
 const km = (a, b) => haversineDistance(a.lat, a.lon, b.lat, b.lon);
 
 /** Suburban second class is one ticket however many trains it takes. */
 function trainFare(distanceKm) {
   return distanceKm > 15 ? 10 : 5;
-}
-
-/** Metro tickets are sold per line. */
-function metroFare(distanceKm) {
-  if (distanceKm <= 3) return 10;
-  if (distanceKm <= 12) return 20;
-  return distanceKm <= 18 ? 30 : 40;
 }
 
 /** Autos may not enter the island city; taxis do that work there. */
@@ -138,7 +129,7 @@ function bestAlong(chain, lines, access, egress, rupeeWeight) {
       boarding.forEach((state, i) => {
         if (!state || i === j) return;
         const distance = Math.abs(line.along[j] - line.along[i]);
-        const fare = line.mode === 'metro' ? metroFare(distance) : distance * 0.25;
+        const fare = line.mode === 'metro' ? rail.metroFare(line.key, distance) : distance * 0.25;
         const score = state.score + Math.abs(line.clock[j] - line.clock[i]) + rupeeWeight * fare;
         if (!found || score < found.score) found = { score, board: state, i, j };
       });
@@ -210,7 +201,7 @@ function describe(journey) {
     const distance = Math.abs(ride.line.along[ride.to] - ride.line.along[ride.from]);
     minutes += Math.abs(ride.line.clock[ride.to] - ride.line.clock[ride.from]);
     if (ride.line.mode === 'metro') {
-      const ticket = metroFare(distance);
+      const ticket = rail.metroFare(ride.line.key, distance);
       fare += ticket;
       return { ...ride, fare: ticket };
     }
@@ -234,7 +225,7 @@ function describe(journey) {
     signature: [access.kind, ...rides.map((r) => r.line.name), egress.kind].join('>'),
     // The same stops by another line are the same journey to a passenger
     places: [access.kind, ...rides.flatMap((r) => [placeName(r.board), placeName(r.alight)]), egress.kind].join('>'),
-    untimetabled: rides.filter((r) => UNTIMETABLED.includes(r.line.key)).length,
+    untimetabled: rides.filter((r) => rail.UNTIMETABLED_LINES.includes(r.line.key)).length,
     penalty: (access.penalty || 0) + (egress.penalty || 0),
   };
 }
@@ -305,7 +296,7 @@ function findJourneyOptions(origin, destination, { modes, allowShared = true }) 
       const plain = journey.rides.length === 1 && journey.access.kind === 'walk' && journey.egress.kind === 'walk';
       const option = describe(journey);
       if (plain && (!oneTrain || option.minutes < oneTrain.minutes)) oneTrain = option;
-      if (plain && !UNTIMETABLED.includes(first.line.key)) continue;
+      if (plain && !rail.UNTIMETABLED_LINES.includes(first.line.key)) continue;
       const id = `${option.signature}|${option.rides.map((r) => `${r.board.id}-${r.alight.id}`).join('|')}`;
       found.set(id, option);
     }

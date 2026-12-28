@@ -20,7 +20,8 @@ import {
   CheckSquare,
   Square,
   MapPin,
-  UserRound
+  UserRound,
+  Target
 } from 'lucide-react';
 import {
   loadAcademicHub,
@@ -38,6 +39,8 @@ import {
 } from '../services/academics';
 import useAsyncResource from '../hooks/useAsyncResource';
 import TimetableScannerModal from '../components/TimetableScannerModal';
+import GoalsPanel from '../components/GoalsPanel';
+import { loadGoals } from '../services/communityGoals';
 import { announceThankYou } from '../utils/thankYou';
 import { formatStatus } from '../utils/formatters';
 import { SCHEDULE_COURSE_PREFIX } from '../utils/scheduleCourses';
@@ -134,8 +137,12 @@ function AddButton({ onClick, children }) {
  * Signed-in students see (and can add) their own records; guests see labelled
  * sample data. Load failures surface as an error with retry — never as fake data.
  */
-export default function AcademicsPage({ onNavigate, onNotify }) {
-  const [activeSubTab, setActiveSubTab] = useState('courses'); // 'courses' | 'calendar' | 'resources' | 'studyplans'
+export default function AcademicsPage({
+  onNavigate,
+  onNotify,
+  subTab: activeSubTab = 'courses', // 'courses' | 'calendar' | 'resources' | 'studyplans' | 'goals'
+  onSubTabChange: setActiveSubTab,
+}) {
   const [openForm, setOpenForm] = useState(null); // 'course' | 'assignment' | 'event' | 'resource' | 'session' | null
   const [isGeneratingPlan, setIsGeneratingPlan] = useState(false);
   const [isScannerOpen, setIsScannerOpen] = useState(false);
@@ -154,7 +161,12 @@ export default function AcademicsPage({ onNavigate, onNotify }) {
     errorMessage: 'Unable to load your academic data. Please check your connection and try again.',
   });
 
+  const goalsRes = useAsyncResource(loadGoals, {
+    errorMessage: 'Unable to load your goals. Please check your connection and try again.',
+  });
+
   useEffect(() => {
+    goalsRes.load();
     hub.load();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -513,6 +525,7 @@ export default function AcademicsPage({ onNavigate, onNotify }) {
     { id: 'calendar', label: 'Schedule', icon: Calendar, count: events.length },
     { id: 'resources', label: 'Study Resources', icon: BookOpen, count: resources.length },
     { id: 'studyplans', label: 'Study Planner', icon: Sparkles },
+    { id: 'goals', label: 'Goals & Milestones', icon: Target, count: goalsRes.data?.goals.length || 0 },
   ];
 
   // ── Create forms ──────────────────────────────────────────────────────────
@@ -578,7 +591,7 @@ export default function AcademicsPage({ onNavigate, onNotify }) {
             Academic &amp; Study Hub
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-xl">
-            Your courses, timetable, study resources and an optimized weekly study plan in one place.
+            Your courses, timetable, study resources, weekly study plan and goals in one place.
           </p>
         </div>
 
@@ -591,9 +604,16 @@ export default function AcademicsPage({ onNavigate, onNotify }) {
         />
       </div>
 
-      {hub.isLoading && <ListSkeleton rows={4} label="Loading your academic data" />}
+      {/* Goals load on their own, so they show even if the rest of the hub cannot */}
+      {activeSubTab === 'goals' && (
+        <TabPanel idPrefix="academics" tabId="goals" className="space-y-6">
+          <GoalsPanel goalsRes={goalsRes} onNavigate={onNavigate} onNotify={onNotify} />
+        </TabPanel>
+      )}
 
-      {hub.loadError && (
+      {activeSubTab !== 'goals' && hub.isLoading && <ListSkeleton rows={4} label="Loading your academic data" />}
+
+      {activeSubTab !== 'goals' && hub.loadError && (
         <ErrorState
           headingLevel={2}
           title="Academic data unavailable"
@@ -603,7 +623,7 @@ export default function AcademicsPage({ onNavigate, onNotify }) {
         />
       )}
 
-      {data && (
+      {activeSubTab !== 'goals' && data && (
         <>
           {isSample && (
             <SampleDataBanner onSignIn={() => onNavigate?.('account')} what="courses, timetable, resources and study plans" />

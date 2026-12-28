@@ -14,7 +14,8 @@ import {
   UserRound,
   Menu,
   X,
-  SlidersHorizontal
+  SlidersHorizontal,
+  Target
 } from 'lucide-react';
 import { UnreadCountBadge } from './ui';
 import ThemeToggle from './ThemeToggle';
@@ -27,7 +28,7 @@ import { readAuthSession } from '../utils/authSession';
  * 1st: Main Dashboard ('dashboard')
  * 2nd: Academics Hub ('academics')
  * 3rd: Plan Route ('planner')
- * 4th: Community & Goals ('community')
+ * 4th: Community ('community')
  * 5th: Travel Together ('together')
  * + Notifications (bell button top-right)
  * + Account/Profile in top-right
@@ -45,7 +46,7 @@ export const NAV_ITEMS = [
     label: 'Academics',
     shortLabel: 'Study',
     icon: GraduationCap,
-    description: 'Courses, calendar, resources & study plans'
+    description: 'Courses, calendar, resources, study plans & goals'
   },
   {
     id: 'planner',
@@ -56,10 +57,10 @@ export const NAV_ITEMS = [
   },
   {
     id: 'community',
-    label: 'Community & Goals',
+    label: 'Community',
     shortLabel: 'Community',
     icon: Users,
-    description: 'Student goals, milestones & campus collaboration'
+    description: 'Shared journeys & campus collaboration'
   },
   {
     id: 'together',
@@ -93,6 +94,14 @@ export const PRIMARY_NAV_IDS = ['dashboard', 'academics', 'planner', 'community'
  * Secondary screens that live outside the core tabs for deep linking.
  */
 export const SECONDARY_SCREENS = [
+  {
+    id: 'goals',
+    label: 'Goals & Milestones',
+    shortLabel: 'Goals',
+    icon: Target,
+    description: 'Your goals and their progress',
+    route: { tab: 'academics', subTab: 'goals' }
+  },
   {
     id: 'mycommutes',
     label: 'My Commutes',

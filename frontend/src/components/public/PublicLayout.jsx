@@ -59,7 +59,7 @@ export default function PublicLayout({ children, breadcrumbs = null, stickyCta =
 
       <footer className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-600 dark:text-slate-400">
-          <p>{SITE_NAME} · Mumbai student transit</p>
+          <p>{SITE_NAME} · Mumbai and Navi Mumbai student transit</p>
           <nav aria-label="Footer">
             <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
               <li>

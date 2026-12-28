@@ -74,7 +74,7 @@ export default function TransitSearchForm({
             value={query}
             onChange={(e) => handleChange(e.target.value)}
             placeholder="e.g. Dadar, Andheri, Western Line, Metro 1..."
-            hint="Searches official Mumbai GTFS data — suburban rail, metro, and BEST routes."
+            hint="Rail and metro across Mumbai and Navi Mumbai, plus BEST, TMT, KDMT and VVMT buses."
             error={queryError || undefined}
             icon={<Search className="w-4 h-4" aria-hidden="true" />}
             containerClassName="flex-1 min-w-0"

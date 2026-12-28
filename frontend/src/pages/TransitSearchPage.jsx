@@ -43,7 +43,7 @@ export default function TransitSearchPage({
             Transit Search
           </h2>
           <p className="text-sm text-slate-500 dark:text-slate-400">
-            Look up official Mumbai GTFS stations, stops, and transit lines
+            Look up stations, stops and transit lines in Mumbai and Navi Mumbai
           </p>
         </div>
         {onRefresh && status === 'success' && hasResults && (
@@ -87,7 +87,7 @@ export default function TransitSearchPage({
         {status === 'idle' ? (
           <EmptyState
             icon={<SearchIcon />}
-            title="Search the Mumbai transit network"
+            title="Search the Mumbai and Navi Mumbai transit network"
             description="Enter a station, stop, or line name above to explore official GTFS data — suburban rail, metro, and BEST bus routes."
           />
         ) : status === 'loading' ? (

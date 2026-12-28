@@ -65,7 +65,7 @@ export default function LiveStudentFeed({
               LIVE FROM STUDENTS
             </h2>
             <p className="text-[11px] text-slate-500 dark:text-slate-400">
-              Crowdsourced ground realities across Mumbai campuses
+              Crowdsourced ground realities across Mumbai and Navi Mumbai campuses
             </p>
           </div>
         </div>

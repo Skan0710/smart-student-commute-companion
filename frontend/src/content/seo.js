@@ -191,8 +191,8 @@ export function buildPageJsonLd(pageId, siteUrl) {
       operatingSystem: 'Any',
       browserRequirements: 'Requires JavaScript',
       inLanguage: 'en-IN',
-      areaServed: { '@type': 'City', name: 'Mumbai', containedInPlace: { '@type': 'Country', name: 'India' } },
-      audience: { '@type': 'EducationalAudience', educationalRole: 'student', audienceType: 'College students in Mumbai' },
+      areaServed: ['Mumbai', 'Navi Mumbai'].map((name) => ({ '@type': 'City', name, containedInPlace: { '@type': 'Country', name: 'India' } })),
+      audience: { '@type': 'EducationalAudience', educationalRole: 'student', audienceType: 'College students in Mumbai and Navi Mumbai' },
       image: `${origin}${SOCIAL_IMAGE.path}`,
     });
   }

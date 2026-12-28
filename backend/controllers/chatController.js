@@ -78,8 +78,8 @@ function generateLocalAnswer(prompt) {
   }
 
   return `I'm your **Mumbai Student Transit & Campus Assistant**! I can help you with:
-• **Transit Routes Across Mumbai**: Western, Central & Harbour local trains, Metro Lines 1, 2A, 7 & 3, and BEST feeder bus networks.
-• **Campus Connectivity**: Directions and optimal transit hubs for colleges across Western suburbs, Central Mumbai, Powai, and South Mumbai.
+• **Transit Routes Across Mumbai & Navi Mumbai**: Western, Central, Harbour, Trans-Harbour & Uran local trains, Metro Lines 1, 2A, 7 & 3, the Navi Mumbai Metro, and BEST feeder buses.
+• **Campus Connectivity**: Directions and optimal transit hubs for colleges across Western suburbs, Central Mumbai, Powai, South Mumbai and Navi Mumbai.
 • **Timetable OCR Scanner**: Extract subjects, timings, and days directly from schedule photos.
 • **Monsoon & Live Alerts**: Check crowd-sourced delay updates and track waterlogging detours.
 
@@ -90,12 +90,12 @@ async function callGroqChat(userMessage, conversationHistory = []) {
   const groqApiKey = process.env.GROQ_API_KEY;
   if (!groqApiKey) return null;
 
-  const systemPrompt = `You are the Smart Student Commute & Academic AI Assistant for college and university students across Mumbai.
+  const systemPrompt = `You are the Smart Student Commute & Academic AI Assistant for college and university students across Mumbai and Navi Mumbai.
 You provide generalized, objective, and practical advice covering:
-1. Mumbai Suburban Transit: Western Line, Central Line, Harbour Line local trains, Mumbai Metro (Lines 1, 2A, 7, 3), and BEST bus corridors.
+1. Suburban Transit: Western, Central, Harbour, Trans-Harbour and Uran line local trains, Mumbai Metro (Lines 1, 2A, 7, 3), the Navi Mumbai Metro, and BEST, TMT and NMMT bus corridors.
 2. General Campus Connectivity: Guide students with versatile options across major Mumbai educational hubs (Vile Parle, Andheri, Powai, Matunga, South Mumbai, Bandra, Navi Mumbai).
 3. Academic & Schedule Management: Timetable OCR photo extraction, study planning, and deadline buffer recommendations.
-4. Objective Guidance: Provide balanced, generalized explanations that apply broadly to any Mumbai student. Avoid hyper-personal assumptions unless explicitly prompted.
+4. Objective Guidance: Provide balanced, generalized explanations that apply broadly to any student in Mumbai and Navi Mumbai. Avoid hyper-personal assumptions unless explicitly prompted.
 Formatting: Clear markdown bullet points and bolding. Keep answers crisp, accurate, and student-friendly.`;
 
   const messages = [

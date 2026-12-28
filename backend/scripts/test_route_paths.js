@@ -13,7 +13,7 @@ const metres = (a, b) => Math.hypot((b[0] - a[0]) * 105200, (b[1] - a[1]) * 1110
 const tests = [];
 const test = (name, fn) => tests.push({ name, fn });
 
-const LINES = ['WR', 'CR', 'HR', 'HRG', 'TH', 'THV', 'M1', 'M2A', 'M7', 'M3'];
+const LINES = ['WR', 'CR', 'HR', 'HRG', 'TH', 'THV', 'URN', 'URB', 'NM1', 'M1', 'M2A', 'M7', 'M3'];
 
 test('every line has a track piece joining each pair of neighbouring stations', () => {
   for (const key of LINES) {
@@ -81,6 +81,14 @@ test('turning autos off removes every shared ride', () => {
 test('no change is suggested where one train does the trip about as well', () => {
   const options = findJourneyOptions({ lat: 19.2294, lon: 72.8567 }, { lat: 18.9322, lon: 72.8264 }, { modes: ['train', 'metro'] });
   assert.deepStrictEqual(options.map(route), []);
+});
+
+test('Navi Mumbai: the metro and the Uran line connect to the suburban network', () => {
+  const at = (line, name) => rail.getLine(line).stations.find((s) => s.name.startsWith(name));
+  const lines = (from, to) =>
+    findJourneyOptions(from, to, { modes: ['train', 'metro'] }).map((o) => o.rides.map((r) => r.line).join());
+  assert.ok(lines(at('NM1', 'Central Park'), at('HR', 'Vashi')).includes('NM1,HR'), 'Kharghar metro to Vashi');
+  assert.ok(lines(at('URN', 'Uran'), at('TH', 'Thane')).some((l) => /^UR[NB],TH/.test(l)), 'Uran to Thane');
 });
 
 test('a train leg is drawn on the track and flagged as exact', async () => {

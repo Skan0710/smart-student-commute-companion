@@ -8,7 +8,7 @@
  * Run from the backend folder after station lists change:
  *   node scripts/build_rail_geometry.js
  * or, to rebuild some lines and keep the rest as they are:
- *   node scripts/build_rail_geometry.js --only TH,THV,HRG
+ *   node scripts/build_rail_geometry.js --only TH,THV,HRG,URN,URB,NM1
  */
 const fs = require('fs');
 const path = require('path');
@@ -36,7 +36,7 @@ const LINES = {
     mode: 'train',
     relation: 11511942,
     stations: ['Thane', 'Digha Gaon', 'Airoli', 'Rabale', 'Ghansoli', 'Koparkhairne', 'Turbhe', 'Juinagar',
-      'Nerul', 'Seawoods', 'CBD Belapur', 'Kharghar', 'Mansarovar', 'Khandeshwar', 'Panvel'],
+      'Nerul', 'Seawoods-Darave', 'Belapur CBD', 'Kharghar', 'Mansarovar', 'Khandeshwar', 'Panvel'],
   },
   THV: {
     name: 'Trans-Harbour Line',
@@ -52,6 +52,29 @@ const LINES = {
       'Vadala Road', "King's Circle", 'Mahim Junction', 'Bandra', 'Khar Road', 'Santacruz', 'Vile Parle',
       'Andheri', 'Jogeshwari', 'Ram Mandir', 'Goregaon'],
   },
+  // Gavan, between Kharkopar and Ranjanpada, is left out: OpenStreetMap does not place it yet
+  URN: {
+    name: 'Uran Line',
+    mode: 'train',
+    relation: 11512075,
+    stations: ['Nerul', 'Seawoods-Darave', { name: 'Targhar', lat: 18.989916, lon: 73.034391 }, 'Bamandongri',
+      'Kharkopar', 'Ranjanpada', 'Nhava Sheva', 'Dronagiri', 'Uran'],
+  },
+  URB: {
+    name: 'Uran Line',
+    mode: 'train',
+    relation: 11512076,
+    stations: ['Belapur CBD', { name: 'Targhar', lat: 18.989916, lon: 73.034391 }, 'Bamandongri',
+      'Kharkopar', 'Ranjanpada', 'Nhava Sheva', 'Dronagiri', 'Uran'],
+  },
+  NM1: {
+    name: 'Navi Mumbai Metro',
+    mode: 'metro',
+    relation: 16533436,
+    kmh: 28,
+    stations: ['Belapur CBD', 'RBI Colony', 'Belpada', 'Utsav Chowk', 'Kendriya Vihar', 'Kharghar Village',
+      'Central Park', 'Pethpada', 'Sector 34', 'Panchanand', 'Pendhar'],
+  },
 };
 
 // Suburban trains average about this, stops included
@@ -62,6 +85,10 @@ const LISTED_AS = {
   CSMT: 'Mumbai CSMT (Suburban)',
   Santacruz: 'Santa Cruz (CR)',
   Jogeshwari: 'Jogeshwari (Harbour Line)',
+  'Seawoods-Darave': 'Seawoods',
+  'Belapur CBD': 'CBD Belapur',
+  Bamandongri: 'Baman-Dongri',
+  Uran: 'Uran City',
 };
 
 const metres = (a, b) => {
@@ -312,13 +339,17 @@ async function main() {
       .map((m) => ({ ref: m.ref, ...osm.nodes.get(m.ref) }));
 
     const listed = () =>
-      line.stations.map((name, i) => {
+      line.stations.map((entry, i) => {
+        // A station may carry its own position, where the route relation leaves it out
+        const { name, ...own } = typeof entry === 'string' ? { name: entry } : entry;
         const osmName = LISTED_AS[name] || name;
         const found =
+          (own.lat && own) ||
           stops.find((s) => normalizeName(s.tags?.name) === normalizeName(osmName) || s.tags?.name === osmName) ||
           placed().find((s) => normalizeName(s.name) === normalizeName(name));
         if (!found) throw new Error(`${line.name}: no position for ${name}`);
-        return { id: `STN_${key}_${i}`, name: `${name} Station`, lat: found.lat, lon: found.lon };
+        const suffix = line.mode === 'metro' ? 'Metro' : 'Station';
+        return { id: `STN_${key}_${i}`, name: `${name} ${suffix}`, lat: found.lat, lon: found.lon };
       });
 
     const stations = (line.gtfsRoute ? gtfs[key].stations : listed()).map((station) => {
@@ -350,7 +381,7 @@ async function main() {
     const trackMinutes = () =>
       segments.map((points) => {
         const length = points.slice(1).reduce((total, [lon, lat], i) => total + metres({ lon: points[i][0], lat: points[i][1] }, { lon, lat }), 0);
-        return Math.max(2, Math.round((length / 1000 / SUBURBAN_KMH) * 60));
+        return Math.max(2, Math.round((length / 1000 / (line.kmh || SUBURBAN_KMH)) * 60));
       });
 
     lines[key] = {

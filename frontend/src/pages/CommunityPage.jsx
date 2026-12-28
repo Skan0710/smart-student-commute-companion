@@ -1,18 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import {
-  Users,
-  Target,
   Plus,
   MapPin,
   Clock,
   Car,
   ShieldCheck,
-  Search,
-  TrendingUp
+  Search
 } from 'lucide-react';
 import {
-  loadGoals,
-  createStudentGoal,
   loadSharedTravel,
   setSharedTravelConsent,
   discoverJourneys,
@@ -24,10 +19,7 @@ import {
   leaveJourney
 } from '../services/communityGoals';
 import useAsyncResource from '../hooks/useAsyncResource';
-import { formatStatus } from '../utils/formatters';
 import {
-  Tabs,
-  TabPanel,
   EmptyState,
   ErrorState,
   ListSkeleton,
@@ -151,20 +143,15 @@ function CardActionButton({ onClick, disabled, tone = 'blue', children, title, '
 }
 
 /**
- * CommunityGoalsPage (EF Combined)
- * Student goals & milestones, and voluntary shared-travel coordination.
+ * CommunityPage - voluntary shared-travel coordination.
  *
  * Shared travel is opt-in: a signed-in student must explicitly consent before
  * journeys, discovery and meeting points are available. Guests see labelled
  * sample content.
  */
-export default function CommunityGoalsPage({ onNavigate, onNotify }) {
-  const [activeTab, setActiveTab] = useState('goals'); // 'goals' | 'sharedtravel'
-  const [openForm, setOpenForm] = useState(null); // 'goal' | 'journey' | null
+export default function CommunityPage({ onNavigate, onNotify }) {
+  const [openForm, setOpenForm] = useState(null); // 'journey' | null
 
-  const goalsRes = useAsyncResource(loadGoals, {
-    errorMessage: 'Unable to load your goals. Please check your connection and try again.',
-  });
   const travelRes = useAsyncResource(loadSharedTravel, {
     errorMessage: 'Unable to load shared travel. Please check your connection and try again.',
   });
@@ -183,17 +170,13 @@ export default function CommunityGoalsPage({ onNavigate, onNotify }) {
   const [busyKey, setBusyKey] = useState(null);
 
   useEffect(() => {
-    goalsRes.load();
     travelRes.load();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const goals = goalsRes.data?.goals || [];
   const travel = travelRes.data;
-  const isSampleGoals = Boolean(goalsRes.data?.isSample);
   const isSampleTravel = Boolean(travel?.isSample);
   const sharingEnabled = Boolean(travel?.sharingEnabled);
-  const myJourneyCount = (travel?.active?.length || 0) + (travel?.pending?.length || 0);
 
   const runSearch = async (query = search) => {
     setIsSearching(true);
@@ -242,23 +225,7 @@ export default function CommunityGoalsPage({ onNavigate, onNotify }) {
     }
   };
 
-  const tabs = [
-    { id: 'goals', label: 'Goals & Milestones', icon: Target, count: goals.length },
-    { id: 'sharedtravel', label: 'Shared journeys', icon: Users, count: myJourneyCount },
-  ];
-
   // ── Forms ─────────────────────────────────────────────────────────────────
-  const goalFields = [
-    { name: 'title', label: 'Goal title', required: true, maxLength: 150, placeholder: 'e.g. Master graph theory problem sets' },
-    { name: 'description', label: 'Description (optional)', type: 'textarea', rows: 2, maxLength: 2000 },
-    {
-      name: 'targetDate',
-      label: 'Target date (optional)',
-      type: 'date',
-      validate: (value) => (value && new Date(`${value}T23:59:00`).getTime() < Date.now() ? 'Choose a date in the future.' : null),
-    },
-  ];
-
   const tomorrow = new Date();
   tomorrow.setDate(tomorrow.getDate() + 1);
 
@@ -283,114 +250,21 @@ export default function CommunityGoalsPage({ onNavigate, onNotify }) {
 
   return (
     <div className="max-w-[1650px] mx-auto px-4 sm:px-6 py-6 space-y-6 font-sans">
-      {/* Top Banner & Tab Controls */}
-      <div className={`flex flex-col 2xl:flex-row 2xl:items-center justify-between gap-4 p-6 rounded-3xl ${CARD_SURFACE}`}>
+      {/* Top Banner */}
+      <div className={`p-6 rounded-3xl ${CARD_SURFACE}`}>
         <div>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-            Community &amp; Student Goals
+            Community
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-xl">
-            Set and track milestone targets, pair with fellow students on shared journeys, and coordinate campus commutes.
+            Pair with fellow students on shared journeys and coordinate campus commutes.
           </p>
         </div>
 
-        <Tabs
-          idPrefix="community"
-          ariaLabel="Community sections"
-          tabs={tabs}
-          activeTab={activeTab}
-          onChange={setActiveTab}
-        />
       </div>
 
-      {/* Goals & Milestones */}
-      {activeTab === 'goals' && (
-        <TabPanel idPrefix="community" tabId="goals" className="space-y-6">
-          {goalsRes.isLoading && <ListSkeleton rows={3} label="Loading your goals" />}
-
-          {goalsRes.loadError && (
-            <ErrorState
-              headingLevel={2}
-              title="Goals unavailable"
-              message={goalsRes.loadError}
-              onRetry={goalsRes.load}
-              retryLabel="Reload"
-            />
-          )}
-
-          {goalsRes.data && (
-            <>
-              {isSampleGoals && (
-                <SampleDataBanner onSignIn={() => onNavigate?.('account')} what="goals and milestones" />
-              )}
-
-              <div className="flex items-center justify-between gap-3">
-                <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                  <TrendingUp className="w-5 h-5 text-[#800020] dark:text-blue-300" aria-hidden="true" />
-                  <span>Active milestones &amp; goals</span>
-                </h2>
-                {!isSampleGoals && <PrimaryButton icon={Plus} onClick={() => setOpenForm('goal')}>Add goal</PrimaryButton>}
-              </div>
-
-              {goals.length === 0 ? (
-                <EmptyState
-                  headingLevel={3}
-                  icon={<Target className="w-6 h-6" aria-hidden="true" />}
-                  title="No goals yet"
-                  description="Set a goal — a grade target, a project, a habit — and track your progress toward it."
-                  action={<PrimaryButton icon={Plus} onClick={() => setOpenForm('goal')}>Add your first goal</PrimaryButton>}
-                />
-              ) : (
-                <ul className="grid grid-cols-1 md:grid-cols-3 gap-5 list-none">
-                  {goals.map((goal) => (
-                    <li
-                      key={goal.id}
-                      className={`p-6 rounded-3xl ${CARD_SURFACE} space-y-4 hover:border-[#800020] dark:hover:border-blue-400 transition-all flex flex-col justify-between`}
-                    >
-                      <div className="space-y-2">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#800020]/10 dark:bg-blue-500/15 text-[#800020] dark:text-blue-300">
-                            {goal.category || formatStatus(goal.status)}
-                          </span>
-                          <span className="text-xs font-bold text-slate-600 dark:text-slate-400">{goal.targetDate}</span>
-                        </div>
-                        <h3 className="font-bold text-base text-slate-900 dark:text-white leading-snug">{goal.title}</h3>
-                        {goal.description && (
-                          <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{goal.description}</p>
-                        )}
-                      </div>
-
-                      <div className="space-y-2 pt-2">
-                        <div className="flex items-center justify-between text-xs font-bold">
-                          <span className="text-slate-600 dark:text-slate-400">Progress</span>
-                          <span className="text-[#800020] dark:text-blue-300 tabular-nums font-bold">{goal.progress}%</span>
-                        </div>
-                        <div
-                          role="progressbar"
-                          aria-label={`Progress for ${goal.title}`}
-                          aria-valuemin={0}
-                          aria-valuemax={100}
-                          aria-valuenow={goal.progress}
-                          className="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"
-                        >
-                          <div
-                            className="h-full bg-gradient-to-r from-[#800020] to-[#586953] dark:from-blue-500 dark:to-gold rounded-full transition-all duration-500"
-                            style={{ width: `${goal.progress}%` }}
-                          />
-                        </div>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </>
-          )}
-        </TabPanel>
-      )}
-
-      {/* Shared Travel */}
-      {activeTab === 'sharedtravel' && (
-        <TabPanel idPrefix="community" tabId="sharedtravel" className="space-y-6">
+      {/* Shared journeys */}
+      <div className="space-y-6">
           {travelRes.isLoading && <ListSkeleton rows={3} label="Loading shared travel" />}
 
           {travelRes.loadError && (
@@ -416,7 +290,7 @@ export default function CommunityGoalsPage({ onNavigate, onNotify }) {
                     <span>Shared journeys</span>
                   </h2>
                   <p className="text-xs text-slate-600 dark:text-slate-400">
-                    Students travelling along common Mumbai routes to college. Voluntary, pseudonymous, areas only.
+                    Students travelling along common Mumbai and Navi Mumbai routes to college. Voluntary, pseudonymous, areas only.
                   </p>
                 </div>
                 {sharingEnabled && (
@@ -676,26 +550,7 @@ export default function CommunityGoalsPage({ onNavigate, onNotify }) {
               )}
             </>
           )}
-        </TabPanel>
-      )}
-
-      <EntityFormModal
-        isOpen={openForm === 'goal'}
-        onClose={() => setOpenForm(null)}
-        title="Create a goal"
-        icon={<Target className="w-5 h-5 text-[#800020] dark:text-blue-300" />}
-        fields={goalFields}
-        submitLabel="Save goal"
-        onSubmit={async (values) => {
-          await createStudentGoal({
-            title: values.title.trim(),
-            description: values.description?.trim() || undefined,
-            targetDate: values.targetDate ? new Date(`${values.targetDate}T23:59:00`).getTime() : null,
-          });
-          await goalsRes.load();
-          onNotify?.('Goal saved.', 'success');
-        }}
-      />
+      </div>
 
       <EntityFormModal
         isOpen={openForm === 'journey'}

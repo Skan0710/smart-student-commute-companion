@@ -28,7 +28,7 @@ export function getTerms({ contactEmail = '' } = {}) {
         id: 'service',
         heading: 'What the service is',
         paragraphs: [
-          'Smart Student Companion helps college students in Mumbai compare commute options, read community-reported conditions, coordinate shared journeys, scan timetables and plan study time. It is provided as-is, for personal, non-commercial use by students.',
+          'Smart Student Companion helps college students in Mumbai and Navi Mumbai compare commute options, read community-reported conditions, coordinate shared journeys, scan timetables and plan study time. It is provided as-is, for personal, non-commercial use by students.',
         ],
       },
       {

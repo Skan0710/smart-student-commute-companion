@@ -37,7 +37,7 @@ export default function ThankYouPanel({ type = null, onNavigate, onDone, autoFoc
 
   const handleShare = async () => {
     const url = shareUrl || (typeof window !== 'undefined' ? window.location.origin : '');
-    const data = { title: 'Smart Student Companion', text: 'Plan your Mumbai college commute with fewer surprises.', url };
+    const data = { title: 'Smart Student Companion', text: 'Plan your Mumbai and Navi Mumbai college commute with fewer surprises.', url };
     try {
       if (typeof navigator !== 'undefined' && navigator.share) {
         await navigator.share(data);

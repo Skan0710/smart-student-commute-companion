@@ -44,10 +44,14 @@ const COLLEGE_PRESETS = [
   { label: 'SPIT / Bhavan’s', value: 'SPIT Bhavans Andheri' },
   { label: 'Ruia / Podar', value: 'Ruia College Matunga' },
   { label: 'St. Xavier’s', value: "St. Xavier's College Fort" },
+  { label: 'RAIT Nerul', value: 'RAIT' },
+  { label: 'FCRIT Vashi', value: 'FCRIT' },
+  { label: 'Pillai Panvel', value: 'Pillai College' },
 ];
 
 const ORIGIN_PRESETS = [
   'Andheri East', 'Borivali West', 'Dadar', 'Bandra', 'Ghatkopar', 'Thane West', 'Vile Parle East', 'Kandivali East',
+  'Vashi', 'Nerul', 'Kharghar', 'Airoli', 'Panvel',
 ].map((area) => ({ label: area, value: area }));
 
 const PRIORITIES = [

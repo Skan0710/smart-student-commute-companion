@@ -388,7 +388,7 @@ export default function MainDashboardPage({
     } else if (typeof navigator !== 'undefined' && navigator.share) {
       navigator.share({
         title: 'Smart Student Companion',
-        text: 'All-in-one student platform for Mumbai academics, commute routes, and peer travel.',
+        text: 'All-in-one student platform for Mumbai and Navi Mumbai academics, commute routes, and peer travel.',
         url: window.location.origin,
       }).catch(() => {});
     } else {
@@ -677,14 +677,14 @@ export default function MainDashboardPage({
           chipClass="bg-[#800020]/10 dark:bg-blue-500/15 text-[#800020] dark:text-blue-300"
           title="Student Goals & Milestones"
           action="View All Goals"
-          onAction={() => onNavigate?.('community')}
+          onAction={() => onNavigate?.('goals')}
           actionClass="text-[#800020] dark:text-blue-300"
         >
           {communityLoading ? (
             <RowSkeleton rows={2} />
           ) : goals.length === 0 ? (
-            <EmptyNote actionLabel="Set a first goal" onAction={() => onNavigate?.('community')}>
-              No goals yet. Set your first milestone in Community &amp; Goals.
+            <EmptyNote actionLabel="Set a first goal" onAction={() => onNavigate?.('goals')}>
+              No goals yet. Set your first milestone in Academics.
             </EmptyNote>
           ) : (
             <ul className="space-y-3 pt-1 list-none">

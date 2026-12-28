@@ -58,7 +58,7 @@ describe('structured data', () => {
     expect(buildPageJsonLd('home', '')).toEqual([]);
     const ld = buildPageJsonLd('home', 'https://example.org');
     const app = ld.find((d) => d['@type'] === 'WebApplication');
-    expect(app.areaServed.name).toBe('Mumbai');
+    expect(app.areaServed.map((city) => city.name)).toEqual(['Mumbai', 'Navi Mumbai']);
     expect(app.url).toBe('https://example.org/');
     expect(JSON.stringify(ld)).not.toMatch(/LocalBusiness|aggregateRating|telephone|streetAddress|priceRange/);
   });

@@ -56,7 +56,7 @@ function HomeShell() {
     <main id="main-content" style={{ minHeight: '100vh', padding: '1rem', background: '#f8fafc', fontFamily: 'Inter,system-ui,sans-serif' }}>
       <section style={{ maxWidth: '72rem', margin: '0 auto', borderRadius: '1.5rem', padding: '2rem 1.5rem', color: '#fff', background: 'linear-gradient(135deg,#800020,#5c0017 55%,#38000e)' }}>
         <h1 style={{ margin: 0, fontSize: 'clamp(1.9rem,6vw,3rem)', lineHeight: 1.1, fontWeight: 700, letterSpacing: '-0.02em' }}>Smart Student Commute Companion</h1>
-        <p style={{ margin: '1rem 0 0', maxWidth: '36rem', lineHeight: 1.6, color: '#fde8ec' }}>Plan your Mumbai commute, keep your timetable and coordinate rides with classmates.</p>
+        <p style={{ margin: '1rem 0 0', maxWidth: '36rem', lineHeight: 1.6, color: '#fde8ec' }}>Plan your Mumbai and Navi Mumbai commute, keep your timetable and coordinate rides with classmates.</p>
       </section>
       <div aria-hidden="true" style={{ maxWidth: '72rem', margin: '1rem auto 0', display: 'grid', gap: '1rem', gridTemplateColumns: 'repeat(auto-fit,minmax(14rem,1fr))' }}>
         <div style={bar} /><div style={bar} /><div style={bar} />

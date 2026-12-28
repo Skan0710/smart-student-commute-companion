@@ -19,7 +19,7 @@ export const SOCIAL_IMAGE = {
   path: '/og-image.png',
   width: 1200,
   height: 630,
-  alt: 'Smart Student Companion: plan your college commute across local trains, metro and buses in Mumbai',
+  alt: 'Smart Student Companion: plan your college commute across local trains, metro and buses in Mumbai and Navi Mumbai',
 };
 
 /**
@@ -30,16 +30,16 @@ export const PAGES = {
   home: {
     id: 'home',
     path: '/',
-    title: 'Mumbai Student Commute Planner | Smart Student Companion',
+    title: 'Mumbai & Navi Mumbai Commutes | Smart Student Companion',
     description:
-      'Plan your Mumbai college commute across local trains, metro and buses. Compare routes with weather and live student reports, using area names only.',
+      'Plan college commutes across Mumbai and Navi Mumbai by train, metro and bus. Compare routes with weather and live student reports, using area names only.',
   },
   about: {
     id: 'about',
     path: '/about',
     title: 'How It Works | Smart Student Companion',
     description:
-      'See how Smart Student Companion compares Mumbai train, metro and bus routes for college students using schedules, OpenStreetMap routing, weather and reports.',
+      'How Smart Student Companion compares Mumbai and Navi Mumbai train, metro and bus routes using schedules, OpenStreetMap, weather and student reports.',
     breadcrumb: 'How it works',
   },
   privacy: {
@@ -55,7 +55,7 @@ export const PAGES = {
     path: '/faq',
     title: 'Frequently Asked Questions | Smart Student Companion',
     description:
-      'Answers about supported Mumbai transit corridors, live student alerts, planning without an account, timetable scanning and how your data is protected.',
+      'Answers about Mumbai and Navi Mumbai transit coverage, live student alerts, planning without an account, timetable scanning and protecting your data.',
     breadcrumb: 'FAQ',
   },
   terms: {
@@ -78,7 +78,7 @@ export const PAGES = {
     id: 'notfound',
     path: null,
     title: 'Page Not Found | Smart Student Companion',
-    description: 'The page you requested does not exist. Head back to the Mumbai student commute planner.',
+    description: 'The page you requested does not exist. Head back to the Mumbai and Navi Mumbai student commute planner.',
     noindex: true,
   },
 };
@@ -101,9 +101,9 @@ export const APP_LINKS = {
  */
 export const FAQS = [
   {
-    question: 'Which Mumbai transit corridors are supported?',
+    question: 'Which Mumbai and Navi Mumbai transit corridors are supported?',
     answer:
-      'The schedule data bundled with the app covers Western Railway and Central Railway services, Mumbai Metro Line 1 and Lines 2A, 7 and 3, and BEST, Thane (TMT), Kalyan-Dombivli (KDMT) and Vasai-Virar (VVMT) buses. Coverage follows that data: if a service or stop is not in it, the planner says so instead of guessing.',
+      'The schedule data bundled with the app covers the Western, Central, Harbour, Trans-Harbour and Uran suburban lines, Mumbai Metro Lines 1, 2A, 7 and 3, the Navi Mumbai Metro, and BEST, Thane (TMT), Kalyan-Dombivli (KDMT) and Vasai-Virar (VVMT) buses. Navi Mumbai Municipal Transport (NMMT) buses are not included yet. Coverage follows that data: if a service or stop is not in it, the planner says so instead of guessing.',
   },
   {
     question: 'How does the live student crowd-sourced alert system work?',
@@ -128,7 +128,7 @@ export const FAQS = [
 ];
 
 export const ABOUT = {
-  heading: 'Plan your Mumbai college commute with fewer surprises',
+  heading: 'Plan your Mumbai and Navi Mumbai college commute with fewer surprises',
   intro:
     'Compare local train, metro and bus options to your campus, with weather and live reports from other students factored in. You can plan a route without creating an account.',
   primaryCta: { label: 'Plan my commute', href: '/' },

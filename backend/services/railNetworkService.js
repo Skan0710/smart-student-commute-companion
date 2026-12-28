@@ -12,6 +12,22 @@ const DATA_FILE = path.join(__dirname, '../../data/rail_geometry.json');
 const INTERCHANGE_KM = 0.4;
 const INTERCHANGE_MINUTES = 7;
 
+// Lines drawn from OpenStreetMap that the GTFS feed has no trips or stops for
+const UNTIMETABLED_LINES = ['TH', 'THV', 'HRG', 'URN', 'URB', 'NM1'];
+
+/** Metro tickets are sold per line; Navi Mumbai's has its own table. */
+function metroFare(lineKey, distanceKm) {
+  if (lineKey === 'NM1') {
+    if (distanceKm <= 2) return 10;
+    if (distanceKm <= 4) return 15;
+    if (distanceKm <= 6) return 20;
+    return distanceKm <= 8 ? 25 : 30;
+  }
+  if (distanceKm <= 3) return 10;
+  if (distanceKm <= 12) return 20;
+  return distanceKm <= 18 ? 30 : 40;
+}
+
 let network = null;
 
 function load() {
@@ -121,4 +137,6 @@ module.exports = {
   pathKm,
   INTERCHANGE_KM,
   INTERCHANGE_MINUTES,
+  UNTIMETABLED_LINES,
+  metroFare,
 };

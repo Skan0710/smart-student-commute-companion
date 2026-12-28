@@ -108,7 +108,7 @@ export function getCampusHubs() {
  */
 export const TESTIMONIALS = [];
 
-export const HUBS_HEADING = 'Built for students at Mumbai campuses';
+export const HUBS_HEADING = 'Built for students at Mumbai and Navi Mumbai campuses';
 
 export const STUDENT_VOICES = {
   emptyTitle: 'Student stories will appear here',

@@ -240,7 +240,7 @@ function railRide(lineKey, board, alight) {
   const track = rail.trackBetween(lineKey, board.index, alight.index);
   const km = +rail.pathKm(track.coordinates).toFixed(2);
   const minutes = rail.minutesBetween(lineKey, board.index, alight.index);
-  const fare = fareFor(line.mode, km);
+  const fare = line.mode === 'metro' ? rail.metroFare(lineKey, km) : fareFor(line.mode, km);
   return {
     mode: line.mode,
     lineName: line.name,

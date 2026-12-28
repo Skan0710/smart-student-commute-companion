@@ -370,7 +370,7 @@ export default function LiveAlertsPage({
           <LoadingState
             headingLevel={2}
             title="Loading live alerts..."
-            description="Fetching the latest student disruption reports across Mumbai."
+            description="Fetching the latest student disruption reports across Mumbai and Navi Mumbai."
           />
         ) : loadError ? (
           <ErrorState

@@ -48,13 +48,16 @@ function addMinutesToHHMM(timeStr, minutesToAdd) {
   return `${newH}:${newM}`;
 }
 
-// Known Mumbai road corridors and connected transit areas
+// Known Mumbai and Navi Mumbai road corridors and connected transit areas
 const CORRIDOR_AREAS = Object.freeze({
   'sv road': ['andheri', 'vile parle', 'santacruz', 'khar', 'bandra', 'jogeshwari', 'goregaon', 'irla'],
   'link road': ['lokhandwala', 'versova', 'andheri west', 'dn nagar', 'oshiwara', 'juhu circle'],
   'western express highway': ['borivali', 'kandivali', 'malad', 'goregaon', 'jogeshwari', 'andheri', 'vile parle', 'santacruz', 'bandra'],
   'milan subway': ['santacruz', 'vile parle', 'sv road'],
-  'juhu': ['juhu', 'juhu circle', 'vile parle', 'andheri west', 'irla']
+  'juhu': ['juhu', 'juhu circle', 'vile parle', 'andheri west', 'irla'],
+  'sion panvel highway': ['vashi', 'sanpada', 'nerul', 'belapur', 'kharghar', 'kamothe', 'kalamboli', 'panvel'],
+  'palm beach road': ['vashi', 'sanpada', 'nerul', 'seawoods', 'belapur'],
+  'thane belapur road': ['airoli', 'rabale', 'ghansoli', 'mahape', 'turbhe', 'kopar khairane']
 });
 
 class TrafficService {
