@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, Polyline, Circle, CircleMarker, Tooltip, useMap, useMapEvents } from 'react-leaflet';
 import L from 'leaflet';
 import PLACES from '../data/places.json';
@@ -56,6 +56,15 @@ function segmentStyle(segment) {
 const toLatLngs = (coordinates) => coordinates.map(([lon, lat]) => [lat, lon]);
 
 /** The route leg by leg, each on a white casing so it reads over any street. */
+/** A clickable alternative line. The route cards do the same job by keyboard, so it is not a tab stop. */
+function AlternativeRoute(props) {
+  const ref = useRef(null);
+  useEffect(() => {
+    ref.current?.getElement()?.setAttribute('tabindex', '-1');
+  });
+  return <Polyline ref={ref} {...props} />;
+}
+
 function RouteSegments({ segments }) {
   return segments.map((segment, i) => (
     <React.Fragment key={i}>
@@ -482,7 +491,7 @@ export default function MapView({
           const altPoints = getRoutePoints(route, originCoord, destCoord);
           if (altPoints.length < 2) return null;
           return (
-            <Polyline
+            <AlternativeRoute
               key={route.id}
               positions={altPoints}
               pathOptions={{
@@ -494,7 +503,7 @@ export default function MapView({
               eventHandlers={{ click: () => onSelectRoute?.(route.id) }}
             >
               <Tooltip sticky>{route.title} · click to select</Tooltip>
-            </Polyline>
+            </AlternativeRoute>
           );
         })}
 

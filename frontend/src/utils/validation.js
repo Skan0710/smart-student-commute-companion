@@ -95,7 +95,7 @@ export function validateNumber(value, { min, max, integer = false, label = 'Valu
 export function validateEmail(value, label = 'Email address') {
   if (!value || typeof value !== 'string' || value.trim().length === 0) return null;
   if (!EMAIL_REGEX.test(value.trim())) {
-    return `Please enter a valid ${label.toLowerCase()} (e.g., student@college.edu).`;
+    return 'Enter an email like name@college.edu.';
   }
   return null;
 }

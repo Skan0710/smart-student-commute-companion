@@ -102,7 +102,7 @@ async function verifyEmailLegitimacy(email) {
   if (DISPOSABLE_EMAIL_DOMAINS.has(domain)) {
     return {
       isLegit: false,
-      reason: 'Disposable or temporary email addresses are not accepted. Please use your legitimate personal or college email address.',
+      reason: 'Temporary email addresses don’t work here. Use your college or personal email.',
       domain
     };
   }

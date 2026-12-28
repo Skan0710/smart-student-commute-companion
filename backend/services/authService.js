@@ -41,7 +41,7 @@ class AuthService {
   register(registrationData) {
     const existing = this.userRepo.findByEmail(registrationData.email);
     if (existing) {
-      throw new ConflictError('An account with this email already exists');
+      throw new ConflictError('You already have an account with this email. Sign in instead.');
     }
 
     const user = this.userRepo.create(registrationData);
@@ -64,12 +64,12 @@ class AuthService {
     if (!user) {
       // Execute dummy password verification to maintain uniform timing
       verifyPassword(credentials.password, getDummyHash());
-      throw new UnauthorizedError('Invalid email or password');
+      throw new UnauthorizedError('That email and password don’t match. Check both and try again.');
     }
 
     const isMatch = user.verifyPassword(credentials.password);
     if (!isMatch) {
-      throw new UnauthorizedError('Invalid email or password');
+      throw new UnauthorizedError('That email and password don’t match. Check both and try again.');
     }
 
     // Transparently upgrade hashes created with older scrypt parameters now

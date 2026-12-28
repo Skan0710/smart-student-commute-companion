@@ -202,6 +202,22 @@ export default function App() {
     if (screenId === 'goals') setAcademicsSubTab('goals');
     setActiveTab(resolved.tab);
   };
+  // A button that leaves with its screen (e.g. "Sign in" on a sample-data
+  // banner) drops focus to the page; pick it up at the new content (WCAG 2.4.3)
+  const screenShownRef = useRef(false);
+  useEffect(() => {
+    if (!screenShownRef.current) {
+      screenShownRef.current = true;
+      return undefined;
+    }
+    const frame = requestAnimationFrame(() => {
+      if (document.activeElement === document.body) {
+        document.getElementById('main-content')?.focus({ preventScroll: true });
+      }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [activeTab, plannerSubTab]);
+
   // Each screen gets its own document title (WCAG 2.4.2); the home screen keeps
   // the one from index.html
   const defaultTitleRef = useRef(typeof document !== 'undefined' ? document.title : '');
@@ -1105,7 +1121,7 @@ export default function App() {
       setLastVerifiedAt(new Date().toISOString());
       showToast('Signed in with Google.', 'success');
     } catch (err) {
-      setAuthSubmitError(err?.message || 'Unable to sign in with Google right now. Please try again.');
+      setAuthSubmitError(err?.message || 'Google sign-in didn’t work. Use your email and password instead.');
     } finally {
       setIsSubmittingAuth(false);
     }

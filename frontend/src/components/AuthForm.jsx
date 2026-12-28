@@ -42,23 +42,23 @@ const AUTH_FIELD_IDS = {
 function buildAuthSchema(isRegisterMode) {
   const schema = {
     email: [
-      (value) => validateRequired(value, 'Email address'),
+      (value) => validateRequired(value, 'Email address') && 'Enter your email address.',
       (value) => (value && value.length > 255 ? 'Email cannot exceed 255 characters' : null),
       (value) => validateEmail(value),
     ],
     password: [
-      (value) => validateRequired(value, 'Password'),
+      (value) => validateRequired(value, 'Password') && 'Enter your password.',
       (value) => validatePassword(value, { registration: isRegisterMode }),
     ],
   };
 
   if (isRegisterMode) {
     schema.full_name = [
-      (value) => validateRequired(value, 'Full name'),
+      (value) => validateRequired(value, 'Full name') && 'Enter your full name.',
       (value) => validateText(value, { minLength: 2, maxLength: 100, label: 'Full name' }),
     ];
     schema.college_name = [
-      (value) => validateRequired(value, 'College name'),
+      (value) => validateRequired(value, 'College name') && 'Enter your college name.',
       (value) => validateText(value, { minLength: 2, maxLength: 150, label: 'College name' }),
     ];
   }
@@ -173,7 +173,7 @@ export default function AuthForm({
         });
         if (data?.isLegit) {
           setEmailCheckStatus('legit');
-          setEmailCheckMsg('Authentic email verified via Supabase & MX servers');
+          setEmailCheckMsg('This email domain can receive mail.');
           setFieldErrors((prev) => ({ ...prev, email: undefined }));
         } else {
           setEmailCheckStatus('fake');
@@ -207,7 +207,7 @@ export default function AuthForm({
       setIsGoogleSigningIn(false);
       setFieldErrors((prev) => ({
         ...prev,
-        email: err.message || 'Unable to connect to Google OAuth. Please use email credentials.',
+        email: 'Google sign-in didn’t work. Use your email and password instead.',
       }));
     }
   };
@@ -401,8 +401,8 @@ export default function AuthForm({
           idPrefix="account-auth"
           ariaLabel="Account access mode"
           tabs={[
-            { id: 'signin', label: 'Log In', icon: LogIn },
-            { id: 'register', label: 'Sign Up', icon: UserPlus },
+            { id: 'signin', label: 'Sign in', icon: LogIn },
+            { id: 'register', label: 'Create account', icon: UserPlus },
           ]}
           activeTab={mode}
           onChange={handleModeChange}
@@ -413,10 +413,10 @@ export default function AuthForm({
       <TabPanel idPrefix="account-auth" tabId={mode} className="p-6 sm:p-8 pt-4 space-y-4">
         {/* Error Notification */}
         {submitError && (
-          <div className="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-500/40 text-rose-800 dark:text-rose-200 text-xs flex items-start gap-2.5">
+          <div role="alert" className="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-500/40 text-rose-800 dark:text-rose-200 text-xs flex items-start gap-2.5">
             <AlertTriangle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" aria-hidden="true" />
             <div className="flex-1">
-              <p className="font-semibold">{isRegisterMode ? 'Sign up error' : 'Sign in error'}</p>
+              <p className="font-semibold">{isRegisterMode ? 'Couldn’t create your account' : 'Couldn’t sign in'}</p>
               <p className="mt-0.5 opacity-90">{submitError}</p>
             </div>
             {onDismissSubmitError && (
@@ -468,7 +468,7 @@ export default function AuthForm({
                       d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
                     />
                   </svg>
-                  <span>{isRegisterMode ? 'Sign up with Google' : 'Continue with Google'}</span>
+                  <span>{isRegisterMode ? 'Create account with Google' : 'Continue with Google'}</span>
                 </>
               )}
             </button>
@@ -501,7 +501,7 @@ export default function AuthForm({
               }`}
             >
               <Lock className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Password Login</span>
+              <span>Password</span>
             </button>
             <button
               type="button"
@@ -516,7 +516,7 @@ export default function AuthForm({
               }`}
             >
               <Mail className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Instant Email Link</span>
+              <span>Email link</span>
             </button>
           </div>
         )}
@@ -539,6 +539,8 @@ export default function AuthForm({
                       <Mail className="absolute left-3.5 w-5 h-5 text-slate-400 dark:text-slate-500" aria-hidden="true" />
                       <input
                         id="account-email"
+                        aria-invalid={Boolean(fieldErrors.email)}
+                        aria-describedby={fieldErrors.email ? 'account-email-error' : undefined}
                         type="email"
                         required
                         placeholder="e.g. student@djsanghvi.edu.in"
@@ -551,7 +553,7 @@ export default function AuthForm({
                       />
                     </div>
                     {fieldErrors.email && (
-                      <p className="text-xs text-rose-600 dark:text-rose-400 pl-1 pt-1">{fieldErrors.email}</p>
+                      <p id="account-email-error" role="alert" className="text-xs text-rose-600 dark:text-rose-400 pl-1 pt-1">{fieldErrors.email}</p>
                     )}
                   </div>
 
@@ -644,6 +646,8 @@ export default function AuthForm({
                 <Mail className="absolute left-3.5 w-5 h-5 text-slate-400 dark:text-slate-500" aria-hidden="true" />
                 <input
                   id="account-email"
+                  aria-invalid={Boolean(fieldErrors.email)}
+                  aria-describedby={fieldErrors.email ? 'account-email-error' : undefined}
                   type="email"
                   autoComplete="email"
                   required
@@ -651,6 +655,7 @@ export default function AuthForm({
                   value={email}
                   onChange={(e) => {
                     setEmail(e.target.value);
+                    setResetEmailSent(false);
                     clearFieldError('email');
                     checkEmailAuthenticity(e.target.value);
                   }}
@@ -673,7 +678,7 @@ export default function AuthForm({
                 </div>
               )}
               {fieldErrors.email && (
-                <p className="text-xs text-rose-600 dark:text-rose-400 pl-1 pt-0.5">{fieldErrors.email}</p>
+                <p id="account-email-error" role="alert" className="text-xs text-rose-600 dark:text-rose-400 pl-1 pt-0.5">{fieldErrors.email}</p>
               )}
             </div>
 
@@ -688,6 +693,8 @@ export default function AuthForm({
                     <User className="absolute left-3.5 w-5 h-5 text-slate-400 dark:text-slate-500" aria-hidden="true" />
                     <input
                       id="account-full-name"
+                      aria-invalid={Boolean(fieldErrors.full_name)}
+                      aria-describedby={fieldErrors.full_name ? 'account-full-name-error' : undefined}
                       type="text"
                       autoComplete="name"
                       required
@@ -702,7 +709,7 @@ export default function AuthForm({
                     />
                   </div>
                   {fieldErrors.full_name && (
-                    <p className="text-xs text-rose-600 dark:text-rose-400 pl-1 pt-0.5">{fieldErrors.full_name}</p>
+                    <p id="account-full-name-error" role="alert" className="text-xs text-rose-600 dark:text-rose-400 pl-1 pt-0.5">{fieldErrors.full_name}</p>
                   )}
                 </div>
 
@@ -714,6 +721,8 @@ export default function AuthForm({
                     <GraduationCap className="absolute left-3.5 w-5 h-5 text-slate-400 dark:text-slate-500" aria-hidden="true" />
                     <input
                       id="account-college"
+                      aria-invalid={Boolean(fieldErrors.college_name)}
+                      aria-describedby={fieldErrors.college_name ? 'account-college-error' : undefined}
                       type="text"
                       autoComplete="organization"
                       required
@@ -728,7 +737,7 @@ export default function AuthForm({
                     />
                   </div>
                   {fieldErrors.college_name && (
-                    <p className="text-xs text-rose-600 dark:text-rose-400 pl-1 pt-0.5">{fieldErrors.college_name}</p>
+                    <p id="account-college-error" role="alert" className="text-xs text-rose-600 dark:text-rose-400 pl-1 pt-0.5">{fieldErrors.college_name}</p>
                   )}
                 </div>
 
@@ -760,10 +769,12 @@ export default function AuthForm({
                 <Lock className="absolute left-3.5 w-5 h-5 text-slate-400 dark:text-slate-500" aria-hidden="true" />
                 <input
                   id="account-password"
+                  aria-invalid={Boolean(fieldErrors.password)}
+                  aria-describedby={fieldErrors.password ? 'account-password-error' : isRegisterMode ? 'account-password-hint' : undefined}
                   type={showPassword ? 'text' : 'password'}
                   autoComplete={isRegisterMode ? 'new-password' : 'current-password'}
                   required
-                  placeholder={isRegisterMode ? 'At least 8 characters, letters & numbers' : 'Enter your password'}
+                  placeholder={isRegisterMode ? 'Create a password' : 'Enter your password'}
                   value={password}
                   onChange={(e) => {
                     setPassword(e.target.value);
@@ -785,8 +796,13 @@ export default function AuthForm({
                   )}
                 </button>
               </div>
+              {isRegisterMode && (
+                <p id="account-password-hint" className="text-xs text-slate-600 dark:text-slate-400 pl-1 pt-0.5">
+                  Use 8 or more characters, with an uppercase letter, a lowercase letter and a number.
+                </p>
+              )}
               {fieldErrors.password && (
-                <p className="text-xs text-rose-600 dark:text-rose-400 pl-1 pt-0.5">{fieldErrors.password}</p>
+                <p id="account-password-error" role="alert" className="text-xs text-rose-600 dark:text-rose-400 pl-1 pt-0.5">{fieldErrors.password}</p>
               )}
             </div>
 
@@ -806,8 +822,9 @@ export default function AuthForm({
                   type="button"
                   onClick={() => {
                     setForgotPasswordOpen(true);
-                    if (email) handleForgotPassword({ preventDefault: () => {} });
+                    setResetEmailSent(false);
                   }}
+                  aria-expanded={forgotPasswordOpen}
                   className="min-h-[44px] px-2.5 py-1.5 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:underline transition-colors font-semibold rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 inline-flex items-center"
                 >
                   Forgot Password?
@@ -817,19 +834,19 @@ export default function AuthForm({
 
             {/* Password Reset Notification */}
             {forgotPasswordOpen && (
-              <div className="p-3.5 rounded-xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-500/40 text-blue-800 dark:text-blue-200 text-xs">
+              <div role="status" className="p-3.5 rounded-xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-500/40 text-blue-800 dark:text-blue-200 text-xs">
                 {resetEmailSent ? (
-                  <p>Password reset link has been dispatched to your email address.</p>
+                  <p>If {email.trim()} has an account, a reset link is on its way. Check your spam folder too.</p>
                 ) : (
                   <div className="flex items-center justify-between">
-                    <span>Send password reset link to {email || 'your email'}?</span>
+                    <span>{email ? `Send a reset link to ${email}?` : 'Enter your email above, then send the link.'}</span>
                     <button
                       type="button"
                       disabled={isResettingPassword}
                       onClick={handleForgotPassword}
                       className="ml-2 min-h-[36px] px-3 py-1.5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-lg cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                     >
-                      {isResettingPassword ? 'Sending…' : 'Send'}
+                      {isResettingPassword ? 'Sending…' : 'Send reset link'}
                     </button>
                   </div>
                 )}
@@ -839,16 +856,16 @@ export default function AuthForm({
             {/* Primary Action Button */}
             <button
               type="submit"
-              disabled={isSubmitting}
-              className="w-full min-h-[48px] h-12 bg-[#800020] hover:bg-[#6b001a] active:bg-[#570015] dark:bg-blue-600 dark:hover:bg-blue-700 dark:active:bg-blue-800 text-white text-sm sm:text-base font-bold rounded-xl shadow-md shadow-[#800020]/20 dark:shadow-black/30 transition-all active:scale-[0.99] disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              aria-disabled={isSubmitting}
+              className="w-full min-h-[48px] h-12 bg-[#800020] hover:bg-[#6b001a] active:bg-[#570015] dark:bg-blue-600 dark:hover:bg-blue-700 dark:active:bg-blue-800 text-white text-sm sm:text-base font-bold rounded-xl shadow-md shadow-[#800020]/20 dark:shadow-black/30 transition-all active:scale-[0.99] aria-disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
             >
               {isSubmitting ? (
                 <>
                   <Loader2 className="w-5 h-5 animate-spin" aria-hidden="true" />
-                  <span>{isRegisterMode ? 'Creating account…' : 'Logging in…'}</span>
+                  <span>{isRegisterMode ? 'Creating account…' : 'Signing in…'}</span>
                 </>
               ) : (
-                <span>{isRegisterMode ? 'Create Account' : 'Log In'}</span>
+                <span>{isRegisterMode ? 'Create account' : 'Sign in'}</span>
               )}
             </button>
           </form>
@@ -865,7 +882,7 @@ export default function AuthForm({
               onClick={() => handleModeChange('signin')}
               className="font-bold text-[#800020] dark:text-[#38bdf8] hover:underline transition-colors focus:outline-none cursor-pointer"
             >
-              Log In
+              Sign in
             </button>
           </p>
         ) : (
@@ -876,7 +893,7 @@ export default function AuthForm({
               onClick={() => handleModeChange('register')}
               className="font-bold text-[#800020] dark:text-[#38bdf8] hover:underline transition-colors focus:outline-none cursor-pointer"
             >
-              Sign up - and start commuting!
+              Create an account
             </button>
           </p>
         )}

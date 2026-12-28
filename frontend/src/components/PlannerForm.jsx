@@ -152,11 +152,11 @@ export default function PlannerForm({
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (validatePlanner()) onPlan();
+    if (!isLoading && validatePlanner()) onPlan();
   };
 
   const handleSaveCommute = () => {
-    if (validatePlanner()) onSaveCommute?.();
+    if (!isCommuteSaved && !isLoading && validatePlanner()) onSaveCommute?.();
   };
 
   const swapEnds = () => {
@@ -426,9 +426,9 @@ export default function PlannerForm({
         <div className="flex gap-2">
           <button
             type="submit"
-            disabled={isLoading}
+            aria-disabled={isLoading}
             aria-busy={isLoading}
-            className="btn-sheen flex-1 min-h-[48px] rounded-2xl font-bold text-base bg-[#800020] hover:bg-[#66001a] dark:bg-blue-600 dark:hover:bg-blue-500 text-white shadow-lg shadow-[#800020]/20 dark:shadow-black/30 flex items-center justify-center gap-2 active:scale-[0.98] disabled:opacity-60 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+            className="btn-sheen flex-1 min-h-[48px] rounded-2xl font-bold text-base bg-[#800020] hover:bg-[#66001a] dark:bg-blue-600 dark:hover:bg-blue-500 text-white shadow-lg shadow-[#800020]/20 dark:shadow-black/30 flex items-center justify-center gap-2 active:scale-[0.98] aria-disabled:opacity-60 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
           >
             {isLoading ? (
               <>
@@ -445,9 +445,9 @@ export default function PlannerForm({
           <button
             type="button"
             onClick={handleSaveCommute}
-            disabled={isCommuteSaved || isLoading}
+            aria-disabled={isCommuteSaved || isLoading}
             title={isCommuteSaved ? 'This commute is already in My Commutes' : 'Save this setup to My Commutes on this device'}
-            className="shrink-0 min-h-[48px] px-4 rounded-2xl border border-slate-200 dark:border-slate-700 text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:cursor-default inline-flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+            className="shrink-0 min-h-[48px] px-4 rounded-2xl border border-slate-200 dark:border-slate-700 text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 aria-disabled:cursor-default inline-flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
           >
             {isCommuteSaved ? (
               <>

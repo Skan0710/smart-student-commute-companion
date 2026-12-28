@@ -159,7 +159,7 @@ export async function request(path, options = {}, timeoutMs = DEFAULT_TIMEOUT_MS
     // Network failure (no internet, CORS, etc.)
     logger.warn('[API] Network error:', err.message);
     throw new FrontendApiError(
-      'Unable to connect to the server. Please check your internet connection.',
+      'Couldn’t reach the server. Check your connection and try again.',
       null,
       true
     );

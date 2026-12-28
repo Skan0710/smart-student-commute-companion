@@ -268,7 +268,7 @@ async function runHttpTests() {
         body: { email: studentEmail, password: 'WrongPassword999' }
       });
       assert.strictEqual(res.status, 401);
-      assert.strictEqual(res.body.message, 'Invalid email or password');
+      assert.strictEqual(res.body.message, 'That email and password don’t match. Check both and try again.');
     });
 
     await test('POST /api/auth/login returns identical 401 on non-existent email', async () => {
@@ -277,7 +277,7 @@ async function runHttpTests() {
         body: { email: 'nobody_here@domain.com', password: 'SomePassword123' }
       });
       assert.strictEqual(res.status, 401);
-      assert.strictEqual(res.body.message, 'Invalid email or password');
+      assert.strictEqual(res.body.message, 'That email and password don’t match. Check both and try again.');
     });
 
     // 5.2 Login: Successful authentication

@@ -19,6 +19,13 @@ const { readSessionCookie } = require('../utils/sessionCookie');
 const SECOND = 1000;
 const MINUTE = 60 * SECOND;
 
+/** Sign-in lockouts last minutes, so say how long; other limits clear quickly. */
+function limitMessage(name, retryAfterSeconds) {
+  if (!String(name).startsWith('login')) return 'Too many requests. Please wait a moment and try again.';
+  const minutes = Math.ceil(retryAfterSeconds / 60);
+  return `Too many sign-in attempts. Try again in ${minutes} minute${minutes === 1 ? '' : 's'}.`;
+}
+
 /** Default budgets. Overridable per app instance (tests, future tuning). */
 const DEFAULT_LIMITS = {
   // Everything under /api, per client IP
@@ -89,7 +96,7 @@ function createRateLimiter({
       res.setHeader('RateLimit-Remaining', '0');
       res.setHeader('Retry-After', String(retryAfterSeconds));
       return next(
-        new TooManyRequestsError('Too many requests. Please wait a moment and try again.', 'RATE_LIMITED', {
+        new TooManyRequestsError(limitMessage(name, retryAfterSeconds), 'RATE_LIMITED', {
           limiter: name,
           retryAfterSeconds
         })
