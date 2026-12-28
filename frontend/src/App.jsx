@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import MainLayout from './layouts/MainLayout';
 import ErrorBoundary from './components/ErrorBoundary';
+import { isArrivalOutdated, nextArrivalTime } from './utils/arrivalTime';
+import { tripFromProfile } from './utils/profileTrip';
 import Toast from './components/Toast';
 import NotFound from './components/NotFound';
 import { NAV_ITEMS, SECONDARY_SCREENS } from './components/Navbar';
@@ -682,15 +684,30 @@ export default function App() {
   const [recentSearches, setRecentSearches] = useState(() => readRecentSearches());
 
   // Planner Form State
-  const [formData, setFormData] = useState({
-    origin: 'Andheri East',
-    destination: 'IIT Bombay Powai',
-    desiredArrivalTime: '09:00',
+  const [formData, setFormData] = useState(() => ({
+    ...tripFromProfile(sessionResource.data?.user),
+    desiredArrivalTime: nextArrivalTime(),
     preferredModes: ['train', 'metro', 'bus', 'auto', 'walk'],
     preference: 'balanced',
     walkingToleranceMinutes: 20,
     maxBudgetRupees: 100
-  });
+  }));
+
+  // The default arrival time follows the clock until the student picks their own
+  const autoArrivalRef = useRef(formData.desiredArrivalTime);
+  useEffect(() => {
+    if (formData.desiredArrivalTime !== autoArrivalRef.current) autoArrivalRef.current = null;
+  }, [formData.desiredArrivalTime]);
+  useEffect(() => {
+    const timer = setInterval(() => {
+      const previous = autoArrivalRef.current;
+      if (!previous || !isArrivalOutdated(previous)) return;
+      const next = nextArrivalTime();
+      autoArrivalRef.current = next;
+      setFormData((prev) => (prev.desiredArrivalTime === previous ? { ...prev, desiredArrivalTime: next } : prev));
+    }, 30000);
+    return () => clearInterval(timer);
+  }, []);
 
   // Results State
   const [planResult, setPlanResult] = useState(null);
@@ -851,6 +868,22 @@ export default function App() {
       setIsLoading(false);
     }
   };
+
+  // Signing in, signing out or editing the profile moves From and To along with
+  // it, leaving alone whatever the student has since changed by hand
+  const profileTrip = tripFromProfile(sessionResource.data?.user);
+  const autoTripRef = useRef(profileTrip);
+  useEffect(() => {
+    const previous = autoTripRef.current;
+    autoTripRef.current = profileTrip;
+    const changed = Object.keys(profileTrip).filter(
+      (field) => formData[field] === previous[field] && profileTrip[field] !== previous[field]
+    );
+    if (changed.length === 0) return;
+    const next = { ...formData, ...Object.fromEntries(changed.map((field) => [field, profileTrip[field]])) };
+    setFormData(next);
+    handlePlan(true, next);
+  }, [profileTrip.origin, profileTrip.destination]);
 
   // Live Report Actions
   const handleCreateReport = async (reportData) => {

@@ -1,15 +1,18 @@
 /**
  * Timetable OCR Service
  *
- * Combines local Tesseract OCR with an AI reasoning layer (Groq Qwen/Llama)
- * to accurately extract subject codes, full course names, class timings, and locations
- * from timetable images, spreadsheets, and messy OCR scans.
+ * Images are read three ways, stopping at the first that finds classes:
+ * 1. cell by cell along the table's own lines (local, see timetableGridReader)
+ * 2. by an image-reading model, for layouts without usable lines
+ * 3. full-page OCR tidied by a text model, then plain rules
  */
 
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
 const { execFile } = require('child_process');
+const sharp = require('sharp');
+const { readTimetableGrid } = require('./timetableGridReader');
 
 function resolveTesseractBinary() {
   if (process.env.TESSERACT_PATH && fs.existsSync(process.env.TESSERACT_PATH)) {
@@ -197,6 +200,7 @@ function sanitizeSlots(rawItems) {
       startTime,
       endTime,
       location: String(item.location || item.room || '').trim(),
+      batch: String(item.batch || '').trim().toUpperCase(),
       eventType: ['lecture', 'lab', 'tutorial'].includes(eventTypeRaw) ? eventTypeRaw : 'lecture'
     });
   }
@@ -594,6 +598,154 @@ function parseTimetableFromWords(words) {
   }));
 }
 
+/** A "SUBJECT(FACULTY)(ROOM)" line, with the room or the faculty optionally absent. */
+const CELL_LINE_REGEX = /^([A-Za-z][A-Za-z0-9 .,&\/+\-]*?)\s*\(\s*([A-Za-z]{1,4})\s*\)\s*(?:\(\s*([A-Za-z]{0,2}\s?[0-9OIl|]{1,3}[A-Za-z]?)\s*\))?$/;
+
+/** "I1-1:" and the ways OCR misreads it, such as "11-1:", "[1-2:" or "I}-1:". */
+function readBatch(line) {
+  const match = line.match(/^\s*(\S{1,3}?)\s*-\s*([\dIl|\]\[}{])\s*:\s*(.*)$/);
+  if (!match) return { batch: '', rest: line };
+  const [, head, number, rest] = match;
+  const family = head.length === 2 && /^[I1l|!\[\]{}(]/.test(head)
+    ? `I${head[1].replace(/[Il|!\[\]{}]/, '1')}`
+    : head.toUpperCase();
+  return { batch: `${family}-${/\d/.test(number) ? number : '1'}`, rest };
+}
+
+/** OCR tends to add stray brackets and bars around the real ones. */
+// A backslash before a bracket is a misread ")"
+const tidy = (line) => line.replace(/\\\(/g, ')(').replace(/[{\[]/g, '(').replace(/[}\]]/g, ')').replace(/\\/g, '')
+  .replace(/\(\s*\(/g, '(').replace(/\)\s*\)/g, ')').replace(/^[\s|_.:'"-]+|[\s|_.:'"-]+$/g, '');
+
+/** The classes written in one cell: one per batch line, otherwise the cell is one class. */
+function parseCellText(text) {
+  const lines = String(text || '').split('\n').map((line) => {
+    const { batch, rest } = readBatch(line.trim());
+    const body = tidy(rest);
+    return { batch, body, match: body.match(CELL_LINE_REGEX) };
+  }).filter((line) => line.body);
+
+  const separate = lines.filter((line) => line.batch || line.match?.[3]);
+  if (separate.length > 0) {
+    return separate.map(({ batch, body, match }) => ({
+      batch,
+      subject: (match ? match[1] : body.split('(')[0]).trim(),
+      room: normalizeRoom((match?.[3] || '').replace(/\s/g, ''))
+    })).filter((entry) => /[A-Za-z]{2}/.test(entry.subject));
+  }
+
+  // No room or batch: a single class, possibly with a long name over several lines
+  const subject = lines.map((line) => line.body).join(' ').replace(/\s*\([A-Za-z]{1,4}\)\s*$/, '').trim();
+  if (!/[A-Za-z]{2}/.test(subject) || /\b(recess|break|lunch|holiday|free)\b/i.test(subject)) return [];
+  return [{ batch: '', subject, room: '' }];
+}
+
+/** Turns a parsed cell entry into the slot shape the app saves. */
+function toSlot({ batch, subject, room }, { day, startTime, endTime }) {
+  const upper = subject.replace(/\s+/g, ' ').toUpperCase();
+  const known = COMMON_SUBJECT_NAMES[upper] || COMMON_SUBJECT_NAMES[upper.replace(/\s+/g, '')];
+  const code = subject.length > 8
+    ? subject.split(/[ ,\/]+/).filter(Boolean).map((word) => word[0]).join('').toUpperCase().slice(0, 6)
+    : upper;
+  const base = known || subject;
+  return {
+    subjectCode: code,
+    title: batch ? `${base} (${batch})` : base,
+    batch,
+    day,
+    startTime,
+    endTime,
+    location: room,
+    eventType: /^L\d/.test(room) ? 'lab' : 'lecture'
+  };
+}
+
+const dayOfHeader = (text) => {
+  const word = text.trim().toLowerCase().slice(0, 3);
+  return word.length === 3 ? DAYS_OF_WEEK.find((day) => day.toLowerCase().startsWith(word)) || null : null;
+};
+
+/** Reads a ruled timetable locally. No slots means it is not one we can follow. */
+async function scanByGrid(imageBuffer, binary) {
+  const cells = await readTimetableGrid(imageBuffer, { binary, dayOf: dayOfHeader, periodOf: parseRowLabel });
+  const read = cells.map((cell) => ({ cell, entries: parseCellText(cell.text) }));
+  const items = sanitizeSlots(read.flatMap(({ cell, entries }) => entries.map((entry) => toSlot(entry, cell))));
+  // Mostly unreadable cells mean the lines were misjudged: better to read it another way
+  const understood = read.filter(({ entries }) => entries.length > 0).length;
+  if (items.length < 3 || understood < cells.length * 0.6) return { items: [], text: '' };
+  return {
+    items,
+    text: cells.map((c) => `${c.day} ${c.startTime}-${c.endTime}: ${c.text.replace(/\n+/g, ' / ')}`).join('\n')
+  };
+}
+
+/** Sends the picture itself to an image-reading model. Null if unavailable or unsure. */
+async function analyzeTimetableImageWithAI(imageBuffer) {
+  const apiKey = process.env.GROQ_API_KEY;
+  if (!apiKey) return null;
+  const model = process.env.GROQ_VISION_MODEL || 'qwen/qwen3.8-27b';
+
+  const prompt = `Read this college timetable picture and list every class.
+Write hours on the 24-hour clock: a row labelled 01:00-02:00 is 13 and 14.
+A cell spanning two rows is one class covering both. A cell with two batch lines such as "I1-1: ..." and "I1-2: ..." is two classes.
+Skip empty, shaded, break and symbol-only cells.
+subject is the short name only, without teacher initials or room. Leave batch or room empty if there is none.
+Return one line per class and nothing else:
+Day|start|end|subject|room|batch
+Example: Monday|08|09|EVS|64|`;
+
+  try {
+    const picture = await sharp(imageBuffer)
+      .flatten({ background: '#fff' })
+      .resize({ width: 1600, height: 1600, fit: 'inside', withoutEnlargement: true })
+      .jpeg({ quality: 85 })
+      .toBuffer();
+    const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${apiKey.trim()}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model,
+        ...(model.startsWith('qwen/') ? { reasoning_effort: 'none' } : {}),
+        temperature: 0,
+        // The free tier allows 1,000 output tokens a minute
+        max_tokens: 950,
+        messages: [{
+          role: 'user',
+          content: [
+            { type: 'text', text: prompt },
+            { type: 'image_url', image_url: { url: `data:image/jpeg;base64,${picture.toString('base64')}` } }
+          ]
+        }]
+      }),
+      signal: AbortSignal.timeout(30000)
+    });
+    if (!response.ok) {
+      console.warn(`[Timetable AI] Groq returned status ${response.status} for the picture`);
+      return null;
+    }
+    const data = await response.json();
+    const slots = parseSlotLines(data.choices?.[0]?.message?.content);
+    return slots.length > 0 ? slots : null;
+  } catch (err) {
+    console.warn(`[Timetable AI] Picture reading bypassed: ${err.message}`);
+    return null;
+  }
+}
+
+/** Parses the "Day|start|end|subject|room|batch" lines the image model returns. */
+function parseSlotLines(reply) {
+  const rows = String(reply || '').split('\n').map((line) => line.split('|').map((v) => v.trim()));
+  return sanitizeSlots(rows
+    .filter((v) => v.length >= 5 && /^\d{1,2}(:\d{2})?$/.test(v[1]) && /^\d{1,2}(:\d{2})?$/.test(v[2]))
+    .map(([day, start, end, subject, room, batch = '']) => {
+      const clock = (value) => (value.includes(':') ? value : `${value}:00`).padStart(5, '0');
+      return toSlot(
+        { subject: subject.split('(')[0].trim(), room: normalizeRoom(room), batch: batch.toUpperCase() },
+        { day, startTime: clock(start), endTime: clock(end) }
+      );
+    }));
+}
+
 /** Rough quality score of an OCR pass, used to choose between page segmentation modes. */
 function scoreOcrText(text) {
   if (!text) return 0;
@@ -636,6 +788,25 @@ function runTesseract(binary, imagePath, args) {
  */
 async function scanTimetableImage(imageBuffer) {
   const tesseractBinary = resolveTesseractBinary();
+  const result = (items, rawText, parser) => ({
+    success: true,
+    count: items.length,
+    items,
+    rawText,
+    parser,
+    tesseractPath: tesseractBinary
+  });
+
+  try {
+    const grid = await scanByGrid(imageBuffer, tesseractBinary);
+    if (grid.items.length > 0) return result(grid.items, grid.text, 'grid');
+  } catch (err) {
+    console.warn(`[Timetable OCR] Grid reading bypassed: ${err.message}`);
+  }
+
+  const seen = await analyzeTimetableImageWithAI(imageBuffer);
+  if (seen) return result(seen, '', 'ai-vision');
+
   const tempId = `timetable_${Date.now()}_${Math.random().toString(36).slice(2, 8)}.png`;
   const tempPath = path.join(os.tmpdir(), tempId);
 
@@ -678,14 +849,7 @@ async function scanTimetableImage(imageBuffer) {
       items = parseTimetableTextDeterministic(ocrText); parser = 'deterministic';
     }
 
-    return {
-      success: true,
-      count: items.length,
-      items,
-      rawText: (ocrText || '').trim(),
-      parser,
-      tesseractPath: tesseractBinary
-    };
+    return result(items, (ocrText || '').trim(), parser);
   } finally {
     try {
       if (fs.existsSync(tempPath)) {
@@ -700,6 +864,8 @@ module.exports = {
   processTimetableText,
   parseTimetableText: (text) => parseTimetableTextDeterministic(text),
   parseTimetableFromWords,
+  parseCellText,
+  parseSlotLines,
   parseTesseractTsv,
   wordsToText,
   extractJsonPayload,

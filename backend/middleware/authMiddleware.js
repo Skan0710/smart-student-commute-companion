@@ -50,14 +50,11 @@ function extractCredential(req) {
  */
 function assertSameOrigin(req) {
   if (SAFE_METHODS.has(req.method)) return;
+  // Set by the browser and unreachable from page scripts. It stays correct
+  // behind a dev/preview proxy, where Host no longer matches Origin.
+  if (req.headers['sec-fetch-site'] === 'same-origin') return;
   const origin = req.headers.origin;
-  const fetchSite = req.headers['sec-fetch-site'];
-  if (!origin) {
-    // Browsers omit Origin only for same-origin/navigation requests they
-    // describe through Fetch Metadata; anything else is not a browser we trust.
-    if (fetchSite === 'same-origin') return;
-    throw new ForbiddenError('Cross-site request blocked');
-  }
+  if (!origin) throw new ForbiddenError('Cross-site request blocked');
   const own = `${req.protocol}://${req.get('host')}`;
   if (origin === own || config.allowedOrigins.includes(origin)) return;
   throw new ForbiddenError('Cross-site request blocked');

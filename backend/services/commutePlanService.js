@@ -222,9 +222,13 @@ function withLegTimes(route) {
   return { ...route, legs };
 }
 
+// The top choice and up to seven others, so every sensible choice of lines is seen
+const MAX_SHOWN = 8;
+const MIN_SHOWN = 4;
+
 /**
- * The routes to put on screen: the top choice, then up to three distinct
- * alternatives (fastest, cheapest, rain-safe, then by rank).
+ * The routes to put on screen: the top choice, the fastest, cheapest and
+ * rain-safe, every other way of changing lines, then by rank up to four.
  */
 function selectShownRoutes(scoringResults, { withinBudgetCandidates, maxBudgetRupees }) {
   const top = scoringResults.recommended;
@@ -233,7 +237,7 @@ function selectShownRoutes(scoringResults, { withinBudgetCandidates, maxBudgetRu
   const seenIds = new Set([top.id]);
 
   const tryAdd = (cand, badge) => {
-    if (!cand || shown.length > 3) return;
+    if (!cand || shown.length >= MAX_SHOWN) return;
     const normTitle = cand.title.toLowerCase().trim();
     if (seenTitles.has(normTitle) || seenIds.has(cand.id)) return;
     if (withinBudgetCandidates.length > 0 && cand.fareRupees > maxBudgetRupees) return;
@@ -245,7 +249,12 @@ function selectShownRoutes(scoringResults, { withinBudgetCandidates, maxBudgetRu
   tryAdd(scoringResults.fastestAlternative, 'Fastest Alternative');
   tryAdd(scoringResults.cheapestAlternative, 'Lowest-Cost Alternative');
   tryAdd(scoringResults.rainSafeAlternative, 'Rain-Safe Alternative');
-  for (const alt of scoringResults.rankedCandidates) tryAdd(alt, 'Alternative Option');
+  for (const alt of scoringResults.rankedCandidates) {
+    if (alt.id.startsWith('route-option-')) tryAdd(alt, 'Another way');
+  }
+  for (const alt of scoringResults.rankedCandidates) {
+    if (shown.length < MIN_SHOWN) tryAdd(alt, 'Alternative Option');
+  }
   return shown;
 }
 

@@ -10,7 +10,7 @@
  */
 
 /** Date this text was last reviewed against the code. */
-export const PRIVACY_LAST_UPDATED = '3 November 2026';
+export const PRIVACY_LAST_UPDATED = '28 December 2026';
 
 /**
  * Third parties the app talks to, split by who makes the request.
@@ -30,7 +30,7 @@ export const THIRD_PARTIES = {
   ],
   optional: [
     { name: 'Google Gemini', purpose: 'word the explanation of a route, only when the operator has configured it', receives: 'route facts such as modes, times and fares: no names, emails, account ids or tokens', code: 'generativelanguage.googleapis.com' },
-    { name: 'Groq', purpose: 'answer campus chatbot questions, structure scanned timetable text and write AI study plans, only when the operator has configured it', receives: 'the message you type, the text read from your timetable image or pasted by you, or your study-plan answers: no names, emails, account ids or tokens', code: 'api.groq.com' },
+    { name: 'Groq', purpose: 'answer campus chatbot questions, read scanned timetables and write AI study plans, only when the operator has configured it', receives: 'the message you type, your pasted timetable text, the text read from your timetable image (or the image itself when its table lines cannot be followed), or your study-plan answers: no account names, emails, ids or tokens', code: 'api.groq.com' },
     { name: 'Google Sign-In', purpose: 'let you sign in with your Google account, only when the operator has configured it', receives: 'your sign-in request; we receive your verified email address and name from Google', code: 'accounts.google.com/gsi/client' },
   ],
 };

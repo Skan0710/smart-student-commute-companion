@@ -22,6 +22,7 @@ import {
 import { scanTimetableOcr } from '../services/academics';
 import { Attachment, AttachmentMedia, AttachmentContent, AttachmentTitle, AttachmentDescription, AttachmentActions, AttachmentAction } from './ui/attachment';
 import Modal from './ui/Modal';
+import { batchGroups, isOtherBatch } from '../utils/batches';
 
 /**
  * Upscales small screenshots/photos, converts to grayscale and stretches contrast so
@@ -86,11 +87,14 @@ export default function TimetableScannerModal({ isOpen, onClose, onSaveTimetable
   const [showMissingNames, setShowMissingNames] = useState(false);
   const [hasEdits, setHasEdits] = useState(false);
   const [isConfirmingReset, setIsConfirmingReset] = useState(false);
+  const [batchChoice, setBatchChoice] = useState({});
+  const [parser, setParser] = useState('');
 
   const fileInputRef = useRef(null);
   const resultsHeadingRef = useRef(null);
   const fieldId = useId();
   const hasResults = extractedSlots.length > 0;
+  const visibleSlots = extractedSlots.filter((slot) => !isOtherBatch(slot, batchChoice));
 
   // The upload controls are replaced by the results, so move focus to them
   useEffect(() => {
@@ -196,6 +200,8 @@ export default function TimetableScannerModal({ isOpen, onClose, onSaveTimetable
       if (response && response.items) {
         setExtractedSlots(response.items);
         setRawOcrText(response.rawText || '');
+        setParser(inputMode === 'image' ? response.parser || '' : '');
+        setBatchChoice({});
         if (response.items.length === 0) {
           setScanError('We couldn’t find any classes. Try a clearer, straight-on photo, or paste the text instead.');
         }
@@ -284,7 +290,9 @@ export default function TimetableScannerModal({ isOpen, onClose, onSaveTimetable
   };
 
   const handleSaveAll = async () => {
-    const unnamed = extractedSlots.findIndex((slot) => !String(slot.title || '').trim());
+    const unnamed = extractedSlots.findIndex(
+      (slot) => !isOtherBatch(slot, batchChoice) && !String(slot.title || '').trim()
+    );
     if (unnamed !== -1) {
       setShowMissingNames(true);
       setScanError('Add a subject name for every class.');
@@ -294,7 +302,7 @@ export default function TimetableScannerModal({ isOpen, onClose, onSaveTimetable
 
     setIsSaving(true);
     setScanError(null);
-    const failed = (await onSaveTimetable?.(extractedSlots)) || [];
+    const failed = (await onSaveTimetable?.(visibleSlots)) || [];
     setIsSaving(false);
 
     if (failed.length > 0) {
@@ -317,6 +325,8 @@ export default function TimetableScannerModal({ isOpen, onClose, onSaveTimetable
     setShowMissingNames(false);
     setHasEdits(false);
     setIsConfirmingReset(false);
+    setBatchChoice({});
+    setParser('');
   };
 
   return (
@@ -348,7 +358,7 @@ export default function TimetableScannerModal({ isOpen, onClose, onSaveTimetable
             >
               <CheckCircle2 className="w-4 h-4" />
               <span>
-                {isSaving ? 'Saving…' : `Save ${extractedSlots.length} ${extractedSlots.length === 1 ? 'class' : 'classes'}`}
+                {isSaving ? 'Saving…' : `Save ${visibleSlots.length} ${visibleSlots.length === 1 ? 'class' : 'classes'}`}
               </span>
             </button>
           )}
@@ -569,7 +579,7 @@ Tuesday | 10:00 - 11:00 | TCS (CR 67)`}
                   <div>
                     <div className="flex items-center gap-2 flex-wrap">
                       <h3 ref={resultsHeadingRef} tabIndex={-1} className="text-xs sm:text-sm font-bold text-emerald-900 dark:text-emerald-300">
-                        We found {extractedSlots.length} {extractedSlots.length === 1 ? 'class' : 'classes'}
+                        We found {visibleSlots.length} {visibleSlots.length === 1 ? 'class' : 'classes'}
                       </h3>
                     </div>
                     <p className="text-[11px] text-emerald-800/80 dark:text-emerald-400/80">
@@ -605,9 +615,40 @@ Tuesday | 10:00 - 11:00 | TCS (CR 67)`}
                 )}
               </div>
 
+              {parser && parser !== 'grid' && (
+                <p role="status" className="flex items-start gap-2 rounded-2xl border border-amber-300 dark:border-amber-900/60 bg-amber-50 dark:bg-amber-950/40 p-3 text-xs text-amber-900 dark:text-amber-200">
+                  <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  We couldn’t follow the table lines, so days and times may be wrong. A flat, straight-on copy of the whole table reads best.
+                </p>
+              )}
+
+              {batchGroups(extractedSlots).map(({ family, batches }) => (
+                <div key={family} role="group" aria-label={`Your batch in ${family}`} className="flex flex-wrap items-center gap-2">
+                  <span className="text-xs font-bold text-slate-700 dark:text-slate-300">Your batch</span>
+                  {['', ...batches].map((batch) => {
+                    const active = (batchChoice[family] || '') === batch;
+                    return (
+                      <button
+                        key={batch || 'all'}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => setBatchChoice((prev) => ({ ...prev, [family]: batch }))}
+                        className={`px-3.5 py-1.5 rounded-full border text-xs font-bold transition-colors ${
+                          active
+                            ? 'bg-blue-600 border-blue-600 text-white'
+                            : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                        }`}
+                      >
+                        {batch || 'All'}
+                      </button>
+                    );
+                  })}
+                </div>
+              ))}
+
               {/* Editable Slots List */}
               <div className="space-y-3">
-                {extractedSlots.map((slot, index) => (
+                {extractedSlots.map((slot, index) => (isOtherBatch(slot, batchChoice) ? null : (
                   <div
                     key={slot.id || index}
                     role="group"
@@ -720,7 +761,7 @@ Tuesday | 10:00 - 11:00 | TCS (CR 67)`}
                       />
                     </div>
                   </div>
-                ))}
+                )))}
               </div>
 
               {/* Add row manually */}

@@ -118,7 +118,7 @@ export const FAQS = [
   {
     question: 'How does the Timetable OCR Scanner detect my lecture timings?',
     answer:
-      'You upload a photo or screenshot of your timetable (or paste its text). The server checks the image, reads the words and their positions with Tesseract OCR, and rebuilds the day-by-time grid to pair each class with its day, time and room. Where the operator has enabled an AI model it is used to tidy the result. You always check and edit the detected slots before saving, because blurry or low-contrast images can be misread.',
+      'You upload a photo or screenshot of your timetable (or paste its text). The server checks the image, follows the table’s ruled lines and reads each cell with Tesseract OCR to pair each class with its day, time and room. If there are no lines it can follow, and the operator has enabled an AI model, the image is sent to that model to read. You always check and edit the detected slots before saving, because blurry or low-contrast images can be misread.',
   },
   {
     question: 'How is my personal data and travel location protected?',

@@ -7,6 +7,8 @@
  *
  * Run from the backend folder after station lists change:
  *   node scripts/build_rail_geometry.js
+ * or, to rebuild some lines and keep the rest as they are:
+ *   node scripts/build_rail_geometry.js --only TH,THV,HRG
  */
 const fs = require('fs');
 const path = require('path');
@@ -27,6 +29,39 @@ const LINES = {
   M2A: { name: 'Metro Line 2A', mode: 'metro', gtfsRoute: 'METRO_2A', relation: 13989913 },
   M7: { name: 'Metro Line 7', mode: 'metro', gtfsRoute: 'METRO_7', relation: 13989915 },
   M3: { name: 'Metro Line 3', mode: 'metro', gtfsRoute: 'METRO_3', relation: 17876723 },
+  // Not in the GTFS feed: stations are listed here and ride times come from the track length.
+  // Each branch is its own line, since a line here runs straight from end to end.
+  TH: {
+    name: 'Trans-Harbour Line',
+    mode: 'train',
+    relation: 11511942,
+    stations: ['Thane', 'Digha Gaon', 'Airoli', 'Rabale', 'Ghansoli', 'Koparkhairne', 'Turbhe', 'Juinagar',
+      'Nerul', 'Seawoods', 'CBD Belapur', 'Kharghar', 'Mansarovar', 'Khandeshwar', 'Panvel'],
+  },
+  THV: {
+    name: 'Trans-Harbour Line',
+    mode: 'train',
+    relation: 8414240,
+    stations: ['Thane', 'Digha Gaon', 'Airoli', 'Rabale', 'Ghansoli', 'Koparkhairne', 'Turbhe', 'Sanpada', 'Vashi'],
+  },
+  HRG: {
+    name: 'Harbour Line',
+    mode: 'train',
+    relation: 9623798,
+    stations: ['CSMT', 'Masjid', 'Sandhurst Road', 'Dockyard Road', 'Reay Road', 'Cotton Green', 'Sewri',
+      'Vadala Road', "King's Circle", 'Mahim Junction', 'Bandra', 'Khar Road', 'Santacruz', 'Vile Parle',
+      'Andheri', 'Jogeshwari', 'Ram Mandir', 'Goregaon'],
+  },
+};
+
+// Suburban trains average about this, stops included
+const SUBURBAN_KMH = 36;
+
+// Where OpenStreetMap spells a listed station differently
+const LISTED_AS = {
+  CSMT: 'Mumbai CSMT (Suburban)',
+  Santacruz: 'Santa Cruz (CR)',
+  Jogeshwari: 'Jogeshwari (Harbour Line)',
 };
 
 const metres = (a, b) => {
@@ -94,7 +129,8 @@ async function readCsv(file, onRow) {
 
 /** Station order and minutes between stations, taken from each line's longest GTFS trip. */
 async function readGtfsLines() {
-  const wanted = new Map(Object.entries(LINES).map(([key, line]) => [line.gtfsRoute, key]));
+  const timetabled = Object.entries(LINES).filter(([, line]) => line.gtfsRoute);
+  const wanted = new Map(timetabled.map(([key, line]) => [line.gtfsRoute, key]));
   const tripRoute = new Map();
   await readCsv('trips.txt', (t) => {
     if (wanted.has(t.route_id)) tripRoute.set(t.trip_id, t.route_id);
@@ -126,7 +162,7 @@ async function readGtfsLines() {
   };
 
   const result = {};
-  for (const [key, line] of Object.entries(LINES)) {
+  for (const [key, line] of timetabled) {
     const stops = longest.get(line.gtfsRoute);
     if (!stops) throw new Error(`No GTFS trip for ${line.gtfsRoute}`);
     result[key] = {
@@ -137,8 +173,8 @@ async function readGtfsLines() {
   return result;
 }
 
-async function fetchOsm() {
-  const ids = Object.values(LINES).map((l) => l.relation).join(',');
+async function fetchOsm(keys) {
+  const ids = keys.map((key) => LINES[key].relation).join(',');
   const data = await overpass(
     `[out:json][timeout:180];relation(id:${ids})->.r;.r out body;way(r.r)->.w;.w out body;node(w.w);out skel qt;node(r.r);out body;`
   );
@@ -257,11 +293,16 @@ function matchStop(station, stops) {
 }
 
 async function main() {
-  const [gtfs, osm] = await Promise.all([readGtfsLines(), fetchOsm()]);
-  const lines = {};
+  const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1].split(',') : null;
+  const keys = only || Object.keys(LINES);
+  const [gtfs, osm] = await Promise.all([readGtfsLines(), fetchOsm(keys)]);
+  const lines = only ? JSON.parse(fs.readFileSync(OUT_FILE, 'utf8')).lines : {};
   const problems = [];
+  // Stations already placed, for one a relation leaves out of its stop list
+  const placed = () => Object.values(lines).flatMap((l) => l.stations);
 
-  for (const [key, line] of Object.entries(LINES)) {
+  for (const key of keys) {
+    const line = LINES[key];
     const relation = osm.relations.get(line.relation);
     if (!relation) throw new Error(`OpenStreetMap relation ${line.relation} (${line.name}) not found`);
     const graph = buildGraph(relation, osm);
@@ -270,13 +311,24 @@ async function main() {
       .filter((m) => m.type === 'node' && /^stop/.test(m.role))
       .map((m) => ({ ref: m.ref, ...osm.nodes.get(m.ref) }));
 
-    const stations = gtfs[key].stations.map((station) => {
-      const match = matchStop(station, stops);
+    const listed = () =>
+      line.stations.map((name, i) => {
+        const osmName = LISTED_AS[name] || name;
+        const found =
+          stops.find((s) => normalizeName(s.tags?.name) === normalizeName(osmName) || s.tags?.name === osmName) ||
+          placed().find((s) => normalizeName(s.name) === normalizeName(name));
+        if (!found) throw new Error(`${line.name}: no position for ${name}`);
+        return { id: `STN_${key}_${i}`, name: `${name} Station`, lat: found.lat, lon: found.lon };
+      });
+
+    const stations = (line.gtfsRoute ? gtfs[key].stations : listed()).map((station) => {
+      const match = matchStop(station, stops) || (line.stations && { stop: { ref: null, ...station }, byName: true });
       if (!match) throw new Error(`${line.name}: no OpenStreetMap stop for ${station.name}`);
       if (!match.byName) {
         problems.push(`${line.name}: "${station.name}" matched by distance to "${match.stop.tags?.name}"`);
       }
       let node = match.stop.ref;
+      // Listed stations are already where they should be; take the nearest track
       if (!graph.has(node)) {
         node = onTrack.reduce((best, id) => (metres(osm.nodes.get(id), match.stop) < metres(osm.nodes.get(best), match.stop) ? id : best));
       }
@@ -295,11 +347,17 @@ async function main() {
       segments.push(simplify(found.nodes.map((id) => osm.nodes.get(id))).map((p) => [+p.lon.toFixed(5), +p.lat.toFixed(5)]));
     }
 
+    const trackMinutes = () =>
+      segments.map((points) => {
+        const length = points.slice(1).reduce((total, [lon, lat], i) => total + metres({ lon: points[i][0], lat: points[i][1] }, { lon, lat }), 0);
+        return Math.max(2, Math.round((length / 1000 / SUBURBAN_KMH) * 60));
+      });
+
     lines[key] = {
       name: line.name,
       mode: line.mode,
       stations: stations.map(({ id, name, lat, lon }) => ({ id, name, lat: +lat.toFixed(6), lon: +lon.toFixed(6) })),
-      minutes: gtfs[key].minutes,
+      minutes: line.gtfsRoute ? gtfs[key].minutes : trackMinutes(),
       segments,
     };
     console.log(`${line.name}: ${stations.length} stations, ${segments.reduce((n, s) => n + s.length, 0)} track points`);

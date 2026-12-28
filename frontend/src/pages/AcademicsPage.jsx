@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   GraduationCap,
   BookOpen,
@@ -29,6 +29,7 @@ import {
   generateInteractiveAiStudyPlan,
   createCourse,
   createAssignment,
+  deleteCalendarEvent,
   updateAssignmentStatus,
   deleteAssignment,
   createCalendarEvent,
@@ -39,6 +40,7 @@ import useAsyncResource from '../hooks/useAsyncResource';
 import TimetableScannerModal from '../components/TimetableScannerModal';
 import { announceThankYou } from '../utils/thankYou';
 import { formatStatus } from '../utils/formatters';
+import { SCHEDULE_COURSE_PREFIX } from '../utils/scheduleCourses';
 import {
   Tabs,
   TabPanel,
@@ -334,12 +336,15 @@ export default function AcademicsPage({ onNavigate, onNotify }) {
     return Object.values(groups);
   }, [assignments, courses]);
 
-  // Pre-populate AI subject checkboxes from courses
+  // Planner subjects follow the course list: new courses start ticked, removed
+  // ones drop out, and the student's own unticking is kept
+  const subjectNames = [...new Set(courses.map((course) => course.name || course.code))];
+  const knownSubjectsRef = useRef([]);
   useEffect(() => {
-    if (courses.length > 0 && aiSelectedSubjects.length === 0) {
-      setAiSelectedSubjects(courses.map(c => c.name || c.code));
-    }
-  }, [courses, aiSelectedSubjects.length]);
+    const known = knownSubjectsRef.current;
+    knownSubjectsRef.current = subjectNames;
+    setAiSelectedSubjects((previous) => subjectNames.filter((name) => previous.includes(name) || !known.includes(name)));
+  }, [subjectNames.join('\n')]);
 
   const handleGenerateInteractivePlan = async () => {
     if (!aiExamHas) {
@@ -390,9 +395,31 @@ export default function AcademicsPage({ onNavigate, onNotify }) {
     }
   };
 
+  const savedCourseIds = useRef({});
+  const resolveCourseId = async (value) => {
+    if (!value?.startsWith(SCHEDULE_COURSE_PREFIX)) return value;
+    if (!savedCourseIds.current[value]) {
+      const { name, code } = courses.find((course) => course.id === value);
+      const response = await createCourse({ name, ...(code ? { code } : {}), credits: 0 });
+      savedCourseIds.current[value] = response.course.id;
+    }
+    return savedCourseIds.current[value];
+  };
+
+  const handleDeleteClass = async (event) => {
+    try {
+      await deleteCalendarEvent(event.id);
+      await hub.load();
+      onNotify?.(`"${event.title}" removed from your timetable.`, 'info');
+    } catch (err) {
+      onNotify?.(err?.message || 'Could not remove that class.', 'error');
+    }
+  };
+
   // Persist a new record, refresh the screen and tell the student
   const saveAndRefresh = async (create, payload, successMessage) => {
-    await create(payload);
+    const courseKey = ['course_id', 'courseId'].find((name) => payload[name]);
+    await create(courseKey ? { ...payload, [courseKey]: await resolveCourseId(payload[courseKey]) } : payload);
     await hub.load();
     onNotify?.(successMessage, 'success');
   };
@@ -595,7 +622,7 @@ export default function AcademicsPage({ onNavigate, onNotify }) {
                   headingLevel={3}
                   icon={<GraduationCap className="w-6 h-6" aria-hidden="true" />}
                   title="No courses yet"
-                  description="Add the courses you are taking this semester to organise assignments, classes and resources around them."
+                  description="Upload your timetable in Schedule and your courses appear here. You can also add one yourself."
                   action={canEdit ? <AddButton onClick={() => setOpenForm('course')}>Add your first course</AddButton> : null}
                 />
               ) : (
@@ -611,7 +638,7 @@ export default function AcademicsPage({ onNavigate, onNotify }) {
                           {course.code || 'Course'}
                         </span>
                         <span className="shrink-0 text-xs font-semibold text-slate-600 dark:text-slate-400 whitespace-nowrap">
-                          {course.credits} {course.credits === 1 ? 'credit' : 'credits'}
+                          {course.credits ? `${course.credits} ${course.credits === 1 ? 'credit' : 'credits'}` : 'From schedule'}
                         </span>
                       </div>
                       <h3 className="font-bold text-base text-slate-900 dark:text-white leading-snug">{course.name}</h3>
@@ -855,9 +882,22 @@ export default function AcademicsPage({ onNavigate, onNotify }) {
                             <div className="font-bold text-sm text-slate-900 dark:text-slate-100">{event.title}</div>
                             {event.location && <div className="text-xs text-slate-600 dark:text-slate-400">{event.location}</div>}
                           </div>
-                          <span className="shrink-0 px-3 py-1 rounded-xl text-xs font-bold bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-300">
-                            {event.time.replace(/^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\s*•\s*/i, '')}
-                          </span>
+                          <div className="flex items-center gap-1.5 shrink-0">
+                            <span className="px-3 py-1 rounded-xl text-xs font-bold bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-300">
+                              {event.time.replace(/^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\s*•\s*/i, '')}
+                            </span>
+                            {canEdit && (
+                              <button
+                                type="button"
+                                onClick={() => handleDeleteClass(event)}
+                                title="Remove class"
+                                aria-label={`Remove class ${event.title}`}
+                                className="p-1.5 text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-xl transition-colors"
+                              >
+                                <Trash2 className="w-4 h-4" aria-hidden="true" />
+                              </button>
+                            )}
+                          </div>
                         </li>
                       ))}
                     </ul>
@@ -1160,29 +1200,26 @@ export default function AcademicsPage({ onNavigate, onNotify }) {
                         <button
                           type="button"
                           onClick={() => {
-                            const allNames = courses.length > 0
-                              ? courses.map(c => c.name || c.code)
-                              : ['Data Structures & Algorithms', 'Database Management Systems', 'Computer Networks', 'Applied Mathematics'];
-                            if (aiSelectedSubjects.length === allNames.length) {
+                            if (aiSelectedSubjects.length === subjectNames.length) {
                               setAiSelectedSubjects([]);
                             } else {
-                              setAiSelectedSubjects(allNames);
+                              setAiSelectedSubjects(subjectNames);
                             }
                           }}
                           className="inline-flex min-h-6 items-center text-xs text-blue-600 dark:text-blue-400 font-bold hover:underline"
                         >
-                          {aiSelectedSubjects.length === (courses.length || 4) ? 'Deselect All' : 'Select All'}
+                          {subjectNames.length > 0 && aiSelectedSubjects.length === subjectNames.length ? 'Deselect All' : 'Select All'}
                         </button>
                       </div>
 
                       {/* Course checkbox list */}
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-                        {(courses.length > 0 ? courses : [
-                          { id: 'c1', name: 'Data Structures & Algorithms', code: 'CS 301' },
-                          { id: 'c2', name: 'Database Management Systems', code: 'CS 302' },
-                          { id: 'c3', name: 'Computer Networks', code: 'CS 303' },
-                          { id: 'c4', name: 'Applied Mathematics', code: 'MA 301' }
-                        ]).map((course) => {
+                        {courses.length === 0 && (
+                          <p className="text-xs text-slate-600 dark:text-slate-400 sm:col-span-2">
+                            No subjects yet. Upload your timetable in Schedule, or add a course.
+                          </p>
+                        )}
+                        {courses.map((course) => {
                           const subjectTitle = course.name || course.code;
                           const isChecked = aiSelectedSubjects.includes(subjectTitle);
                           return (

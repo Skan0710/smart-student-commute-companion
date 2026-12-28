@@ -8,6 +8,7 @@ import {
   formatWeekday,
   titleCase,
 } from '../utils/formatters';
+import { coursesFromSchedule } from '../utils/scheduleCourses';
 
 /**
  * Academics, Courses, Calendar & Study Service
@@ -265,7 +266,7 @@ export async function loadAcademicHub() {
   }
 
   return {
-    courses: rawCourses.map(normalizeCourse),
+    courses: [...rawCourses.map(normalizeCourse), ...coursesFromSchedule(timetableEvents, rawCourses)],
     assignments: (assignmentsRes?.assignments || [])
       .slice()
       .sort((a, b) => (a.dueDate ?? 0) - (b.dueDate ?? 0))
@@ -294,11 +295,12 @@ export async function loadAcademicSnapshot() {
     };
   }
 
-  const [coursesRes, assignmentsRes, todayRes, planRes] = await Promise.all([
+  const [coursesRes, assignmentsRes, todayRes, planRes, timetableEvents] = await Promise.all([
     request(`/academic/courses?limit=${LIST_LIMIT}`),
     request(`/academic/assignments?limit=${LIST_LIMIT}`),
     request('/calendar/today'),
     request('/student/study-plans/current'),
+    loadTimetableEvents(),
   ]);
 
   const rawCourses = activeCourses(coursesRes);
@@ -311,7 +313,7 @@ export async function loadAcademicSnapshot() {
   }
 
   return {
-    courses: rawCourses.map(normalizeCourse),
+    courses: [...rawCourses.map(normalizeCourse), ...coursesFromSchedule(timetableEvents, rawCourses)],
     assignments: (assignmentsRes?.assignments || [])
       .slice()
       .sort((a, b) => (a.dueDate ?? 0) - (b.dueDate ?? 0))
@@ -361,6 +363,10 @@ export function deleteAssignment(id) {
   return request(`/academic/assignments/${id}`, {
     method: 'DELETE',
   });
+}
+
+export function deleteCalendarEvent(id) {
+  return request(`/calendar/events/${id}`, { method: 'DELETE' });
 }
 
 export function createCalendarEvent(eventData) {

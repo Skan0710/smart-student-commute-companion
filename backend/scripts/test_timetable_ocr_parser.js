@@ -5,6 +5,8 @@
 const assert = require('assert');
 const {
   parseTimetableFromWords,
+  parseCellText,
+  parseSlotLines,
   parseTesseractTsv,
   extractJsonPayload,
   sanitizeSlots,
@@ -86,5 +88,24 @@ assert.strictEqual(clean[0].eventType, 'lecture');
 
 assert.strictEqual(normalizeTime24('1:00'), '13:00');
 assert.strictEqual(normalizeTime24('08:00'), '08:00');
+
+// --- One ruled cell at a time ----------------------------------------------
+const cell = (text) => parseCellText(text).map((e) => [e.batch, e.subject, e.room].join('|'));
+assert.deepStrictEqual(cell('CNS(RS)(64)'), ['|CNS|64']);
+assert.deepStrictEqual(cell('ARC (FJ)(66)'), ['|ARC|66']);
+// Misreadings Tesseract produced on a real timetable
+assert.deepStrictEqual(cell('Il-]: MLOPS(MS)(L3)\n1]-2: MLOPS(FJ)(L6)'), ['I1-1|MLOPS|L3', 'I1-2|MLOPS|L6']);
+assert.deepStrictEqual(cell('I}-1: BDA(SM){L1)\n11-2: CNS(OT\\(L2)'), ['I1-1|BDA|L1', 'I1-2|CNS|L2']);
+assert.deepStrictEqual(cell('Innovative Product\nDevelopment,\nResearch/Project\nWork (LS)'),
+  ['|Innovative Product Development, Research/Project Work|']);
+assert.deepStrictEqual(cell('LUNCH BREAK'), []);
+assert.deepStrictEqual(cell('*\n#\n$'), []);
+
+const fromModel = parseSlotLines('Day|start|end|subject|room|batch\nMonday|12|14|SE(HD)|L1|I1-1\nnot a class');
+assert.strictEqual(fromModel.length, 1);
+assert.deepStrictEqual(
+  [fromModel[0].subjectCode, fromModel[0].startTime, fromModel[0].endTime, fromModel[0].batch, fromModel[0].eventType],
+  ['SE', '12:00', '14:00', 'I1-1', 'lab']
+);
 
 console.log('timetable OCR parser checks passed');

@@ -7,12 +7,13 @@ const assert = require('assert');
 const rail = require('../services/railNetworkService');
 const { busPath } = require('../services/busShapeService');
 const { buildRoutePath, legsFromJourney } = require('../services/routePathService');
+const { findJourneyOptions } = require('../services/railOptionsService');
 
 const metres = (a, b) => Math.hypot((b[0] - a[0]) * 105200, (b[1] - a[1]) * 111000);
 const tests = [];
 const test = (name, fn) => tests.push({ name, fn });
 
-const LINES = ['WR', 'CR', 'HR', 'M1', 'M2A', 'M7', 'M3'];
+const LINES = ['WR', 'CR', 'HR', 'HRG', 'TH', 'THV', 'M1', 'M2A', 'M7', 'M3'];
 
 test('every line has a track piece joining each pair of neighbouring stations', () => {
   for (const key of LINES) {
@@ -42,19 +43,44 @@ test('area names used by the signed-in engine find their station', () => {
   assert.strictEqual(rail.findStation('Lokhandwala', { lineKey: 'WR' }), null);
 });
 
+const AIROLI = { lat: 19.15834, lon: 72.99853 };
+const DJ_SANGHVI = { lat: 19.10746, lon: 72.83718 };
+const route = (option) => option.rides.map((r) => `${r.line} ${r.board.name} > ${r.alight.name}`).join(', ');
+
 test('a journey with a change only changes between stations a short walk apart', () => {
-  const journey = rail.findTransferJourney(
-    { lat: 19.2294, lon: 72.8565 }, // Borivali
-    { lat: 19.0864, lon: 72.9081 }, // Ghatkopar
-    { modes: ['train', 'metro'] }
-  );
-  assert.ok(journey, 'expected a journey from Borivali to Ghatkopar');
-  journey.rides.slice(1).forEach((ride, i) => {
-    const previous = journey.rides[i];
-    assert.notStrictEqual(ride.line, previous.line);
-    const gap = metres([previous.alight.lon, previous.alight.lat], [ride.board.lon, ride.board.lat]);
-    assert.ok(gap <= 450, `change of ${Math.round(gap)} m from ${previous.alight.name} to ${ride.board.name}`);
-  });
+  const options = findJourneyOptions(AIROLI, DJ_SANGHVI, { modes: ['train', 'metro'] });
+  for (const option of options) {
+    option.rides.slice(1).forEach((ride, i) => {
+      const previous = option.rides[i];
+      assert.notStrictEqual(ride.line, previous.line);
+      const gap = metres([previous.alight.lon, previous.alight.lat], [ride.board.lon, ride.board.lat]);
+      assert.ok(gap <= 450, `change of ${Math.round(gap)} m from ${previous.alight.name} to ${ride.board.name}`);
+    });
+  }
+});
+
+test('Airoli to Vile Parle offers each way round, with a shared rickshaw from Andheri', () => {
+  const options = findJourneyOptions(AIROLI, DJ_SANGHVI, { modes: ['train', 'metro'] });
+  const all = options.map((o) => `${route(o)} [${o.egress.kind}]`).join('\n');
+  const has = (lines, egress, last) =>
+    options.some(
+      (o) => o.rides.map((r) => r.line).join() === lines && o.egress.kind === egress && o.rides.at(-1).alight.name.startsWith(last)
+    );
+  assert.ok(has('TH,CR,WR', 'walk', 'Vile Parle'), all);
+  assert.ok(has('TH,CR,M1,WR', 'walk', 'Vile Parle'), all);
+  assert.ok(has('TH,CR,M1', 'shared', 'Andheri'), all);
+  assert.strictEqual(Math.min(...options.map((o) => o.fare)), 10);
+});
+
+test('turning autos off removes every shared ride', () => {
+  const options = findJourneyOptions(AIROLI, DJ_SANGHVI, { modes: ['train', 'metro'], allowShared: false });
+  assert.ok(options.length);
+  assert.ok(options.every((o) => o.access.kind === 'walk' && o.egress.kind === 'walk'));
+});
+
+test('no change is suggested where one train does the trip about as well', () => {
+  const options = findJourneyOptions({ lat: 19.2294, lon: 72.8567 }, { lat: 18.9322, lon: 72.8264 }, { modes: ['train', 'metro'] });
+  assert.deepStrictEqual(options.map(route), []);
 });
 
 test('a train leg is drawn on the track and flagged as exact', async () => {

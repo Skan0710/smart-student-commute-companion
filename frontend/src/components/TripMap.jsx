@@ -82,7 +82,7 @@ export default function TripMap({
                     : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                 }`}
               >
-                {route.primaryMode} · {route.durationMinutes}m
+                {route.primaryMode} · {route.durationMinutes}m{Number.isFinite(route.fareRupees) ? ` · ₹${route.fareRupees}` : ''}
               </button>
             ))}
           </div>

@@ -38,7 +38,7 @@ export const THANK_YOU = {
     message: 'Your classes were added to your schedule.',
     nextSteps: [
       'Check the times once more: a blurry or low-contrast image can be misread.',
-      'Edit or delete any slot that looks wrong from the Schedule tab in Academics.',
+      'Remove any class that looks wrong from the Schedule tab in Academics, then add it again.',
       'Plan a commute that gets you to campus before your first class.',
     ],
     primary: { label: 'Open my schedule', href: '/?tab=academics', screen: 'academics' },

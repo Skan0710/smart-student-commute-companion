@@ -56,6 +56,7 @@ const MUMBAI_RAILWAY_STATIONS = [
 const { db } = require('../db/database');
 const { haversineDistance } = require('./routingService');
 const rail = require('./railNetworkService');
+const { findJourneyOptions, sharedVehicle } = require('./railOptionsService');
 
 /** The feed's rail and metro coordinates are approximate (some by a kilometre); use the real ones. */
 function stationPosition(stopId, lat, lon) {
@@ -276,7 +277,8 @@ function walkStep(from, to, fromName, toName, type = 'WALK', minimumMinutes = 0)
     km,
     leg: {
       type,
-      description: type === 'TRANSFER' ? `Change from ${fromName} to ${toName}` : `Walk to ${toName}`,
+      description:
+        type !== 'TRANSFER' ? `Walk to ${toName}` : fromName === toName ? `Change trains at ${toName}` : `Change from ${fromName} to ${toName}`,
       from: fromName,
       to: toName,
       distanceKm: km,
@@ -350,50 +352,85 @@ function withMeasuredWalks(candidate, walkKm) {
 // A journey that rides much further than the crow flies is not worth offering
 const MAX_DETOUR = 1.8;
 
-/** Up to two rail or metro journeys with real interchanges. */
-function findRailTransferCandidates({ originCoords, destCoords, allowedModes, targetArrivalMin }) {
+/** A shared rickshaw or taxi between a place and a station. */
+function sharedStep(from, to, fromName, toName, link) {
+  const vehicle = sharedVehicle(from);
+  const km = +link.km.toFixed(2);
+  return {
+    minutes: link.minutes,
+    km,
+    leg: {
+      type: 'ROAD',
+      description: `Shared ${vehicle} from ${fromName} to ${toName} (fare and time are estimates)`,
+      from: fromName,
+      to: toName,
+      distanceKm: km,
+      durationMinutes: link.minutes,
+      fareRupees: link.fare,
+      mode: 'auto'
+    },
+    path: { mode: 'auto', from: { lat: from.lat, lon: from.lon }, to: { lat: to.lat, lon: to.lon } }
+  };
+}
+
+/** The train and metro ways of making the trip that involve a change or a shared ride. */
+function findRailOptionCandidates({ originCoords, destCoords, allowedModes, targetArrivalMin }) {
   const modes = ['train', 'metro'].filter((m) => allowedModes.includes(m));
-  const directKm = kmBetween(originCoords, destCoords);
-  if (!modes.length || directKm <= 1.5) return [];
+  if (!modes.length || kmBetween(originCoords, destCoords) <= 1.5) return [];
 
-  const found = [];
-  const excluded = [[]];
-  while (excluded.length && found.length < 2) {
-    const excludeLines = excluded.shift();
-    const journey = rail.findTransferJourney(originCoords, destCoords, { modes, excludeLines });
-    if (!journey) continue;
+  const options = findJourneyOptions(originCoords, destCoords, { modes, allowShared: allowedModes.includes('auto') });
+  return options.map((option) => {
+    const rides = option.rides.map((r) => {
+      const ride = railRide(r.line, r.board, r.alight);
+      return { ...ride, fare: r.fare, leg: { ...ride.leg, fareRupees: r.fare } };
+    });
+    const first = option.rides[0].board;
+    const last = option.rides[option.rides.length - 1].alight;
+    const shortName = (station) => station.name.replace(/ (Metro )?Station.*| Metro$/g, '');
 
-    const rides = journey.rides.map((r) => railRide(r.line, r.board, r.alight));
-    const riddenKm = journey.rides.reduce((total, r) => total + kmBetween(r.board, r.alight), 0);
-    // For the alternative, try again without each line used here
-    if (!excludeLines.length) excluded.push(...journey.rides.map((r) => [r.line]));
-    if ((riddenKm + journey.accessKm + journey.egressKm) / directKm > MAX_DETOUR) continue;
-
-    const id = `route-transfer-${journey.rides.map((r) => `${r.line}-${r.board.index}-${r.alight.index}`).join('-')}`;
-    if (found.some((c) => c.id === id)) continue;
-
-    const first = journey.rides[0].board;
-    const last = journey.rides[journey.rides.length - 1].alight;
-    const steps = [walkStep(originCoords, first, 'Origin', first.name)];
-    journey.rides.forEach((r, i) => {
+    const steps = [
+      option.access.kind === 'shared'
+        ? sharedStep(originCoords, first, 'Origin', first.name, option.access)
+        : walkStep(originCoords, first, 'Origin', first.name)
+    ];
+    option.rides.forEach((r, i) => {
       if (i > 0) {
-        const previous = journey.rides[i - 1].alight;
+        const previous = option.rides[i - 1].alight;
         steps.push(walkStep(previous, r.board, previous.name, r.board.name, 'TRANSFER', rail.INTERCHANGE_MINUTES));
       }
       steps.push(rides[i]);
     });
-    steps.push(walkStep(last, destCoords, last.name, 'Destination College'));
+    steps.push(
+      option.egress.kind === 'shared'
+        ? sharedStep(last, destCoords, last.name, 'Destination College', option.egress)
+        : walkStep(last, destCoords, last.name, 'Destination College')
+    );
 
-    found.push(journeyCandidate({
-      id,
-      title: `${rides.map((r) => r.lineName).join(' + ')} (${journey.changes} Transfer${journey.changes > 1 ? 's' : ''})`,
-      subtitle: [first.name, ...journey.rides.slice(1).map((r) => r.board.name), last.name].join(' → '),
+    const sharedName = (place) => (sharedVehicle(place) === 'taxi' ? 'Shared Taxi' : 'Shared Rickshaw');
+    const names = [
+      option.access.kind === 'shared' && sharedName(originCoords),
+      ...option.rides.map((r) => r.lineName.replace(/(?<!Metro) Line$/, '')),
+      option.egress.kind === 'shared' && sharedName(last)
+    ].filter((name, i, all) => name && name !== all[i - 1]);
+    const changes = option.changes ? ` (${option.changes} Change${option.changes > 1 ? 's' : ''})` : '';
+
+    const candidate = journeyCandidate({
+      id: `route-option-${option.access.kind}-${option.rides.map((r) => `${r.line}-${r.board.index}-${r.alight.index}`).join('-')}-${option.egress.kind}`,
+      title: `${names.join(' + ')}${changes}`,
+      subtitle: [first, ...option.rides.slice(1).map((r) => r.board), last].map(shortName).join(' → '),
       steps,
       rides,
       targetArrivalMin
-    }));
-  }
-  return found;
+    });
+    const shared = [option.access, option.egress].filter((link) => link.kind === 'shared');
+    return {
+      ...candidate,
+      fareRupees: option.fare,
+      transfers: option.changes,
+      modesIncluded: shared.length ? [...candidate.modesIncluded, 'auto'] : candidate.modesIncluded,
+      sourceLabel: shared.length ? 'Scheduled lines, estimated shared ride' : candidate.sourceLabel
+    };
+  });
 }
 
 /** The quickest "train or metro, then a real BEST or municipal bus" journey, if one exists. */
@@ -726,11 +763,11 @@ function findTransitCandidates(originCoords, destCoords, arrivalTime = '09:00', 
   // Note: Direct suburban train & metro lines are now queried directly from gtfs_* tables in SQLite
 
   // Journeys with a change, built only from lines and buses that exist. A train
-  // or metro with one change is often much quicker than any direct bus, so
-  // those are always worked out; the bus connection only when little goes direct.
+  // or metro with changes is often much quicker or cheaper than anything direct,
+  // so those are always worked out; the bus connection only when little goes direct.
   const context = { originCoords, destCoords, allowedModes, targetArrivalMin, originNearbyStops, destNearbyStops };
   const fewDirect = candidates.filter((c) => !c.isExtra).length < 4;
-  candidates.push(...findRailTransferCandidates(context));
+  candidates.push(...findRailOptionCandidates(context));
   if (fewDirect) {
     const feeder = findRailThenBusCandidate(context);
     if (feeder) candidates.push(feeder);

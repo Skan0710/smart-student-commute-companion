@@ -69,6 +69,10 @@ function areRoutesEquivalent(routeA, routeB, thresholds = {}) {
   const transA = Number(routeA.numberOfTransfers ?? routeA.transfers ?? routeA.transferCount ?? 0);
   const transB = Number(routeB.numberOfTransfers ?? routeB.transfers ?? routeB.transferCount ?? 0);
 
+  // Two ways round by different lines are different journeys, however alike their totals
+  const linesOf = (route) => (route.segments || []).map((segment) => segment.lineIdentifier).filter(Boolean).join('>');
+  if (linesOf(routeA) !== linesOf(routeB)) return false;
+
   const maxVar = thresholds.varianceMinutes ?? 2;
   const maxCostVar = thresholds.varianceRupees ?? 5;
 
@@ -417,8 +421,8 @@ class PersonalizedRouteRecommendationService {
         distinctAlternatives.push(candidateAlt);
       }
 
-      if (distinctAlternatives.length >= 3) {
-        break; // Max 3 diverse alternatives
+      if (distinctAlternatives.length >= 7) {
+        break; // as many as the planner puts on screen
       }
     }
 
