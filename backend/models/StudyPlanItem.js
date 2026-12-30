@@ -6,7 +6,7 @@
  * Study Session, or Study Resource.
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 
 const studyPlanItemStatusEnum = z.enum(['planned', 'in_progress', 'completed', 'skipped']);
 const studyPlanItemPriorityEnum = z.enum(['low', 'medium', 'high', 'urgent']);

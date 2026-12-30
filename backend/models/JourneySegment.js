@@ -6,7 +6,7 @@
  * distance, fare, transit line information, and explicit 4-tier provenance.
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 const {
   transportModeEnum,
   legTypeEnum,
@@ -61,7 +61,7 @@ const journeySegmentSchema = z.object({
   lineInfo: lineInfoSchema.default(null),
   instructions: z.string().default(''),
   status: z.enum(['ACTIVE', 'INACTIVE', 'SUSPENDED', 'DISRUPTED', 'OPERATIONAL', 'CANCELLED']).default('ACTIVE'),
-  provenance: provenanceSchema.default(() => DataProvenance.estimated('Journey Segment Model').toJSON()),
+  provenance: provenanceSchema.prefault(() => DataProvenance.estimated('Journey Segment Model').toJSON()),
   createdAt: z.number().int().positive().default(() => Date.now())
 });
 

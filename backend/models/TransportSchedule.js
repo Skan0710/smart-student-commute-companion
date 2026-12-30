@@ -4,7 +4,7 @@
  * Represents a scheduled timetable segment between two stops along a transport service line.
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 const { DataProvenance, provenanceSchema } = require('./CommuteContracts');
 
 const timeRegex = /^([01]\d|2[0-3]):([0-5]\d)(:([0-5]\d))?$/;
@@ -20,7 +20,7 @@ const transportScheduleSchema = z.object({
   durationMinutes: z.number().min(0, 'Duration must be non-negative'),
   operatingDays: z.array(z.string()).default(['Mon', 'Tue', 'Wed', 'Thu', 'Fri']),
   status: z.enum(['OPERATIONAL', 'DELAYED', 'CANCELLED']).default('OPERATIONAL'),
-  provenance: provenanceSchema.default(() => DataProvenance.verified('Official Transit Timetable Feed').toJSON()),
+  provenance: provenanceSchema.prefault(() => DataProvenance.verified('Official Transit Timetable Feed').toJSON()),
   createdAt: z.number().int().positive().default(() => Date.now())
 });
 

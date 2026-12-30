@@ -10,7 +10,7 @@
  * - Active/inactive and disruption status tracking
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 const {
   transportModeEnum,
   LEG_TYPES,
@@ -40,7 +40,7 @@ const transportSegmentSchema = z.object({
   fareRupees: z.coerce.number().min(0, 'Fare must be non-negative').default(0),
   stopSequence: z.coerce.number().int().min(1).default(1),
   status: segmentStatusEnum.default('ACTIVE'),
-  provenance: provenanceSchema.default(() => DataProvenance.estimated('Transit Network Model').toJSON()),
+  provenance: provenanceSchema.prefault(() => DataProvenance.estimated('Transit Network Model').toJSON()),
   createdAt: z.number().int().positive().default(() => Date.now()),
   updatedAt: z.number().int().positive().default(() => Date.now())
 });

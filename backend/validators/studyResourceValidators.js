@@ -4,7 +4,7 @@
  * Provides schema validation and normalization for student study resources.
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 const { safeHttpUrlSchema } = require('./commonValidators');
 
 const resourceTypeEnum = z.enum(['note', 'link', 'reference', 'document', 'other']);

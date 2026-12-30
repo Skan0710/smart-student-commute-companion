@@ -4,7 +4,7 @@
  * Represents an academic assignment, project, or course task for a student.
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 
 const assignmentStatusEnum = z.enum(['pending', 'in_progress', 'completed', 'cancelled']);
 const assignmentPriorityEnum = z.enum(['low', 'medium', 'high', 'urgent']);

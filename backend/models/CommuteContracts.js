@@ -14,7 +14,7 @@
  * - Recommendation status, departure windows, and recommendation metadata
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 
 // ============================================================================
 // 1. CONSTANTS & ENUMS
@@ -371,7 +371,7 @@ const disruptionImpactSchema = z.object({
   corridorOrArea: z.string().min(2, 'Corridor or area is required').max(100),
   description: z.string().max(300).default(''),
   estimatedDelayMinutes: z.number().int().min(0).default(0),
-  provenance: provenanceSchema.default(() => DataProvenance.userReported('Community Commuter Feed').toJSON())
+  provenance: provenanceSchema.prefault(() => DataProvenance.userReported('Community Commuter Feed').toJSON())
 });
 
 // ============================================================================
@@ -449,7 +449,7 @@ const travelEstimateSchema = z.object({
   totalFareRupees: z.number().min(0).default(0),
   transferCount: z.number().int().min(0).default(0),
   confidenceInterval: confidenceIntervalSchema,
-  provenance: provenanceSchema.default(() => DataProvenance.estimated('GTFS & OSRM Engine').toJSON())
+  provenance: provenanceSchema.prefault(() => DataProvenance.estimated('GTFS & OSRM Engine').toJSON())
 });
 
 class TravelEstimate {
@@ -576,7 +576,7 @@ const commuteRouteSchema = z.object({
   scores: routeScoresSchema,
   tags: z.array(z.string()).default([]),
   isViable: z.boolean().default(true),
-  provenance: provenanceSchema.default(() => DataProvenance.synthetic('Deterministic Routing Engine').toJSON())
+  provenance: provenanceSchema.prefault(() => DataProvenance.synthetic('Deterministic Routing Engine').toJSON())
 });
 
 class CommuteRoute {
@@ -635,7 +635,7 @@ const departureWindowSchema = z.object({
   recommendedWindowStart: z.string().regex(timeRegex, 'Time must be HH:MM'),
   recommendedWindowEnd: z.string().regex(timeRegex, 'Time must be HH:MM'),
   bufferMinutes: z.number().min(0).default(10),
-  provenance: provenanceSchema.default(() => DataProvenance.synthetic('Departure Window Calculator').toJSON())
+  provenance: provenanceSchema.prefault(() => DataProvenance.synthetic('Departure Window Calculator').toJSON())
 });
 
 class DepartureWindow {
@@ -664,7 +664,7 @@ const recommendationExplanationSchema = z.object({
   warnings: z.array(z.string()).default([]),
   aiGenerated: z.boolean().default(false),
   aiProvider: z.string().default('Deterministic Rule Engine'),
-  provenance: provenanceSchema.default(() => DataProvenance.synthetic('Explanation Engine').toJSON())
+  provenance: provenanceSchema.prefault(() => DataProvenance.synthetic('Explanation Engine').toJSON())
 });
 
 class RecommendationExplanation {
@@ -707,9 +707,9 @@ const commuteRecommendationSchema = z.object({
   departureWindows: departureWindowSchema,
   explanation: recommendationExplanationSchema,
   disruptionsConsidered: z.array(disruptionImpactSchema).default([]),
-  weatherContext: weatherContextSchema.default({ condition: 'clear', rainProbability: 0, advisory: '' }),
+  weatherContext: weatherContextSchema.prefault({ condition: 'clear', rainProbability: 0, advisory: '' }),
   generatedAt: z.number().int().positive().default(() => Date.now()),
-  provenance: provenanceSchema.default(() => DataProvenance.synthetic('Multimodal Recommendation Engine').toJSON())
+  provenance: provenanceSchema.prefault(() => DataProvenance.synthetic('Multimodal Recommendation Engine').toJSON())
 });
 
 class CommuteRecommendation {

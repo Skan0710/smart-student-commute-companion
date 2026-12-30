@@ -8,7 +8,7 @@
  * - Preferred delivery channels ('in_app', 'socket', 'email', 'push')
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 const { disruptionSeverityEnum } = require('./CommuteContracts');
 
 const SEVERITY_HIERARCHY = Object.freeze({

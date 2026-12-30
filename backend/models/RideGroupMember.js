@@ -4,7 +4,7 @@
  * Represents an authenticated student's membership in a "Travel Together" group.
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 
 const rideGroupMemberSchema = z.object({
   id: z.number().int().optional(),

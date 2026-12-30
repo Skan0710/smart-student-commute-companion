@@ -14,7 +14,7 @@
  */
 
 const { disruptionLabel } = require('../utils/modeLabel');
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 const {
   disruptionTypeEnum,
   disruptionSeverityEnum,
@@ -235,7 +235,7 @@ const commuteDisruptionAlertSchema = z.object({
   validFrom: z.number().int().positive('validFrom must be a positive integer timestamp'),
   validUntil: z.number().int().positive('validUntil must be a positive integer timestamp'),
   status: alertStatusEnum.default('active'),
-  provenance: provenanceSchema.default(() => DataProvenance.userReported('Community Commuter Feed').toJSON()),
+  provenance: provenanceSchema.prefault(() => DataProvenance.userReported('Community Commuter Feed').toJSON()),
   title: z.string().min(3, 'Title must be at least 3 characters').max(150),
   message: z.string().min(5, 'Message must be at least 5 characters').max(500),
   relevanceReason: z.string().min(3, 'Relevance reason must be at least 3 characters').max(300),

@@ -4,7 +4,7 @@
  * Represents an academic lecture, lab, exam, or student calendar event.
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 
 const eventTypeEnum = z.enum(['lecture', 'lab', 'exam', 'study', 'deadline', 'extracurricular', 'personal']);
 const eventStatusEnum = z.enum(['scheduled', 'cancelled']);

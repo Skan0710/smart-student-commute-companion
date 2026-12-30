@@ -4,7 +4,7 @@
  * Represents a real-time community-reported transit disruption.
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 
 const liveReportSchema = z.object({
   id: z.string().min(1),

@@ -28,7 +28,7 @@
  * - 4-tier provenance preservation
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 const {
   transportModeEnum,
   CommuteRoute,
@@ -60,7 +60,7 @@ const commuteJourneySchema = z.object({
   segments: z.array(z.any()).min(1, 'Journey must have at least one segment'),
   advisories: z.array(z.string()).default([]),
   isViable: z.boolean().default(true),
-  provenance: provenanceSchema.default(() => DataProvenance.estimated('Journey Builder Engine').toJSON()),
+  provenance: provenanceSchema.prefault(() => DataProvenance.estimated('Journey Builder Engine').toJSON()),
   createdAt: z.number().int().positive().default(() => Date.now())
 });
 

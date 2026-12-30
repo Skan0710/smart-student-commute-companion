@@ -10,7 +10,7 @@
  * - Waiting time and total travel duration calculation
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 const {
   transportModeEnum,
   LEG_TYPES,
@@ -41,7 +41,7 @@ const timetableOptionSchema = z.object({
   operatingDays: z.array(z.string()).default(['Mon', 'Tue', 'Wed', 'Thu', 'Fri']),
   status: z.enum(['OPERATIONAL', 'DELAYED', 'CANCELLED']).default('OPERATIONAL'),
   isAvailable: z.boolean().default(true),
-  provenance: provenanceSchema.default(() => DataProvenance.synthetic('Timetable & Travel Estimate Engine').toJSON()),
+  provenance: provenanceSchema.prefault(() => DataProvenance.synthetic('Timetable & Travel Estimate Engine').toJSON()),
   createdAt: z.number().int().positive().default(() => Date.now())
 });
 

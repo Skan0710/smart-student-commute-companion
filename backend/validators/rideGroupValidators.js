@@ -2,7 +2,7 @@
  * RideGroup Request Validation Schemas
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 
 const createRideGroupSchema = z.object({
   creator_pseudonym: z.string().trim().min(2, 'Name must be at least 2 characters').max(50, 'Name cannot exceed 50 characters'),

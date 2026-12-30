@@ -10,7 +10,7 @@
  * - Coarse residential area only; never precise addresses or GPS telemetry.
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 const {
   sharingVisibilityEnum,
   SHARING_VISIBILITY,

@@ -2,12 +2,12 @@
  * Feedback Request Validation Schemas
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 
 const submitFeedbackSchema = z.object({
   recommendation_id: z.string().trim().max(100).optional().default(''),
   is_useful: z.boolean({
-    required_error: 'is_useful boolean flag is required'
+    error: (issue) => (issue.input === undefined ? 'is_useful boolean flag is required' : undefined)
   }),
   tags: z.array(z.string().trim().min(1).max(50)).max(10, 'Maximum 10 feedback tags allowed').optional().default([]),
   comment: z.string().trim().max(1000, 'Comment cannot exceed 1000 characters').optional().default('')

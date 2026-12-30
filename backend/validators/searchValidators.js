@@ -4,7 +4,7 @@
  * Provides schema validation and normalization for cross-entity unified student search requests.
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 
 const VALID_SEARCHABLE_TYPES = [
   'course',

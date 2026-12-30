@@ -4,7 +4,7 @@
  * Represents a student's planned or completed academic study block.
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 
 const studySessionStatusEnum = z.enum(['planned', 'in_progress', 'completed', 'cancelled']);
 

@@ -11,7 +11,7 @@
  * - Zero collection of GPS coordinates or continuous location telemetry
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 const {
   TRANSPORT_MODES,
   transportModeEnum,

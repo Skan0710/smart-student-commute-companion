@@ -4,7 +4,7 @@
  * Represents a "Travel Together" carpooling or shared-commute coordination group.
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 
 const rideGroupSchema = z.object({
   id: z.string().min(1),

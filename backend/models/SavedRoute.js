@@ -4,7 +4,7 @@
  * Represents a student's bookmarked frequent commute route shortcut.
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 
 const savedRouteSchema = z.object({
   id: z.string().min(1, 'Route ID is required'),

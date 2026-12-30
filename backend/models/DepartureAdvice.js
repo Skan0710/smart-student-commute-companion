@@ -13,7 +13,7 @@
  * - Preserves 4-tier provenance without fabricating timetable data
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 const {
   DataProvenance,
   provenanceSchema,
@@ -104,7 +104,7 @@ const departureAdviceSchema = z.object({
     isExamDay: z.boolean().default(false),
     scheduleConflicts: z.array(z.any()).default([])
   }).nullable().optional().default(null),
-  provenance: provenanceSchema.default(() => DataProvenance.estimated('Departure Advice Engine').toJSON()),
+  provenance: provenanceSchema.prefault(() => DataProvenance.estimated('Departure Advice Engine').toJSON()),
   generatedAt: z.coerce.number().int().positive().default(() => Date.now())
 });
 

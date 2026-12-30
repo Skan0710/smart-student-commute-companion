@@ -4,33 +4,46 @@
  * Zod validation schemas for registration, login, and identity verification.
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 const { validatePasswordStrength } = require('../utils/password');
+
+/** A password being set, held to the strength rules. */
+const newPassword = z
+  .string({ error: (issue) => (issue.input === undefined ? 'Password is required' : undefined) })
+  .superRefine((val, ctx) => {
+    const result = validatePasswordStrength(val);
+    if (!result.valid) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: result.message
+      });
+    }
+  });
+
+const changePasswordSchema = z.object({
+  current_password: z.string().min(1, 'Enter your current password').max(128),
+  new_password: newPassword
+});
+
+const resetPasswordSchema = z.object({
+  access_token: z.string().min(20, 'That reset link is not valid').max(4096),
+  new_password: newPassword
+});
 
 const registerSchema = z.object({
   email: z
-    .string({ required_error: 'Email is required' })
+    .string({ error: (issue) => (issue.input === undefined ? 'Email is required' : undefined) })
     .email('Invalid email address')
     .max(255, 'Email cannot exceed 255 characters')
     .transform(val => val.trim().toLowerCase()),
-  password: z
-    .string({ required_error: 'Password is required' })
-    .superRefine((val, ctx) => {
-      const result = validatePasswordStrength(val);
-      if (!result.valid) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: result.message
-        });
-      }
-    }),
+  password: newPassword,
   full_name: z
-    .string({ required_error: 'Full name is required' })
+    .string({ error: (issue) => (issue.input === undefined ? 'Full name is required' : undefined) })
     .min(2, 'Full name must be at least 2 characters')
     .max(100, 'Full name cannot exceed 100 characters')
     .transform(val => val.trim()),
   college_name: z
-    .string({ required_error: 'College name is required' })
+    .string({ error: (issue) => (issue.input === undefined ? 'College name is required' : undefined) })
     .min(2, 'College name must be at least 2 characters')
     .max(150, 'College name cannot exceed 150 characters')
     .transform(val => val.trim())
@@ -41,12 +54,12 @@ const registerSchema = z.object({
 
 const loginSchema = z.object({
   email: z
-    .string({ required_error: 'Email is required' })
+    .string({ error: (issue) => (issue.input === undefined ? 'Email is required' : undefined) })
     .email('Invalid email address')
     .max(255)
     .transform(val => val.trim().toLowerCase()),
   password: z
-    .string({ required_error: 'Password is required' })
+    .string({ error: (issue) => (issue.input === undefined ? 'Password is required' : undefined) })
     .min(1, 'Password is required')
 });
 
@@ -83,13 +96,15 @@ const updateProfileSchema = z
 /** Google Sign-In ID token ("credential") as issued to the browser. */
 const googleLoginSchema = z.object({
   credential: z
-    .string({ required_error: 'Google credential is required' })
+    .string({ error: (issue) => (issue.input === undefined ? 'Google credential is required' : undefined) })
     .min(20, 'Google credential is invalid')
     .max(4096, 'Google credential is invalid')
 });
 
 module.exports = {
   googleLoginSchema,
+  changePasswordSchema,
+  resetPasswordSchema,
   registerSchema,
   loginSchema,
   updateProfileSchema

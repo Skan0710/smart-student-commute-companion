@@ -104,10 +104,10 @@ class JourneyBuilderService {
     // Total journey elapsed duration from start departure to final arrival
     const totalDurationMinutes = this._calculateTimeDifference(departureTime, estimatedArrivalTime);
 
-    // Calculate number of transfers (transit rides - 1)
-    const transitRideCount = segments.filter(s => s.isTransit()).length;
+    // Calculate number of transfers (rides - 1); a rickshaw to the station is a ride too
+    const transitRideCount = segments.filter(s => s.mode !== 'walk' && !s.isTransfer()).length;
     const explicitTransfers = segments.filter(s => s.isTransfer()).length;
-    const transferCount = Math.max(0, explicitTransfers > 0 ? explicitTransfers : transitRideCount - 1);
+    const transferCount = Math.max(0, explicitTransfers, transitRideCount - 1);
 
     // Determine primary mode (dominant transit mode by duration, or priority: train > metro > bus > auto > walk)
     const primaryMode = this._determinePrimaryMode(modeDurations, modesSet);
@@ -450,10 +450,13 @@ class JourneyBuilderService {
       TRANSPORT_MODES.SHARED_AUTO
     ];
 
+    // A rickshaw or auto to and from the station only feeds the train, metro or bus
+    const scheduled = transitModes.slice(0, 3).filter((mode) => modeDurations[mode] !== undefined);
+
     let maxDuration = -1;
     let primary = null;
 
-    for (const mode of transitModes) {
+    for (const mode of scheduled.length ? scheduled : transitModes) {
       if (modeDurations[mode] !== undefined && modeDurations[mode] > maxDuration) {
         maxDuration = modeDurations[mode];
         primary = mode;

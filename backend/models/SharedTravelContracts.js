@@ -12,7 +12,7 @@
  * - Ephemeral boundaries: bounded travel windows and automatic expiration.
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 const { transportModeEnum, TRANSPORT_MODES } = require('./CommuteContracts');
 const { ValidationError, ForbiddenError } = require('../errors');
 

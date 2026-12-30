@@ -19,7 +19,7 @@
  * - transparent reason codes explaining route weaknesses
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 const {
   DataProvenance,
   provenanceSchema,
@@ -82,17 +82,17 @@ const routeEvaluationSchema = z.object({
   trafficImpact: z.object({
     level: z.string().default('normal'),
     addedTravelTimeMinutes: z.coerce.number().default(0)
-  }).default({}),
+  }).prefault({}),
   weatherImpact: z.object({
     condition: z.string().default('clear'),
     totalAddedTravelTimeMinutes: z.coerce.number().default(0),
     walkingInconvenienceLevel: z.string().default('NONE'),
     travelUncertaintyLevel: z.string().default('LOW')
-  }).default({}),
+  }).prefault({}),
   transportStatus: z.object({
     dominantStatus: z.string().default('AVAILABLE'),
     isUsable: z.boolean().default(true)
-  }).default({}),
+  }).prefault({}),
   reasonCodes: z.array(z.string()).default([]),
   weaknesses: z.array(z.string()).default([]),
   advisories: z.array(z.string()).default([]),

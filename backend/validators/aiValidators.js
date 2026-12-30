@@ -5,7 +5,7 @@
  * out of unbounded LLM prompts).
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 
 // base64 of 5 MB is ~6.7M characters (data-URL prefix included)
 const MAX_IMAGE_FIELD_CHARS = 7_000_000;
@@ -28,10 +28,10 @@ const hours = schema =>
   }, schema);
 
 const aiStudyPlanSchema = z.object({
-  hasExam: z.enum(['yes', 'no'], { errorMap: () => ({ message: 'hasExam must be "yes" or "no"' }) }),
+  hasExam: z.enum(['yes', 'no'], { error: 'hasExam must be "yes" or "no"' }),
   examTimeframe: z.string().trim().max(60, 'Exam timeframe is too long').optional().default(''),
-  dailyStudyHours: hours(z.coerce.number({ invalid_type_error: 'dailyStudyHours must be a number' }).min(0.5).max(16)),
-  sleepHours: hours(z.coerce.number({ invalid_type_error: 'sleepHours must be a number' }).min(3).max(14)),
+  dailyStudyHours: hours(z.coerce.number({ error: 'dailyStudyHours must be a number' }).min(0.5).max(16)),
+  sleepHours: hours(z.coerce.number({ error: 'sleepHours must be a number' }).min(3).max(14)),
   selectedSubjects: z.array(z.string().trim().min(1).max(80)).max(15).optional().default([])
 });
 

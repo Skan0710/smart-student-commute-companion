@@ -4,7 +4,7 @@
  * Represents a student's recurring daily commute routine or lecture travel schedule.
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 
 const studentScheduleSchema = z.object({
   id: z.string().min(1, 'Schedule ID is required'),

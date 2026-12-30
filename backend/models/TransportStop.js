@@ -4,7 +4,7 @@
  * Represents an ordered station, halt, or landmark stop along a transport service line.
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 const { DataProvenance, provenanceSchema } = require('./CommuteContracts');
 
 const transportStopSchema = z.object({
@@ -17,7 +17,7 @@ const transportStopSchema = z.object({
   lat: z.number().min(-90).max(90),
   lon: z.number().min(-180).max(180),
   isTransitHub: z.boolean().default(false),
-  provenance: provenanceSchema.default(() => DataProvenance.verified('Official Transit Stops Dataset').toJSON()),
+  provenance: provenanceSchema.prefault(() => DataProvenance.verified('Official Transit Stops Dataset').toJSON()),
   createdAt: z.number().int().positive().default(() => Date.now())
 });
 

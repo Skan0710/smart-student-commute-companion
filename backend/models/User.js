@@ -5,7 +5,7 @@
  * Enforces schema validation, secure credential hashing, and sensitive data redaction.
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 const crypto = require('crypto');
 const { hashPassword, verifyPassword } = require('../utils/password');
 

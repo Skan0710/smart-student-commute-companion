@@ -5,7 +5,7 @@
  * Enables tracking target dates, status, and measurable progress (0-100% or custom units).
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 
 const goalStatusEnum = z.enum(['in_progress', 'completed', 'cancelled', 'on_hold']);
 

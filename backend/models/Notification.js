@@ -4,7 +4,7 @@
  * Represents an in-app notification delivered to an authenticated student.
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 
 const notificationTypeEnum = z.enum(['reminder', 'disruption', 'ride_group', 'system']);
 const notificationPriorityEnum = z.enum(['low', 'medium', 'high']);
@@ -20,7 +20,7 @@ const notificationSchema = z.object({
   read_at: z.number().int().positive().nullable().optional(),
   related_resource_type: z.string().max(50).nullable().optional(),
   related_resource_id: z.string().max(100).nullable().optional(),
-  payload: z.record(z.any()).default({}),
+  payload: z.record(z.string(), z.any()).default({}),
   created_at: z.number().int().positive().default(() => Date.now()),
   expires_at: z.number().int().positive().nullable().optional()
 });

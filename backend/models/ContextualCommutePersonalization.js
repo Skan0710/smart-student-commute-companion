@@ -12,7 +12,7 @@
  * 4. Upholds privacy boundaries: operates strictly over coarse area names with zero GPS tracking.
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 const { ValidationError } = require('../errors');
 
 const CONTEXT_SOURCES = Object.freeze({
@@ -43,7 +43,7 @@ const explicitInputSchema = z.object({
   preferredModes: z.array(z.string()).nullable().default(null),
   avoidModes: z.array(z.string()).nullable().default(null),
   routePreference: z.string().nullable().default(null),
-  constraints: z.record(z.any()).nullable().default(null)
+  constraints: z.record(z.string(), z.any()).nullable().default(null)
 });
 
 const savedPreferencesSchema = z.object({
@@ -140,8 +140,8 @@ const resolvedPersonalizationSchema = z.object({
     maxTransfers: z.coerce.number().int().min(0).nullable().default(null),
     maxWalkingMinutes: z.coerce.number().min(0).nullable().default(null),
     maxBudgetRupees: z.coerce.number().min(0).nullable().default(null)
-  }).default({}),
-  scheduleConstraints: scheduleConstraintsSchema.default({})
+  }).prefault({}),
+  scheduleConstraints: scheduleConstraintsSchema.prefault({})
 });
 
 const privacyGuaranteesSchema = z.object({
@@ -155,12 +155,12 @@ const contextualCommutePersonalizationSchema = z.object({
   requestTimestamp: z.number().int().positive().default(() => Date.now()),
   targetDate: z.string().default('today'),
   dayOfWeek: z.string().default('Mon'),
-  explicitInput: explicitInputSchema.default({}),
-  savedPreferences: savedPreferencesSchema.default({}),
-  academicContext: academicContextSchema.default({}),
-  workloadContext: workloadContextSchema.default({}),
-  resolvedPersonalization: resolvedPersonalizationSchema.default({}),
-  privacyGuarantees: privacyGuaranteesSchema.default({})
+  explicitInput: explicitInputSchema.prefault({}),
+  savedPreferences: savedPreferencesSchema.prefault({}),
+  academicContext: academicContextSchema.prefault({}),
+  workloadContext: workloadContextSchema.prefault({}),
+  resolvedPersonalization: resolvedPersonalizationSchema.prefault({}),
+  privacyGuarantees: privacyGuaranteesSchema.prefault({})
 });
 
 class ContextualCommutePersonalization {

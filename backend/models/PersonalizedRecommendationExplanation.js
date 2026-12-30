@@ -10,7 +10,7 @@
  * - Uncertainty Transparency: Identifies missing cost, sensor gaps, and live data bounds honestly.
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 const {
   DataProvenance,
   provenanceSchema,
@@ -56,7 +56,7 @@ const alternativeExplanationSchema = z.object({
     costRupees: z.coerce.number().min(0).nullable().default(null),
     transfers: z.coerce.number().min(0).default(0),
     walkingMinutes: z.coerce.number().min(0).default(0)
-  }).default({})
+  }).prefault({})
 });
 
 const uncertaintyExplanationSchema = z.object({
@@ -118,8 +118,8 @@ const personalizedRecommendationExplanationSchema = z.object({
   academicScheduleExplanation: academicScheduleExplanationSchema.nullable().optional().default(null),
   earlierDepartureExplanation: earlierDepartureExplanationSchema.nullable().optional().default(null),
   aiMetadata: aiExplanationMetadataSchema.nullable().optional().default(null),
-  provenanceBreakdown: provenanceBreakdownSchema.default(() => ({})),
-  provenance: provenanceSchema.default(() => DataProvenance.estimated('Explanation Engine').toJSON()),
+  provenanceBreakdown: provenanceBreakdownSchema.prefault(() => ({})),
+  provenance: provenanceSchema.prefault(() => DataProvenance.estimated('Explanation Engine').toJSON()),
   generatedAt: z.coerce.number().int().positive().default(() => Date.now())
 });
 

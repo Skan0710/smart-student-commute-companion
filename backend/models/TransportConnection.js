@@ -8,7 +8,7 @@
  * Area A → Walk → Metro Station → Metro → Bus Stop → Bus → College Area → Walk
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 const {
   LEG_TYPES,
   RouteLeg,
@@ -43,7 +43,7 @@ const transportConnectionSchema = z.object({
   fareRupees: z.coerce.number().min(0, 'Fare must be non-negative').default(0),
   isAccessible: z.boolean().default(true),
   status: z.enum(['ACTIVE', 'INACTIVE']).default('ACTIVE'),
-  provenance: provenanceSchema.default(() => DataProvenance.estimated('Transit Network Model').toJSON()),
+  provenance: provenanceSchema.prefault(() => DataProvenance.estimated('Transit Network Model').toJSON()),
   createdAt: z.number().int().positive().default(() => Date.now()),
   updatedAt: z.number().int().positive().default(() => Date.now())
 });

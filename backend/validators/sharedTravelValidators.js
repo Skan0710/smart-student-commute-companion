@@ -11,7 +11,7 @@
  * 4. Clean boundaries: limits query inputs and prevents unauthorized parameter tampering.
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 const {
   sharedTravelStatusEnum,
   sharedMemberStatusEnum,
@@ -160,7 +160,7 @@ const requestJoinSchema = z.object({
  */
 const acceptInvitationSchema = z.object({
   consentConfirmed: z.literal(true, {
-    errorMap: () => ({ message: 'Explicit consent confirmation is required. consentConfirmed must be strictly true.' })
+    error: 'Explicit consent confirmation is required. consentConfirmed must be strictly true.'
   }),
   approximateStop: z.string().trim().max(100).optional()
 }).superRefine((data, ctx) => {

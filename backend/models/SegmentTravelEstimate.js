@@ -10,7 +10,7 @@
  * and 4-tier provenance labeling.
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 const {
   transportModeEnum,
   TravelEstimate,
@@ -63,11 +63,11 @@ const segmentTravelEstimateSchema = z.object({
   dayOfWeek: z.string().default('Mon'),
   isServiceAvailable: z.boolean().default(true),
   availabilityReason: availabilityReasonEnum.default('OPERATIONAL'),
-  operatingHours: operatingHoursSchema.default({ start: '05:00', end: '23:30' }),
+  operatingHours: operatingHoursSchema.prefault({ start: '05:00', end: '23:30' }),
   departures: z.array(z.any()).default([]),
   nextAvailableDeparture: z.any().nullable().optional().default(null),
   expectedTravelTime: travelTimeSummarySchema,
-  provenance: provenanceSchema.default(() => DataProvenance.estimated('Timetable & Travel Estimate Engine').toJSON()),
+  provenance: provenanceSchema.prefault(() => DataProvenance.estimated('Timetable & Travel Estimate Engine').toJSON()),
   createdAt: z.number().int().positive().default(() => Date.now())
 });
 

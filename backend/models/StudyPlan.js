@@ -5,7 +5,7 @@
  * Manages collections of planned study work items.
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 
 const studyPlanStatusEnum = z.enum(['active', 'completed', 'archived']);
 

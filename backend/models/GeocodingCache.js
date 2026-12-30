@@ -4,7 +4,7 @@
  * Represents cached spatial coordinates for student location and college lookups.
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 
 const geocodingCacheSchema = z.object({
   query: z.string().min(1).transform(q => q.trim().toLowerCase()),

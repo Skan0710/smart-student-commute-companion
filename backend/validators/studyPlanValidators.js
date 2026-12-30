@@ -2,7 +2,7 @@
  * Study Plan and Planned Study Work Validation Schemas
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 
 const studyPlanStatusEnum = z.enum(['active', 'completed', 'archived']);
 const studyPlanItemStatusEnum = z.enum(['planned', 'in_progress', 'completed', 'skipped']);

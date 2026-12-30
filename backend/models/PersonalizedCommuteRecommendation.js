@@ -13,7 +13,7 @@
  * - Multi-tier Provenance: Explicitly tracks VERIFIED, USER_REPORTED, ESTIMATED, and SYNTHETIC data.
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 const {
   DataProvenance,
   provenanceSchema,
@@ -374,11 +374,11 @@ const recommendedRouteDetailSchema = z.object({
   affectedSegments: z.array(z.any()).default([]),
   unavailableSegments: z.array(z.any()).default([]),
   deterministicScore: z.coerce.number().min(0).max(100).nullable().default(null),
-  scoreBreakdown: z.record(z.any()).nullable().default(null),
+  scoreBreakdown: z.record(z.string(), z.any()).nullable().default(null),
   strengths: z.array(z.string()).default([]),
   weaknesses: z.array(z.string()).default([]),
   segments: z.array(z.any()).default([]),
-  provenance: provenanceSchema.default(() => DataProvenance.estimated('Route Evaluation Engine').toJSON())
+  provenance: provenanceSchema.prefault(() => DataProvenance.estimated('Route Evaluation Engine').toJSON())
 });
 
 class RecommendedRouteDetail {
@@ -594,7 +594,7 @@ const preferencesAppliedSchema = z.object({
   maxTransfers: z.coerce.number().min(0).nullable().default(null),
   source: z.string().default('DEFAULT'),
   summary: z.string().default('')
-}).default({});
+}).prefault({});
 
 const scheduleContextUsedSchema = z.object({
   hasScheduleContext: z.boolean().default(false),
@@ -609,7 +609,7 @@ const scheduleContextUsedSchema = z.object({
   hasScheduleConflict: z.boolean().default(false),
   scheduleConflictDetail: z.string().nullable().default(null),
   summary: z.string().default('')
-}).default({});
+}).prefault({});
 
 const majorFactorSchema = z.object({
   factor: z.string(),
@@ -636,7 +636,7 @@ const dataQualityAndUncertaintySchema = z.object({
     hasLiveGps: z.boolean().default(false),
     trackingMode: z.string().default('STATIC_TIMETABLE_AND_REPORTS'),
     statement: z.string().default('Real-time vehicle GPS tracking is not available; projections rely on published timetables and commuter-reported alerts.')
-  }).default({}),
+  }).prefault({}),
   provenanceSummary: z.object({
     dataTiers: z.array(z.string()).default(['ESTIMATED']),
     overallTier: z.string().default('ESTIMATED'),
@@ -644,9 +644,9 @@ const dataQualityAndUncertaintySchema = z.object({
     hasSyntheticData: z.boolean().default(false),
     hasUserReportedData: z.boolean().default(false),
     hasUnverifiedData: z.boolean().default(true)
-  }).default({}),
-  provenanceBreakdown: z.record(z.any()).default({})
-}).default({});
+  }).prefault({}),
+  provenanceBreakdown: z.record(z.string(), z.any()).default({})
+}).prefault({});
 
 const explanationAuditSchema = z.object({
   mode: z.enum(['AI_ASSISTED', 'DETERMINISTIC']).default('DETERMINISTIC'),
@@ -656,13 +656,13 @@ const explanationAuditSchema = z.object({
   fallbackReason: z.string().nullable().default(null),
   validationPassed: z.boolean().default(true),
   statement: z.string().default('Deterministic rule-based explanation generated from verified route metrics.')
-}).default({});
+}).prefault({});
 
 const personalizationDetailsSchema = z.object({
   preferencesApplied: preferencesAppliedSchema,
   scheduleContextUsed: scheduleContextUsedSchema,
   majorFactors: z.array(majorFactorSchema).default([])
-}).default({});
+}).prefault({});
 
 const personalizedCommuteRecommendationSchema = z.object({
   id: z.string().min(1, 'Recommendation ID is required'),
@@ -680,11 +680,11 @@ const personalizedCommuteRecommendationSchema = z.object({
   estimatedCostRupees: z.coerce.number().min(0).nullable().default(null),
   reliability: z.string().default('LOW'),
   uncertainty: z.string().default('LOW'),
-  preferenceAlignment: preferenceAlignmentSchema.default(() => ({})),
+  preferenceAlignment: preferenceAlignmentSchema.prefault(() => ({})),
   recommendationReasons: z.array(recommendationReasonSchema).default([]),
   tradeOffs: z.array(z.string()).default([]),
   warnings: z.array(z.string()).default([]),
-  provenance: provenanceSchema.default(() => DataProvenance.synthetic('Personalized Commute Recommendation Model').toJSON()),
+  provenance: provenanceSchema.prefault(() => DataProvenance.synthetic('Personalized Commute Recommendation Model').toJSON()),
   provenanceSummary: z.object({
     dataTiers: z.array(z.string()).default(['ESTIMATED']),
     allVerified: z.boolean().default(false),
@@ -694,7 +694,7 @@ const personalizedCommuteRecommendationSchema = z.object({
     allVerified: false,
     hasUnverifiedData: true
   })),
-  contextSummary: z.record(z.any()).default({}),
+  contextSummary: z.record(z.string(), z.any()).default({}),
   explanation: z.any().nullable().optional().default(null),
   departureAdvice: z.any().nullable().optional().default(null),
   preferencesApplied: preferencesAppliedSchema,

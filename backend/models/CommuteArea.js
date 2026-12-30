@@ -9,7 +9,7 @@
  * - Postal PIN codes associated with granular addresses
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 
 // Regex detecting granular residential or building address patterns
 const GRANULAR_ADDRESS_PATTERNS = [

@@ -4,7 +4,7 @@
  * Represents a transit delay, cancellation, waterlogging, or road disruption with 4-tier provenance.
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 const {
   disruptionTypeEnum,
   disruptionSeverityEnum,
@@ -28,7 +28,7 @@ const commuteDisruptionSchema = z.object({
   endTime: z.number().int().positive(),
   status: commuteDisruptionStatusEnum.default('active'),
   estimatedDelayMinutes: z.number().int().min(0).default(0),
-  provenance: provenanceSchema.default(() => DataProvenance.userReported('Community Commuter Feed').toJSON()),
+  provenance: provenanceSchema.prefault(() => DataProvenance.userReported('Community Commuter Feed').toJSON()),
   createdAt: z.number().int().positive().default(() => Date.now()),
   updatedAt: z.number().int().positive().default(() => Date.now())
 });

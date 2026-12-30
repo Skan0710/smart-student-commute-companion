@@ -21,7 +21,7 @@ const {
 } = require('./feedbackValidators');
 const { planCommuteSchema } = require('./planValidators');
 const { transitSearchQuerySchema } = require('./transitValidators');
-const { registerSchema, loginSchema, updateProfileSchema, googleLoginSchema } = require('./authValidators');
+const { registerSchema, loginSchema, updateProfileSchema, googleLoginSchema, changePasswordSchema, resetPasswordSchema } = require('./authValidators');
 const {
   studentProfileUpdateSchema,
   createScheduleSchema,
@@ -161,6 +161,8 @@ module.exports = {
   // Auth
   registerSchema,
   googleLoginSchema,
+  changePasswordSchema,
+  resetPasswordSchema,
   updateProfileSchema,
   loginSchema,
   // Student Context & Workflows

@@ -10,7 +10,7 @@
  * - Anti-tracking & privacy: coarse joining station/stop only, no precise addresses or GPS telemetry.
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 const {
   sharedMemberStatusEnum,
   sharedMemberRoleEnum,

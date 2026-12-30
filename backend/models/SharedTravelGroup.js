@@ -12,7 +12,7 @@
  * - Capacity enforcement: confirmed participants cannot exceed maxParticipants.
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 const {
   sharedTravelStatusEnum,
   sharingVisibilityEnum,

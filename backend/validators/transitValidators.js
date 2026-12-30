@@ -2,7 +2,7 @@
  * Transit Search Request Validation Schemas
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 
 const transitSearchQuerySchema = z.object({
   q: z.string().trim().max(100).optional().default(''),

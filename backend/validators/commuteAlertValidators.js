@@ -4,7 +4,7 @@
  * Validation schemas for commute disruption alerts, preferences, and background processing.
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 const { disruptionSeverityEnum } = require('../models/CommuteContracts');
 
 const deliveryChannelEnum = z.enum(['in_app', 'socket', 'email', 'push']);
@@ -52,7 +52,7 @@ const triggerAlertProcessingSchema = z.object({
   forceSync: z.boolean().optional().default(true),
   targetUserId: z.string().max(100).optional().nullable(),
   disruptions: z.array(z.any()).max(200).optional()
-}).optional().default({});
+}).optional().prefault({});
 
 module.exports = {
   commuteAlertQuerySchema,

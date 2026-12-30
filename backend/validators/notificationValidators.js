@@ -2,7 +2,7 @@
  * Notification and Reminder Request Validation Schemas
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 
 const notificationFilterSchema = z.object({
   page: z.coerce.number().int().min(1).default(1),

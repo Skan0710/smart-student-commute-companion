@@ -11,7 +11,7 @@
  * - severe: Gridlock / standstill, ~25-40 min delay (route may become impractical)
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 const {
   DataProvenance,
   provenanceSchema,
@@ -57,7 +57,7 @@ const trafficConditionSchema = z.object({
   startTime: z.coerce.number().int().positive().default(() => Date.now()),
   expiryTime: z.coerce.number().int().positive().default(() => Date.now() + 60 * 60 * 1000),
   confidence: z.enum(['HIGH', 'MEDIUM', 'LOW']).default('MEDIUM'),
-  provenance: provenanceSchema.default(() => DataProvenance.estimated('Traffic Density Heuristic').toJSON()),
+  provenance: provenanceSchema.prefault(() => DataProvenance.estimated('Traffic Density Heuristic').toJSON()),
   createdAt: z.coerce.number().int().positive().default(() => Date.now())
 });
 
@@ -176,7 +176,7 @@ const trafficContextSchema = z.object({
   expectedDelayMinutes: z.coerce.number().min(0).default(0),
   advisory: z.string().default('Normal road traffic conditions'),
   conditions: z.array(z.any()).default([]),
-  provenance: provenanceSchema.default(() => DataProvenance.synthetic('Traffic Context Engine').toJSON()),
+  provenance: provenanceSchema.prefault(() => DataProvenance.synthetic('Traffic Context Engine').toJSON()),
   evaluatedAt: z.coerce.number().int().positive().default(() => Date.now())
 });
 

@@ -7,7 +7,7 @@
  * actionable status indicators, and deadlines.
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 
 const searchResultTypeEnum = z.enum([
   'course',
@@ -49,7 +49,7 @@ const studentSearchResultSchema = z.object({
   relationship: studentRelationshipEnum.default('owner'),
   domain: searchDomainEnum.default('academic'),
   relevanceScore: z.number().default(0),
-  metadata: z.record(z.any()).default({}),
+  metadata: z.record(z.string(), z.any()).default({}),
   createdAt: z.number().nullable().optional().default(null),
   updatedAt: z.number().nullable().optional().default(null)
 });

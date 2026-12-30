@@ -4,7 +4,7 @@
  * Represents a student's verification vote (confirm or contradict) on a disruption report.
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 
 const reportConfirmationSchema = z.object({
   id: z.number().int().positive().optional(),

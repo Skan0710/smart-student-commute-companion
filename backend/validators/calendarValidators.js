@@ -2,7 +2,7 @@
  * Calendar Event Request Validation Schemas
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 
 const eventTypeEnum = z.enum([
   'lecture', 'lab', 'exam', 'study', 'deadline', 'extracurricular', 'personal'

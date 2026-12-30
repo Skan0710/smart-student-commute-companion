@@ -5,7 +5,7 @@
  * 24-hour arrival times, and boundary constraints.
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 const { commuteAreaSchema } = require('../models/CommuteArea');
 const { findForbiddenPrivacyFields } = require('../models/CommutePlanInputDTO');
 const { transportModeEnum, routePreferenceEnum } = require('../models/CommuteContracts');

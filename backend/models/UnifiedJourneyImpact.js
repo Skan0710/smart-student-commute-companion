@@ -12,7 +12,7 @@
  * - Complete 4-tier data provenance tracking across all active context components
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 const {
   DataProvenance,
   provenanceSchema,
@@ -68,7 +68,7 @@ const unifiedSegmentImpactSchema = z.object({
     traffic: z.any().nullable().optional().default(null),
     weather: z.any().nullable().optional().default(null),
     availability: z.any().nullable().optional().default(null)
-  }).default({})
+  }).prefault({})
 });
 
 const unavailableSegmentSchema = z.object({
@@ -101,7 +101,7 @@ const unifiedJourneyImpactSchema = z.object({
   uncertaintyLevel: reliabilityIndicatorEnum.default('LOW'),
   advisories: z.array(z.string()).default([]),
   dataTiers: z.array(z.string()).default([]),
-  provenance: provenanceSchema.default(() => DataProvenance.estimated('Unified Impact Engine').toJSON()),
+  provenance: provenanceSchema.prefault(() => DataProvenance.estimated('Unified Impact Engine').toJSON()),
   evaluatedAt: z.coerce.number().int().positive().default(() => Date.now())
 });
 

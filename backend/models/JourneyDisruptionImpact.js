@@ -11,7 +11,7 @@
  * - Explicit 4-tier data provenance preservation (VERIFIED, USER_REPORTED, ESTIMATED, SYNTHETIC)
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 const {
   DataProvenance,
   provenanceSchema,

@@ -13,7 +13,7 @@
  * - extreme_heat: Scorching midday temperatures / high heat index
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 const {
   DataProvenance,
   provenanceSchema,
@@ -187,7 +187,7 @@ const weatherConditionSchema = z.object({
   startTime: z.coerce.number().int().positive().default(() => Date.now()),
   expiryTime: z.coerce.number().int().positive().default(() => Date.now() + 60 * 60 * 1000),
   confidence: z.enum(['HIGH', 'MEDIUM', 'LOW']).default('HIGH'),
-  provenance: provenanceSchema.default(() => DataProvenance.estimated('Weather Model').toJSON()),
+  provenance: provenanceSchema.prefault(() => DataProvenance.estimated('Weather Model').toJSON()),
   createdAt: z.coerce.number().int().positive().default(() => Date.now())
 });
 
@@ -295,7 +295,7 @@ const weatherContextSchema = z.object({
   conditions: z.array(z.any()).default([]),
   startTime: z.coerce.number().int().positive().default(() => Date.now()),
   expiryTime: z.coerce.number().int().positive().default(() => Date.now() + 60 * 60 * 1000),
-  provenance: provenanceSchema.default(() => DataProvenance.estimated('Weather Context Engine').toJSON()),
+  provenance: provenanceSchema.prefault(() => DataProvenance.estimated('Weather Context Engine').toJSON()),
   evaluatedAt: z.coerce.number().int().positive().default(() => Date.now())
 });
 

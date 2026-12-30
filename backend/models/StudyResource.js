@@ -5,7 +5,7 @@
  * Optionally linked to a course, assignment, goal, or study session.
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 
 const resourceTypeEnum = z.enum(['note', 'link', 'reference', 'document', 'other']);
 

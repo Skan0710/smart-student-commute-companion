@@ -6,7 +6,7 @@
  * constraint boundaries, and data provenance requirements.
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 const {
   transportModeEnum,
   routePreferenceEnum,

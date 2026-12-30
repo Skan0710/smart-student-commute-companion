@@ -4,7 +4,7 @@
  * Represents student feedback and rating for a recommended commute plan.
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 
 const feedbackSchema = z.object({
   id: z.string().min(1),

@@ -4,7 +4,7 @@
  * Represents an academic subject/course enrolled by a student.
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 
 const courseSchema = z.object({
   id: z.string().min(1, 'Course ID is required'),

@@ -2,7 +2,7 @@
  * Academic Courses and Assignments Validation Schemas
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 
 const createCourseSchema = z.object({
   name: z.string().min(2, 'Course name must have at least 2 characters').max(100),

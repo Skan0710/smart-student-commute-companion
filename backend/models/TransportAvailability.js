@@ -13,7 +13,7 @@
  * - SUSPENDED: Officially halted or cancelled by agency (unusable segment)
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 const {
   DataProvenance,
   provenanceSchema,
@@ -98,7 +98,7 @@ const serviceStatusRecordSchema = z.object({
   effectiveTime: z.coerce.number().int().positive().default(() => Date.now()),
   expiryTime: z.coerce.number().int().positive().default(() => Date.now() + 60 * 60 * 1000),
   confidence: z.enum(['HIGH', 'MEDIUM', 'LOW']).default('HIGH'),
-  provenance: provenanceSchema.default(() => DataProvenance.estimated('Transport Availability Engine').toJSON()),
+  provenance: provenanceSchema.prefault(() => DataProvenance.estimated('Transport Availability Engine').toJSON()),
   createdAt: z.coerce.number().int().positive().default(() => Date.now())
 });
 

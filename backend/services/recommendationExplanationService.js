@@ -310,11 +310,11 @@ class RecommendationExplanationService {
     // Transfer simplicity
     const hasFewerTransfers = alts.length > 0 && alts.some(a => a.transfers > primary.transfers);
     if (primary.transfers === 0) {
-      clauses.push('direct non-stop connection with 0 transfers');
+      clauses.push('a direct connection with no changes');
     } else if (hasFewerTransfers) {
-      clauses.push(`${primary.transfers} transfer(s), fewer than alternative routes`);
+      clauses.push(`${primary.transfers} change${primary.transfers === 1 ? '' : 's'}, fewer than some other options`);
     } else {
-      clauses.push(`${primary.transfers} smooth transfer(s)`);
+      clauses.push(`${primary.transfers} change${primary.transfers === 1 ? '' : 's'}`);
     }
 
     // Punctuality & schedule alignment

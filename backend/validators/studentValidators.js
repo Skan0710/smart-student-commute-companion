@@ -1,4 +1,4 @@
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 const { checkAreaGranularity } = require('../models/CommuteArea');
 
 const privacyAreaValidator = z.string().trim().superRefine((val, ctx) => {

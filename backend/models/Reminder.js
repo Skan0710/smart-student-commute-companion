@@ -4,7 +4,7 @@
  * Represents a student commute reminder or scheduled alert.
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 
 const reminderTypeEnum = z.enum(['commute', 'class', 'ride_group', 'assignment', 'calendar_event', 'study_session', 'custom']);
 const reminderStatusEnum = z.enum(['scheduled', 'triggered', 'completed', 'cancelled']);

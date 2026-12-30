@@ -9,7 +9,7 @@
  * 4. Granular residential addresses and GPS telemetry are rejected immediately
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 const { transportModeEnum } = require('../models/CommuteContracts');
 const { checkAreaGranularity, sanitizeAreaName } = require('../models/CommuteArea');
 const { studentRoutePreferenceEnum } = require('../models/StudentCommutePreference');

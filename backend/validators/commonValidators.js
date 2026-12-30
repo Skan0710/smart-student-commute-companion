@@ -2,7 +2,7 @@
  * Common Parameter & Query Validation Schemas
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 
 const idParamSchema = z.object({
   id: z.string().trim().min(1, 'Identifier is required').max(100, 'Identifier exceeds maximum allowed length')

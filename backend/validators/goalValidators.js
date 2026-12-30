@@ -2,7 +2,7 @@
  * Student Goals Validation Schemas
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 
 const goalStatusEnum = z.enum(['in_progress', 'completed', 'cancelled', 'on_hold']);
 

@@ -10,7 +10,7 @@
  * - Provides privacy-safe logging sanitization (zero coordinate/PII exposure)
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 const { CommuteArea, commuteAreaSchema } = require('./CommuteArea');
 const {
   TRANSPORT_MODES,

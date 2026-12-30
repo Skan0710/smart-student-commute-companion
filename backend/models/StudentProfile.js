@@ -4,7 +4,7 @@
  * Represents an authenticated student's personalized commute preferences and default routes.
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 
 const studentProfileSchema = z.object({
   user_id: z.string().min(1, 'User ID is required'),

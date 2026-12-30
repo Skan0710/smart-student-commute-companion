@@ -2,7 +2,7 @@
  * Study Session Request Validation Schemas
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 
 const studySessionStatusEnum = z.enum(['planned', 'in_progress', 'completed', 'cancelled']);
 

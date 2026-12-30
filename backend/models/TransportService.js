@@ -5,7 +5,7 @@
  * Mumbai Metro Line 1, BEST Feeder Bus 201, Station-to-College Auto Shuttle).
  */
 
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 const {
   transportModeEnum,
   DataProvenance,
@@ -33,7 +33,7 @@ const transportServiceSchema = z.object({
   headsign: z.string().nullable().optional().default(''),
   fareType: z.enum(['FLAT', 'DISTANCE_TIERED', 'METERED']).default('FLAT'),
   baseFare: z.number().min(0).default(0),
-  provenance: provenanceSchema.default(() => DataProvenance.verified('Official Transit Agency Feed').toJSON()),
+  provenance: provenanceSchema.prefault(() => DataProvenance.verified('Official Transit Agency Feed').toJSON()),
   stops: z.array(transportStopSchema).default([]),
   createdAt: z.number().int().positive().default(() => Date.now()),
   updatedAt: z.number().int().positive().default(() => Date.now())
