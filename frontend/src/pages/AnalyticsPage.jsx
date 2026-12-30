@@ -638,7 +638,7 @@ function formatDate(iso) {
       timeStyle: 'short',
     });
   } catch {
-    return new Date(ts).toLocaleString();
+    return new Date(ts).toLocaleString('en-IN');
   }
 }
 

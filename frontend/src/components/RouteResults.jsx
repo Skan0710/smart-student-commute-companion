@@ -140,7 +140,7 @@ function RouteDetail({ route, isBest, aiReasoning, allRoutes, maxBudgetRupees, d
                   <div className="flex justify-between gap-2 text-xs">
                     <span className="font-semibold text-slate-800 dark:text-slate-200 break-words">{leg.description}</span>
                     <span className="shrink-0 tabular-nums text-slate-600 dark:text-slate-400">
-                      {Number.isFinite(leg.durationMinutes) ? `${leg.durationMinutes} min` : '—'}
+                      {!Number.isFinite(leg.durationMinutes) ? '—' : leg.durationMinutes > 0 ? `${leg.durationMinutes} min` : 'under 1 min'}
                     </span>
                   </div>
                   <div className="flex flex-wrap gap-x-2 text-[11px] text-slate-600 dark:text-slate-400">

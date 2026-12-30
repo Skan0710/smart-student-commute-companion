@@ -587,7 +587,7 @@ export default function AcademicsPage({
 
               {/* Assignments */}
               <section className={`p-6 rounded-3xl ${CARD_SURFACE} space-y-4`} aria-label="Assignments">
-                <div className="flex items-center justify-between gap-3">
+                <div className="flex flex-col items-start sm:flex-row sm:items-center sm:justify-between gap-3">
                   <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
                     <FileText className="w-5 h-5 text-blue-700 dark:text-blue-400" aria-hidden="true" />
                     <span>Upcoming Deliverables &amp; Assignments</span>
@@ -678,7 +678,7 @@ export default function AcademicsPage({
                                     ) : (
                                       <>
                                         <Check className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 shrink-0" aria-hidden="true" />
-                                        <span>Mark Complete</span>
+                                        <span className="whitespace-nowrap">Mark Complete</span>
                                       </>
                                     )}
                                   </button>
@@ -834,7 +834,7 @@ export default function AcademicsPage({
           {/* Study Resources */}
           {activeSubTab === 'resources' && (
             <TabPanel idPrefix="academics" tabId="resources" className="space-y-6">
-              <div className="flex items-center justify-between gap-3">
+              <div className="flex flex-col items-start sm:flex-row sm:items-center sm:justify-between gap-3">
                 <div>
                   <h2 className="text-lg font-bold text-slate-900 dark:text-white">Study Resources by Subject</h2>
                   <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -842,7 +842,7 @@ export default function AcademicsPage({
                   </p>
                 </div>
                 {canEdit && (
-                  <div className="flex flex-wrap items-center justify-end gap-2">
+                  <div className="flex flex-wrap items-center justify-start sm:justify-end gap-2">
                     <button
                       type="button"
                       onClick={() => setIsImportOpen(true)}

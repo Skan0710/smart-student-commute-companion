@@ -712,7 +712,7 @@ export default function MainDashboardPage({
                   </div>
                   <div className="text-[11px] text-slate-600 dark:text-slate-400 flex justify-between gap-3">
                     <span>{goal.category ? `Category: ${goal.category}` : formatStatus(goal.status)}</span>
-                    <span>Target: {goal.targetDate}</span>
+                    <span>{goal.targetDate === 'No target date' ? goal.targetDate : `Target: ${goal.targetDate}`}</span>
                   </div>
                 </li>
               ))}

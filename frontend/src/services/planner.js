@@ -31,8 +31,9 @@ const FACTOR_LABELS = {
   LOW_COST: 'Low cost',
   LONG_WALK: 'Long walk',
   LOW_WALKING: 'Little walking',
-  MANY_TRANSFERS: 'Several transfers',
-  FEWER_TRANSFERS: 'Few transfers',
+  MANY_TRANSFERS: 'Several changes',
+  EXCESSIVE_TRANSFERS: 'Several changes',
+  FEWER_TRANSFERS: 'Few changes',
   LONG_DURATION: 'Longer journey',
   FAST: 'Quick journey',
 };
@@ -93,6 +94,26 @@ function clockLabel(value) {
 }
 
 /**
+ * The engine compares the pick with every other option, one line each way. One
+ * line per point ("faster", "cheaper"…) for each side is enough to decide.
+ */
+function mainTradeoffs(lines) {
+  const seen = new Set();
+  return lines
+    // The card already shows how many changes there are
+    .filter((line) => !/^requires \d+ .*transfer/i.test(line))
+    .filter((line) => {
+      const point = ['faster', 'cheaper', 'walking', 'change'].find((word) => line.includes(word));
+      if (!point) return true;
+      const key = `${line.startsWith('This route') ? 'pick' : 'other'}-${point}`;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
+    .slice(0, 4);
+}
+
+/**
  * Map one route from the personalized engine (`/commute/recommendations`) to the
  * shape the route cards render. Missing values stay null so the UI shows "—"
  * instead of presenting an invented duration, fare or reliability.
@@ -112,10 +133,8 @@ function mapPersonalizedRoute(route, index, { isPrimary = false, tradeOffs = [],
   }));
   const primaryId = route.journeyId || route.id;
   const tradeoffLabels = isPrimary
-    ? tradeOffs
-        .map(toText)
-        .filter(Boolean)
-        .map((line) => ({ label: inWords(line, primaryId, mapRoutes), type: 'neutral', category: 'tradeoff' }))
+    ? mainTradeoffs(tradeOffs.map(toText).filter(Boolean).map((line) => inWords(line, primaryId, mapRoutes)))
+        .map((label) => ({ label, type: 'neutral', category: 'tradeoff' }))
     : [];
 
   const reliability = route.reliability;
@@ -253,6 +272,20 @@ function normalizeCommuteResponse(rawResponse) {
  * @returns {Promise<Object>} Normalized plan result
  */
 export async function requestPlan(planData) {
+  return nameDestination(await fetchPlan(planData), planData.destination);
+}
+
+/** The planner writes "Destination College" in its steps; say where that is. */
+function nameDestination(result, destination) {
+  if (!destination) return result;
+  const routes = [result?.recommendation?.route, ...(result?.alternatives || [])].filter(Boolean);
+  for (const leg of routes.flatMap((route) => route.legs || [])) {
+    if (leg.description) leg.description = leg.description.replaceAll('Destination College', destination);
+  }
+  return result;
+}
+
+async function fetchPlan(planData) {
   const token = readAuthToken();
   if (token) {
     try {

@@ -16,6 +16,8 @@ import {
   Trash2,
 } from 'lucide-react';
 import { Alert } from './ui';
+import PasswordModal from './PasswordModal';
+import { changePassword } from '../services/auth';
 import { readThemePreference, writeThemePreference, applyTheme } from '../utils/uiPreferences';
 import { readProfileExtras, writeProfileExtras } from '../utils/profileExtras';
 import { updateUserProfile } from '../services/auth';
@@ -132,6 +134,7 @@ export default function AccountProfileCard({
   const [draft, setDraft] = useState({});
   const [selectedTheme, setSelectedTheme] = useState(() => readThemePreference());
   const [isSaving, setIsSaving] = useState(false);
+  const [isPasswordOpen, setIsPasswordOpen] = useState(false);
   const [notice, setNotice] = useState('');
   const [saveError, setSaveError] = useState(null);
   const fileInputRef = useRef(null);
@@ -462,7 +465,9 @@ export default function AccountProfileCard({
                 {displayName}
               </h2>
               <p className="text-sm text-white/95 mt-1 break-words">{values.college_name || 'College not added'}</p>
-              <p className="text-xs text-white/85 mt-0.5 break-all">{user?.email || 'Email not added'}</p>
+              <p className="text-xs text-white/85 mt-0.5 break-words [overflow-wrap:anywhere]">
+                {user?.email ? <>{user.email.split('@')[0]}<wbr />@{user.email.split('@')[1]}</> : 'Email not added'}
+              </p>
               {(values.department || values.student_id) && (
                 <p className="mt-2 flex flex-wrap gap-1.5 text-[11px] font-bold">
                   {values.department && <span className="rounded-full bg-white/15 border border-white/25 px-2.5 py-0.5">{values.department}</span>}
@@ -557,9 +562,17 @@ export default function AccountProfileCard({
           {isRefreshingSession
             ? 'Checking your session…'
             : lastVerifiedAt
-              ? `Signed in on this device. Last checked ${new Date(lastVerifiedAt).toLocaleString()}.`
+              ? `Signed in on this device. Last checked ${new Date(lastVerifiedAt).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}.`
               : 'Signed in on this device.'}
         </p>
+        <div className="flex flex-col sm:flex-row gap-2">
+          <button
+            type="button"
+            onClick={() => setIsPasswordOpen(true)}
+            className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 px-4 py-2 text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+          >
+            Change password
+          </button>
         {onRequestSignOut && (
           <button
             type="button"
@@ -570,7 +583,16 @@ export default function AccountProfileCard({
             Sign out
           </button>
         )}
+        </div>
       </div>
+      <PasswordModal
+        isOpen={isPasswordOpen}
+        onClose={() => setIsPasswordOpen(false)}
+        onSubmit={async ({ current, next }) => {
+          await changePassword(current, next);
+          announce('Password changed.');
+        }}
+      />
     </section>
   );
 }

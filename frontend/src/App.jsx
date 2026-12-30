@@ -88,7 +88,9 @@ import {
   registerAccount,
   fetchCurrentUser,
   signOut,
+  resetPassword,
 } from './services/auth';
+import PasswordModal from './components/PasswordModal';
 import { AUTH_SESSION_EXPIRED_EVENT, AUTH_SESSION_KEY, readAuthSession } from './utils/authSession';
 import {
   clearShareTargetData,
@@ -430,6 +432,7 @@ export default function App() {
 
     if (isSupabaseConfigured && supabase) {
       const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+        if (event === 'PASSWORD_RECOVERY') setIsResetPasswordOpen(true);
         if ((event === 'SIGNED_IN' || event === 'USER_UPDATED') && session?.access_token) {
           signInWithSupabaseToken(session.access_token)
             .then((appSession) => sessionResource.setData(appSession))
@@ -456,6 +459,10 @@ export default function App() {
 
   // Day 8 — PWA Share Target: content shared INTO the app from the OS share
   // sheet. Consumed once by the report composer, then cleared.
+  // "Forgot password": the emailed link lands here and asks for a new one
+  const [isResetPasswordOpen, setIsResetPasswordOpen] = useState(
+    () => typeof window !== 'undefined' && window.location.hash.includes('type=recovery')
+  );
   const [sharedReportPrefill, setSharedReportPrefill] = useState(null);
   const [sharedPrefillKey, setSharedPrefillKey] = useState(0);
 
@@ -1623,6 +1630,18 @@ export default function App() {
       />
 
       {/* Modals */}
+      <PasswordModal
+        isReset
+        isOpen={isResetPasswordOpen}
+        onClose={() => setIsResetPasswordOpen(false)}
+        onSubmit={async ({ next }) => {
+          const { data } = (await supabase?.auth.getSession()) || {};
+          if (!data?.session) throw new Error('That reset link has expired. Ask for a new one.');
+          sessionResource.setData(await resetPassword(data.session.access_token, next));
+          showToast('Password changed. You are signed in.', 'success');
+        }}
+      />
+
       <CreateReportModal
         isOpen={isReportModalOpen}
         onClose={() => setIsReportModalOpen(false)}
@@ -1637,6 +1656,7 @@ export default function App() {
         onClose={() => setIsGroupModalOpen(false)}
         onSubmit={handleCreateGroup}
         isSubmitting={isSubmittingGroup}
+        defaultDestination={profileTrip.destination}
       />
 
       <FeedbackModal

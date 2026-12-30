@@ -299,7 +299,7 @@ export default function PlannerPage({
         <aside
           ref={mapRef}
           aria-label="Trip map"
-          className={`order-first isolate w-full min-w-0 h-[300px] sm:h-[380px] rounded-3xl overflow-hidden border border-slate-200 dark:border-white/10 shadow-xl shadow-slate-900/5 bg-white dark:bg-slate-900 ${
+          className={`${subTab === 'planner' ? 'order-first' : ''} isolate w-full min-w-0 h-[300px] sm:h-[380px] rounded-3xl overflow-hidden border border-slate-200 dark:border-white/10 shadow-xl shadow-slate-900/5 bg-white dark:bg-slate-900 ${
             isMapWide ? 'lg:h-[72vh]' : 'lg:order-none lg:sticky lg:top-28 lg:h-[calc(100vh-8.5rem)] lg:min-h-[480px]'
           }`}
         >

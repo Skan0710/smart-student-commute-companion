@@ -55,7 +55,8 @@ export function formatInlineText(text) {
     }
 
     // Markdown link: [Title](https://...)
-    const linkMatch = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    // Web links only: a "javascript:" address must never become clickable
+    const linkMatch = part.match(/^\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)$/i);
     if (linkMatch) {
       return (
         <a

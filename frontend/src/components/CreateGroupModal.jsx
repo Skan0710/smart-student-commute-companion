@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Users, ShieldCheck, Plus } from 'lucide-react';
 import { Modal, Input, Select, Textarea } from './ui';
 import {
@@ -18,18 +18,35 @@ const FIELD_IDS = {
   notes: 'group-notes',
 };
 
-export default function CreateGroupModal({ isOpen, onClose, onSubmit, isSubmitting }) {
+/** The next quarter hour at least 15 minutes away, as "08:15 AM". */
+function soonLabel(now = Date.now()) {
+  const quarter = 15 * 60000;
+  return new Date(Math.ceil((now + quarter) / quarter) * quarter)
+    .toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+}
+
+export default function CreateGroupModal({ isOpen, onClose, onSubmit, isSubmitting, defaultDestination = '' }) {
   const [formData, setFormData] = useState({
     creator_pseudonym: '',
     origin_area: '',
-    destination_college: 'IIT Bombay Powai',
-    departure_time: '08:15 AM',
+    destination_college: '',
+    departure_time: '',
     mode: 'Shared Auto / Cab',
     max_members: 3,
     notes: ''
   });
 
   const [errors, setErrors] = useState({});
+
+  // Filled as the form opens: the student's college and a time later than now
+  useEffect(() => {
+    if (!isOpen) return;
+    setFormData((prev) => ({
+      ...prev,
+      destination_college: prev.destination_college || defaultDestination,
+      departure_time: soonLabel(),
+    }));
+  }, [isOpen, defaultDestination]);
 
   if (!isOpen) return null;
 

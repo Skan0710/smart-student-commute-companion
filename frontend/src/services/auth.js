@@ -242,17 +242,40 @@ export async function updateUserProfile(userId, payload) {
   return updatedUser;
 }
 
+/** Change the signed-in student's password; other devices are signed out. */
+export async function changePassword(currentPassword, newPassword) {
+  return storeSession(
+    await request('/auth/password', {
+      method: 'POST',
+      body: JSON.stringify({ current_password: currentPassword, new_password: newPassword }),
+    }, SLOW_TIMEOUT_MS)
+  );
+}
+
+/** Finish "Forgot password" with the Supabase session from the emailed link. */
+export async function resetPassword(accessToken, newPassword) {
+  return storeSession(
+    await request('/auth/password-reset', {
+      method: 'POST',
+      body: JSON.stringify({ access_token: accessToken, new_password: newPassword }),
+    }, SLOW_TIMEOUT_MS)
+  );
+}
+
+async function storeSession(data) {
+  writeAuthSession({ token: await sessionCredential(data), user: data.user });
+  return readAuthSession();
+}
+
 /**
- * Sign out: drop the session from this device.
- * The browser session cookie is expired through POST /auth/logout. Signed
- * tokens are stateless, so a token copied before sign-out stays valid until
- * its 24h expiry (documented limitation).
+ * Sign out: end the session on the server and drop it from this device.
  *
  * @returns {null}
  */
 export function signOut() {
-  clearAuthSession();
-  // Expire the HttpOnly cookie; the device is signed out even if this fails.
+  // Sent first, while the token is still here to be revoked. The device is
+  // signed out even if the request fails.
   request('/auth/logout', { method: 'POST', body: '{}' }).catch(() => {});
+  clearAuthSession();
   return null;
 }
