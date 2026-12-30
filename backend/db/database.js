@@ -117,6 +117,17 @@ function initDb(overrideDb) {
     CREATE INDEX IF NOT EXISTS idx_users_role ON users(role);
   `);
   ensureColumnExists(activeDb, 'users', 'profile_picture', 'TEXT');
+  // Account security: proof of email ownership, "sign out everywhere" counter,
+  // the linked Supabase identity, and sessions ended by logout.
+  ensureColumnExists(activeDb, 'users', 'email_verified', 'INTEGER NOT NULL DEFAULT 0');
+  ensureColumnExists(activeDb, 'users', 'token_version', 'INTEGER NOT NULL DEFAULT 0');
+  ensureColumnExists(activeDb, 'users', 'supabase_id', 'TEXT');
+  activeDb.exec(`
+    CREATE TABLE IF NOT EXISTS revoked_sessions (
+      jti TEXT PRIMARY KEY,
+      expires_at INTEGER NOT NULL
+    );
+  `);
 
   // 7. Student Domain Relationships (Day 6)
   activeDb.exec(`

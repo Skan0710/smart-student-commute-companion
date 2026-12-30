@@ -9,9 +9,7 @@
  * - enforceRideGroupOwnership: Protects student ride groups from unauthorized mutation/deletion (403 Forbidden)
  */
 
-const { verifyToken } = require('../utils/token');
-const { getSupabaseClient } = require('../db/supabase');
-const { authService } = require('../services/authService');
+const { verifySession } = require('../utils/session');
 const { UnauthorizedError, ForbiddenError, NotFoundError } = require('../errors');
 const { rideGroupRepository } = require('../repositories/RideGroupRepository');
 const { canModifyOwnedRecord } = require('../utils/ownership');
@@ -79,43 +77,10 @@ function authenticate(req, res, next) {
       throw new UnauthorizedError('Authentication token is required');
     }
 
-    let payload;
-    try {
-      payload = verifyToken(credential.token);
-    } catch (tokenErr) {
-      const supabase = getSupabaseClient();
-      if (supabase) {
-        return supabase.auth.getUser(credential.token).then(({ data, error }) => {
-                    if (!error && data?.user?.email && data.user.email_confirmed_at) {
-            const u = data.user;
-            const meta = u.user_metadata || {};
-            const email = String(u.email || '').trim().toLowerCase();
-            const displayName = meta.full_name || meta.name || email.split('@')[0] || 'Student';
-            const avatarUrl = meta.avatar_url || meta.picture || null;
-            const collegeName = meta.college_name || 'Dwarkadas J. Sanghvi College of Engineering';
-
-            const { user } = authService.loginWithSupabase({
-              email,
-              name: displayName,
-              picture: avatarUrl,
-              college_name: collegeName,
-              supabase_id: u.id
-            });
-
-            req.user = {
-              id: user.id,
-              email: user.email,
-              role: user.role || 'student',
-              full_name: user.full_name || '',
-              college_name: user.college_name || ''
-            };
-            return next();
-          }
-          next(tokenErr);
-        }).catch(() => next(tokenErr));
-      }
-      throw tokenErr;
-    }
+    // Only this server's own sessions are accepted, so logout and password
+    // changes take effect at once. Supabase tokens are exchanged for one at
+    // /auth/supabase-session.
+    const payload = verifySession(credential.token);
     if (credential.source === 'cookie') assertSameOrigin(req);
 
     // Attach verified user identity context
@@ -151,7 +116,7 @@ function optionalAuthenticate(req, res, next) {
   }
 
   try {
-    const payload = verifyToken(credential.token);
+    const payload = verifySession(credential.token);
     if (credential.source === 'cookie') assertSameOrigin(req);
     req.user = {
       id: payload.sub,

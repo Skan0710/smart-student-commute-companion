@@ -9,7 +9,10 @@ const { verifyGoogleIdToken } = require('../services/googleIdentityService');
 const { getSupabaseClient } = require('../db/supabase');
 const { verifyEmailLegitimacy } = require('../services/emailVerificationService');
 const { created, success } = require('../utils/apiResponse');
-const { setSessionCookie, clearSessionCookie } = require('../utils/sessionCookie');
+const { setSessionCookie, clearSessionCookie, readSessionCookie } = require('../utils/sessionCookie');
+const { revokeToken } = require('../utils/session');
+const { isBreachedPassword } = require('../utils/breachedPassword');
+const { BadRequestError, UnauthorizedError } = require('../errors');
 const { sanitizeProfilePicture } = require('../utils/imageSecurity');
 
 /**
@@ -31,16 +34,19 @@ async function register(req, res, next) {
       });
     }
 
+    await assertNotBreached(req, req.body.password);
+
     const user = authService.register(req.body);
 
     // Sync account creation to Supabase Authentication if configured
     try {
       const supabase = getSupabaseClient();
       if (supabase) {
-        await supabase.auth.admin.createUser({
+        const { data } = await supabase.auth.admin.createUser({
           email: req.body.email.trim().toLowerCase(),
           password: req.body.password,
-          email_confirm: true,
+          // Nobody has proven they own this address yet
+          email_confirm: false,
           // Server-only claim the database's RLS policies trust to map this
           // Supabase identity to the application user id (user_metadata is
           // client-editable and must never be used for authorization).
@@ -50,6 +56,7 @@ async function register(req, res, next) {
             college_name: req.body.college_name
           }
         });
+        authService.userRepo.setSupabaseId(user.id, data?.user?.id);
       }
     } catch (supaErr) {
       console.warn('[Supabase Auth Sync]', supaErr.message);
@@ -86,13 +93,18 @@ async function login(req, res, next) {
         });
         if (supaAuth?.user && !supaErr) {
           const meta = supaAuth.user.user_metadata || {};
-          // An account with this email may already exist locally (with a
-          // different password). Only a confirmed email may open it.
-          const existingUser = authService.userRepo.findByEmail(req.body.email);
-          if (existingUser && !supaAuth.user.email_confirmed_at) {
+          // An account with this email may already exist here with a different
+          // password. Only a confirmed email may open it.
+          if (!supaAuth.user.email_confirmed_at) {
             throw localErr;
           }
-          const createdUser = existingUser || authService.userRepo.create({
+          const existingUser = authService.userRepo.findByEmail(req.body.email);
+          if (existingUser) {
+            // The owner of a confirmed address: their password is this one now,
+            // and whatever was set before they proved it stops working
+            await authService.replacePassword(existingUser, req.body.password, supaAuth.user.id);
+          }
+          const account = existingUser || authService.userRepo.create({
             email: req.body.email,
             password: req.body.password,
             full_name: meta.full_name || req.body.email.split('@')[0],
@@ -100,7 +112,9 @@ async function login(req, res, next) {
             profile_picture: meta.avatar_url || meta.picture || null,
             role: 'student'
           });
-          sessionResult = authService._issueSession(createdUser, supaAuth.session);
+          authService.userRepo.markEmailVerified(account.id);
+          authService.userRepo.setSupabaseId(account.id, supaAuth.user.id);
+          sessionResult = authService._issueSession(account);
         } else {
           throw localErr;
         }
@@ -109,32 +123,13 @@ async function login(req, res, next) {
       }
     }
 
-    // Attempt to acquire Supabase tokens if available
-    try {
-      const supabase = getSupabaseClient();
-      if (supabase && !sessionResult.supabase_token) {
-        const { data: supaAuth } = await supabase.auth.signInWithPassword({
-          email: req.body.email,
-          password: req.body.password
-        });
-        if (supaAuth?.session) {
-          sessionResult.supabase_token = supaAuth.session.access_token;
-          sessionResult.supabase_refresh_token = supaAuth.session.refresh_token;
-        }
-      }
-    } catch (e) {
-      // Non-fatal
-    }
-
     setSessionCookie(req, res, sessionResult.token);
 
     return success(res, {
       message: 'Login successful',
       token: sessionResult.token,
       session_transport: 'cookie',
-      user: sessionResult.user,
-      supabase_token: sessionResult.supabase_token || null,
-      supabase_refresh_token: sessionResult.supabase_refresh_token || null
+      user: sessionResult.user
     });
   } catch (err) {
     next(err);
@@ -142,13 +137,61 @@ async function login(req, res, next) {
 }
 
 /**
- * Ends the browser session by expiring the HttpOnly cookie. Idempotent and
- * safe to call while signed out. (Bearer tokens are stateless and simply
- * expire; clients discard them.)
+ * Ends this session: the token stops working and the cookie is expired.
+ * Idempotent and safe to call while signed out.
  */
 function logout(req, res) {
+  const header = req.headers.authorization;
+  if (typeof header === 'string' && header.startsWith('Bearer ')) revokeToken(header.slice(7).trim());
+  revokeToken(readSessionCookie(req));
   clearSessionCookie(req, res);
   return success(res, { message: 'Signed out' });
+}
+
+async function assertNotBreached(req, password) {
+  if (!req.app.locals.checkBreachedPasswords) return;
+  if (await isBreachedPassword(password)) {
+    throw new BadRequestError(
+      'That password has appeared in a data breach, so it is easy to guess. Choose a different one.',
+      'BREACHED_PASSWORD'
+    );
+  }
+}
+
+function sendSession(req, res, { user, token }, message) {
+  setSessionCookie(req, res, token);
+  return success(res, { message, token, session_transport: 'cookie', user });
+}
+
+/** Signed-in password change. */
+async function changePassword(req, res, next) {
+  try {
+    await assertNotBreached(req, req.body.new_password);
+    const session = await authService.changePassword(req.user.id, req.body.current_password, req.body.new_password);
+    return sendSession(req, res, session, 'Password changed');
+  } catch (err) {
+    next(err);
+  }
+}
+
+/** Finishes "Forgot password": the emailed link gave the browser a Supabase session. */
+async function resetPassword(req, res, next) {
+  try {
+    const supabase = getSupabaseClient();
+    if (!supabase) throw new BadRequestError('Password reset is not available on this server.', 'RESET_UNAVAILABLE');
+    const { data, error } = await supabase.auth.getUser(req.body.access_token);
+    if (error || !data?.user?.email || !data.user.email_confirmed_at) {
+      throw new UnauthorizedError('That reset link has expired. Ask for a new one.');
+    }
+    await assertNotBreached(req, req.body.new_password);
+    const user = authService.userRepo.findByEmail(data.user.email);
+    if (!user) throw new UnauthorizedError('No account uses that email.');
+    authService.userRepo.markEmailVerified(user.id);
+    const session = await authService.replacePassword(user, req.body.new_password, data.user.id);
+    return sendSession(req, res, session, 'Password changed');
+  } catch (err) {
+    next(err);
+  }
 }
 
 /**
@@ -319,6 +362,8 @@ module.exports = {
   validateEmail,
   register,
   logout,
+  changePassword,
+  resetPassword,
   login,
   googleLogin,
   getMe,

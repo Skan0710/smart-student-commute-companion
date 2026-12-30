@@ -10,6 +10,8 @@ const {
   validateEmail,
   login,
   logout,
+  changePassword,
+  resetPassword,
   googleLogin,
   supabaseSessionLogin,
   getMe,
@@ -17,7 +19,7 @@ const {
   updateUserProfile,
   listUsers
 } = require('../controllers/authController');
-const { validate, registerSchema, loginSchema, updateProfileSchema, googleLoginSchema } = require('../validators');
+const { validate, registerSchema, loginSchema, updateProfileSchema, googleLoginSchema, changePasswordSchema, resetPasswordSchema } = require('../validators');
 const { authenticate, requireRole, requireUserOwnership } = require('../middleware/authMiddleware');
 
 function createAuthRoutes() {
@@ -27,6 +29,8 @@ function createAuthRoutes() {
   router.post('/auth/register', validate({ body: registerSchema }), register);
   router.post('/auth/login', validate({ body: loginSchema }), login);
   router.post('/auth/logout', logout);
+  router.post('/auth/password', authenticate, validate({ body: changePasswordSchema }), changePassword);
+  router.post('/auth/password-reset', validate({ body: resetPasswordSchema }), resetPassword);
   router.post('/auth/google', validate({ body: googleLoginSchema }), googleLogin);
   router.post('/auth/supabase-session', supabaseSessionLogin);
   router.get('/auth/me', authenticate, getMe);

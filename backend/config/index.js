@@ -1,7 +1,18 @@
 const path = require('path');
 const fs = require('fs');
 const dotenv = require('dotenv');
-const { z } = require('zod');
+const { z } = require('../utils/zod');
+
+// Test scripts must never reach the real Supabase or AI accounts: they register
+// throwaway students. An empty value here wins over the .env file, and is
+// inherited by any server a script starts. A script may still set its own.
+const entryScript = process.argv[1] || '';
+const isTestScript = /[\\/]scripts[\\/](?:test|verify|integration|smoke)_[^\\/]*$/.test(entryScript);
+if (isTestScript) {
+  for (const name of ['SUPABASE_URL', 'SUPABASE_SERVICE_ROLE_KEY', 'SUPABASE_ANON_KEY', 'GROQ_API_KEY', 'GEMINI_API_KEY']) {
+    if (process.env[name] === undefined) process.env[name] = '';
+  }
+}
 
 // 1. Locate and load environment files safely
 // Checks backend/.env first, then root .env
@@ -23,7 +34,7 @@ const MIN_JWT_SECRET_LENGTH = 32;
 const envSchema = z.object({
   PORT: z.coerce
     .number({
-      invalid_type_error: 'PORT must be a valid number'
+      error: 'PORT must be a valid number'
     })
     .int('PORT must be an integer')
     .min(1, 'PORT must be between 1 and 65535')
@@ -36,13 +47,13 @@ const envSchema = z.object({
 
   NODE_ENV: z
     .enum(['development', 'production', 'test'], {
-      errorMap: () => ({ message: "NODE_ENV must be one of: 'development', 'production', 'test'" })
+      error: "NODE_ENV must be one of: 'development', 'production', 'test'"
     })
     .default('development'),
 
   CLIENT_URL: z
     .string({
-      required_error: 'CLIENT_URL is required'
+      error: (issue) => (issue.input === undefined ? 'CLIENT_URL is required' : undefined)
     })
     .url('CLIENT_URL must be a valid URL (e.g., http://localhost:5173 or https://myapp.com)')
     .default('http://localhost:5173'),
@@ -277,6 +288,13 @@ function testCopyOfDatabase(script) {
     const source = new DatabaseSync(defaultDbPath, { readOnly: true });
     source.prepare('VACUUM INTO ?').run(copy);
     source.close();
+    // A backlog of overdue reminders in the app's data would crowd a test's own
+    // reminder out of the scheduler's batch
+    const fresh = new DatabaseSync(copy);
+    if (fresh.prepare("SELECT 1 FROM sqlite_master WHERE name = 'reminders'").get()) {
+      fresh.exec("UPDATE reminders SET status = 'cancelled' WHERE status = 'scheduled'");
+    }
+    fresh.close();
   }
   // Handed on to any server the script starts
   process.env.DATABASE_PATH = copy;
@@ -291,9 +309,6 @@ function testCopyOfDatabase(script) {
   });
   return copy;
 }
-
-const entryScript = process.argv[1] || '';
-const isTestScript = /[\\/]scripts[\\/](?:test|verify|integration|smoke)_[^\\/]*$/.test(entryScript);
 
 let resolvedDbPath = defaultDbPath;
 if (validatedConfig.DATABASE_PATH) resolvedDbPath = path.resolve(process.cwd(), validatedConfig.DATABASE_PATH);

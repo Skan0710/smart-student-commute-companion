@@ -113,6 +113,37 @@ class UserRepository {
     return this.findById(id);
   }
 
+  /** Security columns, kept off the User model so no response can carry them. */
+  getSecurity(id) {
+    return this.database
+      .prepare('SELECT email_verified, token_version, supabase_id FROM users WHERE id = ?')
+      .get(id) || null;
+  }
+
+  markEmailVerified(id) {
+    this.database.prepare('UPDATE users SET email_verified = 1 WHERE id = ?').run(id);
+  }
+
+  setSupabaseId(id, supabaseId) {
+    if (supabaseId) this.database.prepare('UPDATE users SET supabase_id = ? WHERE id = ?').run(supabaseId, id);
+  }
+
+  /** Ends every session issued so far for this account. */
+  bumpTokenVersion(id) {
+    this.database.prepare('UPDATE users SET token_version = token_version + 1 WHERE id = ?').run(id);
+  }
+
+  revokeSession(jti, expiresAtSeconds) {
+    this.database.prepare('DELETE FROM revoked_sessions WHERE expires_at < ?').run(Math.floor(Date.now() / 1000));
+    this.database
+      .prepare('INSERT OR IGNORE INTO revoked_sessions (jti, expires_at) VALUES (?, ?)')
+      .run(jti, expiresAtSeconds);
+  }
+
+  isSessionRevoked(jti) {
+    return Boolean(this.database.prepare('SELECT 1 FROM revoked_sessions WHERE jti = ?').get(jti));
+  }
+
   /**
    * Deletes a user by identifier.
    *

@@ -62,6 +62,8 @@ function createApp(options = {}) {
   // 2b. Abuse protection (rate limits + signup honeypot), mounted before routes
   const rateLimiters = createRateLimiters(options.rateLimits);
   app.locals.rateLimiters = rateLimiters;
+  // Off by default so tests never depend on the network; the server turns it on
+  app.locals.checkBreachedPasswords = Boolean(options.checkBreachedPasswords);
   applyRateLimits(app, rateLimiters);
 
   // 3. Health check endpoints (root & API)

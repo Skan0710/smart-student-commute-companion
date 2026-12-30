@@ -1,4 +1,4 @@
-const { z } = require('zod');
+const { z } = require('../utils/zod');
 const { reportService } = require('../services');
 const { ValidationError } = require('../errors');
 const { success, created, paginated } = require('../utils/apiResponse');

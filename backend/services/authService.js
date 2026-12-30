@@ -7,7 +7,7 @@
 
 const { userRepository } = require('../repositories/UserRepository');
 const { getSupabaseClient } = require('../db/supabase');
-const { ConflictError, UnauthorizedError, NotFoundError } = require('../errors');
+const { ConflictError, UnauthorizedError, NotFoundError, BadRequestError } = require('../errors');
 const { signToken } = require('../utils/token');
 const crypto = require('crypto');
 const { hashPassword, verifyPassword, needsRehash } = require('../utils/password');
@@ -20,6 +20,17 @@ let dummyHash = null;
 function getDummyHash() {
   if (!dummyHash) dummyHash = hashPassword(crypto.randomBytes(16).toString('hex'));
   return dummyHash;
+}
+
+async function setSupabasePassword(supabaseId, password) {
+  const supabase = supabaseId && getSupabaseClient();
+  if (!supabase?.auth.admin) return;
+  try {
+    const { error } = await supabase.auth.admin.updateUserById(supabaseId, { password });
+    if (error) console.warn('[Supabase Auth Sync]', error.message);
+  } catch (err) {
+    console.warn('[Supabase Auth Sync]', err.message);
+  }
 }
 
 class AuthService {
@@ -102,8 +113,55 @@ class AuthService {
         profile_picture: profile.picture || null,
         role: 'student'
       });
+      this.userRepo.markEmailVerified(user.id);
+    } else {
+      this.claimVerifiedEmail(user, profile.supabase_id);
     }
+    this.userRepo.setSupabaseId(user.id, profile.supabase_id);
 
+    return this._issueSession(user);
+  }
+
+  /**
+   * Called when somebody proves they own an account's email. A password set on
+   * the account before that proof may belong to someone who registered with an
+   * address that was never theirs, so it stops working and every earlier
+   * session ends. The owner can set a new password with "Forgot password".
+   */
+  claimVerifiedEmail(user, supabaseId = null) {
+    const security = this.userRepo.getSecurity(user.id);
+    if (!security || security.email_verified) return;
+    const unguessable = `${crypto.randomBytes(32).toString('base64url')}Aa1`;
+    this.userRepo.update(user.id, { password_hash: hashPassword(unguessable) });
+    this.userRepo.bumpTokenVersion(user.id);
+    this.userRepo.markEmailVerified(user.id);
+    setSupabasePassword(supabaseId || security.supabase_id, unguessable);
+  }
+
+  /** Checks the current password, then replaces it and ends other sessions. */
+  async changePassword(userId, currentPassword, newPassword) {
+    const user = this.userRepo.findById(userId);
+    if (!user || !user.verifyPassword(currentPassword)) {
+      throw new BadRequestError('Your current password is not correct.', 'WRONG_PASSWORD');
+    }
+    // Find the linked Supabase identity so its old password stops working too
+    let supabaseId = this.userRepo.getSecurity(userId).supabase_id;
+    const supabase = getSupabaseClient();
+    if (!supabaseId && supabase) {
+      const { data } = await supabase.auth
+        .signInWithPassword({ email: user.email, password: currentPassword })
+        .catch(() => ({ data: null }));
+      supabaseId = data?.user?.id || null;
+    }
+    return this.replacePassword(user, newPassword, supabaseId);
+  }
+
+  /** Sets a new password for someone who has already proven who they are. */
+  async replacePassword(user, newPassword, supabaseId = null) {
+    this.userRepo.update(user.id, { password_hash: hashPassword(newPassword) });
+    this.userRepo.bumpTokenVersion(user.id);
+    this.userRepo.setSupabaseId(user.id, supabaseId);
+    await setSupabasePassword(supabaseId || this.userRepo.getSecurity(user.id).supabase_id, newPassword);
     return this._issueSession(user);
   }
 
@@ -119,7 +177,9 @@ class AuthService {
       email: user.email,
       role: user.role,
       full_name: user.full_name,
-      college_name: user.college_name
+      college_name: user.college_name,
+      tv: this.userRepo.getSecurity?.(user.id)?.token_version || 0,
+      jti: crypto.randomUUID()
     });
 
     return {
@@ -155,6 +215,9 @@ class AuthService {
         profile_picture: profile.picture || profile.avatar_url || null,
         role: 'student'
       });
+      this.userRepo.markEmailVerified(user.id);
+    } else {
+      this.claimVerifiedEmail(user);
     }
 
     return this._issueSession(user);

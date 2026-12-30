@@ -46,7 +46,8 @@ io.on('connection', (socket) => {
 });
 
 // 4. Create Express app with Socket.IO instance and attach to HTTP server
-const app = createApp({ io });
+const app = createApp({ io, checkBreachedPasswords: // Only a real server run calls the breach list, not tests that import this file
+  require.main === module && process.env.PASSWORD_BREACH_CHECK !== 'off' });
 server.on('request', app);
 
 // 5. Graceful shutdown handler

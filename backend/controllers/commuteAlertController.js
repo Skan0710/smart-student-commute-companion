@@ -133,9 +133,9 @@ async function getAlertStatus(req, res, next) {
 async function triggerProcessing(req, res, next) {
   try {
     const report = await commuteAlertProcessingService.runProcessingJob({
+      ...req.body,
       trigger: 'manual_admin',
-      requestingUser: req.user,
-      ...req.body
+      requestingUser: req.user
     });
 
     return success(res, {

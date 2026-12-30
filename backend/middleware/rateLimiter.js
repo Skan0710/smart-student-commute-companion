@@ -43,7 +43,14 @@ const DEFAULT_LIMITS = {
   // Endpoints that fan out to external services (routing, geocoding)
   heavy: { windowMs: MINUTE, max: 60 },
   // Paid LLM calls and CPU-heavy OCR: chatbot, study-plan generator, timetable scan
-  ai: { windowMs: MINUTE, max: 10 }
+  ai: { windowMs: MINUTE, max: 10 },
+  // Daily ceilings, per student (or address) and for everyone together, so a
+  // script cannot run up the AI bill overnight
+  aiDaily: { windowMs: 24 * 60 * MINUTE, max: 100 },
+  aiGlobal: { windowMs: 24 * 60 * MINUTE, max: 1500 },
+  // Email check (does a DNS lookup) and the other credential endpoints
+  validateEmail: { windowMs: 15 * MINUTE, max: 60 },
+  credential: { windowMs: 15 * MINUTE, max: 30 }
 };
 
 /**
@@ -173,7 +180,11 @@ function createRateLimiters(overrides = {}) {
     register: createRateLimiter({ name: 'register', ...cfg.register }),
     publicWrite: createRateLimiter({ name: 'public-write', ...cfg.publicWrite }),
     heavy: createRateLimiter({ name: 'heavy', ...cfg.heavy }),
-    ai: createRateLimiter({ name: 'ai', keyFn: aiBudgetKey, ...cfg.ai })
+    ai: createRateLimiter({ name: 'ai', keyFn: aiBudgetKey, ...cfg.ai }),
+    aiDaily: createRateLimiter({ name: 'ai-daily', keyFn: aiBudgetKey, ...cfg.aiDaily }),
+    aiGlobal: createRateLimiter({ name: 'ai-global', keyFn: () => 'all', ...cfg.aiGlobal }),
+    validateEmail: createRateLimiter({ name: 'validate-email', ...cfg.validateEmail }),
+    credential: createRateLimiter({ name: 'credential', ...cfg.credential })
   };
 }
 
@@ -223,7 +234,10 @@ function applyRateLimits(app, limiters) {
   app.post('/api/feedback', honeypot('website'));
 
   app.use(['/api/plan', '/api/transit'], limiters.heavy);
-  app.use(['/api/chat', '/api/academic/timetable/scan', '/api/academic/ai-study-plan'], limiters.ai);
+  app.use(['/api/chat', '/api/academic/timetable/scan', '/api/academic/ai-study-plan'], limiters.ai, limiters.aiDaily, limiters.aiGlobal);
+
+  app.post('/api/auth/validate-email', limiters.validateEmail);
+  app.post(['/api/auth/supabase-session', '/api/auth/password', '/api/auth/password-reset'], limiters.credential);
 }
 
 module.exports = {
