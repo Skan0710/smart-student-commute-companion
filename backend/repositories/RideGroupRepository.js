@@ -6,6 +6,7 @@
 
 const { getConnection } = require('../db/connection');
 const { RideGroup } = require('../models/RideGroup');
+const { LONGEST_LIFE, isRideOver } = require('../utils/rideExpiry');
 
 class RideGroupRepository {
   constructor(dbInstance) {
@@ -31,7 +32,7 @@ class RideGroupRepository {
   }
 
   /**
-   * Retrieves ride groups with database-level pagination and filtering.
+   * Retrieves the ride groups that have not left yet, filtered and paginated.
    *
    * @param {object} [options={}]
    * @returns {{ data: RideGroup[], total: number, page: number, limit: number, totalPages: number }}
@@ -41,8 +42,8 @@ class RideGroupRepository {
     const limit = Math.min(50, Math.max(1, Number(options.limit) || 20));
     const offset = (page - 1) * limit;
 
-    const conditions = [];
-    const params = [];
+    const conditions = ['created_at > ?'];
+    const params = [Date.now() - LONGEST_LIFE];
 
     if (options.mode) {
       conditions.push('LOWER(mode) = LOWER(?)');
@@ -64,21 +65,15 @@ class RideGroupRepository {
       }
     }
 
-    const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
-
-    const countStmt = this.database.prepare(`SELECT COUNT(*) as count FROM ride_groups ${whereClause}`);
-    const { count: total } = countStmt.get(...params);
-
-    const queryStmt = this.database.prepare(`
-      SELECT * FROM ride_groups
-      ${whereClause}
-      ORDER BY created_at DESC
-      LIMIT ? OFFSET ?
-    `);
-    const rows = queryStmt.all(...params, limit, offset);
+    // Expiry depends on the typed departure time, so it is judged here rather than in SQL
+    const open = this.database
+      .prepare(`SELECT * FROM ride_groups WHERE ${conditions.join(' AND ')} ORDER BY created_at DESC`)
+      .all(...params)
+      .filter((row) => !isRideOver(row));
+    const total = open.length;
 
     return {
-      data: rows.map(r => RideGroup.fromRow(r)),
+      data: open.slice(offset, offset + limit).map(r => RideGroup.fromRow(r)),
       total,
       page,
       limit,

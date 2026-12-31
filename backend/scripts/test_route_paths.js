@@ -69,8 +69,8 @@ test('Airoli to Vile Parle offers each way round, with a shared rickshaw from An
   assert.ok(has('TH,CR,WR', 'walk', 'Vile Parle'), all);
   assert.ok(has('TH,CR,M1,WR', 'walk', 'Vile Parle'), all);
   assert.ok(has('TH,CR,M1', 'shared', 'Andheri'), all);
-  // One suburban ticket for the whole 40 km all-train way round
-  assert.strictEqual(Math.min(...options.map((o) => o.fare)), 15);
+  // One suburban ticket for the whole 40 km all-train way round, with the Navi Mumbai surcharge
+  assert.strictEqual(Math.min(...options.map((o) => o.fare)), 20);
 });
 
 test('turning autos off removes every shared ride', () => {

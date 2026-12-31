@@ -21,6 +21,7 @@ const {
 const {
   CommuteArea,
   commuteAreaSchema,
+  tripPlaceSchema,
   checkAreaGranularity,
   classifyAreaType,
   sanitizeAreaName,
@@ -43,10 +44,10 @@ const preciseAddressPattern = /\b(flat|room|apt|apartment|house|bldg|building|fl
  * Uses CommuteArea coarse validation and enforces absence of forbidden privacy-sensitive fields.
  */
 const commutePlanRequestSchema = z.object({
-  origin: commuteAreaSchema.optional(),
-  startingArea: commuteAreaSchema.optional(),
-  destination: commuteAreaSchema.optional(),
-  collegeDestination: commuteAreaSchema.optional(),
+  origin: tripPlaceSchema.optional(),
+  startingArea: tripPlaceSchema.optional(),
+  destination: tripPlaceSchema.optional(),
+  collegeDestination: tripPlaceSchema.optional(),
   desiredArrivalTime: z.string().trim()
     .regex(strict24hTimeRegex, 'Desired arrival time must be in 24-hour HH:MM format (e.g. "09:00", "14:30")')
     .optional()
@@ -154,10 +155,10 @@ const sharedTravelQuerySchema = z.object({
  * transport mode preferences, and basic constraints.
  */
 const commuteCandidateRequestSchema = z.object({
-  startingArea: commuteAreaSchema.optional(),
-  origin: commuteAreaSchema.optional(),
-  collegeDestination: commuteAreaSchema.optional().default('D.J. Sanghvi College of Engineering'),
-  destination: commuteAreaSchema.optional(),
+  startingArea: tripPlaceSchema.optional(),
+  origin: tripPlaceSchema.optional(),
+  collegeDestination: tripPlaceSchema.optional().default('D.J. Sanghvi College of Engineering'),
+  destination: tripPlaceSchema.optional(),
   desiredDepartureTime: z.string().trim()
     .regex(strict24hTimeRegex, 'Desired departure time must be in 24-hour HH:MM format (e.g. "08:00")')
     .optional(),
@@ -241,10 +242,10 @@ const commuteCandidateRequestSchema = z.object({
  * Enforces privacy-safe coarse area input, timing constraints, and mode/route preferences.
  */
 const commuteRecommendationRequestSchema = z.object({
-  origin: commuteAreaSchema.optional(),
-  startingArea: commuteAreaSchema.optional(),
-  destination: commuteAreaSchema.optional(),
-  collegeDestination: commuteAreaSchema.optional(),
+  origin: tripPlaceSchema.optional(),
+  startingArea: tripPlaceSchema.optional(),
+  destination: tripPlaceSchema.optional(),
+  collegeDestination: tripPlaceSchema.optional(),
   desiredDepartureTime: z.string().trim()
     .regex(strict24hTimeRegex, 'Desired departure time must be in 24-hour HH:MM format (e.g. "08:00")')
     .optional(),

@@ -20,6 +20,7 @@ const {
   PersonalizedRecommendationExplanation
 } = require('../models/PersonalizedRecommendationExplanation');
 const { PROVENANCE_TIERS } = require('../models/CommuteContracts');
+const { checkAreaGranularity } = require('../models/CommuteArea');
 
 /**
  * Standard AI Fallback Reason Codes
@@ -235,6 +236,8 @@ class MockAiCommuteExplanationProvider extends AiCommuteExplanationProvider {
  */
 function sanitizeCoarseArea(location) {
   if (!location || typeof location !== 'string') return 'Departure Area';
+  // A pinned spot or a named building is the student's home; the AI is not told it
+  if (/\[[-\d.,\s]+\]$/.test(location)) return 'Departure Area';
 
   // Strip coordinate patterns like "19.1234, 72.8361" or standalone decimal coordinates
   let cleaned = location
@@ -243,6 +246,11 @@ function sanitizeCoarseArea(location) {
     // Strip internal room numbers, flat numbers, door numbers, building numbers
     .replace(/(?:flat|room|apt|door|house|building|bldg|plot|no\.?)\s*#?\s*\w+[\s,]*/gi, '')
     .replace(/\b\d{6}\b/g, '') // Indian PIN codes
+    // A society or building named in any part is left out too
+    .split(',')
+    .filter((part) => !part.trim() || checkAreaGranularity(part).valid)
+    .join(',')
+    .replace(/(,\s*)+,/g, ',')
     .replace(/\s{2,}/g, ' ')
     .replace(/^[\s,]+|[\s,]+$/g, '')
     .trim();

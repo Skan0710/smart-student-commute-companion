@@ -220,7 +220,14 @@ function railRide(lineKey, board, alight) {
   const track = rail.trackBetween(lineKey, board.index, alight.index);
   const km = +rail.pathKm(track.coordinates).toFixed(2);
   const minutes = rail.minutesBetween(lineKey, board.index, alight.index);
-  const [{ fare }] = ticketRides([{ mode: line.mode, line: lineKey, km, fromIndex: board.index, toIndex: alight.index }]);
+  const [{ fare }] = ticketRides([{
+    mode: line.mode,
+    line: lineKey,
+    km,
+    fromIndex: board.index,
+    toIndex: alight.index,
+    stations: [line.stations[board.index]?.name, line.stations[alight.index]?.name],
+  }]);
   return {
     mode: line.mode,
     lineName: line.name,
@@ -478,7 +485,10 @@ function findRailThenBusCandidate({ originCoords, destCoords, allowedModes, targ
     const scheduled = timeToMinutes(trip.arr_time) - timeToMinutes(trip.dep_time);
     const busMinutes = busRideMinutes(scheduled > 0 ? scheduled : Math.round(km * 3), stops);
     const busName = `Bus ${trip.route_short_name}`;
-    const { fare, approximate, note } = busFare(trip.agency_id, km);
+    const { fare, approximate, note } = busFare(trip.agency_id, km, {
+      routeName: trip.route_short_name,
+      ends: [stops[0], stops[stops.length - 1]],
+    });
     const ride = railRide(hub.line, board, hub);
     const busRide = {
       mode: 'bus',
@@ -669,10 +679,14 @@ function findTransitCandidates(originCoords, destCoords, arrivalTime = '09:00', 
     const rideKm = +(sameLine ? rail.rideKm(from.line, from.index, to.index) : Math.max(stopsKm, transitDistKm)).toFixed(2);
     let priced;
     if (modeName === 'bus') {
-      priced = busFare(trip.agency_id, rideKm);
+      priced = busFare(trip.agency_id, rideKm, {
+        routeName: trip.route_short_name,
+        ends: [intermediateStops[0], intermediateStops[intermediateStops.length - 1]],
+      });
     } else {
       const line = sameLine ? from.line : null;
-      priced = ticketRides([{ mode: modeName, line, km: rideKm, fromIndex: from?.index, toIndex: to?.index }])[0];
+      const stations = [intermediateStops[0]?.name, intermediateStops[intermediateStops.length - 1]?.name];
+      priced = ticketRides([{ mode: modeName, line, km: rideKm, fromIndex: from?.index, toIndex: to?.index, stations }])[0];
     }
     const fare = priced.fare;
 

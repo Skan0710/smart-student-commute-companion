@@ -6,13 +6,13 @@
  */
 
 const { z } = require('../utils/zod');
-const { commuteAreaSchema } = require('../models/CommuteArea');
+const { tripPlaceSchema } = require('../models/CommuteArea');
 const { findForbiddenPrivacyFields } = require('../models/CommutePlanInputDTO');
 const { transportModeEnum, routePreferenceEnum } = require('../models/CommuteContracts');
 
 const planCommuteSchema = z.object({
-  origin: commuteAreaSchema,
-  destination: commuteAreaSchema,
+  origin: tripPlaceSchema,
+  destination: tripPlaceSchema,
   desiredArrivalTime: z.string().trim()
     .regex(/^([01]\d|2[0-3]):([0-5]\d)$/, 'Desired arrival time must be in 24-hour HH:MM format')
     .optional()

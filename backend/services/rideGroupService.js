@@ -9,6 +9,7 @@ const { rideGroupRepository } = require('../repositories/RideGroupRepository');
 const { rideGroupMemberRepository } = require('../repositories/RideGroupMemberRepository');
 const { NotFoundError, BadRequestError, ForbiddenError } = require('../errors');
 const { canModifyOwnedRecord } = require('../utils/ownership');
+const { rideExpiry, isRideOver } = require('../utils/rideExpiry');
 
 class RideGroupService {
   constructor(repo = rideGroupRepository, memberRepo = rideGroupMemberRepository) {
@@ -26,7 +27,8 @@ class RideGroupService {
     const opts = typeof options === 'number' ? { limit: options } : (options || {});
     const result = this.repo.findWithPagination(opts);
     return {
-      groups: result.data.map(g => (g.toRow ? g.toRow() : g)),
+      // expires_at lets an open page drop a group when its time comes
+      groups: result.data.map(g => (g.toRow ? g.toRow() : g)).map(g => ({ ...g, expires_at: rideExpiry(g) })),
       pagination: {
         page: result.page,
         limit: result.limit,
@@ -82,6 +84,10 @@ class RideGroupService {
     const group = this.repo.findById(id);
     if (!group) {
       throw new NotFoundError('Ride group not found');
+    }
+
+    if (isRideOver(group)) {
+      throw new BadRequestError('This ride has already left', 'RIDE_OVER');
     }
 
     if (group.isFull()) {

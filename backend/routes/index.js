@@ -2,10 +2,12 @@ const express = require('express');
 
 const createHealthRoutes = require('./healthRoutes');
 const createPlanRoutes = require('./planRoutes');
+const createPlaceRoutes = require('./placeRoutes');
 const createReportRoutes = require('./reportRoutes');
 const createTransitRoutes = require('./transitRoutes');
 const createRideGroupRoutes = require('./rideGroupRoutes');
 const createFeedbackRoutes = require('./feedbackRoutes');
+const createTripCheckRoutes = require('./tripCheckRoutes');
 const createDemoRoutes = require('./demoRoutes');
 const createAuthRoutes = require('./authRoutes');
 const createStudentRoutes = require('./studentRoutes');
@@ -54,6 +56,7 @@ function createApiRouter(io) {
 
   // 7. Multimodal Transit Planning routes
   router.use(createPlanRoutes());
+  router.use(createPlaceRoutes());
 
   // 7b. Commute Candidate Route Generation (Day 15)
   router.use(createCommuteRoutes());
@@ -75,6 +78,7 @@ function createApiRouter(io) {
 
   // 8. Student Feedback routes
   router.use(createFeedbackRoutes());
+  router.use(createTripCheckRoutes());
 
   // 9. Demo Reset routes
   router.use(createDemoRoutes(io));

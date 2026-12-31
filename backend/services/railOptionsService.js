@@ -200,6 +200,7 @@ function describe(journey) {
       km: rail.rideKm(ride.line.key, ride.from, ride.to),
       fromIndex: ride.from,
       toIndex: ride.to,
+      stations: [ride.line.stations[ride.from]?.name, ride.line.stations[ride.to]?.name],
     }))
   );
   const priced = rides.map((ride, i) => ({ ...ride, ...tickets[i] }));

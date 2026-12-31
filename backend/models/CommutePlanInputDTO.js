@@ -11,7 +11,7 @@
  */
 
 const { z } = require('../utils/zod');
-const { CommuteArea, commuteAreaSchema } = require('./CommuteArea');
+const { CommuteArea, tripPlaceSchema } = require('./CommuteArea');
 const {
   TRANSPORT_MODES,
   ROUTE_PREFERENCES,
@@ -85,12 +85,12 @@ const strict24hTimeRegex = /^([01]\d|2[0-3]):([0-5]\d)$/;
  */
 const privacySafeCommuteInputSchema = z.object({
   // Starting area (accepts 'startingArea' or 'origin')
-  startingArea: commuteAreaSchema.optional(),
-  origin: commuteAreaSchema.optional(),
+  startingArea: tripPlaceSchema.optional(),
+  origin: tripPlaceSchema.optional(),
 
   // College destination (accepts 'collegeDestination' or 'destination')
-  collegeDestination: commuteAreaSchema.optional(),
-  destination: commuteAreaSchema.optional(),
+  collegeDestination: tripPlaceSchema.optional(),
+  destination: tripPlaceSchema.optional(),
 
   // Desired arrival time
   desiredArrivalTime: z.string().trim()
@@ -186,8 +186,8 @@ class CommutePlanInputDTO {
     const startingName = validated.startingArea || validated.origin;
     const destName = validated.collegeDestination || validated.destination;
 
-    this.startingArea = new CommuteArea(startingName);
-    this.collegeDestination = new CommuteArea(destName);
+    this.startingArea = new CommuteArea(startingName, tripPlaceSchema);
+    this.collegeDestination = new CommuteArea(destName, tripPlaceSchema);
     this.desiredArrivalTime = validated.desiredArrivalTime;
     this.desiredDepartureTime = validated.desiredDepartureTime || null;
     this.preferredModes = validated.preferredModes;

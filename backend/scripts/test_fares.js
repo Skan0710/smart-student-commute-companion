@@ -33,9 +33,33 @@ test('suburban fares between real stations match the station fare charts', () =>
     ['WR', 'Mumbai Central', 'Virar', 20],
     ['CR', 'CSMT', 'Thane', 15],
     ['CR', 'CSMT', 'Kalyan', 15],
+    ['HR', 'CSMT', 'Mankhurd', 10],
   ];
   for (const [line, from, to, fare] of cases) {
     assert.strictEqual(suburbanFare(trackKm(line, from, to)), fare, `${from} to ${to}`);
+  }
+});
+
+test('journeys touching Navi Mumbai carry the CIDCO surcharge', () => {
+  const cases = [
+    ['TH', 'Thane', 'Airoli', 10],
+    ['TH', 'Airoli', 'Rabale', 10],
+    ['THV', 'Thane', 'Vashi', 15],
+    ['TH', 'Thane', 'Nerul', 15],
+    ['TH', 'Thane', 'Panvel', 20],
+    ['HR', 'Mankhurd', 'Vashi', 10],
+    ['HR', 'CSMT', 'Vashi', 15],
+    ['HR', 'CSMT', 'Nerul', 20],
+    ['HR', 'CSMT', 'Belapur', 20],
+    ['HR', 'CSMT', 'Panvel', 20],
+    ['HR', 'Vashi', 'Panvel', 15],
+    ['HR', 'Kharghar', 'Panvel', 10],
+    ['URN', 'Nerul', 'Uran', 15],
+  ];
+  for (const [line, from, to, fare] of cases) {
+    const stations = [line, line].map((l, i) => rail.getLine(l).stations[stationIndex(l, i ? to : from)].name);
+    const [ticket] = ticketRides([{ mode: 'train', line, km: trackKm(line, from, to), stations }]);
+    assert.strictEqual(ticket.fare, fare, `${from} to ${to}`);
   }
 });
 
@@ -79,7 +103,8 @@ test('Line 1 is priced station to station, the same both ways', () => {
   }
 });
 
-test('Line 3 matches the listed fares', () => {
+test('Line 3 matches MMRCL’s calculator, station to station', () => {
+  const at = (name) => stationIndex('M3', name);
   const cases = [
     ['Cuffe Parade', 'Vidhan Bhavan', 10],
     ['Cuffe Parade', 'Churchgate', 20],
@@ -88,12 +113,15 @@ test('Line 3 matches the listed fares', () => {
     ['Cuffe Parade', 'Dadar', 50],
     ['Cuffe Parade', 'BKC', 60],
     ['Cuffe Parade', 'Aarey JVLR', 70],
-    ['Churchgate', 'BKC', 60],
-    ['Dadar', 'CSMIA T1', 40],
-    ['CSMT', 'CSMIA T2', 60],
+    ['Girgaon', 'Marol Naka', 60],
+    ['Acharya Atre Chowk', 'BKC', 40],
+    ['Churchgate', 'Dadar', 50],
+    ['Shitala Devi', 'MIDC', 50],
+    ['Aarey JVLR', 'SEEPZ', 10],
   ];
   for (const [from, to, fare] of cases) {
-    assert.strictEqual(metroFare('M3', trackKm('M3', from, to)), fare, `${from} to ${to}`);
+    assert.strictEqual(metroFare('M3', 0, at(from), at(to)), fare, `${from} to ${to}`);
+    assert.strictEqual(metroFare('M3', 0, at(to), at(from)), fare, `${to} to ${from}`);
   }
 });
 
@@ -112,8 +140,20 @@ test('BEST fares follow the May 2025 slabs; other operators are marked as estima
     assert.strictEqual(busFare('BEST', km).fare, fare, `${km} km`);
   }
   assert.strictEqual(busFare('BEST', 3).approximate, false);
-  assert.match(busFare('BEST', 8).note, /AC bus costs ₹20/);
   assert.strictEqual(busFare('TMT', 3).approximate, true);
+});
+
+test('BEST AC routes and trips leaving Mumbai cost more', () => {
+  const andheri = { lat: 19.1197, lon: 72.8468 };
+  const sion = { lat: 19.0413, lon: 72.8628 };
+  const vashi = { lat: 19.064, lon: 72.9984 };
+  const thane = { lat: 19.1852, lon: 72.9756 };
+  const miraRoad = { lat: 19.2816, lon: 72.8579 };
+  const fare = (km, routeName, ...ends) => busFare('BEST', km, { routeName, ends }).fare;
+  assert.strictEqual(fare(8, '45', andheri, sion), 15);
+  assert.strictEqual(fare(8, '45AS', andheri, sion), 20);
+  for (const place of [vashi, thane, miraRoad]) assert.strictEqual(fare(8, '45', andheri, place), 17);
+  assert.strictEqual(fare(8, '45AS', sion, vashi), 22);
 });
 
 console.log(`\n${passed} fare tests passed`);

@@ -10,6 +10,7 @@
  */
 
 const { z } = require('../utils/zod');
+const { splitPin, withPin } = require('../utils/pinnedPlace');
 
 // Regex detecting granular residential or building address patterns
 const GRANULAR_ADDRESS_PATTERNS = [
@@ -105,7 +106,8 @@ function classifyAreaType(normalizedName) {
  */
 function sanitizeAreaName(str) {
   if (!str) return '';
-  return str
+  const { label, lat, lon } = splitPin(str);
+  const name = label
     .trim()
     .replace(/\s+/g, ' ')
     .replace(/[^\w\s.,&'-]/gi, '')
@@ -117,6 +119,7 @@ function sanitizeAreaName(str) {
       return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
     })
     .join(' ');
+  return lat === undefined ? name : withPin(name, lat, lon);
 }
 
 // Zod schema for coarse area representation
@@ -134,10 +137,36 @@ const commuteAreaSchema = z.string().trim()
   })
   .transform(val => sanitizeAreaName(val));
 
+/*
+ * The start and end of a student's own trip. Unlike the area rule above, which
+ * still covers what other students can see, these may name a society or building,
+ * or carry a spot pinned on the map. Flat and room numbers stay out: no route
+ * depends on them.
+ */
+const TRIP_PATTERNS = [
+  /\b(flat|room|apt|apartment|unit|suite|door|house|kholi|gala)\s*(#|no\.?|number)?\s*\d+/i,
+  /^-?\d{1,3}\.\d{3,}\s*,\s*-?\d{1,3}\.\d{3,}$/,
+  /\b(lat|latitude|lon|lng|longitude|coords?|gps)\s*[:=]\s*-?\d+/i
+];
+
+const tripPlaceSchema = z.string().trim()
+  .min(2, 'Location area must be at least 2 characters')
+  .max(120, 'Location area cannot exceed 120 characters')
+  .superRefine((val, ctx) => {
+    const { label } = splitPin(val);
+    if (label.length < 2 || TRIP_PATTERNS.some((pattern) => pattern.test(label))) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'Exact flat/house numbers are not permitted. Use the society or building name, or mark the spot with Pick on map.'
+      });
+    }
+  })
+  .transform(val => sanitizeAreaName(val));
+
 class CommuteArea {
-  constructor(data) {
+  constructor(data, schema = commuteAreaSchema) {
     const raw = typeof data === 'string' ? data : (data && (data.name || data.area));
-    const validatedName = commuteAreaSchema.parse(raw);
+    const validatedName = schema.parse(raw);
     this.name = validatedName;
     this.areaType = (data && data.areaType) || classifyAreaType(validatedName);
     this.isCoarse = true;
@@ -167,6 +196,7 @@ class CommuteArea {
 module.exports = {
   CommuteArea,
   commuteAreaSchema,
+  tripPlaceSchema,
   checkAreaGranularity,
   classifyAreaType,
   sanitizeAreaName,

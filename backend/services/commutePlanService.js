@@ -115,7 +115,7 @@ class CommutePlanService {
     const unknown = originGeo.estimated ? origin : destGeo.estimated ? destination : null;
     if (unknown) {
       throw Object.assign(
-        new NotFoundError(`We couldn't find "${unknown}". Try a nearby station, college or neighbourhood.`),
+        new NotFoundError(`We couldn't find "${unknown}". Pick it from the suggestions as you type, or mark the spot with Pick on map.`),
         { unknownPlace: true }
       );
     }
