@@ -91,6 +91,7 @@ function authenticate(req, res, next) {
       full_name: payload.full_name || '',
       college_name: payload.college_name || ''
     };
+    req.session = { jti: payload.jti, exp: payload.exp, source: credential.source };
 
     next();
   } catch (err) {

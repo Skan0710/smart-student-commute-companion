@@ -100,6 +100,19 @@ function initDb(overrideDb) {
     );
   `);
 
+  // What students say a trip really cost and took (no account attached)
+  activeDb.exec(`
+    CREATE TABLE IF NOT EXISTS trip_checks (
+      id TEXT PRIMARY KEY,
+      trip TEXT NOT NULL,
+      shown_fare INTEGER,
+      paid_fare INTEGER,
+      shown_minutes INTEGER,
+      took_minutes INTEGER,
+      created_at INTEGER NOT NULL
+    );
+  `);
+
   // 6. Users Table
   activeDb.exec(`
     CREATE TABLE IF NOT EXISTS users (

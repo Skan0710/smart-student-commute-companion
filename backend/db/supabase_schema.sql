@@ -78,7 +78,7 @@ CREATE TABLE IF NOT EXISTS public.calendar_events (
   user_id TEXT NOT NULL REFERENCES public.users(id) ON DELETE CASCADE,
   title TEXT NOT NULL,
   location TEXT,
-  event_type TEXT NOT NULL DEFAULT 'lecture' CHECK (event_type IN ('lecture', 'lab', 'exam', 'study', 'deadline', 'extracurricular', 'personal')),
+  event_type TEXT NOT NULL DEFAULT 'lecture' CHECK (event_type IN ('lecture', 'lab', 'exam', 'study', 'deadline', 'extracurricular', 'personal', 'holiday', 'classday')),
   start_time BIGINT NOT NULL,
   end_time BIGINT NOT NULL,
   status TEXT NOT NULL DEFAULT 'scheduled',

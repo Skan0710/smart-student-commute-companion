@@ -5,6 +5,7 @@ const { db, closeConnection } = require('./db/database');
 const { createApp } = require('./app');
 const { isSupabaseConfigured } = require('./db/supabase');
 const { reminderScheduler } = require('./services/reminderScheduler');
+const { startBackups } = require('./services/backupService');
 const { resolveChannel } = require('./utils/socketChannels');
 
 // 1. Initialize HTTP Server
@@ -52,6 +53,7 @@ server.on('request', app);
 
 // 5. Graceful shutdown handler
 let isShuttingDown = false;
+let stopBackups = () => {};
 
 function setupGracefulShutdown() {
   const handleSignal = (signal) => {
@@ -127,6 +129,7 @@ async function startServer(port = config.port, host = config.host) {
       // server must start it. Tests that import the app never reach here.
       if (!config.isTest) {
         reminderScheduler.startScheduler();
+        stopBackups = startBackups(db, config.database.path);
       }
       resolve(server);
     });
@@ -143,6 +146,7 @@ async function closeServer() {
     const finalize = () => {
       try {
         reminderScheduler.stopScheduler();
+        stopBackups();
       } catch (e) {}
 
       try {

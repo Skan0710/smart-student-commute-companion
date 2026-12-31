@@ -171,7 +171,7 @@ class AuthService {
    * @param {object} user - User model instance
    * @returns {{ user: object, token: string }}
    */
-  _issueSession(user, supaSession = null) {
+  _issueSession(user, jti = crypto.randomUUID()) {
     const token = signToken({
       sub: user.id,
       email: user.email,
@@ -179,15 +179,20 @@ class AuthService {
       full_name: user.full_name,
       college_name: user.college_name,
       tv: this.userRepo.getSecurity?.(user.id)?.token_version || 0,
-      jti: crypto.randomUUID()
+      jti
     });
 
-    return {
-      user: user.toSafeObject(),
-      token,
-      supabase_token: supaSession?.access_token || null,
-      supabase_refresh_token: supaSession?.refresh_token || null
-    };
+    return { user: user.toSafeObject(), token };
+  }
+
+  /**
+   * A fresh token for a session already in use. It keeps the session's id, so
+   * signing out ends the old and the new token together.
+   */
+  renewSession(userId, jti) {
+    const user = this.userRepo.findById(userId);
+    if (!user) throw new NotFoundError('User profile not found');
+    return this._issueSession(user, jti).token;
   }
 
   /**

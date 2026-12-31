@@ -9,14 +9,16 @@ const crypto = require('crypto');
 const config = require('../config');
 const { UnauthorizedError } = require('../errors');
 
-const DEFAULT_EXPIRES_IN_SECONDS = 86400; // 24 hours
+// Students stay signed in until they sign out. 400 days is the longest a browser
+// keeps a cookie; opening the app renews the session (see authController.getMe).
+const DEFAULT_EXPIRES_IN_SECONDS = 400 * 86400;
 
 /**
  * Signs a payload and produces a standard HS256 JWT string.
  *
  * @param {object} payload - Identity claims to encode
  * @param {object} [options={}]
- * @param {number} [options.expiresIn=86400] - Token TTL in seconds
+ * @param {number} [options.expiresIn=400 days] - Token TTL in seconds
  * @param {string} [options.secret] - Signing secret key
  * @returns {string} Signed JWT string
  */

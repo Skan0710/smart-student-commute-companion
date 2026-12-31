@@ -131,6 +131,16 @@ const envSchema = z.object({
     .optional()
     .default('false'),
 
+  // Serve the built frontend from this server; on by default in production
+  SERVE_FRONTEND: z
+    .union([z.boolean(), z.string()])
+    .optional()
+    .transform(val => {
+      if (typeof val === 'boolean') return val;
+      const text = String(val || '').trim().toLowerCase();
+      return text === '' ? undefined : text === 'true';
+    }),
+
   // Redirect plain HTTP to HTTPS (requires TRUST_PROXY, see validateEnv)
   FORCE_HTTPS: z
     .union([z.boolean(), z.string()])
@@ -344,6 +354,8 @@ const config = {
   sessionCookieSameSite: validatedConfig.SESSION_COOKIE_SAMESITE,
   fieldEncryptionKey: (validatedConfig.FIELD_ENCRYPTION_KEY || '').trim(),
   forceHttps: Boolean(validatedConfig.FORCE_HTTPS),
+  serveFrontend: validatedConfig.SERVE_FRONTEND ?? validatedConfig.NODE_ENV === 'production',
+  frontendDir: path.resolve(__dirname, '../../frontend/dist'),
   enableHsts: validatedConfig.ENABLE_HSTS === undefined ? validatedConfig.NODE_ENV === 'production' : validatedConfig.ENABLE_HSTS,
   hstsPreload: validatedConfig.HSTS_PRELOAD,
   hstsMaxAgeSeconds: validatedConfig.HSTS_MAX_AGE_SECONDS,

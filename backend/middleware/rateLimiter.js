@@ -42,6 +42,8 @@ const DEFAULT_LIMITS = {
   publicWrite: { windowMs: MINUTE, max: 30 },
   // Endpoints that fan out to external services (routing, geocoding)
   heavy: { windowMs: MINUTE, max: 60 },
+  // Place search as the student types, which also reaches outside services
+  places: { windowMs: MINUTE, max: 60 },
   // Paid LLM calls and CPU-heavy OCR: chatbot, study-plan generator, timetable scan
   ai: { windowMs: MINUTE, max: 10 },
   // Daily ceilings, per student (or address) and for everyone together, so a
@@ -180,6 +182,7 @@ function createRateLimiters(overrides = {}) {
     register: createRateLimiter({ name: 'register', ...cfg.register }),
     publicWrite: createRateLimiter({ name: 'public-write', ...cfg.publicWrite }),
     heavy: createRateLimiter({ name: 'heavy', ...cfg.heavy }),
+    places: createRateLimiter({ name: 'places', ...cfg.places }),
     ai: createRateLimiter({ name: 'ai', keyFn: aiBudgetKey, ...cfg.ai }),
     aiDaily: createRateLimiter({ name: 'ai-daily', keyFn: aiBudgetKey, ...cfg.aiDaily }),
     aiGlobal: createRateLimiter({ name: 'ai-global', keyFn: () => 'all', ...cfg.aiGlobal }),
@@ -221,6 +224,7 @@ function applyRateLimits(app, limiters) {
 
   const publicWritePaths = [
     '/api/feedback',
+    '/api/trip-checks',
     '/api/live-reports',
     '/api/reports',
     '/api/ride-groups',
@@ -234,6 +238,7 @@ function applyRateLimits(app, limiters) {
   app.post('/api/feedback', honeypot('website'));
 
   app.use(['/api/plan', '/api/transit'], limiters.heavy);
+  app.use('/api/places', limiters.places);
   app.use(['/api/chat', '/api/academic/timetable/scan', '/api/academic/ai-study-plan'], limiters.ai, limiters.aiDaily, limiters.aiGlobal);
 
   app.post('/api/auth/validate-email', limiters.validateEmail);

@@ -8,6 +8,7 @@ const { securityHeaders, forceHttps } = require('./middleware/transportSecurity'
 const { createRateLimiters, applyRateLimits } = require('./middleware/rateLimiter');
 const { sanitizeRequestBody } = require('./utils/textSanitizer');
 const { responseTrimmer } = require('./middleware/responseTrimmer');
+const { serveFrontend } = require('./middleware/serveFrontend');
 
 // Routes that legitimately carry an image as base64 (<= 5 MB decoded, ~7 MB encoded).
 // Everything else is capped far lower, which also bounds the memory a hostile
@@ -71,6 +72,9 @@ function createApp(options = {}) {
 
   // 4. Mount API routes
   app.use('/api', createApiRouter(io));
+
+  // 4b. The browser app itself, when this server is the whole deployment
+  if (options.serveFrontend ?? config.serveFrontend) app.use(serveFrontend(config.frontendDir));
 
   // 5. Hook for injecting testing routes or pre-404 middleware
   if (typeof options.beforeNotFound === 'function') {

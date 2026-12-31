@@ -11,6 +11,7 @@ const { verifyEmailLegitimacy } = require('../services/emailVerificationService'
 const { created, success } = require('../utils/apiResponse');
 const { setSessionCookie, clearSessionCookie, readSessionCookie } = require('../utils/sessionCookie');
 const { revokeToken } = require('../utils/session');
+const { DEFAULT_EXPIRES_IN_SECONDS } = require('../utils/token');
 const { isBreachedPassword } = require('../utils/breachedPassword');
 const { BadRequestError, UnauthorizedError } = require('../errors');
 const { sanitizeProfilePicture } = require('../utils/imageSecurity');
@@ -223,6 +224,15 @@ async function googleLogin(req, res, next) {
 function getMe(req, res, next) {
   try {
     const user = authService.getProfile(req.user.id);
+    // The app calls this each time it opens: push the expiry out again, so a
+    // student is only ever signed out by signing out
+    const { jti, exp, source } = req.session || {};
+    const renewBefore = Math.floor(Date.now() / 1000) + DEFAULT_EXPIRES_IN_SECONDS - 86400;
+    if (jti && exp < renewBefore) {
+      const token = authService.renewSession(req.user.id, jti);
+      if (source === 'cookie') setSessionCookie(req, res, token);
+      else return success(res, { user, token });
+    }
     return success(res, { user });
   } catch (err) {
     next(err);

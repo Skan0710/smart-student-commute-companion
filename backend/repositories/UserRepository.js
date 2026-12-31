@@ -116,7 +116,7 @@ class UserRepository {
   /** Security columns, kept off the User model so no response can carry them. */
   getSecurity(id) {
     return this.database
-      .prepare('SELECT email_verified, token_version, supabase_id FROM users WHERE id = ?')
+      .prepare('SELECT role, email_verified, token_version, supabase_id FROM users WHERE id = ?')
       .get(id) || null;
   }
 

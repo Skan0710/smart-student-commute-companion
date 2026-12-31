@@ -14,9 +14,10 @@
  */
 
 const config = require('../config');
+const { DEFAULT_EXPIRES_IN_SECONDS } = require('./token');
 
 const SESSION_COOKIE_NAME = 'sc_session';
-const SESSION_MAX_AGE_SECONDS = 86400; // keep in step with utils/token.js
+const SESSION_MAX_AGE_SECONDS = DEFAULT_EXPIRES_IN_SECONDS;
 
 /**
  * Minimal Cookie header parser (no dependency, no prototype pollution).
