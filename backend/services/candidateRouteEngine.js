@@ -32,6 +32,7 @@ const { transportScheduleService } = require('./transportScheduleService');
 const { transportNetworkService } = require('./transportNetworkService');
 const { journeyBuilderService } = require('./journeyBuilderService');
 const { ValidationError } = require('../errors');
+const { meterFare } = require('./fareService');
 
 const timeRegex = /^([01]\d|2[0-3]):([0-5]\d)$/;
 
@@ -275,8 +276,7 @@ class CandidateRouteEngine {
     const distanceKm = this._estimateDistanceKm(origin, destination);
     // Typical Mumbai city auto speed: ~15 km/h in peak morning traffic
     const durationMinutes = Math.max(8, Math.round((distanceKm / 15.0) * 60));
-    // Mumbai standard auto fare: min Rs 23 for first 1.5km, then ~Rs 15.33/km
-    const fareRupees = distanceKm <= 1.5 ? 23 : Math.round(23 + (distanceKm - 1.5) * 15.33);
+    const fareRupees = meterFare(distanceKm);
     const depTime = departureTime || '08:00';
 
     try {

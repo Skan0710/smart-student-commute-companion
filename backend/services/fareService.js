@@ -36,7 +36,57 @@ function suburbanFare(km, cidco = false) {
   return roundFare(banded(RAIL_BASIC, chargeable, 35) + surcharges);
 }
 
-/* Lines 2A and 7: MMMOCL's own fare calculator, December 2026. */
+/*
+ * Lines 2A and 7 are one operator's ticket. This is MMMOCL's station-to-station
+ * fare chart (webapi.mmmocl.co.in, dated February 2024): Gundavali (0) up Line 7
+ * to Dahisar East (13), then along Line 2A to Andheri West (29). Each digit is
+ * the fare in tens of rupees.
+ */
+const LINES_2A_7_CHART = [
+  '112222222233333444444555556666',
+  '111122222223333334444445555566',
+  '211112222222233333444444555556',
+  '211112222222223333344444455555',
+  '221111122222222333333444445555',
+  '222211111222222223333344444555',
+  '222211111222222223333334444455',
+  '222221111122222222333333444445',
+  '222221111112222222233333444444',
+  '222222211111122222222333334444',
+  '322222221111122222222233333444',
+  '332222222111111222222223333344',
+  '332222222111111222222222333334',
+  '333222222221111122222222333333',
+  '333322222221111112222222233333',
+  '433332222222211111222222223333',
+  '433332222222221111122222222333',
+  '443333322222222111112222222223',
+  '444333332222222211111122222223',
+  '444433333222222221111122222222',
+  '444433333222222222111112222222',
+  '544443333322222222111111222222',
+  '544444333332222222221111122222',
+  '554444433333222222222111112222',
+  '555444444333332222222211111222',
+  '555544444333333222222221111112',
+  '655554444433333322222222111112',
+  '655555444443333332222222211111',
+  '665555544444333332222222211111',
+  '666555554444433333322222222111',
+];
+const DAHISAR_EAST = 13;
+// Line 7 in the app starts with the three Line 9 stations, which the chart predates
+const chartPosition = (lineKey, index) => {
+  if (lineKey === 'M2A' && index >= 0) return DAHISAR_EAST + index;
+  if (lineKey === 'M7' && index >= 3) return DAHISAR_EAST + 3 - index;
+  return null;
+};
+const chartFare = (fromLine, fromIndex, toLine, toIndex) => {
+  const tens = LINES_2A_7_CHART[chartPosition(fromLine, fromIndex)]?.[chartPosition(toLine, toIndex)];
+  return tens === undefined ? null : Number(tens) * 10;
+};
+
+/* MMMOCL's distance slabs (mmmocl.co.in/fare-table.php), for trips the chart does not list. */
 const LINES_2A_7 = [[3, 10], [12, 20], [18, 30], [24, 40], [30, 50], [36, 60], [42, 70]];
 
 /*
@@ -75,8 +125,9 @@ const LINE_3 = [
 ];
 
 /*
- * Line 1: station-to-station, mumbaimetrotimes.com, December 2026. Both the
- * rows and columns run Versova to Ghatkopar; the number is the fare in tens.
+ * Line 1: station-to-station, all 66 pairs checked against the journey planner on
+ * reliancemumbaimetro.com on 1 January 2027. Both the rows and columns run
+ * Versova to Ghatkopar; the number is the fare in tens.
  */
 const LINE_1 = [
   '012223333444',
@@ -93,8 +144,8 @@ const LINE_1 = [
   '444333222110',
 ];
 
-/* Navi Mumbai Metro: theprint.in on the fare cut, and yometro.com's distance chart. */
-const NAVI_MUMBAI = [[2, 10], [4, 15], [6, 20], [8, 25]];
+/* Navi Mumbai Metro from 7 September 2024: PTI and Hindustan Times on CIDCO's revised slabs. */
+const NAVI_MUMBAI = [[4, 10], [8, 20]];
 
 /**
  * @param {string} lineKey - M1, M2A, M7, M3 or NM1
@@ -111,7 +162,10 @@ function metroFare(lineKey, km, fromIndex, toIndex) {
   // Without the stations, Line 3 cannot be priced more closely than its longest trip
   if (lineKey === 'M3') return Number(LINE_3[fromIndex]?.[toIndex] ?? 7) * 10;
   if (lineKey === 'NM1') return banded(NAVI_MUMBAI, km, 30);
-  return banded(LINES_2A_7, km, 80);
+  // Kashigaon to Gundavali, the two ends of the joined Lines 7 and 9, is reported at ₹50,
+  // one step above what the slabs give for the distance measured here
+  if (lineKey === 'M7' && Math.min(fromIndex, toIndex) === 0 && Math.max(fromIndex, toIndex) === 16) return 50;
+  return chartFare(lineKey, fromIndex, lineKey, toIndex) ?? banded(LINES_2A_7, km, 80);
 }
 
 /*
@@ -149,6 +203,23 @@ const OTHER_BUSES = {
   VVMT: [[4, 10], [6, 13], [8, 15], [10, 17], [14, 21], [20, 25], [Infinity, 30]],
 };
 
+/*
+ * NMMT, read from its own booking service (nmmtbus.com) on 1 January 2027.
+ * Fares go by stages of about 2 km. Ordinary buses charge ₹7 for the first and
+ * ₹2 for each further one; AC buses follow the list below, one entry a stage.
+ * NMMT's distances run longer than straight lines between stops, which is what
+ * the app measures, so that is scaled up and the fare shown as an estimate.
+ */
+const NMMT_AC = [10, 12, 15, 18, 20, 21, 24, 26, 28, 30, 33, 38, 43, 47, 47, 52, 52, 57, 57, 62, 66, 66, 71, 71];
+const NMMT_ROAD_FACTOR = 1.15;
+
+function nmmtFare(km, ac) {
+  const stage = Math.max(1, Math.ceil((km * NMMT_ROAD_FACTOR) / 2));
+  if (!ac) return 5 + 2 * stage;
+  // Past the longest ride sampled, carry on at the same rate
+  return NMMT_AC[stage - 1] ?? NMMT_AC[NMMT_AC.length - 1] + Math.ceil((stage - NMMT_AC.length) / 2) * 5;
+}
+
 /**
  * @param {string} agencyId - the GTFS agency running the bus
  * @param {number} km
@@ -164,6 +235,14 @@ function busFare(agencyId, km, { routeName, ends = [] } = {}) {
       fare: bestFare(ac ? BEST_AC : BEST_ORDINARY, km) + extra,
       approximate: false,
       note: [ac ? 'AC bus' : '', extra ? 'Includes ₹2 for going beyond Mumbai city limits' : ''].filter(Boolean).join('. '),
+    };
+  }
+  if (agencyId === 'NMMT') {
+    const ac = /AC$/i.test(routeName || '');
+    return {
+      fare: nmmtFare(km, ac),
+      approximate: true,
+      note: `${ac ? 'AC bus. ' : ''}NMMT's fare stages; the distance is estimated`,
     };
   }
   return {
@@ -193,18 +272,37 @@ function ticketRides(rides) {
   let ticketKm = 0;
   let paid = 0;
   let cidco = false;
+  let start = null; // the first ride on the current ticket
   return rides.map((ride, i) => {
     const onSameTicket = i > 0 && sameTicket(rides[i - 1], ride);
-    if (!onSameTicket) [ticketKm, paid, cidco] = [0, 0, false];
+    if (!onSameTicket) [ticketKm, paid, cidco, start] = [0, 0, false, ride];
     ticketKm += ride.km;
     cidco = cidco || (ride.stations || []).some(isCidcoStation);
     const total = isSuburban(ride)
       ? suburbanFare(ticketKm, cidco)
-      : metroFare(ride.line, ticketKm, ride.fromIndex, ride.toIndex);
+      // A ticket over both lines is priced from where it started
+      : (onSameTicket && chartFare(start.line, start.fromIndex, ride.line, ride.toIndex)) ||
+        metroFare(ride.line, ticketKm, ride.fromIndex, ride.toIndex);
     const fare = total - paid;
     paid = total;
     return { fare, onSameTicket };
   });
 }
 
-module.exports = { suburbanFare, metroFare, busFare, ticketRides };
+/*
+ * Metered autos and black-and-yellow taxis from 1 September 2026: the MMRTA
+ * tariff cards on transport.maharashtra.gov.in.
+ */
+const METER = { rickshaw: { first: 27, perKm: 18.22 }, taxi: { first: 33, perKm: 21.9 } };
+
+/**
+ * The day-time meter fare, as the cards list it: the per-km rate on the distance
+ * to the nearest 100 m, never below the minimum. Nights (midnight to 5 am) cost
+ * a quarter more.
+ */
+function meterFare(km, vehicle = 'rickshaw') {
+  const { first, perKm } = METER[vehicle] || METER.rickshaw;
+  return Math.max(first, Math.round((Math.round(km * 10) / 10) * perKm));
+}
+
+module.exports = { suburbanFare, metroFare, busFare, meterFare, ticketRides };

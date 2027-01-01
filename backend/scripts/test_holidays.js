@@ -27,7 +27,7 @@ const marker = (type, title, from, to = from) => service.createEvent(userId, {
 
 (async () => {
   assert.strictEqual(holidayName(at('2026-12-31', '10:00')), 'Winter break');
-  assert.strictEqual(holidayName(at('2027-01-01', '10:00')), 'Winter break');
+  assert.strictEqual(holidayName(at('2027-01-01', '10:00')), null);   // DJSCE term begins
   assert.strictEqual(holidayName(at('2027-01-04', '10:00')), null);
   assert.strictEqual(holidayName(at('2027-03-22', '10:00')), 'Holi');
   console.log('✅ PASS: Winter break and public holidays are known');

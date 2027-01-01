@@ -7655,3 +7655,1830 @@ STN_M3_HTC,Hutatma Chowk Metro Station,18.93418,72.83251,0
 STN_M3_CCG,Churchgate Metro Station (Aqua Line),18.93149,72.82693,0
 STN_M3_VDB,Vidhan Bhavan Metro Station,18.92475,72.82544,0
 STN_M3_CUF,Cuffe Parade Metro Station,18.91358,72.82069,0
+NMMT_3538,Raheja,19.22706,73.12424,0
+NMMT_4891,Kon Gaon,18.95952,73.14947,0
+NMMT_3023,Sagaon,19.19893,73.0945,0
+NMMT_3024,Star Colony,19.20353,73.09557,0
+NMMT_3027,Gaon Devi Mandir,19.21047,73.09323,0
+NMMT_4751,Gokul Nagar,19.20892,72.97708,0
+NMMT_4752,Muktai Nagar,19.21049,72.97723,0
+NMMT_2999,Subhash Tower,19.20788,73.01163,0
+NMMT_2996,Parsik Shiv Mandir,19.20309,73.00465,0
+NMMT_3417,Gurukul Society,18.98476,73.131,0
+NMMT_2993,Sahyadri Society,19.19788,72.99363,0
+NMMT_2995,Kharegaon Naka,19.20176,73.00132,0
+NMMT_2998,Vastu Anand,19.20667,73.00987,0
+NMMT_2992,Manisha Nagar,19.19682,72.99098,0
+NMMT_3171,Mahagiri Koliwada,19.19445,72.98275,0
+NMMT_3872,Jalaram Bappa Mandir,19.21672,72.99095,0
+NMMT_3009,Shankar Mandir,19.17699,73.02278,0
+NMMT_3018,Vishal Hotel,19.15398,73.03392,0
+NMMT_3017,Bharat Gears,19.15755,73.03123,0
+NMMT_3011,Kismat Colony,19.17196,73.02356,0
+NMMT_3010,Amrut Nagar,19.17466,73.02297,0
+NMMT_3008,Sanjay Nagar,19.17933,73.02258,0
+NMMT_3007,Mumbra Police Station,19.183447083333334,73.02240228333334,0
+NMMT_3006,Lalit Clinic,19.18551,73.02142,0
+NMMT_3002,Reti Bunder No.2,19.20343,73.01985,0
+NMMT_3001,Reti Bunder No.3,19.20703,73.01781,0
+NMMT_4775,Mahakaleshwar Mandir,19.14947,73.04267,0
+NMMT_4777,Khardi Gaon,19.16273,73.04605,0
+NMMT_3680,Parsik Bank,19.16194,72.99869,0
+NMMT_3559,Bhandup Gaon,19.14983,72.94381,0
+NMMT_3958,Tilak Chowk,19.21539,73.09439,0
+NMMT_3463,Income Tax Office,19.00619,73.10696,0
+NMMT_2835,Mantralaya,18.92868,72.82454,0
+NMMT_2751,Siddhivinayak Mandir,19.01805,72.83217,0
+NMMT_4000,Shivaji Nagar,18.96806,73.01045,0
+NMMT_4941,Inorbit Mall,19.06448,73.00025,0
+NMMT_3697,Maharshi Arvind Chowk,19.17546,72.95276,0
+NMMT_3845,Mulund Sonapur,19.17864,72.95383,0
+NMMT_4224,Income Tax Colony,19.01714,73.02976,0
+NMMT_3362,Ganesh Mandir,19.03016,73.04092,0
+NMMT_3679,Hanuman Chowk,19.17026,72.959,0
+NMMT_3089,Municipal Hospital,19.17195,72.96006,0
+NMMT_3098,Maharana Pratap Chowk Mulund,19.18332,72.95314,0
+NMMT_3135,Sahakar Bazar,19.15025,72.99963,0
+NMMT_3561,Shivai Vidyalaya,19.15283,72.94634,0
+NMMT_3551,Ankur Hospital,19.13128,72.9356,0
+NMMT_3550,Mansukh Dyeing Company,19.12951,72.93367,0
+NMMT_3946,Bhatia Hospital,18.96488,72.81305,0
+NMMT_3920,Shiv Mandir,19.21407,73.08956,0
+NMMT_4780,Datta Mandir,19.15297,73.0463,0
+NMMT_3107,Lokmanya Nagar Thane,19.20911,72.95163,0
+NMMT_2893,Saidham Society,19.01168,73.01479,0
+NMMT_3247,Chincholi Talav,19.04662,73.01753,0
+NMMT_2767,Panchavati,19.11655,73.00279,0
+NMMT_3659,Reliance Fresh,19.09311,73.01225,0
+NMMT_4748,R.T.O. Office,19.19717,72.98198,0
+NMMT_4843,Samta Nagar,19.20702,73.16687,0
+NMMT_2908,Ghansoli Depot,19.12163,72.99158,0
+NMMT_3930,Vashi Bus STN. (To Panvel),19.07447,72.99914,0
+NMMT_3273,Seawood Rly.Stn.(E),19.02358,73.01946,0
+NMMT_4801,NMMC Head Office,19.01043,73.02823,0
+NMMT_4397,"Bail Bazar, Kalyan (To Vashi)",19.23712,73.12532,0
+NMMT_4395,Flower Market (To Vashi),19.23399,73.12115,0
+NMMT_4394,Patri Pool (To Vashi),19.23153,73.12024,0
+NMMT_4392,Netivali Naka (To Vashi),19.22766,73.12368,0
+NMMT_4391,Suchak Naka (To VSH),19.22355,73.12262,0
+NMMT_4390,Tata Power / Pisvali Naka (To Vashi),19.21996,73.12086,0
+NMMT_4386,Golvali Gaon (To Vashi),19.21279,73.11509,0
+NMMT_4385,Vico Naka (To Vashi),19.20908,73.11143,0
+NMMT_4383,Davdi Naka (To Vashi),19.20693,73.10929,0
+NMMT_4381,Shivajirao Jondhale College/ Nekni Pada (To Vashi),19.20435,73.10673,0
+NMMT_4376,Chaugule Vidyalaya/G.R.Patil College (To Vashi),19.19871,73.10101,0
+NMMT_4374,Star Colony Naka/ Sonar Pada (To Vashi),19.19701,73.09967,0
+NMMT_4373,Pimpleshwar Mandir (To Vashi),19.19235,73.09633,0
+NMMT_4368,Manpada D (To Vashi),19.1866,73.09197,0
+NMMT_4367,Premier Colony (To Vashi),19.18027,73.08908,0
+NMMT_4366,Kolegaon / K (To Vashi),19.1769,73.08719,0
+NMMT_4364,Katai Junction/Naka (To Vashi),19.17161,73.08263,0
+NMMT_4363,Katai Gaon (To Vashi),19.16873,73.0798,0
+NMMT_4362,Lodha Heavan (To Vashi),19.16396,73.07501,0
+NMMT_4361,Desai / Khidkali Naka (To Vashi),19.15887,73.0676,0
+NMMT_4360,Khidkali Mandir (To Vashi),19.15635,73.06426,0
+NMMT_4359,Padle Gaon (To Vashi),19.15423,73.06157,0
+NMMT_4358,Mhatre Wadi (To Vashi),19.15173,73.05816,0
+NMMT_4356,Chintamani Hotel/Jain Mandir (To Vashi),19.14689,73.05139,0
+NMMT_4354,Kalyan Fata (To Vashi),19.14301,73.04666,0
+NMMT_4353,Shil Fata (To Vashi),19.14697,73.04068,0
+NMMT_4350,Cidco Water Supply (To Vashi),19.12653,73.03496,0
+NMMT_4348,Advali/ Bhutvali (To Vashi),19.11097,73.03209,0
+NMMT_4347,L&T (To Vashi),19.11075,73.02933,0
+NMMT_4346,Lipi Computers (To Vashi),19.11206,73.02568,0
+NMMT_4813,Mahape Junction (To Vashi/Thane),19.11332,73.02089,0
+NMMT_2818,Sarovar Hotel (To Vashi),19.1137,73.01924,0
+NMMT_2685,MBP (In),19.11243,73.01669,0
+NMMT_3214,MBP (To Vashi),19.11375,73.01628,0
+NMMT_2684,Hellen Keller (To Vashi),19.11306,73.01224,0
+NMMT_2683,Terna College (To Vashi),19.11101,73.00361,0
+NMMT_3215,Koparkhairane Sec.2/20 (To Vashi),19.10954,73.00197,0
+NMMT_3216,Ranjan Devi Chowk (To Vashi),19.10697,73.00272,0
+NMMT_4227,Koperkhairne Bus STN. (To Vashi),19.105,73.00329,0
+NMMT_3196,Koperkhairane Sec.7 (To Vashi),19.10185,73.00452,0
+NMMT_2677,R.F Naik Chowk (Towards Vashi),19.09899,73.00527,0
+NMMT_2675,Bonkode Gaon/Kalash Udyan (Towards Vashi),19.09498,73.00586,0
+NMMT_2674,Oes School (Towards Vashi),19.09169,73.00565,0
+NMMT_2672,Kopri Naka/Sec.29 (Towards Vashi),19.08916,73.0049,0
+NMMT_2671,Juhu Gaon (Towards Vashi),19.08675,73.00335,0
+NMMT_2670,M.G.Complex (Towards Vashi),19.08443,73.00188,0
+NMMT_2669,Vashi Sec.15/10(Towards Vashi),19.08227,73.00028,0
+NMMT_2667,Vashi Sec.10/15 (Towards Vashi),19.08093,72.99928,0
+NMMT_2665,Vashi Sec.9/16 (Towards Vashi),19.07847,72.99846,0
+NMMT_2540,Vashi Bus STN.,19.07492,72.99743,0
+NMMT_4816,Vashi Bus Stn.(To GNL),19.07591,72.99776,0
+NMMT_4139,Vashi Sec. 9/16 (Towards Ghansoli),19.07851,72.99794,0
+NMMT_4137,Vashi Sec.10/15 (Towards Ghansoli),19.0811,72.99903,0
+NMMT_2668,Vashi Sec.15/10(Towards Ghansoli),19.08302,73.00047,0
+NMMT_4135,M.G.Complex (Towards Ghansoli),19.08463,73.00151,0
+NMMT_4133,Juhu Gaon (Towards Ghansoli),19.0869,73.00303,0
+NMMT_4132,Kopri Naka/ Sec.29 (Towards Ghansoli),19.08936,73.00455,0
+NMMT_4131,Oes School (Towards Ghansoli),19.0917,73.00532,0
+NMMT_4130,Bonkode Gaon/Kalash Udyan (Towards Ghansoli),19.09499,73.00559,0
+NMMT_4129,R.F Naik Chowk (Towards Ghansoli),19.09883,73.00477,0
+NMMT_4127,Koperkhairane Sec.15 (To GNL),19.10166,73.00384,0
+NMMT_4228,Koperkhairne Bus Stn.(To GNL),19.10497,73.00303,0
+NMMT_4217,Ranjan Devi Chowk (To GHL),19.10687,73.00236,0
+NMMT_4215,Koparkhairane Sec.2/20 (To GHL),19.1094,73.00151,0
+NMMT_4216,Terna College (To GHL),19.11128,73.00354,0
+NMMT_4399,Hellen Keller (To KLN),19.11362,73.01206,0
+NMMT_4402,Sarovar Hotel (To KLN),19.11407,73.01934,0
+NMMT_4345,Mahape Junction (To Kalyan),19.11358,73.02169,0
+NMMT_2822,Lipi Computers (To Kalyan),19.11254,73.02584,0
+NMMT_3213,L&T (To Kalyan),19.1116,73.02954,0
+NMMT_3212,Advali/ Bhutvali (To Kalyan),19.11142,73.03201,0
+NMMT_3210,Cidco Water Supply (To Kalyan),19.12723,73.03471,0
+NMMT_3019,Shil Fata (To KLN),19.14728,73.04031,0
+NMMT_3207,Kalyan Fata (To KLN),19.14351,73.04702,0
+NMMT_3681,Chintamani Hotel/Jain Mandir (To KLN),19.14751,73.05162,0
+NMMT_3205,Mhatre Wadi (To KLN),19.15222,73.05773,0
+NMMT_3204,Padle Gaon (To KLN),19.15469,73.06113,0
+NMMT_3203,Khidkali Mandir (To KLN),19.15676,73.06392,0
+NMMT_3202,Desai / Khidkali Naka (To KLN),19.15995,73.06818,0
+NMMT_3201,Lodha Heavan (To KLN),19.16438,73.07449,0
+NMMT_3200,Katai Gaon (To KLN),19.16908,73.07938,0
+NMMT_3032,Katai Junction/Naka (To KLN),19.17236,73.08313,0
+NMMT_3767,Kolegaon / K (To KLN),19.17722,73.08649,0
+NMMT_3198,Premier Colony (To KLN),19.18138,73.08875,0
+NMMT_3020,Manpada D (To KLN),19.18662,73.09147,0
+NMMT_3197,Pimpleshwar Mandir (To KLN),19.19271,73.09577,0
+NMMT_3193,Star Colony Naka/ Sonar Pada (To KLN),19.19737,73.09919,0
+NMMT_3709,Chaugule Vidyalaya/G.R.Patil College (To KLN),19.1989,73.10077,0
+NMMT_3191,Shivajirao Jondhale College/ Nekni Pada (To KLN),19.20466,73.10641,0
+NMMT_3190,Davdi Naka (To KLN),19.20724,73.10892,0
+NMMT_3189,Vico Naka (To KLN),19.20942,73.11108,0
+NMMT_3188,Golvali Gaon (To KLN),19.21307,73.11473,0
+NMMT_3186,Tata Power / Pisvali Naka (To KLN),19.22027,73.12041,0
+NMMT_2723,Suchak Naka (To KLN),19.22393,73.12217,0
+NMMT_2722,Netivali Naka (To KLN),19.22749,73.12331,0
+NMMT_2721,Patri Pool (To KLN),19.23116,73.11982,0
+NMMT_2720,Flower Market (To KLN),19.23494,73.12148,0
+NMMT_2719,"Bail Bazar, Kalyan (To KLN)",19.23591,73.12406,0
+NMMT_2644,Ove Gaon/ Cisf (To BRL),19.06899,73.07205,0
+NMMT_3936,Empyrean School (To BRL),19.06834,73.06914,0
+NMMT_3344,Ove Camp (To BRL),19.06748,73.06679,0
+NMMT_2646,Tata Cancer Hospital (To BRL),19.06374,73.06559,0
+NMMT_2648,Gurudwara (To BRL),19.06082,73.06477,0
+NMMT_4020,Central Park/ Pandav Kada (Borivali),19.05711,73.06454,0
+NMMT_4445,Hare Krishna Mandir (To BRL),19.05263,73.06505,0
+NMMT_4491,Navjeevan Hospital (To BRL),19.05188,73.06571,0
+NMMT_3340,Green Heritage/Sec.20 (To BRL),19.05289,73.06822,0
+NMMT_3339,Jalvayu Vihar (To BRL),19.05102,73.07039,0
+NMMT_2655,Shilp Chowk (To BRL),19.04756,73.07024,0
+NMMT_4593,Raghunath Vihar (To CBD),19.0453,73.07284,0
+NMMT_4592,Kharghar Grampanchayat Office (To CBD),19.04368,73.07266,0
+NMMT_4587,Gharkul Corner (To CBD),19.04124,73.07196,0
+NMMT_4585,Nagri Aarogya Kendra Kharghar (To CBD),19.04118,73.07047,0
+NMMT_3334,Kharghar Sector 12/Navrang (To CBD),19.03961,73.06769,0
+NMMT_4393,Kendriya Vihar (To CBD),19.03751,73.06593,0
+NMMT_4387,Hiranandani Complex/ Bank Of India (To CBD),19.03542,73.06412,0
+NMMT_3331,Balbharti School,19.03382,73.06265,0
+NMMT_3330,Yerala Medical,19.03168,73.06082,0
+NMMT_3919,Belpada Gaon,19.02933,73.06061,0
+NMMT_3328,Kharghar RLY. Stn.(Taloja),19.02732,73.05809,0
+NMMT_4384,Bharati Vidyapeeth (To CBD),19.0262,73.05654,0
+NMMT_4382,Reserve Bank Colony (To CBD),19.02264,73.04952,0
+NMMT_4379,Cidco Water Pump (To CBD),19.02301,73.04661,0
+NMMT_3325,Swami Vivekanand Nagar (To CBD),19.02362,73.04446,0
+NMMT_4061,CBD Bus STN. (In),19.02466,73.04254,0
+NMMT_3324,Konkan Bhavan,19.02255,73.03948,0
+NMMT_4177,Belapur Rly.Stn. (Towards Vashi),19.02126,73.04024,0
+NMMT_4178,Raigad Bhavan (Towards Vashi),19.01938,73.04122,0
+NMMT_4179,Central Bank/Belapur Rly.Stn. (Towards Vashi),19.01778,73.04024,0
+NMMT_4180,Diwale Gaon (Towards Vashi),19.01409,73.03889,0
+NMMT_4245,Vidya Prasarak Highschool (W),19.01258,73.03522,0
+NMMT_3360,Belapur Gaon Malanissaran Kendra,19.01091,73.03006,0
+NMMT_3359,Kille Gaonthan/Nmmc Head Office,19.00983,73.02959,0
+NMMT_4154,NMMC Head Office (Towards Vashi),19.009,73.02758,0
+NMMT_4156,Sagar Sangam (Towards Vashi),19.0086,73.02521,0
+NMMT_4160,Nri (Towards Vashi),19.00739,73.01611,0
+NMMT_4158,Akshar Residency/ Palmbeach (Towards Vashi),19.01131,73.01179,0
+NMMT_2892,Nerul Sector 48/ Petrol Pump (Towards Vashi),19.01283,73.0131,0
+NMMT_4164,Sec.42 Bus STN./ Gaymukh Chowk (Towards Vashi),19.01507,73.01488,0
+NMMT_3229,Ganesh Maidan,19.01806,73.01235,0
+NMMT_3710,Karave Gaon,19.02046,73.01126,0
+NMMT_4162,"Kendriya Vihar,Nerul (Towards Vashi)",19.01996,73.01452,0
+NMMT_2831,D-Mart/ Nerul Sector 42 (Towards Vashi),19.01931,73.01583,0
+NMMT_2830,Seawood Railway Station (Towards Vashi),19.02188,73.01641,0
+NMMT_2829,Darave Fatak/Sanjay Joshi Chowk (Towards Vashi),19.02324,73.01496,0
+NMMT_3944,Nerul Gymkhana (Towards Vashi),19.02641,73.01557,0
+NMMT_3226,Ganesh Apartment (Towards Vashi),19.02837,73.01638,0
+NMMT_3225,Terna Hospital Nerul (To VSH),19.03033,73.01677,0
+NMMT_3224,Nerul Rly.Stn. (W) (Towards Vashi),19.03427,73.01693,0
+NMMT_3223,Gaondevi Chowk (Towards Vashi),19.03656,73.01517,0
+NMMT_3222,Vidyaprasark Shikshan Mandal (Towards Vashi),19.03697,73.01286,0
+NMMT_4375,Nerul Talav (To VSH),19.03362,73.01238,0
+NMMT_2826,Onkar Society (To Vashi),19.03177,73.01195,0
+NMMT_2825,Agari-Koli Bhavan (To Vashi),19.03185,73.01019,0
+NMMT_3942,Vazirani Sports (To Vashi),19.03185,73.00853,0
+NMMT_3735,Jal Kiran/Jalsagar Society,19.03302,73.00862,0
+NMMT_2824,Nerul Sector 16/18,19.03629,73.0089,0
+NMMT_4947,Kukshet Gaon /M.S.E.B.Nerul,19.03909,73.0096,0
+NMMT_2821,Merilium,19.04134,73.00962,0
+NMMT_2819,Sagardip Society/Sushrusha Hospital,19.04325,73.00979,0
+NMMT_4370,Nerul Kant Darbar/ Sec.6 (To VSH),19.04412,73.01155,0
+NMMT_3219,Sarsole Koliwada (Towards Vashi),19.04275,73.01449,0
+NMMT_3612,Nerul Sec.2,19.0445,73.01771,0
+NMMT_3246,Juinagar Gaondevi Chowk (Towards Vashi),19.04984,73.01704,0
+NMMT_3245,Juipada Sec.23/24,19.05137,73.01686,0
+NMMT_3244,Anirudha Bapu Bhavan (Towards Vashi),19.05311,73.01644,0
+NMMT_2525,Juinagar RLY. STN.(W) (Towards Vashi),19.05536,73.01541,0
+NMMT_4147,Sant Nirankari Bhavan (Towards Vashi),19.05892,73.01387,0
+NMMT_3242,Nathu Joma Patil Chowk (Towards Vashi),19.06057,73.01382,0
+NMMT_3241,Gajanan Maharaj Chowk (To VSH),19.0612,73.01706,0
+NMMT_3638,Sanpada Gaon,19.06316,73.01848,0
+NMMT_3926,Turbhe Naka (Towards Vashi),19.06943,73.01906,0
+NMMT_4208,Icl School (Towards Vashi),19.07314,73.01244,0
+NMMT_2535,Apmc Market (Towards Vashi),19.07346,73.00851,0
+NMMT_4141,Kanda Batata Market (Towards Vashi),19.07371,73.00555,0
+NMMT_2809,St.Lawrence Highschool (Towards Vashi),19.07408,73.00126,0
+NMMT_3996,Kharkopar RLY. Stn.(E),18.95971,73.01519,0
+NMMT_5314,Shreeji Rose Residency,18.9565,73.01443,0
+NMMT_5313,Bhagwa Height CHS Sec.15 Ulwe,18.95671,73.01584,0
+NMMT_5312,"Raghunath Narayansheth Gharat Praveshdwar, Shelghar",18.95874,73.01678,0
+NMMT_3995,Shelghar,18.96023,73.01906,0
+NMMT_3271,Ulwe Node Sector 17,18.96154,73.02062,0
+NMMT_3270,Tejas Height Society Sector 17,18.96331,73.01854,0
+NMMT_3269,Aadinath Society Sector 17,18.96512,73.01946,0
+NMMT_3268,Om Sai Srusty Sector 17,18.96679,73.02052,0
+NMMT_3266,Kasturee Heritage,18.96824,73.01814,0
+NMMT_3267,Prabhat Heights,18.96993,73.01528,0
+NMMT_3265,Delta Tower Sec.08,18.97096,73.0137,0
+NMMT_3264,Bhagvati Group Sec.09,18.97417,73.01806,0
+NMMT_3780,Bamandongri Railway Station (W),18.97668,73.02208,0
+NMMT_3263,N M Sez/ Morave Junction,18.97896,73.02329,0
+NMMT_3262,Moreshwar Heritage,18.97818,73.02456,0
+NMMT_3261,Nagri Arogya Kendra (Ulwe),18.97654,73.02699,0
+NMMT_3260,Bamandongri RLY. STN. (E),18.97387,73.02654,0
+NMMT_3770,Aastha Anand Soc. Sec.19,18.97484,73.02794,0
+NMMT_3259,"Shri Chhatrapati Shivaji Maharaj Chowk, Ulwe",18.97524,73.0294,0
+NMMT_4114,Vahal Sai Mandir (Towards Vashi),18.97244,73.03431,0
+NMMT_4102,Vahal (Towards Vashi),18.97441,73.03571,0
+NMMT_4103,Morave Fata (Towards Vashi),18.97805,73.03719,0
+NMMT_4104,Motha Ulwa Gaon (Towards Vashi),18.98543,73.03782,0
+NMMT_4105,Targhar/ Kombadbhuje (Towards Vashi),18.99185,73.0368,0
+NMMT_4106,Reti Bunder (Ulwe) (Towards Vashi),18.99804,73.03499,0
+NMMT_3318,Bramha House (Towards CBD),19.01046,73.03155,0
+NMMT_5311,Jay Tower (Towards CBD),19.01128,73.03407,0
+NMMT_3319,Sai Sangam (Towards CBD),19.01188,73.03584,0
+NMMT_3320,Diwale Gaon (Towards CBD),19.01411,73.03866,0
+NMMT_3321,Central Bank/Belapur Rly.Stn. (Towards CBD),19.01801,73.03994,0
+NMMT_3322,Raigad Bhavan (Towards CBD),19.01962,73.04097,0
+NMMT_3323,Belapur Rly.Stn.,19.02087,73.03978,0
+NMMT_3544,Cidco Bhavan,19.02267,73.03927,0
+NMMT_3992,CBD Highway (Towards Panvel),19.02348,73.04162,0
+NMMT_4195,Kharghar Rly.Stn. Highway (Towards Panvel),19.02821,73.05988,0
+NMMT_4194,Hiranandani Highway (Towards Panvel),19.03228,73.06577,0
+NMMT_4193,Kopra Gaon (Towards Panvel),19.03704,73.0726,0
+NMMT_4191,Spageti/Gharkul (Towards Panvel),19.03846,73.07703,0
+NMMT_4190,Taloja Fata (Towards Panvel),19.03223,73.08655,0
+NMMT_3488,Police Commissioner Office (To KLN),19.04232,73.09481,0
+NMMT_3489,Manisha Paradise Society (To KLN),19.04112,73.09614,0
+NMMT_3490,Balaji Crest Society,19.03856,73.09635,0
+NMMT_3474,Talav Chowk (To KLN),19.03868,73.09772,0
+NMMT_3492,Roadpali Bus STN. (To KLN),19.03876,73.10062,0
+NMMT_3493,D-Mart (To KLN),19.03886,73.102,0
+NMMT_4200,Roadpali Gaon (Towards Roadpali),19.0403,73.10212,0
+NMMT_3495,Pallavi Hotel/Roadpali (To KLN),19.04418,73.10224,0
+NMMT_3496,Roadpali Ambedkar Nagar (To KLN),19.04442,73.10336,0
+NMMT_3498,Navde Gaon (To KLN),19.04952,73.10114,0
+NMMT_3500,Navde Fata / Mhatre School (To Taloja),19.05307,73.09973,0
+NMMT_3502,Pendhar Fata (To KLN),19.05751,73.10858,0
+NMMT_3504,Dena Bank (To KLN),19.06057,73.11586,0
+NMMT_3506,Hindalco Company (To KLN),19.0659,73.12583,0
+NMMT_3669,Water Tank-Hikal (To KLN),19.06712,73.12808,0
+NMMT_3507,United Van Dare Horast (To KLN),19.06907,73.13191,0
+NMMT_3508,Deepak Fertilizer (To KLN),19.07008,73.13385,0
+NMMT_3509,Bharat Electronics (To KLN),19.07191,73.13723,0
+NMMT_3510,United Bareval Company (To KLN),19.07727,73.1377,0
+NMMT_3511,Tondare Fata (To KLN),19.07976,73.13615,0
+NMMT_3512,Sakal Bhavan (To KLN),19.0835,73.13372,0
+NMMT_3513,Igpl / Asia Glass Company,19.08953,73.13018,0
+NMMT_4234,Ghansoli Darga (Route 9),19.11373,73.00624,0
+NMMT_3078,Water Tank Ghansoli,19.11471,73.00335,0
+NMMT_3077,Ghansoli Sector 4,19.11618,73.00161,0
+NMMT_3076,Navi Mumbai City School,19.11673,72.99859,0
+NMMT_2764,Rajiv Gandhi College,19.11973,72.99825,0
+NMMT_2765,Ghansoli Gharonda,19.12223,72.9994,0
+NMMT_4181,Sai Sangam (Towards Vashi),19.01163,73.03594,0
+NMMT_5310,Jay Tower (Towards Ulwe),19.01104,73.03415,0
+NMMT_4182,Bramha House (Towards Vashi),19.01021,73.03167,0
+NMMT_3252,Kille Gaonthan/Nmmc Head Office (Towards Uran),19.00867,73.02949,0
+NMMT_3253,Reti Bunder (Ulwe) (Towards Uran),18.99825,73.03556,0
+NMMT_3254,Targhar/ Kombadbhuje (Towards Uran),18.99177,73.03731,0
+NMMT_3255,Motha Ulwa Gaon (Towards Uran),18.98533,73.03818,0
+NMMT_3256,Morave Fata (Towards Uran),18.97785,73.03751,0
+NMMT_3257,Vahal (Towards Uran),18.97403,73.03608,0
+NMMT_3258,Vahal Sai Mandir (Towards Ulwe),18.97218,73.03424,0
+NMMT_2886,Nerul Rly.Stn (East),19.03207,73.01914,0
+NMMT_3276,Commissioners Residence (Towards Ulwe),19.03027,73.01857,0
+NMMT_2888,Nerul Police Station/Darave Gaon (Towards Ulwe),19.02811,73.01953,0
+NMMT_2889,Centurian Mall (Towards Ulwe),19.02445,73.02201,0
+NMMT_3272,Air India Colony (Towards Ulwe),19.02264,73.02657,0
+NMMT_3632,Income Tax Colony Highway (To Urn),19.01947,73.02844,0
+NMMT_3633,Belapur Highway (W) (Towards Uran),19.01329,73.02889,0
+NMMT_3365,Artist Colony./Sec.8,19.03465,73.04313,0
+NMMT_3634,Maruti Mount View Society,19.03261,73.0433,0
+NMMT_3363,Arenja Complex,19.03052,73.04259,0
+NMMT_3351,Gavaskar Ground Sec.1/2 (Towards Belapur),19.02824,73.03981,0
+NMMT_4221,CBD Sector 03 (Towards Belapur),19.02654,73.04143,0
+NMMT_2515,CBD Bus STN.,19.02493,73.04178,0
+NMMT_4189,Sion Panvel Toll (Towards Panvel),19.0297,73.09028,0
+NMMT_4187,Kamothe Gaon/ K.L.E. College (Towards Panvel),19.02534,73.09653,0
+NMMT_4186,Kalamboli Colony (Towards Panvel),19.02252,73.10052,0
+NMMT_4175,Kalamboli Circle/Mgm Hospital (Towards Panvel),19.01921,73.10522,0
+NMMT_2771,Asudgaon Depot Highway (Towards Panvel),19.0147,73.10716,0
+NMMT_2692,Asudgaon Depot,19.01387,73.10838,0
+NMMT_3173,Thane,19.18808,72.97973,0
+NMMT_3172,Dadoji Konddev Stadium,19.19197,72.98083,0
+NMMT_3170,Court Naka,19.19714,72.98423,0
+NMMT_4075,Kalwa (Towards Vashi),19.19545,72.98737,0
+NMMT_4074,Chatrapati Shivaji Maharaj Hospital (Towards Vashi),19.19201,72.98785,0
+NMMT_4073,Vitava Gaon (Towards Vashi),19.18845,72.98902,0
+NMMT_4072,Vitava Naka (Towards Vashi),19.18699,72.9909,0
+NMMT_4071,Ganpati Pada (Towards Vashi),19.18466,72.99331,0
+NMMT_4070,Mukand Company (Towards Vashi),19.18205,72.99553,0
+NMMT_3621,Ganesh Nagar/Ambedkar Nagar (To Vashi),19.18008,72.99646,0
+NMMT_3174,Digha Gaon (To Vashi),19.17423,72.99873,0
+NMMT_4069,Mseb (Towards Vashi),19.17191,72.9992,0
+NMMT_4068,Reliable Plaza (Towards Vashi),19.16835,72.99933,0
+NMMT_4067,Airoli Naka (Towards Vashi),19.16627,72.99961,0
+NMMT_4091,Airoli RLY. Stn.(E) (Towards Vashi),19.15934,73.00026,0
+NMMT_3176,Bharat Bijlee (Towards Vashi),19.15593,73.00014,0
+NMMT_3137,Airoli Bus STN.,19.1563,72.99853,0
+NMMT_3177,Siemens Company (To Vashi),19.15053,73.00102,0
+NMMT_2673,Rabale Police Station (To Vashi),19.14628,73.00099,0
+NMMT_2676,Rabale Naka (To Vashi),19.14266,73.00252,0
+NMMT_4099,Rabale RLY. Stn.(E)/ Gothivali Gaon (Towards Vashi),19.13732,73.0033,0
+NMMT_4101,Talvali Naka (Towards Vashi),19.13061,73.00369,0
+NMMT_3912,Ghansoli Naka ( Towards Vashi),19.12635,73.00474,0
+NMMT_2688,Standard Alkali (To Vashi),19.11955,73.00675,0
+NMMT_2689,Ghansoli Rly.Stn. (To Vashi),19.11657,73.00801,0
+NMMT_2690,Mahape Naka (To Vashi),19.11358,73.00906,0
+NMMT_3627,Hanuman Nagar (To Vashi),19.11352,73.01491,0
+NMMT_4798,Vashi Bus Stn.(To Vashi STN.),19.07585,72.99807,0
+NMMT_3218,Dr.D.Y.Patil Vidyapeeth/ Nerul L.P. (To Nerul STN.),19.046,73.02456,0
+NMMT_2881,"Chatrapati Shivaji Maharaj Chowk, Nerul (Towards Ulwe)",19.0442,73.02321,0
+NMMT_2882,Sies College (Towards Ulwe),19.04232,73.02248,0
+NMMT_2883,Bank Of Maharashtra Nerul (Towards Ulwe),19.04064,73.02146,0
+NMMT_4120,Nerul Bus STN. (Towards Ulwe),19.03893,73.02011,0
+NMMT_3372,Nerul Sec.11 (To Ulw),19.03675,73.01992,0
+NMMT_4115,Nerul RLY. STN. (E) (In),19.03265,73.01885,0
+NMMT_3194,Vashi Rly.Stn.,19.06473,72.99762,0
+NMMT_4231,Center One Mall (To GNL),19.06786,72.99719,0
+NMMT_2572,Vashi Sector 1 (To GNL),19.06987,72.99718,0
+NMMT_4230,Navratna Hotel (To GNL),19.0731,72.99752,0
+NMMT_4400,Hanuman Nagar (To KLN),19.11412,73.01477,0
+NMMT_4429,Mahape Naka (To THN),19.11344,73.00861,0
+NMMT_4428,Ghansoli Rly.Stn. (To THN),19.11641,73.00756,0
+NMMT_4427,Standard Alkali (To THN),19.11937,73.00621,0
+NMMT_2687,Ghansoli Naka ( Towards Thane),19.1265,73.00436,0
+NMMT_2682,Talvali Naka (Towards Thane),19.1306,73.00341,0
+NMMT_2679,Rabale Rly.Stn.(E)/Gothivali Gaon (Towards Thane),19.13725,73.00306,0
+NMMT_4426,Rabale Naka (To THN),19.14258,73.00212,0
+NMMT_4425,Rabale Police Station (To THN),19.1461,73.00061,0
+NMMT_3136,Abhang Society (Towards Thane),19.15198,72.99964,0
+NMMT_4065,Airoli Sec.4 (Towards Thane),19.15295,72.9996,0
+NMMT_3602,Church Sec.4/Shree Ram Highschool,19.1555,72.99567,0
+NMMT_3626,Malnissaran Kendra/Mseb,19.15525,72.99331,0
+NMMT_3149,Abhyudaya Bank Airoli (To Thane),19.15345,72.99318,0
+NMMT_3150,Airoli Sector 17 (To Thane),19.15219,72.99313,0
+NMMT_3151,Airoli Sector 16 (Towards Thane),19.15038,72.99295,0
+NMMT_2659,Bharatratna DR. B. R. Ambedkar Bhavan (To BRL),19.14892,72.99039,0
+NMMT_2658,Airoli Toll Plaza (To BRL),19.1531,72.96564,0
+NMMT_2654,Jakat Naka/Mulund (To BRL),19.1535,72.96283,0
+NMMT_3690,Bhandup Pumping STN. (To BRL),19.15378,72.95735,0
+NMMT_3084,Mithaghar (To BRL),19.16529,72.96385,0
+NMMT_3085,Chenani Elders Home,19.16678,72.9636,0
+NMMT_3086,Navghar Road,19.16791,72.96159,0
+NMMT_3087,Hanuman Chowk/ Shree Ram Kutir,19.16909,72.95981,0
+NMMT_3088,Mulund Rly.Stn. (East),19.17177,72.95816,0
+NMMT_3760,Mulund Gavhanpada,19.17316,72.96158,0
+NMMT_3091,Mulund Nyayalay,19.175,72.95925,0
+NMMT_3092,Mulund RLY. STN. (West),19.17415,72.95818,0
+NMMT_3844,Municipal School (Mulund),19.18107,72.95387,0
+NMMT_3099,Mulund Check Naka (To Thane),19.1845,72.95415,0
+NMMT_3100,Automatic Company (To Thane),19.18756,72.95512,0
+NMMT_3101,Midc (To Thane),19.1914,72.95503,0
+NMMT_3102,Road Number 16 (To Thane),19.19345,72.95368,0
+NMMT_3103,Wagle Circle (To Thane),19.1947,72.94928,0
+NMMT_3694,Tata Motors (To Thane),19.19765,72.94897,0
+NMMT_3104,Annabhau Sathe College (To Thane),19.20075,72.94888,0
+NMMT_3105,Dnyansareeta (To Thane),19.20239,72.94928,0
+NMMT_3106,Dnyandeep Vidyalay/Ambedkar Chowk (To Thane),19.20481,72.94975,0
+NMMT_4598,Sakal Bhavan (To CBD),19.08389,73.1342,0
+NMMT_4591,Tondare Fata (To CBD),19.08003,73.13663,0
+NMMT_4590,United Bareval Company (To CBD),19.07755,73.13825,0
+NMMT_4586,Bharat Electronics (To CBD),19.07157,73.13745,0
+NMMT_4584,Deepak Fertilizer (To CBD),19.06981,73.13403,0
+NMMT_4583,United Van Dare Horast (To CBD),19.06874,73.13214,0
+NMMT_4582,Water Tank-Hikal (To CBD),19.06673,73.12834,0
+NMMT_4581,Hindalco Company (To CBD),19.06553,73.12608,0
+NMMT_4578,Dena Bank (To CBD),19.0602,73.11609,0
+NMMT_4576,Pendhar Fata (To CBD),19.05706,73.10872,0
+NMMT_4574,Navde Gaon (To CBD),19.04969,73.10153,0
+NMMT_4572,Roadpali Ambedkar Nagar (To CBD),19.04431,73.10372,0
+NMMT_4608,Khidukpada Gaon (To PNL),19.0402,73.10477,0
+NMMT_4607,Ayappa Mandir/Kalamboli (To PNL),19.03544,73.10531,0
+NMMT_4606,Rto Office/Kalamboli (To PNL),19.03187,73.1057,0
+NMMT_4605,Bima Complex/Fire Brigade (To PNL),19.02723,73.10577,0
+NMMT_3423,Kalamboli Gaon (Towards Uran),19.02284,73.10647,0
+NMMT_3422,Kalamboli Circle/Mumbra Road,19.01912,73.10667,0
+NMMT_4173,Khanda Gaon Colony (Towards Panvel),19.00544,73.10773,0
+NMMT_4172,Thana Naka (Towards Panvel),18.9999,73.1082,0
+NMMT_4170,New Panvel Bridge (Towards Panvel),18.99487,73.1145,0
+NMMT_4213,Orion Mall (Towards Panvel),18.99311,73.11552,0
+NMMT_2775,Panvel Bus STN.,18.99084,73.11657,0
+NMMT_2776,Panvel RLY. STN.(W),18.98924,73.12135,0
+NMMT_2777,World Trade Center,18.91512,72.81832,0
+NMMT_4308,G.D.Somani Highschool (VSH),18.91628,72.81918,0
+NMMT_4307,President Hotel (VSH),18.91511,72.82211,0
+NMMT_4306,Cuffeparade/ Machhimar Nagar (To Vashi),18.91793,72.82446,0
+NMMT_4305,Budhwar Park (To Vashi),18.91992,72.82576,0
+NMMT_4304,Electric House (To Vashi),18.92188,72.82633,0
+NMMT_2782,Y.B.Chavhan Pratisthan/Vidhan Bhavan,18.92671,72.82679,0
+NMMT_2834,L.I.C./Mantralaya,18.92914,72.82332,0
+NMMT_4303,Golden Gate/ Bharatratna Dr.Ambedkar Chowk (To Vashi),18.92584,72.8308,0
+NMMT_4302,DR. Shyamaprasad Mukherjee Chowk (To Vashi),18.92633,72.83138,0
+NMMT_4318,Hutatma Chowk (To VSH),18.92948,72.82969,0
+NMMT_4301,Siddharth College (To Vashi),18.93377,72.83206,0
+NMMT_4300,Khadi Bhandar (To Vashi),18.93703,72.83382,0
+NMMT_4299,Chatrapati Shivaji Maharaj Terminus/ G P O (To Vashi),18.93868,72.83613,0
+NMMT_4298,ST. George Hospital / P D Melo Road (To Vashi),18.9401,72.83822,0
+NMMT_4297,Fire Brigade Center (To Vashi),18.94407,72.83922,0
+NMMT_4296,Karnak Bunder (To Vashi),18.94945,72.84057,0
+NMMT_4295,Loha Bhavan (To Vashi),18.95229,72.84124,0
+NMMT_4294,Wadi Bunder (To Vashi),18.95676,72.84235,0
+NMMT_4250,"Eastern Free Way/ Chatrapati Shivaji Maharaj Circle, Deonar (To PNL)",19.04553,72.90894,0
+NMMT_4249,Deonar Depot (To PNL),19.04587,72.91185,0
+NMMT_4248,Punjab Wadi/ Sarasbaug (To PNL),19.0457,72.91491,0
+NMMT_4247,Telecom Factory (To PNL),19.04484,72.91818,0
+NMMT_4246,Anushakti Nagar/Barc (To PNL),19.04405,72.9213,0
+NMMT_4244,Aagarwadi (To PNL),19.04564,72.92539,0
+NMMT_2589,Mankhurd Rly.Stn. (To PNL),19.05062,72.93441,0
+NMMT_4243,Maharashtra Nagar (To PNL),19.05196,72.93802,0
+NMMT_4242,Jakat Naka (To PNL),19.05805,72.95512,0
+NMMT_4241,Khadi Pul / Toll Plaza (To PNL),19.0644,72.97941,0
+NMMT_4240,Vashi Gaon (To PNL),19.06971,72.98764,0
+NMMT_4239,Vashi Highway (To PNL),19.0688,72.99831,0
+NMMT_4238,Sanpada Highway (To PNL),19.0679,73.00969,0
+NMMT_4237,Turbhe Gaon (To PNL),19.06773,73.01277,0
+NMMT_4236,Datta Mandir (To PNL),19.06749,73.0153,0
+NMMT_2726,Sanpada Police STN. (Towards Panvel),19.06279,73.01954,0
+NMMT_3915,Juinagar RLY. STN. Highway (Towards Panvel),19.05674,73.01965,0
+NMMT_2524,Shirvane Fata (Towards Panvel),19.04956,73.02263,0
+NMMT_3913,Nerul L.P. (Towards Panvel),19.04685,73.02502,0
+NMMT_4211,Uran Fata (Towards Panvel),19.03402,73.02993,0
+NMMT_2517,Belapur Fire Brigade,19.02502,73.04064,0
+NMMT_3379,Orion Mall (Towards Vashi),18.99291,73.11504,0
+NMMT_2774,New Panvel Bridge (Towards Vashi),18.99456,73.11403,0
+NMMT_2773,Thana Naka (Towards Vashi),18.99947,73.10753,0
+NMMT_2772,Khanda Gaon Colony (Towards Vashi),19.00544,73.10742,0
+NMMT_3668,Asudgaon Depot Highway (Towards Vashi),19.01466,73.10684,0
+NMMT_4184,Kalamboli Gaon (Towards Kalamboli),19.02275,73.10583,0
+NMMT_3670,Bima Complex/Fire Brigade (To BDL),19.02721,73.10546,0
+NMMT_3671,Rto Office/Kalamboli (To BDL),19.03184,73.10503,0
+NMMT_3672,Ayappa Mandir/Kalamboli (To BDL),19.03537,73.10468,0
+NMMT_3673,Khidukpada Gaon (To BDL),19.04013,73.10414,0
+NMMT_2907,Turbhe Depot,19.07379,73.01695,0
+NMMT_3927,Turbhe Naka (Towards Panvel),19.06896,73.01943,0
+NMMT_4210,Tata Press / Sbi Colony (Towards Panvel),19.03857,73.02945,0
+NMMT_2691,Mahape / Lokmat,19.11154,73.01011,0
+NMMT_4482,Dhirubhai Ambani Knowledge City (To PNL),19.10622,73.01135,0
+NMMT_4484,Koperkhairne RLY STN. Highway (To PNL),19.10301,73.01248,0
+NMMT_4478,Khairane Gaon (To PNL),19.09841,73.01468,0
+NMMT_4479,Khairane Midc/ Reliance Silicon (To PNL),19.09555,73.01671,0
+NMMT_4476,Pawane Gaon (To PNL),19.08941,73.01801,0
+NMMT_4475,Savita Chemical Co. (To PNL),19.0853,73.01754,0
+NMMT_4472,Turbhe Store/ Turbhe RLY. STN. (To PNL),19.07813,73.01831,0
+NMMT_4209,Dr.D.Y.Patil Stadium (Towards Panvel),19.04293,73.02861,0
+NMMT_4226,Ekta Vihar (Towards Uran),19.02965,73.02917,0
+NMMT_4225,Nilgiri Garden (Towards Uran),19.02569,73.02824,0
+NMMT_4223,Parsik Hill Fata (Towards Uran),19.02123,73.02829,0
+NMMT_3251,NMMC Head Office (Towards CBD),19.00929,73.02691,0
+NMMT_4814,Vashi Bus Stn.(To CBD),19.07469,72.99642,0
+NMMT_3917,St.Lawrence Highschool (Towards Panvel),19.07435,73.00084,0
+NMMT_2536,Kanda Batata Market (Towards Panvel),19.07398,73.00558,0
+NMMT_3911,Apmc Market (Towards Panvel),19.07371,73.00853,0
+NMMT_2531,Icl School (Towards Panvel),19.07347,73.01226,0
+NMMT_3935,Express Way / Macdonld (Towards Vashi),19.02009,73.10295,0
+NMMT_2769,Kalamboli Colony (Towards Vashi),19.02208,73.10015,0
+NMMT_2768,Kamothe Gaon/ K.L.E. College (Towards Vashi),19.02499,73.09621,0
+NMMT_4018,Kamothe Fata (Towards Vashi),19.02696,73.09326,0
+NMMT_4017,Panvel Sion Toll (Towards Vashi),19.0372,73.07839,0
+NMMT_2747,Taloja Fata (Towards Vashi),19.03218,73.08571,0
+NMMT_2746,Spageti/Gharkul (Towards Vashi),19.038,73.07688,0
+NMMT_2745,Kopra Gaon (Towards Vashi),19.03669,73.07287,0
+NMMT_3658,Hiranandani Highway (Towards Vashi),19.0319,73.06609,0
+NMMT_2732,Kharghar Rly.Stn. Highway (Towards Vashi),19.02795,73.06012,0
+NMMT_3604,CBD Highway (Towards Vashi),19.02432,73.03965,0
+NMMT_4107,Kille Gaothan/Nmmc Head Office (Towards Vashi),19.00813,73.02911,0
+NMMT_4108,Belapur Highway (W) (Towards Vashi),19.01321,73.02848,0
+NMMT_4109,Income Tax Colony Highway (To VSH),19.0195,73.02808,0
+NMMT_4110,Air India Colony (Towards Nerul),19.02244,73.02637,0
+NMMT_3649,Centurian Mall (Towards Nerul),19.02412,73.02236,0
+NMMT_4111,Nerul Police Station/ Darave Gaon (Towards Nerul),19.02803,73.01926,0
+NMMT_4112,Commissioner Residence (Towards Nerul),19.03028,73.01825,0
+NMMT_4118,Nerul Sec.15 (To VSH),19.03659,73.01965,0
+NMMT_4119,Nerul Bus STN. (Towards Vashi),19.03983,73.02033,0
+NMMT_5315,ZP School Karanjade,18.97557,73.10609,0
+NMMT_3402,Karanjade Gaon,18.9761,73.10647,0
+NMMT_3401,Bhakti Apartment/Karanjade Sec.4,18.97831,73.10481,0
+NMMT_3400,Karanjade Sec.3,18.97986,73.10376,0
+NMMT_3722,College Fata,18.98117,73.10293,0
+NMMT_3399,Karanjade Fata,18.98244,73.10312,0
+NMMT_3398,Tapal Naka,18.98188,73.10529,0
+NMMT_3397,Raigad Bazaar,18.98273,73.10845,0
+NMMT_3396,Panchratna Hotel,18.98253,73.11252,0
+NMMT_3719,Bikaner,18.98401,73.11301,0
+NMMT_3395,MTNL,18.98557,73.11275,0
+NMMT_3718,"Chatrapati Shivaji Maharaj Chowk, Panvel",18.9877,73.11238,0
+NMMT_3720,Bhaji Market,18.98946,73.11475,0
+NMMT_5125,Mahanagar Gas Station Road (CNG),19.0474,73.03064,0
+NMMT_5126,Raheja Co./Mahatma Gandhi Nagar- 2,19.04822,73.02966,0
+NMMT_5127,Vishwa Bal Kendra/Mahatma Gandhi Nagar-1,19.04804,73.02837,0
+NMMT_5225,Sparrow,19.04737,73.02944,0
+NMMT_5226,Sies School Of Pharma. Science,19.04645,73.02931,0
+NMMT_5129,Subhada Polymex,19.04771,73.02602,0
+NMMT_5130,Sika House,19.04712,73.02531,0
+NMMT_3477,"Police Commissioner Office, Kalamboli",19.03828,73.09235,0
+NMMT_3476,Nilkanth Majestic,19.03841,73.09415,0
+NMMT_3475,Sai Amrut Towers,19.03849,73.09558,0
+NMMT_3473,Kalamboli Sector 16/Roadpali (To KLN),19.03876,73.09939,0
+NMMT_4763,Maharashtra School/Sector 13 (To KLN),19.03575,73.10005,0
+NMMT_4764,Gurudwara/Kalamboli (To KLN),19.03385,73.09938,0
+NMMT_3471,Karmil School/Satyam Tower (To Mansarovar Rly.Stn.),19.03162,73.09987,0
+NMMT_3741,Satyam Tower (To Mansarovar Rly.Stn.),19.03163,73.10099,0
+NMMT_3426,Church/S.T.Sub Station (Towards Uran),19.02979,73.10186,0
+NMMT_3425,Kalamboli Bus STN.,19.02754,73.10086,0
+NMMT_3743,Kalamboli Naka (To Uran),19.02641,73.10193,0
+NMMT_3424,Fire Brigade/Abhyudaya Bank (Towards Uran),19.02647,73.10473,0
+NMMT_2770,Kalamboli Circle/Mgm Hospital (Towards Vashi),19.01859,73.10476,0
+NMMT_5316,Stage No.2,19.00438,73.10031,0
+NMMT_5317,N H 04 B Highway,18.98812,73.09311,0
+NMMT_3080,Smashan Bhoomi (Ghansoli),19.12187,72.99299,0
+NMMT_3079,Atlantic Society,19.11995,72.99358,0
+NMMT_3075,Bhoomi Oscar Chowk,19.11771,72.99684,0
+NMMT_3355,Vidya Prasarak Highschool (E),19.01358,73.03463,0
+NMMT_3730,Kukshet Gaon (Towards Vashi),19.03944,73.01238,0
+NMMT_3220,Sarsole Bus STN.,19.04031,73.01429,0
+NMMT_4123,"Chatrapati Shivaji Maharaj Chowk, Nerul (Towards Vashi)",19.04439,73.02297,0
+NMMT_4128,Nerul L.P. (Towards Vashi),19.04662,73.02472,0
+NMMT_4126,Shirvane Fata (Towards Vashi),19.04987,73.02183,0
+NMMT_3727,Juinagar RLY. STN. Highway (Towards Vashi),19.05618,73.01919,0
+NMMT_4125,Sanpada Police STN. (To VSH),19.06281,73.01904,0
+NMMT_4233,Ghansoli Darga (To Thane),19.11442,73.00593,0
+NMMT_3914,Ghansoli RLY. STN. (Towards Thane),19.11642,73.0053,0
+NMMT_2766,Siddeshwar Society,19.1188,72.99935,0
+NMMT_3851,Uttar Shiv Gaon,19.13814,73.06921,0
+NMMT_5318,Gotheghar Mhada Colony,19.13682,73.06752,0
+NMMT_5319,Mhada Building 6 A-B,19.13494,73.06264,0
+NMMT_5320,Power House/ JM Baxsi,19.13462,73.06099,0
+NMMT_5321,Eeco Portable Sotution ‍PVT. LTD,19.13283,73.05459,0
+NMMT_3852,Gotheghar,19.13623,73.05078,0
+NMMT_5194,Shil Daighar Police Station,19.14067,73.04857,0
+NMMT_4352,Shil Nursery (To Vashi),19.14255,73.03809,0
+NMMT_4351,Pooja Punjab Hotel (To Vashi),19.13931,73.03653,0
+NMMT_4349,Khadichi Machine (To Vashi),19.12068,73.03548,0
+NMMT_5017,Lokshahir Annabhau Sathe Chowk,19.11242,73.001,0
+NMMT_3651,Rajendra Ashram,19.11281,73.0021,0
+NMMT_3654,Navi Mumbai Bank,19.11341,73.00428,0
+NMMT_2763,Ghansoli RLY. STN. (To VSH),19.11623,73.0056,0
+NMMT_2762,Ghansoli Darga (To Vashi),19.11445,73.00623,0
+NMMT_4401,MBP (To KLN),19.11432,73.01639,0
+NMMT_3211,Khadichi Machine (To Kalyan),19.12068,73.03475,0
+NMMT_3209,Pooja Punjab Hotel (To KLN),19.13931,73.03583,0
+NMMT_3208,Shil Nursery (To KLN),19.14293,73.03744,0
+NMMT_2880,Sanpada Rly.Stn.,19.06692,73.00926,0
+NMMT_3925,Turbhe Naka (To Kalyan),19.07043,73.02008,0
+NMMT_2957,Indira Nagar (To Kalyan),19.07145,73.02748,0
+NMMT_2958,Bagade Engineers (To Kalyan),19.07513,73.02713,0
+NMMT_2959,Sunravi Printers (To Kalyan),19.08014,73.02663,0
+NMMT_2960,Shalimar (To Kalyan),19.08559,73.02768,0
+NMMT_2961,Hico (To Kalyan),19.08949,73.02728,0
+NMMT_2962,Krishna Steel (To Kalyan),19.09208,73.02681,0
+NMMT_2963,Pavan Industries (To Kalyan),19.09598,73.02621,0
+NMMT_2964,Ramnath Solar (To Kalyan),19.10325,73.02419,0
+NMMT_2965,Nelco (To Kalyan),19.10736,73.02254,0
+NMMT_3016,Kalsekar Degree College,19.15946,73.0305,0
+NMMT_3015,A.V.K.,19.1644,73.02834,0
+NMMT_3014,Kausa Jama Masjid,19.16614,73.02732,0
+NMMT_3013,Almon,19.16689,73.02672,0
+NMMT_3012,Nashimat Colony,19.16936,73.02492,0
+NMMT_3005,Mumbra Prabhat Office,19.18747,73.0215,0
+NMMT_3004,Mumbra Rly.Stn.,19.19012,73.02271,0
+NMMT_3734,Mumbra Dattwadi,19.19314,73.02275,0
+NMMT_2879,Mafco (To Sanpada),19.07028,73.00926,0
+NMMT_2724,Turbhe Gaon (Towards Mumbai),19.06724,73.01272,0
+NMMT_2725,Datta Mandir (Towards Mumbai),19.06722,73.0145,0
+NMMT_2529,Turbhe Naka ( To Thane),19.07114,73.0188,0
+NMMT_3183,Turbhe Stores/Turbhe Rly.Stn. (To THN),19.07806,73.01798,0
+NMMT_3182,Savita Chemical Co. (To THN),19.08469,73.01687,0
+NMMT_3181,Pawane Gaon (To THN),19.08947,73.01739,0
+NMMT_3180,Khairane Midc/ Reliance Silicon (To THN),19.09537,73.01646,0
+NMMT_3179,Khairane Gaon (To THN),19.09827,73.01437,0
+NMMT_3071,Koparkhairane RLY. STN.,19.10217,73.01012,0
+NMMT_3178,Dhirubhai Ambani Knowledge City (To THN),19.10654,73.01082,0
+NMMT_3138,Airoli Rly.Stn. (E) (Towards Thane),19.15965,72.99979,0
+NMMT_3622,Airoli Naka (Towards Thane),19.16626,72.99942,0
+NMMT_3175,Reliable Plaza (Towards Thane),19.16834,72.99916,0
+NMMT_3620,Mseb (Towards Thane),19.17184,72.999,0
+NMMT_4423,Digha Gaon (To THN),19.17486,72.99802,0
+NMMT_4422,Ganesh Nagar/Ambedkar Nagar (To THN),19.17999,72.99612,0
+NMMT_2986,Mukand Company (Towards Thane),19.18235,72.9949,0
+NMMT_2990,Ganpati Pada (Towards Thane),19.18452,72.99311,0
+NMMT_3167,Vitava Naka (Towards Thane),19.18681,72.99073,0
+NMMT_3168,Vitava Gaon (Towards Thane),19.18835,72.98888,0
+NMMT_3169,Chatrapati Shivaji Maharaj Hospital (Towards Thane),19.19187,72.98764,0
+NMMT_2991,Kalwa (Towards Thane),19.19549,72.98715,0
+NMMT_2945,Thane Rly.Stn. (East),19.18512,72.97607,0
+NMMT_2820,Mahape Junction (To Vashi),19.1129,73.02185,0
+NMMT_4343,Nelco (To Vashi),19.10726,73.02321,0
+NMMT_4342,Ramnath Solar (To Vashi),19.10339,73.02469,0
+NMMT_4341,Pavan Industries (To Vashi),19.0962,73.02662,0
+NMMT_4340,Krishna Steel (To Vashi),19.09252,73.02722,0
+NMMT_4339,Hico (To Vashi),19.08952,73.02767,0
+NMMT_4338,Shalimar (To Vashi),19.08549,73.028,0
+NMMT_4337,Sunravi Printers (To Vashi),19.08031,73.02706,0
+NMMT_4336,Bagade Engineers (To Vashi),19.07518,73.02761,0
+NMMT_4335,Indira Nagar (To Vashi),19.07147,73.028,0
+NMMT_3448,Kharghar RLY. STN.,19.02672,73.05866,0
+NMMT_3447,Siemens LTD,19.02889,73.06149,0
+NMMT_3446,Royal Palace/Green Valley Saiswar,19.03037,73.06368,0
+NMMT_3445,Little World,19.0311,73.06476,0
+NMMT_3497,Devkrupa Society (To KLN),19.04528,73.10327,0
+NMMT_3674,Hotel Vivek (To Taloja),19.0584,73.09702,0
+NMMT_3675,Pendhar Fata (To Taloja),19.0643,73.09376,0
+NMMT_3667,Taloja Gaon/ Panchanand,19.0707,73.08992,0
+NMMT_3676,Papdicha Pada (To Taloja),19.07473,73.08824,0
+NMMT_3349,Taloja Gaon/ Raf (To Taloja PH1),19.07542,73.08651,0
+NMMT_3435,Railway Fatak,19.07509,73.0897,0
+NMMT_3430,Royal Residency/Midland,19.07657,73.09174,0
+NMMT_3906,Karnala Bank,19.07667,73.09312,0
+NMMT_3981,Metro Bridge (Taloja),19.07338,73.09645,0
+NMMT_4817,Bilad Hillmark Heights,19.07091,73.09624,0
+NMMT_5103,Shirke Colony,19.06922,73.0987,0
+NMMT_5235,"Shivsena Office Corner, Marva",19.07045,73.10046,0
+NMMT_5233,"Dhanashri Gruh Sankul, Sec.37",19.06858,73.1018,0
+NMMT_5237,Cidco Colony,19.06749,73.10299,0
+NMMT_5232,"Anandsagar/Sukhsagar Gruh Sankul, Sec.34/36",19.06875,73.106,0
+NMMT_5231,"Deepsagar Gruh Sankul, Sec.36,",19.068,73.1066,0
+NMMT_5230,"Swapnsagar Gruh Sankul Sec.34, Taloja",19.06646,73.1075,0
+NMMT_5234,Marva Sec.22,19.06973,73.10095,0
+NMMT_4597,Taloja Gaon/ Raf (To CBD),19.0742,73.08556,0
+NMMT_4657,Papdicha Pada (To PNL),19.07482,73.08859,0
+NMMT_4658,Taloja Gaon/ Panchanand (To PNL),19.07086,73.09023,0
+NMMT_4656,Pendhar Fata (To PNL),19.06448,73.09413,0
+NMMT_4659,Hotel Vivek (To PNL),19.0585,73.09734,0
+NMMT_4660,Navde Fata / Mhatre School (To PNL),19.0528,73.10007,0
+NMMT_4573,Devkrupa Society (To CBD),19.04538,73.10355,0
+NMMT_5227,Arihant Anaika CHS Ghotgaon,19.08301,73.11018,0
+NMMT_5228,Ghotcamp/ Gardinia,19.0819,73.10965,0
+NMMT_5229,Koyanavele Gaon,19.0806,73.10709,0
+NMMT_3983,Ghot Gaon Fata/ Sai Sneha BLDG.,19.07481,73.10133,0
+NMMT_3987,Vehicle Inspection Floor ( R.T.O.),19.07405,73.10433,0
+NMMT_3984,Panchanand Corner,19.07214,73.10308,0
+NMMT_3986,Taloja Phase -2,19.072,73.09976,0
+NMMT_3682,Cidco Water Pump (To KHR),19.02323,73.04664,0
+NMMT_3326,Reserve Bank Colony (To KHR),19.02291,73.04949,0
+NMMT_3327,Bharati Vidyapeeth (To KHR),19.02642,73.05633,0
+NMMT_3332,Hiranandani Complex/Bank Of India (To KHR),19.03553,73.06388,0
+NMMT_3333,Kendriya Vihar (To KHR),19.03772,73.0656,0
+NMMT_4396,Kharghar Sec.12/Navrang (To JLY),19.03985,73.06734,0
+NMMT_3769,Nagri Aarogya Kendra Kharghar (To Vastuvihar),19.04148,73.07046,0
+NMMT_3336,Gharkul Corner (To Vastuvihar),19.04154,73.07205,0
+NMMT_3337,Kharghar Grampanchayat Office (To Taloja),19.04392,73.07242,0
+NMMT_3338,Raghunath Vihar (To Taloja),19.04582,73.07271,0
+NMMT_3442,Devdarshan Sector 19/20 (To Taloja),19.04759,73.0751,0
+NMMT_3441,Ramsheth Thakur Highschool (To Taloja),19.05089,73.07546,0
+NMMT_3440,Murbi Gaon Corner (To Taloja),19.05269,73.07531,0
+NMMT_3439,Vishwajoyt Highschool (To Taloja),19.05294,73.07325,0
+NMMT_4492,Green Heritage/Sec.20 (To Taloja),19.05251,73.06835,0
+NMMT_2651,Hare Krishna Mandir (To Taloja),19.05253,73.06473,0
+NMMT_3342,Central Park/ Pandav Kada (To Taloja),19.0571,73.06435,0
+NMMT_4487,Gurudwara (To Taloja),19.0609,73.06442,0
+NMMT_4488,Tata Cancer Hospital (To Taloja),19.0638,73.06529,0
+NMMT_4489,Ove Camp (To Taloja),19.06762,73.06629,0
+NMMT_4490,Empyrean School (To Taloja),19.06875,73.069,0
+NMMT_4562,Ove Gaon/ Cisf (To Taloja),19.0696,73.07188,0
+NMMT_3663,Ganesh Mandir/Sector 35,19.07213,73.07239,0
+NMMT_3664,Taloja Jail (To Taloja),19.0738,73.07188,0
+NMMT_3665,Kutuk Bandhan (To Taloja),19.07425,73.07661,0
+NMMT_3811,Gokuldham Soc.,19.0729,73.07889,0
+NMMT_3436,Taloja Fata,19.07621,73.08796,0
+NMMT_5236,"Payal Heights, Sec.11",19.07595,73.09334,0
+NMMT_5339,Taloja Sector 16,19.07796,73.10242,0
+NMMT_4644,Kutuk Bandhan (To CBD),19.07374,73.07645,0
+NMMT_4643,Taloja Jail (To CBD),19.07346,73.07216,0
+NMMT_3341,Navjeevan Hospital (To Taloja),19.05206,73.06563,0
+NMMT_4642,Vishwajoyt Highschool (To CBD),19.05333,73.07331,0
+NMMT_4641,Murbi Gaon Corner (To CBD),19.05307,73.07538,0
+NMMT_4640,Ramsheth Thakur Highschool (To CBD),19.05053,73.07589,0
+NMMT_4639,Devdarshan Sector 19/20 (To CBD),19.04755,73.0755,0
+NMMT_3350,CBD Sector 03 (Artist Colony),19.02636,73.04127,0
+NMMT_4222,Gavaskar Ground Sec.1/2 (Towards Airtist Colony),19.02809,73.03959,0
+NMMT_2518,Uran Fata (Towards Vashi),19.03392,73.02933,0
+NMMT_4333,Mafco (To Vashi),19.07038,73.00895,0
+NMMT_4815,Vashi Bus STN. (To Bandra),19.07423,72.99912,0
+NMMT_2743,Hiranandani Complex/Atm (To Jalvayu),19.03283,73.06524,0
+NMMT_4022,Utsav Chowk (To Taloja),19.0352,73.06291,0
+NMMT_4314,Mseb Colony (To Taloja),19.03807,73.06268,0
+NMMT_4313,Power House/ Prime Mall (To Taloja),19.04027,73.06306,0
+NMMT_4312,Regency Garden/Petrol Pump (To Taloja),19.0446,73.06369,0
+NMMT_4311,Tulshi Gagan Society (To Taloja),19.04802,73.06558,0
+NMMT_3444,A.P.J. School (To Taloja),19.0477,73.06775,0
+NMMT_4310,Shilp Chowk (To Taloja),19.04705,73.06967,0
+NMMT_4309,Jalvayu Vihar (To Tloja),19.04863,73.07009,0
+NMMT_4561,A.P.J. School (To BRL),19.04737,73.06772,0
+NMMT_3443,Tulshi Gagan Society (To BRL),19.04769,73.06552,0
+NMMT_2657,Regency Garden/Petrol Pump (To BRL),19.04453,73.06425,0
+NMMT_3660,Power House/ Prime Mall (To BRL),19.04013,73.06365,0
+NMMT_3662,Mseb Colony (To BRL),19.03787,73.06319,0
+NMMT_4021,Utsav Chowk (To BRL),19.03533,73.0631,0
+NMMT_2661,Hiranandani Complex/Atm (To BRL),19.0333,73.06536,0
+NMMT_2519,Tata Press / Sbi Colony (Towards Vashi),19.03845,73.02846,0
+NMMT_2520,Dr.D.Y.Patil Stadium (Towards Vashi),19.04245,73.02761,0
+NMMT_4821,Borivali RLY. STN. (E) (Out),19.23144,72.86012,0
+NMMT_4544,Omkareshwar Mandir (To Vashi),19.23146,72.86244,0
+NMMT_4542,National Park (To Vashi),19.23055,72.86357,0
+NMMT_2534,Devi Pada (To Vashi)),19.22495,72.86442,0
+NMMT_4539,Magathane Depot (To Vashi),19.22059,72.86586,0
+NMMT_4538,Magathane Telephone Exchange (To Vashi),19.21617,72.8675,0
+NMMT_4537,Dattani Park (To Vashi),19.21137,72.8687,0
+NMMT_2544,BHD Colony/Thakur Complex (To Vashi),19.20557,72.86566,0
+NMMT_4536,Baan Dongari (To Vashi),19.19885,72.86108,0
+NMMT_4535,Pushpa Park (To Vashi),19.18802,72.85871,0
+NMMT_4533,Kurar Gaon (To Vashi),19.18461,72.85862,0
+NMMT_4531,Pathan Wadi (To Vashi),19.18097,72.85874,0
+NMMT_2549,Virvani Estate (To Vashi),19.16968,72.85922,0
+NMMT_4525,Pashu Vaidyakiya College/ Vanrai Vasahat (To Vashi),19.15419,72.85711,0
+NMMT_4523,Mahananda Dairy (To Vashi),19.15125,72.85692,0
+NMMT_4522,Bim Visar Nagar (To Vashi),19.14635,72.85643,0
+NMMT_2554,Jai Coach/ SRP Camp (To Vash),19.14244,72.85541,0
+NMMT_4521,Pratap Nagar (To Vashi),19.14104,72.85661,0
+NMMT_4520,Ramvadi (To Vashi),19.14051,72.85848,0
+NMMT_4519,Datta Tekdi (To Vashi),19.13952,72.86081,0
+NMMT_4518,Sham Nagar (To Vashi),19.13905,72.86351,0
+NMMT_4517,Majas Depot (To Vashi),19.13928,72.86512,0
+NMMT_4516,Green Field (To Vashi),19.13966,72.86942,0
+NMMT_4515,Durga Nagar (To Vashi),19.13836,72.87215,0
+NMMT_4514,Kamal Amrohi Studio (To Vashi),19.13426,72.8747,0
+NMMT_4513,Seepz Gaon (To Vashi),19.13014,72.8778,0
+NMMT_4512,Ies Vidyalay (To Vashi),19.12857,72.88743,0
+NMMT_4511,Milind Nagar (To Vashi),19.12626,72.89065,0
+NMMT_4510,DR. Babasaheb Ambedkar Udyan (To Vashi),19.12594,72.89452,0
+NMMT_4509,Shipping Corporation (To Vashi),19.12298,72.89847,0
+NMMT_4508,Ram Ashram/Powai Police Station (To Vashi),19.12031,72.90021,0
+NMMT_4506,Hiranandani (To Vashi),19.1206,72.90677,0
+NMMT_4505,Panchkutir (To Vashi),19.12407,72.90951,0
+NMMT_2575,Iit Main Gate (To Vashi),19.12582,72.91718,0
+NMMT_2581,Iit Market (To Vashi),19.12805,72.91901,0
+NMMT_2578,Gandhi Nagar 125 (To Vashi),19.12531,72.92602,0
+NMMT_4501,Tagore Nagar No.5 (To Vashi),19.12527,72.92908,0
+NMMT_3549,Tagore Nagar Junction (To Vashi),19.12541,72.93266,0
+NMMT_4500,Vikroli Jogeshwari Link Road (To Vashi),19.12487,72.9383,0
+NMMT_4499,Kanjurgaon-E (To Vashi),19.13019,72.9414,0
+NMMT_4498,Bhandupgaon (To Vashi),19.14446,72.95011,0
+NMMT_4496,Bhandup Pumping STN. (To Vashi),19.15455,72.95804,0
+NMMT_4495,Jakat Naka/Mulund (To Vashi),19.15412,72.96333,0
+NMMT_4494,Airoli Toll Plaza (To Vashi),19.15364,72.96575,0
+NMMT_4493,Bharatratna DR. B. R. Ambedkar Bhavan (To Vashi),19.14927,72.99041,0
+NMMT_4063,Divagaon Kopra (Towards Vashi),19.14829,72.99356,0
+NMMT_3910,Airoli Sector-8 (Vashi),19.14828,72.99456,0
+NMMT_3909,Airoli Sector-5 (Towards Vashi),19.14815,72.99884,0
+NMMT_2541,Navratna Hotel (To Vashi),19.07309,72.99761,0
+NMMT_2573,Vashi Sector 17 (To Vashi),19.07109,72.99771,0
+NMMT_3123,Center One Mall (To V STN),19.06806,72.99739,0
+NMMT_4736,Dnyandeep Vidyalay/Ambedkar Chowk (To Vashi),19.20474,72.95015,0
+NMMT_4735,Dnyansareeta (To Vashi),19.20234,72.94954,0
+NMMT_4734,Annabhau Sathe College (To Vashi),19.20072,72.94935,0
+NMMT_4733,Tata Motors (To Vashi),19.19765,72.94944,0
+NMMT_4732,Wagle Circle (To Vashi),19.19494,72.94952,0
+NMMT_4729,Road Number 16 (To Vashi),19.19368,72.9539,0
+NMMT_4730,Midc (To Vashi),19.19148,72.95552,0
+NMMT_4731,Automatic Company (To Vashi),19.18756,72.95542,0
+NMMT_4728,Mulund Check Naka (To Vashi),19.18434,72.95449,0
+NMMT_4669,Mithaghar (To Airoli),19.16501,72.96432,0
+NMMT_4089,Airoli Sec.16 (Towards Divanagar),19.1504,72.99271,0
+NMMT_4727,Airoli Sector 17 (To Vashi),19.15222,72.99268,0
+NMMT_4726,Abhyudaya Bank Airoli (To Vashi),19.15357,72.99274,0
+NMMT_3603,Airoli Sector 4 (Towards Vashi),19.154,72.99944,0
+NMMT_4064,Abhang Society (Towars Vashi),19.15134,72.99965,0
+NMMT_2666,Airoli Sector-5 (Towards Mulund),19.14793,72.99885,0
+NMMT_2664,Airoli Sector-8 (Towards Mulund),19.14807,72.99499,0
+NMMT_2662,Divagaon Kopra (Towards Mulund),19.14823,72.99306,0
+NMMT_2594,Bhandupgaon (To BRL),19.14416,72.95063,0
+NMMT_2590,Kanjurgaon-E (To BRL),19.12992,72.94191,0
+NMMT_2586,Vikroli Jogeshwari Link Road (To BRL),19.12417,72.93754,0
+NMMT_2582,Tagore Nagar Junction (To BRL),19.12463,72.93262,0
+NMMT_3548,Tagore Nagar No.5 (To BRL),19.12491,72.92907,0
+NMMT_2850,Gandhi Nagar/ Link Road,19.12556,72.92354,0
+NMMT_4504,Iit Market (To BRL),19.12784,72.9193,0
+NMMT_2574,Iit Main Gate (To BRL),19.12472,72.91592,0
+NMMT_2571,Panchkutir (To BRL),19.12374,72.90957,0
+NMMT_2570,Hiranandani (To BRL),19.12028,72.90674,0
+NMMT_2817,Ram Ashram/Powai Police Station (To BRL),19.11995,72.90004,0
+NMMT_2568,Shipping Corporation (To BRL),19.12317,72.89785,0
+NMMT_2567,DR. Babasaheb Ambedkar Udyan (To BRL),19.12567,72.89428,0
+NMMT_2566,Milind Nagar (To BRL),19.12617,72.8903,0
+NMMT_2565,Ies Vidyalay (To BRL),19.12838,72.88727,0
+NMMT_2564,Seepz Gaon (To BRL),19.12975,72.87768,0
+NMMT_2562,Kamal Amrohi Studio (To BRL),19.13385,72.87427,0
+NMMT_2561,Durga Nagar (To BRL),19.13814,72.87194,0
+NMMT_2560,Green Field (To BRL),19.13946,72.86936,0
+NMMT_2559,Majas Depot (To BRL),19.13906,72.8652,0
+NMMT_2558,Sham Nagar (To BRL),19.13883,72.86352,0
+NMMT_2557,Datta Tekdi (To BRL),19.13913,72.86162,0
+NMMT_2556,Ramvadi (To BRL),19.1403,72.85834,0
+NMMT_2555,Pratap Nagar (To BRL),19.14082,72.85662,0
+NMMT_2553,Jai Coach/ SRP Camp (To BRL),19.14125,72.8545,0
+NMMT_2552,Bim Visar Nagar (To BRL),19.14638,72.85573,0
+NMMT_2551,Mahananda Dairy (To BRL),19.15131,72.85618,0
+NMMT_2550,Pashu Vaidyakiya College/ Vanrai Vasahat (To BRL),19.15426,72.85661,0
+NMMT_3657,Goregaon Check Naka (To BRL),19.16669,72.85819,0
+NMMT_2548,Virvani Estate (To BRL),19.16903,72.85851,0
+NMMT_3656,Dindoshi/ Gen. Arunkumar Vaidya Naka (To BRL),19.17492,72.85901,0
+NMMT_3655,Pathan Wadi (To BRL),19.18098,72.85818,0
+NMMT_2547,Kurar Gaon (To BRL),19.18461,72.85826,0
+NMMT_2546,Pushpa Park (To BRL),19.18802,72.85812,0
+NMMT_2545,Baan Dongari (To BRL),19.1989,72.86067,0
+NMMT_2543,BHD Colony/ Thakur Complex (To BRL),19.20635,72.86571,0
+NMMT_2542,Dattani Park (To BRL),19.21136,72.86822,0
+NMMT_2539,Magathane Telephone Exchange (To BRL),19.21642,72.8668,0
+NMMT_2537,Magathane Depot (To BRL),19.22047,72.86551,0
+NMMT_2532,Devi Pada (To BRL),19.22574,72.86367,0
+NMMT_2526,National Park (To BRL),19.23047,72.86305,0
+NMMT_2523,Borivali Rly.Stn. (East),19.23015,72.8581,0
+NMMT_2885,Nerul Sector 11/15 (Towards Vashi),19.03526,73.01959,0
+NMMT_4122,Sies College (Towards Vashi),19.04251,73.02216,0
+NMMT_4124,DR. D.Y.Patil Vidyapeeth/Nerul L.P. (Towards Vashi),19.04614,73.02433,0
+NMMT_3641,Khanda Gaon/Netrajyot Hospital (Towards Vashi),19.00954,73.10735,0
+NMMT_3464,Khanda Colony Signal,19.00614,73.10827,0
+NMMT_3462,Motha Khanda Gaon,19.00628,73.10384,0
+NMMT_3461,Khandeshwar Rly.Stn.,19.00923,73.0958,0
+NMMT_4174,Khanda Gaon/Netrajyot Hospital (Towards Panvel),19.00961,73.10785,0
+NMMT_3031,Dombivali,19.21717,73.08336,0
+NMMT_3960,S.K.Patil Highschool,19.21533,73.08628,0
+NMMT_3028,Char Rasta (Dombivali),19.21411,73.09117,0
+NMMT_3959,Gharda Circle,19.21604,73.09906,0
+NMMT_3957,Pendharkar College,19.21347,73.10479,0
+NMMT_3956,R R Hospital,19.21224,73.10713,0
+NMMT_4380,Shivai Balak Mandir (To Vashi),19.20167,73.10394,0
+NMMT_3192,Shivai Balak Mandir (To KLN),19.20187,73.10371,0
+NMMT_3029,"Chatrapati Shivaji Maharaj Chowk, Dombivali",19.21594,73.08892,0
+NMMT_3774,Radiance Gallery / Sarswat Bank Sec.20,18.97658,73.03067,0
+NMMT_3773,Vighnaharta Complex Sec.23,18.97885,73.03231,0
+NMMT_3772,Tricity / Priyanka Utkarsha,18.98022,73.02873,0
+NMMT_3771,Integrated Irs Tower 1 Sec.21,18.98176,73.02965,0
+NMMT_3775,Marvel Soham Sec.2,18.98392,73.02895,0
+NMMT_3776,Balaji Amrut,18.98566,73.02622,0
+NMMT_3777,Ganesh Apartment (Ulwe),18.98398,73.02597,0
+NMMT_3778,Pragati Park,18.98234,73.02488,0
+NMMT_3779,N M Sez / Gomji Kasturi,18.9808,73.02382,0
+NMMT_4424,Siemens Company (To THN),19.15049,73.0004,0
+NMMT_4066,Bharat Bijlee (Towards Thane),19.15621,73.00009,0
+NMMT_4176,Belapur Rly.Stn. (Towards CBD),19.02111,73.04007,0
+NMMT_4188,Kamothe Fata (Towards Panvel),19.02722,73.0938,0
+NMMT_4185,Express Way / Macdonld (Towards Panvel),19.02109,73.10249,0
+NMMT_4171,Amardham (Towards Panvel),18.99708,73.11252,0
+NMMT_2678,Koparkhairane Bus STN.,19.10502,73.00402,0
+NMMT_4943,Turbhe Depot Bridge,19.07312,73.01419,0
+NMMT_5342,Turbhe Depot Bridge,19.07299,73.01445,0
+NMMT_3931,Turbhe Traffic Branch,19.06679,73.0192,0
+NMMT_4235,Uran Fata (To Uran),19.03189,73.02906,0
+NMMT_3637,Income Tax Colony Highway,19.01685,73.02826,0
+NMMT_3131,Ghansoli Vidyalaya,19.12576,73.00246,0
+NMMT_5343,Fruit Market Gate No 1,19.07413,73.01388,0
+NMMT_5344,Central Warehouse Corp. Turbhe Sec.20,19.07849,73.01406,0
+NMMT_5345,MTNL Turbhe Sec. 20,19.07863,73.01235,0
+NMMT_4446,Mathadi Bhavan Udyan (To VSH),19.07763,73.00995,0
+NMMT_4444,Mathadi Bhavan (To DMB),19.07882,73.00934,0
+NMMT_5346,Shree Jalaram Bappa Chowk,19.07901,73.00767,0
+NMMT_5347,Geljibhai Patel Chowk / Plambeach Vashi,19.0799,73.00388,0
+NMMT_5348,Indian Oil Petroluem Chowk Plambeach Vashi,19.07758,73.00301,0
+NMMT_5349,Bank Of Baroda (Towards Vashi),19.07423,72.99931,0
+NMMT_5115,Bonsari Gaon,19.06459,73.03714,0
+NMMT_5120,Kelan Enterprises,19.06583,73.0314,0
+NMMT_5119,Jay Mata Di Vajan Kata,19.06757,73.03111,0
+NMMT_5118,Manjulabai Patil Chowk/ Avl Circle,19.07052,73.03063,0
+NMMT_4334,Dambar Plant (To Vashi),19.07066,73.02474,0
+NMMT_4823,Sanpada RLY STN. (W),19.06502,73.0102,0
+NMMT_5223,Digha RLY. STN. (W),19.18172,72.99334,0
+NMMT_4755,Patni Company (To Airoli),19.1792,72.99149,0
+NMMT_4756,Axis Bank (To Airoli),19.17389,72.99149,0
+NMMT_4757,Neva Garden (To Airoli),19.16879,72.99141,0
+NMMT_4758,Sai Orcade/ Sector 20 (To Airoli),19.1648,72.98929,0
+NMMT_4759,Shani Mandir (To Airoli),19.16281,72.98926,0
+NMMT_3143,Airoli Sector 20,19.16111,72.99186,0
+NMMT_3142,Airoli Gaon Devi Mandir,19.16093,72.99335,0
+NMMT_3141,Seva Maharaj Mandir/Dattameghe College,19.16077,72.99476,0
+NMMT_3685,P C Society Madhavi Marg,19.16244,72.99514,0
+NMMT_3140,Motiram Shankar Patekar Chowk,19.16302,72.99689,0
+NMMT_3139,Modi Hospital/Aroli Sec. 2,19.16087,72.99856,0
+NMMT_4062,Airoli RLY. STN. (W),19.15931,72.99858,0
+NMMT_3144,Shani Mandir (To Thane),19.16282,72.98892,0
+NMMT_3163,Sai Orcade/ Sector 20 (To Thane),19.16479,72.98903,0
+NMMT_3164,Neva Garden (To Thane),19.16882,72.9909,0
+NMMT_3165,Axis Bank (To Thane),19.17386,72.99069,0
+NMMT_3166,Patni Company (To Thane),19.17915,72.99085,0
+NMMT_3030,S. K. Patil College,19.21403,73.08693,0
+NMMT_3026,Vijaya Bank,19.20838,73.09429,0
+NMMT_3025,Shiv Udyog Nagar,19.20659,73.09535,0
+NMMT_3021,Anand Chemical,19.19223,73.09249,0
+NMMT_2717,Kalyan RLY. STN.,19.23636,73.12986,0
+NMMT_3033,Kolegaon / B (To BDL),19.17142,73.08733,0
+NMMT_3034,Hedutane Pada/Samadhan Hotel (To BDL),19.17168,73.09566,0
+NMMT_3035,Hedutane Gaon (BDL),19.17304,73.10057,0
+NMMT_3064,Umbarli Gaon (To BDL),19.17623,73.11214,0
+NMMT_3525,Khoni Fata (To BDL),19.17706,73.11512,0
+NMMT_3037,Khoni Gaon (To BDL),19.17751,73.11675,0
+NMMT_3038,Bhal Fata (To BDL),19.1791,73.12653,0
+NMMT_3039,Nevali Naka/Pipe Line (To BDL),19.18114,73.14244,0
+NMMT_3040,Nevali Gaon / Daval Pada (To BDL),19.1818,73.14847,0
+NMMT_3846,Vasar Fata/ Ashwini Hotel (To BDL),19.18267,73.15743,0
+NMMT_3042,Shanti Prakash Ashram (To BDL),19.18318,73.1611,0
+NMMT_3043,Palegaon (To BDL),19.18417,73.16639,0
+NMMT_3044,Rangoli Hotel (To BDL),19.18656,73.178,0
+NMMT_3045,Anand Nagar/Ambarnath (To BDL),19.18842,73.18679,0
+NMMT_3046,Sudama Hotel/Ambarnath Midc Circle (To BDL),19.18933,73.19086,0
+NMMT_3047,Morivali Mhada Colony (To BDL),19.19051,73.19612,0
+NMMT_3048,Pipe Line Junction (To BDL),19.18903,73.20235,0
+NMMT_3049,Power Section (To BDL),19.18781,73.20544,0
+NMMT_3051,Chikhloli Gaon,19.18418,73.2138,0
+NMMT_3052,Carmel Convent School (To BDL),19.18109,73.21927,0
+NMMT_3054,Belvali Petrol Pump (To BDL),19.17388,73.22644,0
+NMMT_3055,Ganesh Ghat (To BDL),19.17208,73.22791,0
+NMMT_3056,Katrap Gaon (To BDL),19.1676,73.23037,0
+NMMT_3057,Ghorpade Chowk (To BDL),19.16662,73.23075,0
+NMMT_3058,Suryanagar/Ekdant Height (To BDL),19.16444,73.23191,0
+NMMT_3059,Maharana Pratap Chowk / Ambedkar Road (To BDL),19.16115,73.23397,0
+NMMT_3060,Apate Wadi (To BDL),19.15875,73.23521,0
+NMMT_4485,Veer Savarkar Chowk,19.15613,73.23727,0
+NMMT_3062,Badlapur Fire Brigade (To Abn),19.15434,73.24144,0
+NMMT_3119,Fruit Market (To DMB),19.07457,73.0094,0
+NMMT_3118,Vegetable Market (To DMB),19.07617,73.00952,0
+NMMT_3117,Mathadi Bhavan Udyan (To DMB),19.07766,73.00962,0
+NMMT_3653,"State Bank, Vashi Market (To DMB)",19.0798,73.00743,0
+NMMT_3115,Dana Bazar Get No.2 (To DMB),19.08369,73.00837,0
+NMMT_3114,R.T.O.Office / Sector 26 (To DMB),19.0872,73.01042,0
+NMMT_4452,Omkar Society (To DMB),19.08919,73.00953,0
+NMMT_3112,Kopri Gaon,19.09116,73.01145,0
+NMMT_3111,Shwan Niyantran Kaksh,19.09382,73.01233,0
+NMMT_3110,Balaji Garden,19.09489,73.01175,0
+NMMT_3108,Kalash Udyan,19.09557,73.00636,0
+NMMT_4486,Badlapur Fire Brigade (To Vashi),19.15389,73.24135,0
+NMMT_3061,Veer Savarkar Chowk (To Vashi),19.15635,73.23745,0
+NMMT_4483,Apate Wadi (To Vashi),19.15866,73.23499,0
+NMMT_4480,Maharana Pratap Chowk / Ambedkar Road (To Vashi),19.16099,73.23363,0
+NMMT_4477,Suryanagar/Ekdant Height (To Vashi),19.16432,73.23164,0
+NMMT_4474,Ghorpade Chowk (To Vashi),19.16649,73.23042,0
+NMMT_4473,Katrap Gaon (To Vashi),19.16751,73.23002,0
+NMMT_4471,Ganesh Ghat (To Vashi),19.17181,73.22752,0
+NMMT_4470,Belvali Petrol Pump (To Vashi),19.17369,73.22613,0
+NMMT_4468,Carmel Convent School (To Vashi),19.18075,73.21902,0
+NMMT_4462,Power Section (To Vashi),19.18743,73.20523,0
+NMMT_4461,Pipe Line Junction (To Vashi),19.18873,73.20219,0
+NMMT_4458,Morivali Mhada Colony (To Vashi),19.19002,73.19625,0
+NMMT_4457,Sudama Hotel/Ambarnath Midc Circle (To Vashi),19.18884,73.19065,0
+NMMT_4456,Anand Nagar/Ambarnath (To Vashi),19.18811,73.18686,0
+NMMT_4454,Rangoli Hotel (To Vashi),19.18627,73.17808,0
+NMMT_4453,Palegaon (To Vashi),19.18371,73.16653,0
+NMMT_4451,Shanti Prakash Ashram (To Vashi),19.18269,73.16114,0
+NMMT_4449,Vasar Fata/ Ashwini Hotel (To Vashi),19.18245,73.15744,0
+NMMT_4447,Nevali Gaon / Daval Pada (To Vashi),19.18142,73.14851,0
+NMMT_4436,Nevali Naka/Pipe Line (To Vashi),19.18098,73.14246,0
+NMMT_4435,Bhal Fata (To Vashi),19.17881,73.12703,0
+NMMT_4434,Khoni Gaon (To Vashi),19.17721,73.11685,0
+NMMT_4433,Khoni Fata (To Vashi),19.17675,73.11523,0
+NMMT_4432,Umbarli Gaon (To Vashi),19.17591,73.11225,0
+NMMT_4430,Hedutane Gaon (To Vashi),19.17269,73.10072,0
+NMMT_4417,Hedutane Pada/Samadhan Hotel (To Vashi),19.17126,73.0958,0
+NMMT_4418,Kolegaon / B (To Vashi),19.17107,73.08727,0
+NMMT_3434,Pethali Gaon Taloja Phase 1,19.08077,73.0957,0
+NMMT_3433,Kamdhenu Society,19.07989,73.09418,0
+NMMT_3432,Narayan Residency,19.07897,73.09227,0
+NMMT_3431,Panchanand Heights,19.07728,73.09283,0
+NMMT_4596,Bank Of India/ Sec.35 (To CBD),19.07093,73.07863,0
+NMMT_3347,Kharghar Circle Sector 35 (To CBD),19.06923,73.07811,0
+NMMT_4594,Garden Court (To CBD),19.06915,73.07513,0
+NMMT_4377,Swami Vivekanand Nagar (To KHR),19.02376,73.04461,0
+NMMT_3346,Garden Court (To Taloja),19.06934,73.07515,0
+NMMT_4595,Kharghar Circle Sec.35 (To Taloja),19.07023,73.07833,0
+NMMT_3348,Bank Of India/ Sec.35 (To Taloja),19.07121,73.07841,0
+NMMT_3454,Jain Park (To Mansarovar),19.02475,73.09276,0
+NMMT_3453,Kamothe Police STN. (To Mansarovar Rly.Stn.),19.0226,73.09115,0
+NMMT_4770,Krishna Hotel/Swastik Krishna Soc. (To Mansarovar Rly.Stn.),19.01915,73.08844,0
+NMMT_3451,Patel Plaza (To Mansarovar Rly.Stn.),19.01631,73.0862,0
+NMMT_3450,Mothi Jui Fata,19.0149,73.08378,0
+NMMT_3449,Mansarovar Rly.Stn.,19.0166,73.083,0
+NMMT_3391,Sai Nagar,18.99366,73.09925,0
+NMMT_3390,Sai Ratnadip Society/ Ridhhi Sidhhi Society,18.9942,73.10183,0
+NMMT_3389,Gurupushpa Society,18.99453,73.10424,0
+NMMT_3392,Prant Office / Talathi Office,18.99454,73.10538,0
+NMMT_3383,Mahanagarpalika Office,18.98905,73.10849,0
+NMMT_3380,Saraswat Bank,18.99613,73.10854,0
+NMMT_3384,Thana Naka / Cuff Nagar,18.99748,73.10885,0
+NMMT_4771,Patel Plaza (To CBD),19.01664,73.08571,0
+NMMT_3452,Krishna Hotel/Swastik Krishna Soc. (To CBD),19.01942,73.08803,0
+NMMT_4769,Kamothe Police STN. (To CBD),19.02286,73.09077,0
+NMMT_4768,Jain Park (Towards CBD),19.02496,73.09243,0
+NMMT_4183,Fire Brigade/Abhyudaya Bank (Towards Kalamboli),19.02614,73.10473,0
+NMMT_4196,Church/S.T.Sub Station (Towards Roadpali),19.02986,73.10146,0
+NMMT_4766,Satyam Tower (To CBD),19.03135,73.10099,0
+NMMT_4765,Karmil School/Satyam Tower (To CBD),19.03134,73.09988,0
+NMMT_3742,Gurudwara/Kalamboli (To CBD),19.03385,73.09895,0
+NMMT_3472,Maharashtra School/Sector 13 (To CBD),19.0358,73.09955,0
+NMMT_4568,Kalamboli Sector 16/Roadpali (To CBD),19.03853,73.09939,0
+NMMT_4566,Talav Chowk (CBD),19.03851,73.09764,0
+NMMT_4051,Kharghar Valley Shilp Gate No. 2,19.08189,73.07177,0
+NMMT_4655,Kharghar Valley Ship Gate No.1 (To CBD),19.08062,73.07304,0
+NMMT_4654,Swapnpurti Gate No.2 (To CBD),19.07942,73.07403,0
+NMMT_4661,Swapnpurti Gate 1 Sector 36 (To CBD),19.07765,73.07552,0
+NMMT_3860,Pethgaon Sec.33,19.06635,73.07775,0
+NMMT_3816,Metro Bridge,19.06275,73.07733,0
+NMMT_4653,Sai Developers Sector 27 (To CBD),19.05793,73.07715,0
+NMMT_4652,Kharghar Sector 27/ Ranjanpada Gaon (To CBD),19.05737,73.08067,0
+NMMT_4650,Divya Residency (To CBD),19.05542,73.08321,0
+NMMT_4649,L.M.Hostel (To CBD),19.05014,73.08235,0
+NMMT_4647,Sanjivani School (To CBD),19.04812,73.08208,0
+NMMT_4646,Kharghar/ Vastu Vihar (To CBD),19.04457,73.08157,0
+NMMT_4645,Spageti Gate - No.2 (To CBD),19.04184,73.08136,0
+NMMT_3486,Spageti Gate- No.4 (To CBD),19.03946,73.08104,0
+NMMT_3684,D.A.V. School (To CBD),19.04068,73.08118,0
+NMMT_3478,Spageti/Parijat (To CBD),19.0378,73.07968,0
+NMMT_4588,Kharghar/ Gharkul (To CBD),19.03969,73.0773,0
+NMMT_3683,Kharghar / Gharkul (To Vastuvihar),19.03982,73.07742,0
+NMMT_4589,Spageti/Parijat (To Vastuvihar),19.03828,73.08062,0
+NMMT_4619,D.A.V. School (To Taloja),19.04099,73.08078,0
+NMMT_4648,Spageti Gate- No.4 (To Taloja),19.03949,73.0806,0
+NMMT_3485,Spageti Gate - No.2 (To Taloja),19.0419,73.08091,0
+NMMT_3479,Kharghar/ Vastu Vihar (To Taloja),19.04433,73.08108,0
+NMMT_3480,Sanjivani School (To Taloja),19.04814,73.08177,0
+NMMT_3481,L.M.Hostel (To Taloja),19.05017,73.08202,0
+NMMT_3483,Divya Residency (To Taloja),19.05549,73.08256,0
+NMMT_3484,Kharghar Sector 27/ Ranjanpada Gaon (To Taloja),19.05682,73.08059,0
+NMMT_3815,Sai Developers Sector 27 (To Taloja),19.05755,73.07671,0
+NMMT_3836,Swapnpurti Gate 1 Sector 36 (To Taloja),19.07744,73.0752,0
+NMMT_4049,Swapnpurti Gate No.2 (To Taloja),19.07921,73.07372,0
+NMMT_4050,Kharghar Valley Ship Gate No.1 (To Taloja),19.08045,73.07277,0
+NMMT_3378,Amardham (Towards Vashi),18.99674,73.11227,0
+NMMT_3405,Jai Sambhav Society Karanjade Sec.06,18.97256,73.11221,0
+NMMT_3404,Krishna Kutir,18.97393,73.11056,0
+NMMT_3403,Tulsi Garden Sec.05,18.97494,73.10862,0
+NMMT_4442,Jesus ST. Meri School (To BRL),19.0496,73.06495,0
+NMMT_3022,Sanghavi Garden,19.19601,73.09353,0
+NMMT_3661,Jesus ST. Meri School (To Taloja),19.04872,73.06434,0
+NMMT_3406,Panvel Rly.Stn. (E),18.99086,73.12313,0
+NMMT_3407,"Abhyudaya Bank, Panvel (To THN)",18.99318,73.12086,0
+NMMT_3408,Banthiya Vidyalay (To THN),18.99428,73.1233,0
+NMMT_3409,Kalimata Mandir/Sector 13 (To Khandeshwar),18.99514,73.12592,0
+NMMT_3744,Ayappa Mandir New Panvel (To THN),18.99648,73.12756,0
+NMMT_3410,Sukapur Circle (To THN),18.99868,73.12684,0
+NMMT_3470,Shivam Arcade/Sector 8,19.00346,73.12528,0
+NMMT_3469,Adai Sector 9/ Lake View,19.00479,73.12336,0
+NMMT_3468,Adai Fata/Suryadarshan Society,19.00604,73.12216,0
+NMMT_3467,Adai Co.Op.Hsg.Socity/Sector 7/8,19.00613,73.12049,0
+NMMT_3466,Ambedkar Bridge,19.00606,73.11154,0
+NMMT_3465,Sector 8/ Petrol Pump,19.00609,73.11027,0
+NMMT_3601,Vashi Highway (To DDR),19.06857,72.99645,0
+NMMT_2878,Vashi Gaon (To DDR),19.06917,72.98898,0
+NMMT_2877,Khadi Pul / Toll Plaza (To DDR),19.06362,72.97971,0
+NMMT_2580,Jakat Naka (To DDR),19.05757,72.95533,0
+NMMT_2876,Maharashtra Nagar (To DDR),19.05138,72.93827,0
+NMMT_2588,Mankhurd Rly.Stn. (To DDR),19.04925,72.93197,0
+NMMT_2592,Aagarwadi (To DDR),19.04525,72.92584,0
+NMMT_3217,Anushakti Nagar/Barc (To DDR),19.04354,72.92117,0
+NMMT_2600,Telecom Factory (To DDR),19.04448,72.91801,0
+NMMT_2601,Punjab Wadi/ Sarasbaug (To DDR),19.0452,72.91482,0
+NMMT_2603,Deonar Depot (To DDR),19.04548,72.91182,0
+NMMT_2806,Eastern Free Way/ Chatrapati Shivaji Maharaj Circle (To DDR),19.0451,72.90925,0
+NMMT_2800,Wadi Bunder (To WTC),18.9567,72.84257,0
+NMMT_2797,Loha Bhavan (To WTC),18.95225,72.84148,0
+NMMT_2795,Karnak Bunder (To WTC),18.94941,72.84079,0
+NMMT_2793,Fire Brigade Center (To WTC),18.94378,72.83947,0
+NMMT_2792,ST. George Hospital / P D Melo Road (To WTC),18.94002,72.83855,0
+NMMT_2790,Chatrapati Shivaji Maharaj Terminus/ G P O (To WTC),18.93831,72.83609,0
+NMMT_2789,Khadi Bhandar (To WTC),18.93689,72.83429,0
+NMMT_2788,Siddharth College (To WTC),18.93409,72.83263,0
+NMMT_2787,Hutatma Chowk (To WTC),18.93133,72.83134,0
+NMMT_2786,DR. Shyamaprasad Mukherjee Chowk (To WTC),18.92576,72.83235,0
+NMMT_2785,Golden Gate/ Bharatratna Dr.Ambedkar Chowk (To WTC),18.92557,72.83072,0
+NMMT_2781,Electric House (To WTC),18.92182,72.82673,0
+NMMT_3716,Budhwar Park (To WTC),18.91983,72.82606,0
+NMMT_2780,Cuffeparade/ Machhimar Nagar (To WTC),18.91771,72.82477,0
+NMMT_2779,President Hotel (WTC),18.91488,72.82239,0
+NMMT_2778,G.D.Somani Highschool (WTC),18.91608,72.81902,0
+NMMT_3124,Yashwantrao Chavhan College Sec.14,19.09904,73.00353,0
+NMMT_4121,Bank Of Maharashtra Nerul (Towards Vashi),19.04071,73.02119,0
+NMMT_3134,St.Xaviers Highschool,19.14474,73.0004,0
+NMMT_3153,Swaraj Society,19.14443,72.99823,0
+NMMT_3154,Javli Bank/ Apple Hospital,19.14474,72.99514,0
+NMMT_3155,Municipal Glass School,19.14698,72.99515,0
+NMMT_3156,Bharatratna DR. B. R. Ambedakar Bhavan,19.14794,72.98942,0
+NMMT_4008,Rabale Gaon,19.14244,73.00166,0
+NMMT_4100,Rabale RLY. STN.(W)/ Gothivali Gaon (To THN),19.13758,73.00122,0
+NMMT_3625,Talvali Gaon Charfata (To THN),19.13266,73.00045,0
+NMMT_3122,Vashi Sector 7 Bus STN.,19.07045,72.98727,0
+NMMT_3978,Vashi Sector-6 (Towards Thane),19.07119,72.98773,0
+NMMT_3121,Kamgar Hospital Vashi (Towards Thane),19.07398,72.98796,0
+NMMT_3628,Vashi Sector 4 (Towards Thane),19.07522,72.98992,0
+NMMT_3120,Gurudwara Vashi (Towards Thane),19.07489,72.99435,0
+NMMT_3514,Nitlas Gaon,19.0948,73.12911,0
+NMMT_3516,Nagzhari Gaon,19.10375,73.12537,0
+NMMT_3517,Asis Company,19.11192,73.12577,0
+NMMT_3518,Usatane,19.11906,73.12529,0
+NMMT_3519,Narhen Fata,19.12781,73.12412,0
+NMMT_3520,Chirad / Pali,19.14534,73.12093,0
+NMMT_3521,Padgyacha Pada,19.15533,73.11824,0
+NMMT_3522,Acc Cement Company,19.15946,73.11715,0
+NMMT_3523,Dharmaleshwar Shankar Mandir,19.16691,73.11576,0
+NMMT_3524,Palava Project Office/ Petrol Pump,19.17214,73.11477,0
+NMMT_4571,Pallavi Hotel/Roadpali (To CBD),19.04409,73.1024,0
+NMMT_3494,Roadpali Gaon (Towards Uran),19.0403,73.10243,0
+NMMT_4570,D-Mart (To CBD),19.03865,73.10224,0
+NMMT_4569,Roadpali Bus STN. (To CBD),19.03857,73.10062,0
+NMMT_4565,Manisha Paradise Society (To CBD),19.04098,73.0959,0
+NMMT_4564,Police Commissioner Office (To CBD),19.04209,73.09497,0
+NMMT_4024,CBD Highway (Towards Belapur),19.02322,73.04115,0
+NMMT_3543,K.P.Timappa Shetty Chowk Sector 4 (To CBD),19.02441,73.04352,0
+NMMT_3539,Dr.D.Y.Patil Vidyalay,19.0255,73.04462,0
+NMMT_3540,Vikasani Society/Nisarg Friendship Society,19.02727,73.04616,0
+NMMT_3541,Kalpataru Society,19.02838,73.04568,0
+NMMT_3542,People Education Primary School,19.02958,73.04474,0
+NMMT_2884,Nerul Bus STN.,19.03992,73.01967,0
+NMMT_2731,Bharati Vidyapeeth (H),19.02495,73.05572,0
+NMMT_2710,Sanpada Highway (To DDR),19.06758,73.00967,0
+NMMT_3652,Juinagar RLY. STN. (E),19.05683,73.01847,0
+NMMT_3239,Shiravne Gaon,19.04675,73.01993,0
+NMMT_2643,Nahur Rly.Stn.,19.15571,72.94718,0
+NMMT_4548,Bhandup Gaon 123 (To Vashi),19.15617,72.95173,0
+NMMT_4010,Airoli Sec.05 (Towards Thane),19.14762,72.99952,0
+NMMT_4543,Sukapur Circle (To New PNL),18.99893,73.12692,0
+NMMT_4545,Ayappa Mandir New Panvel (To PNL),18.99666,73.12773,0
+NMMT_4546,Kalimata Mandir/Sector 13 (To PNL),18.99489,73.12601,0
+NMMT_4547,Banthiya School (To PNL),18.99419,73.12364,0
+NMMT_4524,"Abhyudaya Bank, Panvel (To PNL STN.)",18.99334,73.12105,0
+NMMT_3955,DR. Ambedkar Smarak/ Session Court,18.92822,72.83105,0
+NMMT_3954,Ahilyabai Holkar Chowk/ Church Gate,18.9328,72.82858,0
+NMMT_3953,Income Tax Office / Marine Line,18.93924,72.82708,0
+NMMT_3952,Kala Niketan / Marine Lines,18.94134,72.82646,0
+NMMT_3951,Marine Lines RLY. STN.,18.94553,72.82424,0
+NMMT_3950,S.K.Patil Udyan/ Churney Road,18.9491,72.82158,0
+NMMT_3949,Pt.Paluskar Chowk/ Opera House,18.95556,72.81664,0
+NMMT_3948,Kenedy Bridge,18.95922,72.81456,0
+NMMT_3947,Nana Chowk,18.96363,72.81336,0
+NMMT_2734,Vasantrao Naik Chowk(Tardeo),18.96989,72.81529,0
+NMMT_4618,Ac Market (To Vashi),18.97319,72.81421,0
+NMMT_4617,Hazi Ali/ Vatsalabai Desai Chowk (To Vashi),18.97988,72.81237,0
+NMMT_4616,Nehru Tarangan (To Vashi),18.98928,72.81366,0
+NMMT_4615,Jarimari Mata Mandir/ ST Office (To Vashi),18.99453,72.81507,0
+NMMT_4614,Acharya Atre Chowk/ Worli Naka (To Vashi),18.99711,72.8163,0
+NMMT_4613,Poddar Hospital/ Sidharth Nagar (To Vashi),19.00271,72.81548,0
+NMMT_4611,Doordarshan (To Vashi),19.00752,72.8184,0
+NMMT_4610,Sasmira (To Vashi),19.00904,72.81934,0
+NMMT_4604,Passport Office (To Vashi),19.01142,72.82084,0
+NMMT_4603,Babasaheb Worlikar Chowk (To Vashi),19.01281,72.82272,0
+NMMT_3922,Gamon House/ Standard Mill (Down),19.01475,72.82633,0
+NMMT_3921,Prabhadevi (Down),19.01576,72.8281,0
+NMMT_2752,Aagar Bazar,19.01864,72.83407,0
+NMMT_4317,Prabodhankar Thakare Chowk (To GNL),19.02027,72.83647,0
+NMMT_4316,Sena Bhavan/ Shivaji Park (To GNL),19.02445,72.83971,0
+NMMT_4315,Shivaji Mandir/ Veer Kotwal Udyan (To GNL),19.02102,72.8432,0
+NMMT_4265,Khodadad Circle/ Dadar T.T. (To PNL),19.01933,72.84861,0
+NMMT_4264,Ruia College (To PNL),19.02207,72.85059,0
+NMMT_4263,Kapol Nivas/ Jagdev Narayan Chowk (To PNL),19.02419,72.85226,0
+NMMT_4262,Maheshwari Udyan (To PNL),19.02671,72.8546,0
+NMMT_4261,Gandhi Market (To PNL),19.03246,72.85853,0
+NMMT_4260,Tilak Rugnalay/ Sion Hospital (To PNL),19.03775,72.86073,0
+NMMT_2620,Rani Laxmibai Chowk (To PNL),19.04571,72.86497,0
+NMMT_4258,Everard Nagar (To PNL),19.05094,72.87469,0
+NMMT_4257,Priyadarshani (To PNL),19.05273,72.87937,0
+NMMT_2613,Umarashi Bappa Chowk (To PNL),19.05406,72.8876,0
+NMMT_4254,Chembur Naka (To PNL),19.05422,72.89342,0
+NMMT_4253,Sanduwadi (To PNL),19.05351,72.89734,0
+NMMT_2606,Acharya Udyan (To PNL),19.05243,72.90069,0
+NMMT_4252,Maitri Park (To PNL),19.05007,72.90507,0
+NMMT_4251,R.K. Film Studio (To PNL),19.04806,72.90708,0
+NMMT_4142,Mahatma Phule Sabhagruha (Towards Ulwe),19.07211,73.00264,0
+NMMT_4145,Maharashtra State Co-Op Bank (Towards Ulwe),19.0698,73.00231,0
+NMMT_2814,Moraj Residency (Towards Ulwe),19.05973,73.00306,0
+NMMT_4293,Vivherali Park/Sarsole JT (To Ulwe),19.04321,73.00842,0
+NMMT_4292,Vazirani Sports (To Ulwe),19.03224,73.00856,0
+NMMT_4291,Agari-Koli Bhavan (To Ulwe),19.03214,73.01022,0
+NMMT_4290,Onkar Society (To Ulwe),19.03204,73.01197,0
+NMMT_4289,Sai Plam Society (To Ulwe),19.03033,73.01221,0
+NMMT_4288,"Darga, Nerul (To Ulwe)",19.02616,73.01228,0
+NMMT_4157,Seawood Railway Station (Towards Ulwe),19.02211,73.01665,0
+NMMT_4159,D-Mart/ Nerul Sector 42 (Towards Ulwe),19.01923,73.01616,0
+NMMT_4207,Don Bosco School (Towards Ulwe),19.01777,73.01471,0
+NMMT_2891,Sec.42 Bus STN./ Gaymukh Chowk (Towards CBD),19.01512,73.0154,0
+NMMT_4161,Nerul Sector 48/ Petrol Pump (Towards Ulwe),19.01255,73.01345,0
+NMMT_3250,Akshar Residency/ Palmbeach (Towards CBD),19.01002,73.01207,0
+NMMT_3817,Nri (Towards CBD),19.00766,73.01598,0
+NMMT_3640,Sagar Sangam (Towards CBD),19.00899,73.02512,0
+NMMT_4214,Turbhe Depot /Bridge (Towards Panvel),19.07458,73.01476,0
+NMMT_4163,Gavhan Fata (Towards Uran),18.9591,73.03774,0
+NMMT_4165,Marine Box Care (Towards Uran),18.95233,73.03381,0
+NMMT_4166,Shirke Company (Towards Uran),18.94645,73.03039,0
+NMMT_4167,"Shankar Mandir, Jasai (Towards Uran)",18.94248,73.02804,0
+NMMT_3287,Chirner Fata/Chirle Fata,18.94047,73.02588,0
+NMMT_3288,Jasai Gaon,18.9351,73.01853,0
+NMMT_4212,Dastan Fata (Towards Uran),18.92799,73.01605,0
+NMMT_3291,JNPT Sez,18.91093,73.00241,0
+NMMT_5338,Karal Highway,18.90694,72.99551,0
+NMMT_4168,Karal Junction (Towards Uran),18.90843,72.98675,0
+NMMT_3293,Dronagiri Fata,18.9034,72.98944,0
+NMMT_3294,Navghar,18.90009,72.9849,0
+NMMT_3295,Town Ship Colony/Jnpt,18.89777,72.98152,0
+NMMT_3296,Funde Highschool,18.89434,72.97717,0
+NMMT_3308,Navghar Pada Circle,18.89002,72.98355,0
+NMMT_3317,Pratap Pada/Bhendkhal,18.8873,72.98597,0
+NMMT_3316,Balmer Lawrie/ Bhendkhal,18.8833,72.98934,0
+NMMT_4951,Bhendkhal Gaon,18.87923,72.98414,0
+NMMT_4952,Hind Turminals Company,18.87434,72.97715,0
+NMMT_4953,Bharat Petrolium Company,18.87648,72.97235,0
+NMMT_4954,Mseb Gas Tarmaine,18.87619,72.96825,0
+NMMT_4955,"Devkrupa/Nirmal Heights,Dronagiri Sec.51",18.87559,72.96362,0
+NMMT_4956,Riddhi-Siddhi Dronagiri Sec.50,18.87524,72.96,0
+NMMT_4957,"Shivrai Chowk,Dronagiri Sec.47",18.87511,72.95693,0
+NMMT_3301,Navin Sheva,18.87506,72.95411,0
+NMMT_3302,Mulakhand/ Teli Pada,18.87401,72.94773,0
+NMMT_3307,O.N.G.C. Colony,18.87434,72.9423,0
+NMMT_3303,Uran S.T.Bus Depot (New)/Char Fata,18.87456,72.94003,0
+NMMT_3687,Anand Nagar(Uran),18.87586,72.94037,0
+NMMT_3304,Palavi Hospital,18.87731,72.93602,0
+NMMT_3305,Vimala Talav,18.878,72.93616,0
+NMMT_3688,Nagarpalika Office(Uran),18.87832,72.93556,0
+NMMT_3306,Uran Pensioner Park,18.88087,72.93553,0
+NMMT_3887,Rabodi Naka,19.20089,72.98607,0
+NMMT_3870,Saket Tower,19.20637,72.9922,0
+NMMT_3871,Mahalaxmi Mandir Saket,19.20884,72.99402,0
+NMMT_3873,Balkum Pada No. 1/2,19.22011,72.98998,0
+NMMT_3874,Balkum Naka (Towards Bhivandi),19.22153,72.98965,0
+NMMT_3875,R Regency (Towards Bhivandi),19.22449,72.99433,0
+NMMT_3877,Chamunda (Towards Bhivandi),19.23248,73.00867,0
+NMMT_4095,Kasheli Toll Naka (Towards Bhivandi),19.23502,73.0129,0
+NMMT_3878,Kasheli (Towards Bhivandi),19.23634,73.01483,0
+NMMT_3879,Jai Mata Di Mandir (Towards Bhivandi),19.24159,73.01662,0
+NMMT_3880,Durgesh Park (Towards Bhivandi),19.24385,73.01722,0
+NMMT_3881,Agnimata Mandir Kalher (Towards Bhivandi),19.24697,73.01771,0
+NMMT_3882,Kalher Pipe Line (Towards Bhivandi),19.2512,73.01796,0
+NMMT_3883,Kopar Gaon (Towards Bhivandi),19.25275,73.02126,0
+NMMT_3884,Siddivinayak Hanuman Mandir Kopar (Towards Bhivandi),19.2568,73.02506,0
+NMMT_3885,Purna Gaon,19.25891,73.02682,0
+NMMT_4077,Purna Gaon (Towards Thane),19.25842,73.02707,0
+NMMT_4093,Siddhivinayak Hanuman Mandir Koper (Towards Thane),19.25662,73.02529,0
+NMMT_4078,Koper Gaon (Towards Thane),19.25265,73.02146,0
+NMMT_4079,Kalher Pipe Line (Towards Thane),19.25112,73.01814,0
+NMMT_4080,Agnimata Mandir Kalher (Towards Thane),19.24708,73.01806,0
+NMMT_4081,Durgesh Park (Towards Thane),19.24374,73.01752,0
+NMMT_4094,Jai Mata Di Mandir (Towards Thane),19.24148,73.01691,0
+NMMT_4082,Kasheli (Towards Thane),19.23625,73.01515,0
+NMMT_4096,Kasheli Toll Naka (Towards Thane),19.2348,73.01315,0
+NMMT_4083,Chamunda (Towards Thane),19.23218,73.00889,0
+NMMT_4097,R Regency (Towards Thane),19.22412,72.99463,0
+NMMT_4084,Balkum Naka (Towards Thane),19.22135,72.98974,0
+NMMT_3868,Palm Beach,19.02124,73.00844,0
+NMMT_3796,Fire Brigade Panvel (To THN),18.99624,73.11905,0
+NMMT_3412,Indian Bank / Union Bank (To Nere),18.99751,73.12051,0
+NMMT_3411,New Panvel Bus STN. Sector 12 (To Nere),18.99853,73.12364,0
+NMMT_3745,Sukapur Circle (To Nere),18.99957,73.12703,0
+NMMT_3797,Sainagar (Sukapur ),18.9999,73.129,0
+NMMT_3798,Sukapur Gaon,19.00058,73.13307,0
+NMMT_3799,Shree Hospital,19.00093,73.13534,0
+NMMT_3800,Malewadi,19.00237,73.14122,0
+NMMT_3801,Aakurli Gaon,19.0035,73.143,0
+NMMT_3812,ST. Thomas School,19.00491,73.14537,0
+NMMT_3810,Vavnje Fata / Chipale Bridge,19.00499,73.14733,0
+NMMT_3809,Bhokar Pada,19.0037,73.14932,0
+NMMT_4918,Bhokarpada,18.91789,73.20261,0
+NMMT_3808,Bonset Fata,19.00451,73.15066,0
+NMMT_3807,Veehighar,19.00721,73.15351,0
+NMMT_3802,Vijaya Bank (Koproli),19.0087,73.15477,0
+NMMT_3803,Koproli (Mahalaxmi),19.01198,73.15883,0
+NMMT_3804,Royal Midoz / Arihant Society,19.01261,73.16038,0
+NMMT_3805,Nere Pada,19.0132,73.16541,0
+NMMT_3806,"Mahalaxmi Nagar, Nere",19.01339,73.17074,0
+NMMT_3840,Gajanan Maharaj Mandir Nere,19.015,73.17548,0
+NMMT_3841,Shantivan Fata,19.01734,73.17837,0
+NMMT_3842,Shantivan Ashram Gate,19.02178,73.18039,0
+NMMT_3843,"Shantivan, Nere",19.01708,73.17887,0
+NMMT_4541,Sukapur Circle (To PNL),18.99944,73.12709,0
+NMMT_4534,New Panvel Bus STN. Sec.12 (To THN),18.99818,73.12311,0
+NMMT_4529,Indian Bank/ Union Bank (To THN),18.99736,73.12059,0
+NMMT_4527,Fire Brigade Panvel (To PNL STN),18.99628,73.1192,0
+NMMT_3728,Sai Sandesh Society/New Panvel Sector 1,18.99773,73.12171,0
+NMMT_4528,Maharashtra Jivan Pradhikaran (To THN),18.99678,73.1194,0
+NMMT_4192,Panvel Sion Toll (Towards Panvel),19.03759,73.07873,0
+NMMT_4762,Neha/ Pooja Society Sec.20 (To Airoli),19.15801,72.99228,0
+NMMT_4761,Swastik Vrindavan (To Airoli),19.15948,72.99055,0
+NMMT_4760,N. H. Public School (To Airoli),19.16115,72.98929,0
+NMMT_2647,Bhandup Gaon 123 (To BRL),19.1556,72.95158,0
+NMMT_3146,N. H. Public School (To Thane),19.1611,72.98893,0
+NMMT_3147,Swastik Vrindavan(To Thane),19.15926,72.99031,0
+NMMT_3148,Neha/ Pooja Society Sec.20 (To Thane),19.15786,72.99209,0
+NMMT_4625,Rabale RLY. STN.(W)/ Gothivali Gaon (To VSH),19.1376,73.00163,0
+NMMT_5108,Dadoji Konddev Stadium (Towards Vashi),19.1914,72.98056,0
+NMMT_5107,Mahagiri Koliwada (Towards Vashi),19.19382,72.98244,0
+NMMT_5106,Court Naka (Towards Vashi),19.1975,72.98409,0
+NMMT_4845,Ambernath RLY. STN.,19.20919,73.18567,0
+NMMT_4844,Shivganga,19.20257,73.18056,0
+NMMT_4842,Morya Nagri,19.21065,73.15961,0
+NMMT_4841,Shriram Talkies,19.2222,73.15437,0
+NMMT_4840,Katemanivali,19.22728,73.14051,0
+NMMT_3537,Chakki Naka,19.22403,73.12666,0
+NMMT_4388,Dharam Vajan Kata (To Vashi),19.21797,73.11924,0
+NMMT_4355,Gujabai Wadi/Daighar Gaon (To Vashi),19.1454,73.04984,0
+NMMT_4822,Mahape Bus STN.,19.11472,73.02148,0
+NMMT_4016,Sion Panvel Toll (Towards Vashi),19.0358,73.08048,0
+NMMT_3933,Turbhe Depot/Bridge (Towards Vashi),19.07171,73.01344,0
+NMMT_4773,Diva Rly.Stn.,19.18718,73.04142,0
+NMMT_4783,National School / Sports Complex,19.17644,73.0447,0
+NMMT_4782,Sudama Regency,19.16699,73.04643,0
+NMMT_4779,Ashtavinayak Hall,19.15625,73.0466,0
+NMMT_4781,Bhoir Compound,19.15077,73.045,0
+NMMT_4776,Shil Chowk,19.14838,73.04163,0
+NMMT_4344,Petrol Pump (To Vashi),19.11137,73.02156,0
+NMMT_2956,Dambar Plant (To Kalyan),19.07109,73.02474,0
+NMMT_3630,Petrol Pump (To Kalyan),19.11101,73.02123,0
+NMMT_4143,Sonkhar Sanpada (Towards Ulwe),19.06235,73.00565,0
+NMMT_3277,Dharmveer Sambhaji Maharaj Chowk (To Ulwe),19.06298,73.01005,0
+NMMT_3278,Vivekanand School (Towards Ulwe),19.06305,73.01318,0
+NMMT_4148,Nathu Joma Patil Chowk (Towards Ulwe),19.06058,73.01411,0
+NMMT_3243,Sant Nirankari Bhavan (Towards Ulwe),19.05892,73.01418,0
+NMMT_4149,Juinagar RLY. STN. W (Towards Ulwe),19.05579,73.01595,0
+NMMT_4150,Anirudha Bapu Bhavan (Towards Ulwe),19.05312,73.01673,0
+NMMT_4169,Juinagar Gaondevi Chowk (Towards Ulwe),19.04908,73.01717,0
+NMMT_4203,Sarsole Koliwada (Towards Ulwe),19.04273,73.01492,0
+NMMT_4151,Terna Highschool (Towards Ulwe),19.03832,73.01479,0
+NMMT_4152,Gaondevi Chowk (Towards Ulwe),19.03682,73.01521,0
+NMMT_3916,Nerul Rly.Stn. (W) (Towards Karave),19.03427,73.01735,0
+NMMT_3945,Terna Hospital Nerul (To Ulwe),19.03035,73.01725,0
+NMMT_4153,Ganesh Apartment (Towards Ulwe),19.02826,73.01676,0
+NMMT_4155,Darave Fatak/Sanjay Joshi Chowk (Towards Ulwe),19.02345,73.0152,0
+NMMT_2951,Ghansoli Sector 01/15,19.12273,72.99269,0
+NMMT_4746,Bhim Nagar/Liburs Company (To Vashi),19.14432,73.0058,0
+NMMT_4745,Shamvik Glass Factory (To Vashi),19.14734,73.00736,0
+NMMT_4744,Anthony Garage (To Vashi),19.14544,73.01003,0
+NMMT_4743,Golden Garage / Shankar Hotel (To Sanpada),19.14136,73.01279,0
+NMMT_4742,Sai Prasad Hotel (To Sanpada),19.13705,73.01553,0
+NMMT_4741,Alfa Laval (To Vashi),19.13459,73.01678,0
+NMMT_4740,Gavli Dev (To Vashi),19.12626,73.01814,0
+NMMT_4739,Hardiliya Company /Koromandal (To Vashi),19.1182,73.01736,0
+NMMT_4738,Sarovar Hotel/Mahanagar Gas (To Vashi),19.11516,73.01778,0
+NMMT_2966,Mahape Village (To KLN),19.11326,73.01849,0
+NMMT_4908,Panvel RLY. STN. Circle,18.98822,73.12084,0
+NMMT_4939,Takka Gaon Chowk,18.9835,73.12015,0
+NMMT_4794,Panchmukhi Hanumaan Mandir,18.97884,73.11613,0
+NMMT_4889,Bhingari Gaon,18.97523,73.1191,0
+NMMT_4795,Ongc/ Kalundre,18.97469,73.12409,0
+NMMT_4909,H.P. Petrol Pump/ Palaspe Fata,18.97176,73.13068,0
+NMMT_4890,Hotel Rahul Park,18.96639,73.13791,0
+NMMT_4910,Kolkhe Gaon,18.96472,73.14058,0
+NMMT_4911,Chikhale Gaon Fata,18.96165,73.14519,0
+NMMT_4912,Derivali,18.96289,73.14312,0
+NMMT_4913,Anjivali,18.9539,73.16925,0
+NMMT_4892,Shedung,18.95004,73.17595,0
+NMMT_4914,Raigad Petrol Pump/ Toll Naka,18.95719,73.15797,0
+NMMT_4915,Bhingar Wadi / Chungar Wadi,18.94556,73.18027,0
+NMMT_4893,Thombare Vadi / Godarege City,18.94126,73.18501,0
+NMMT_4916,Poyanje Gaon/ Khanavale,18.93417,73.19126,0
+NMMT_4894,Varvai Gaon 1,18.9297,73.19513,0
+NMMT_4917,Varvai Gaon/ Samta Nagar,18.92733,73.19654,0
+NMMT_4895,MJP Office,18.91358,73.20487,0
+NMMT_4919,Dandfata,18.90595,73.20938,0
+NMMT_4896,Lodhivali,18.90145,73.21723,0
+NMMT_4920,Varosevadi,18.90157,73.22196,0
+NMMT_4921,Nadal,18.90133,73.23074,0
+NMMT_4897,Chowk Naka,18.90117,73.23484,0
+NMMT_4922,Chowk RLY. STN.,18.90117,73.24094,0
+NMMT_4923,Chowk City,18.90033,73.24605,0
+NMMT_4898,Karjat Fata,18.89701,73.25202,0
+NMMT_4924,Vavandhalwadi,18.89176,73.26042,0
+NMMT_4925,Vavandhal/ Koyna Residency,18.88866,73.26482,0
+NMMT_4899,Padmavati Petrol Pump/ Kamal Hotel,18.88422,73.26762,0
+NMMT_4926,Vinegaon/ White House,18.87655,73.27084,0
+NMMT_4900,Poonam Garden,18.862,73.27348,0
+NMMT_4927,Kalote Gaon,18.85512,73.27572,0
+NMMT_4928,Rinky Hotel/ Petrol Pump,18.84949,73.2774,0
+NMMT_4901,Madhavbag,18.84628,73.27817,0
+NMMT_4929,Khalapur,18.83437,73.28854,0
+NMMT_4902,Ghodivali Fata,18.83089,73.29149,0
+NMMT_4930,Bageshree Hotel,18.8247,73.29602,0
+NMMT_4903,Mahad Fata,18.81806,73.30374,0
+NMMT_4931,Palasdari Fata,18.81632,73.3077,0
+NMMT_4932,Haal Khurd Gaon,18.81339,73.31144,0
+NMMT_4904,Hal Gaon,18.80918,73.31657,0
+NMMT_4933,Shedavali Gaon,18.80666,73.31968,0
+NMMT_4905,Khopoli Bus Terminus,18.80108,73.32468,0
+NMMT_4935,Bhairavi Mangal Karyalay/ Darga,18.79674,73.32918,0
+NMMT_4936,Alta Reborratories,18.79523,73.33223,0
+NMMT_4937,Mogalwadi,18.79088,73.34001,0
+NMMT_4938,Union Bank,18.78771,73.34102,0
+NMMT_4906,Khopoli Nagarparishad Bus Terminus,18.78554,73.34436,0
+NMMT_4934,Chinchavali Fata,18.80249,73.32254,0
+NMMT_2967,Sarovar Hotel/Mahanagar Gas (To Thane),19.11512,73.01741,0
+NMMT_2968,Hardiliya Company /Koromandal (To Thane),19.11811,73.01674,0
+NMMT_2969,Gavli Dev (To Thane),19.12603,73.01755,0
+NMMT_2970,Alfa Laval (To Thane),19.1345,73.01636,0
+NMMT_2971,Sai Prasad Hotel (To Thane),19.13687,73.01522,0
+NMMT_2972,Golden Garage / Shankar Hotel (To Thane),19.14113,73.01241,0
+NMMT_2973,Anthony Garage (To Thane),19.14531,73.00975,0
+NMMT_2974,Shyamvik Glass Factory (To Thane),19.14674,73.00808,0
+NMMT_2975,Bhim Nagar/Liburs Company (To Thane),19.14424,73.00604,0
+NMMT_4540,Terna Hospital New Panvel (To THN),18.99884,73.12535,0
+NMMT_3413,Maharashtra Jivan Pradhikaran (To Nere),18.9969,73.11931,0
+NMMT_4532,Sai Sandesh Society/ Navin Panvel Sec.1 (To Nere),18.9979,73.12163,0
+NMMT_3692,Terna Hospital New Panvel (To Nere),18.99906,73.12525,0
+NMMT_4076,Kalwa (Towards Mumbra),19.19629,72.98766,0
+NMMT_2994,Dattwadi,19.20048,72.99889,0
+NMMT_2997,Rajpark/ Parsik Nagar,19.20483,73.0072,0
+NMMT_3732,Sainath Nagar(Mumbra),19.20958,73.01426,0
+NMMT_3000,Reti Bunder Circle/ Aatmaram Patil Chowk,19.21041,73.01638,0
+NMMT_3003,Rana Nagar No.1,19.2003,73.02247,0
+NMMT_4791,Siddi Vinayak Garden,19.18126,73.0436,0
+NMMT_4778,Sai Shurti Heritage,19.16162,73.04609,0
+NMMT_3546,Savidham Society/Nerul Sector 50 (E),19.01414,73.02291,0
+NMMT_3547,Marvel Society/Nerul Sector 50 (E),19.01595,73.02248,0
+NMMT_3693,Terna Highschool (Towards Vashi),19.03833,73.01428,0
+NMMT_3639,Nerul Kant Darbar /Sec.06 (To CBD),19.04371,73.01155,0
+NMMT_4204,Kukshet Gaon (Towards Seawood),19.03942,73.01272,0
+NMMT_3943,Nerul Talav (To CBD),19.03364,73.01208,0
+NMMT_4202,Nerul Gymkhana (Towards Ulwe),19.02626,73.01583,0
+NMMT_2895,Nerul Sec.46/48/ Nri,19.00801,73.01622,0
+NMMT_2833,Saikrupa Society,19.00951,73.01587,0
+NMMT_2832,Gurudatta Society,19.01021,73.01467,0
+NMMT_3650,Sai Sangam/Astagandha Society,19.01103,73.01665,0
+NMMT_3696,Shivdarshan Society(Sector 48),19.01312,73.01785,0
+NMMT_3231,Banubai Ganapat Tandel Market,19.01417,73.0166,0
+NMMT_3228,Samshan Bhoomi/Karave Gaon,19.01682,73.01379,0
+NMMT_4463,D-Mart/ Nerul Sector 42 (To Nerul L.P),19.01852,73.01604,0
+NMMT_4466,Nakhwa Chowk (To Nerul L.P),19.01751,73.01718,0
+NMMT_3233,Nirmal Society Sector 21,19.02704,73.02268,0
+NMMT_3234,Mother Teresa Garden,19.02852,73.02308,0
+NMMT_3235,D-Mart/ Nerul Sector 21 (To Nerul L.P.),19.0316,73.02169,0
+NMMT_4459,Minatai Thakre Hospital (To Nerul L/P),19.03367,73.02067,0
+NMMT_3236,Minatai Thakare Hospital (To Sec.48),19.03395,73.02075,0
+NMMT_4460,D-Mart/ Nerul Sector 21 (To Seawood),19.03164,73.02188,0
+NMMT_4467,Nakhwa Chowk (To Sec.48),19.01735,73.01704,0
+NMMT_4464,D-Mart/ Nerul Sector 42 (To Sec.48),19.01813,73.01613,0
+NMMT_3227,"Kendriya Vihar,Nerul (Towards CBD)",19.0197,73.01422,0
+NMMT_3113,Omkar Society (To VSH),19.0885,73.009,0
+NMMT_4439,R.T.O.Office / Sector 26 (To VSH),19.08723,73.01068,0
+NMMT_4441,Dana Bazar Gate No.2 (To VSH),19.08355,73.0086,0
+NMMT_4443,"State Bank, Vashi Market (To VSH)",19.08,73.00779,0
+NMMT_3116,Mathadi Bhavan (To VSH),19.0791,73.00911,0
+NMMT_4448,Vegetable Market (To VSH),19.07633,73.00981,0
+NMMT_4450,Fruit Market (To VSH),19.07454,73.00966,0
+NMMT_3677,Vashi Bus Stn.(To Vashi Sec.7),19.07445,72.99638,0
+NMMT_4140,Gurudwara Vashi (Towards Vashi Gaon),19.07487,72.99178,0
+NMMT_4138,Vashi Sec.4 (Towards Vashi Gaon),19.07501,72.9898,0
+NMMT_4136,Kamgar Hospital Vashi (Towards Vashi Gaon),19.07396,72.98824,0
+NMMT_4134,Vashi Sec.6 (Towards Vashi Gaon),19.07098,72.9879,0
+NMMT_4205,Vidya Prasarak Shikshan Mandal (Towards Seawood),19.03724,73.01287,0
+NMMT_4146,Vivekanand School (Towards Vashi),19.06287,73.01319,0
+NMMT_4144,Dharmveer Sambhaji Maharaj Chowk (To Vashi),19.06271,73.01004,0
+NMMT_3609,Sonkhar Sanpada (Towards Vashi),19.06279,73.00534,0
+NMMT_3918,Moraj Residency (Towards Vashi),19.0597,73.0035,0
+NMMT_3279,Maharashtra State Co-Op Bank (Towards Vashi),19.06973,73.00192,0
+NMMT_2811,Mahatma Phule Sabhagruha (Towards Vashi),19.07213,73.00214,0
+NMMT_4624,Talvali Gaon Charfata (To VSH),19.13263,73.00095,0
+NMMT_3132,Samarth Nagar/Ashirwad Hospital,19.12564,72.99924,0
+NMMT_3133,Ghansoli Gaon,19.12491,72.99751,0
+NMMT_4623,Ghansoli Sector 6 (To VSH),19.12156,73.00431,0
+NMMT_4622,Santoshi Mata Mandir Ghansoli (To VSH),19.1189,73.005,0
+NMMT_4229,Koperkhairne Bus Stn.(To KK),19.1044,73.00289,0
+NMMT_3129,Jimi Tower,19.10399,73.00136,0
+NMMT_3128,Vijaya Bank/Dyanvikas Vidyalaya,19.10328,72.99886,0
+NMMT_3127,Mata Bal Sangopan Kendra/ Sector 22,19.10098,72.99822,0
+NMMT_3126,Malnissaran Kendra / Sector 23,19.09818,72.99913,0
+NMMT_3125,Indira Gandhi Engineering College,19.09839,73.00122,0
+NMMT_3678,Santoshi Mata Mandir Ghansoli (To THN),19.11916,73.00466,0
+NMMT_3130,Ghansoli Sector 6 (To THN),19.12147,73.00407,0
+NMMT_3562,Reserve Bank Colony (Bhandup),19.1513,72.9471,0
+NMMT_4627,Hema Park (To Andheri),19.14796,72.94246,0
+NMMT_4628,Bhandup RLY. STN. (E) (To Andheri),19.14253,72.93921,0
+NMMT_4629,CGS Colony (To Andheri),19.14116,72.93776,0
+NMMT_4630,Dav College Bhandup (To Andheri),19.13887,72.93591,0
+NMMT_3554,Adarsha Vidyalaya,19.13698,72.93468,0
+NMMT_3553,Cromption Greaves Bhandup,19.13437,72.93496,0
+NMMT_3552,Kanjurgaon,19.13251,72.93617,0
+NMMT_2851,Gandhi Nagar LBS Road,19.12458,72.92525,0
+NMMT_4631,Seepz Gaon 1 (To Andheri),19.12946,72.87627,0
+NMMT_4632,Seepz Bus Stn.(To Andheri),19.12612,72.8739,0
+NMMT_4633,Seepz Main Gate (To Andheri),19.12412,72.87245,0
+NMMT_4634,Orke Mill (To Andheri),19.12115,72.87071,0
+NMMT_4635,Gautam Nagar (To Andheri),19.1186,72.87008,0
+NMMT_4636,Midc Marol (To Andheri),19.1178,72.86755,0
+NMMT_4637,Marol Depot (To Andheri),19.11773,72.86513,0
+NMMT_4638,Nelco Company (To Andheri),19.11711,72.86288,0
+NMMT_2839,Chakala (To Andheri),19.11374,72.85912,0
+NMMT_2838,Jumbo Darshan (To Andheri),19.11408,72.85247,0
+NMMT_2837,Vishal Hall/ Teli Galli (To Andheri),19.11536,72.84902,0
+NMMT_2836,Agarkar Chowk Andheri (East),19.11939,72.84821,0
+NMMT_2812,Vishal Hall/Teli Gali (To Vashi),19.11851,72.85183,0
+NMMT_2813,Natraj Studio (To Vashi),19.1173,72.85388,0
+NMMT_2815,Chakala (To Vashi),19.11533,72.85773,0
+NMMT_2840,Nelco Company (To Vashi),19.11721,72.86262,0
+NMMT_2841,Marol Depot (To Vashi),19.11799,72.86528,0
+NMMT_2842,Midc Marol (To Vashi),19.11802,72.86773,0
+NMMT_2843,Gautam Nagar (To Vashi),19.11868,72.86987,0
+NMMT_2844,Orke Mill (To Vashi),19.12133,72.87039,0
+NMMT_2845,Seepz Main Gate (To Vashi),19.12377,72.8716,0
+NMMT_2846,Seepz Bus Stn.(To Vashi),19.12625,72.87367,0
+NMMT_2847,Seepz Gaon 1 (To Vashi),19.12963,72.87598,0
+NMMT_3555,Dav College Bhandup (To Airoli),19.13893,72.93574,0
+NMMT_3556,CGS Colony Bhandup (To Airoli),19.14127,72.93749,0
+NMMT_3557,Bhandup Rly.Stn. (E) (To Airoli),19.14334,72.93965,0
+NMMT_3558,Hema Park (To Airoli),19.14797,72.94219,0
+NMMT_3527,Ideal College,19.18798,73.13851,0
+NMMT_3528,Bhal Gaon,19.18955,73.13864,0
+NMMT_3529,Bhal Gurukul School,19.19317,73.13874,0
+NMMT_3530,Gokul Nagri,19.19725,73.1382,0
+NMMT_3531,Dwarali Gaon,19.20164,73.13646,0
+NMMT_3532,Gayatri Vidyalaya,19.20583,73.13477,0
+NMMT_3534,Nandivali Gaon (To KLN),19.2121,73.13215,0
+NMMT_3535,Radhe Krishna Park (To KLN),19.21717,73.1294,0
+NMMT_3536,Chetna Hindi High School (To KLN),19.2196,73.12812,0
+NMMT_4602,Chetna Hindi High School (To CBD),19.21976,73.1285,0
+NMMT_4601,Radhe Krishna Park (To CBD),19.21731,73.12972,0
+NMMT_4600,Nandivali Gaon (To CBD),19.21217,73.13235,0
+NMMT_4612,Nevali Naka,19.18107,73.14188,0
+NMMT_4944,"D,Mart-Airoli",19.14357,72.99187,0
+NMMT_4946,Gurudatta Society- Airoli,19.14298,72.99494,0
+NMMT_5010,Sairaj Society,19.14604,72.99837,0
+NMMT_5011,Om Mangalmurti Society,19.1474,72.9984,0
+NMMT_3221,Kukshet Gaon/M.S.E.B.Nerul (Towards Vashi),19.03691,73.01375,0
+NMMT_5019,Cloud Sec.36,19.11691,72.99291,0
+NMMT_5020,Magh Mallhar Society,19.11831,72.99474,0
+NMMT_5018,Akhil Maharashatra Mathadi Gruhsankul,19.11526,72.99525,0
+NMMT_5021,Mindspace/Capzimini Company,19.17652,72.99114,0
+NMMT_4747,Police Line(Thane),19.19717,72.98007,0
+NMMT_4749,Holi Cross Convent School,19.20344,72.97856,0
+NMMT_5084,Golden Daiej Junction/ Majiwada Bridge (To Bhivandi),19.21211,72.97862,0
+NMMT_5086,Lodha Complex/ Hiranandani (To Bhivandi),19.21094,72.98515,0
+NMMT_5081,Sayagagran/ Saket Fata (To Bhivandi),19.20995,72.99194,0
+NMMT_5082,Kharegaon Smashan Bhoomi (To Bhivandi),19.20865,72.99916,0
+NMMT_5033,Kharegaon Toll Naka (To Bhivandi),19.21258,73.00749,0
+NMMT_5078,Farm House (To Bhivandi),19.22513,73.01973,0
+NMMT_5030,Anjurgaon (To Bhivandi),19.23028,73.02805,0
+NMMT_5075,Indian Oil (Diva Highway) (To Bhivandi),19.23277,73.03182,0
+NMMT_5031,Mankoli (To Bhivandi),19.24051,73.04082,0
+NMMT_5073,Ciment Plant/ Nanak Dhaba (To Bhivandi),19.24488,73.04629,0
+NMMT_5069,Lodha Dham (To Bhivandi),19.24942,73.05196,0
+NMMT_5071,Lodha Gaon (To Bhivandi),19.25062,73.05412,0
+NMMT_5035,Oligaon (To Bhivandi),19.25336,73.05922,0
+NMMT_5037,Dongrali Gaon (To Bhivandi),19.25637,73.0633,0
+NMMT_5039,Pimplas Gaon (To Bhivandi),19.26027,73.06921,0
+NMMT_5067,Bhoomi World (To Bhivandi),19.26335,73.07373,0
+NMMT_5065,Bhivandi Bypass/ Tata Housing (To Bhivandi),19.26639,73.07842,0
+NMMT_5063,Kalyan Fata Bhivandi (To Bhivandi),19.26925,73.08242,0
+NMMT_5041,Saibaba Mandir (To Bhivandi),19.27415,73.07964,0
+NMMT_5060,Temghar Pada (To Bhivandi),19.27855,73.07625,0
+NMMT_5059,Bhadvad (To Bhivandi),19.28195,73.07362,0
+NMMT_5043,Babla Compound (To Bhivandi),19.28502,73.07208,0
+NMMT_5045,Mseb Bhivandi (To Bhivandi),19.28879,73.06923,0
+NMMT_5055,Shantinagar Police Station (To Bhivandi),19.29189,73.06646,0
+NMMT_5057,Grahak Seva Kendra (To Bhivandi),19.29621,73.06332,0
+NMMT_5053,Tahsil Karyalay (To Bhivandi),19.29874,73.0648,0
+NMMT_5051,S.T.Bus Stand (To Bhivandi),19.30241,73.0659,0
+NMMT_5047,Nashik Bypass (To Bhivandi),19.30742,73.06493,0
+NMMT_5049,Najarana Compound (To Bhivandi),19.30616,73.06157,0
+NMMT_5029,Chatrapati Shivaji Maharaj Chowk Bhivandi,19.30511,73.05794,0
+NMMT_5050,Najarana Compound (To Airoli),19.30639,73.06148,0
+NMMT_5048,Nashik Bypass (To Airoli),19.30749,73.06518,0
+NMMT_5054,Tahsil Karyalay (To Airoli),19.29858,73.06518,0
+NMMT_5058,Grahak Seva Kendra (To Airoli),19.29636,73.06354,0
+NMMT_5056,Shantinagar Police Station (To Airoli),19.29221,73.06706,0
+NMMT_5046,Mseb Bhivandi (To Airoli),19.28895,73.06952,0
+NMMT_5044,Babla Compund (To Airoli),19.28522,73.07232,0
+NMMT_5062,Bhadvad (To Airoli),19.28215,73.07393,0
+NMMT_5061,Temghar Pada (To Airoli),19.27869,73.0765,0
+NMMT_5042,Saibaba Mandir (To Airoli),19.2743,73.07981,0
+NMMT_5064,Kalyan Fata Bhivandi (To Airoli),19.26869,73.0829,0
+NMMT_5066,Bhivandi Bypass/ Tata Housing (To Airoli),19.26598,73.07859,0
+NMMT_5068,Bhoomi World (To Airoli),19.263,73.074,0
+NMMT_5040,Pimplas Gaon (To Airoli),19.26008,73.06936,0
+NMMT_5038,Dongrali Gaon (To Airoli),19.25615,73.06354,0
+NMMT_5036,Oligaon (To Airoli),19.2531,73.05943,0
+NMMT_5072,Lodha Gaon (To Airoli),19.25028,73.05436,0
+NMMT_5070,Lodha Dham (To Airoli),19.24909,73.05221,0
+NMMT_5074,Ciment Plant/ Nanak Dhaba (To Airoli),19.24463,73.04659,0
+NMMT_5032,Mankoli (To Airoli),19.23999,73.04122,0
+NMMT_5076,Indian Oil (Diva Highway)(To Airoli),19.23245,73.03212,0
+NMMT_5077,Anjurgaon (To Airoli),19.22995,73.02837,0
+NMMT_5079,Farm House (To Airoli),19.22443,73.02059,0
+NMMT_5034,Kharegaon Toll Naka (To Airoli),19.21247,73.00765,0
+NMMT_5083,Kharegaon Smashan Bhoomi (To Airoli),19.20822,73.00027,0
+NMMT_5080,Sayagagran/ Saket Fata (To Airoli),19.2099,72.98915,0
+NMMT_5087,Lodha Complex/ Hiranandani (To Airoli),19.21052,72.98435,0
+NMMT_5085,Golden Daiej Junction/ Majiwada Bridge (To Airoli),19.21151,72.97856,0
+NMMT_5102,Ramsheth Thakur Stadium,18.9617,73.01706,0
+NMMT_4060,Kamdhenu Oaklands,18.96936,73.01291,0
+NMMT_5088,Shivaji Nagar Maidan,18.96991,73.0076,0
+NMMT_5089,Shivdi Nhavasheva Bridge,18.96949,73.00391,0
+NMMT_5090,Mhaseshwar Mandir,18.9661,72.99415,0
+NMMT_4001,Uttar Pada,18.96368,72.98637,0
+NMMT_4002,Madhala Pada,18.96267,72.98264,0
+NMMT_4003,Rahiman Fata,18.96198,72.97208,0
+NMMT_4004,Ward No. 3,18.96259,72.96703,0
+NMMT_4005,Post Office (Nhave),18.96331,72.96415,0
+NMMT_4116,Nerul RLY. STN. (E) (Towards Ulwe),19.03337,73.01966,0
+NMMT_5096,Late D.B. Patil Bhumiputra Bhavan,18.97234,73.02614,0
+NMMT_4056,Bhakti Heights Sec.19,18.97082,73.02605,0
+NMMT_5098,Late Gopalseth Ramchandra Chowk,18.96912,73.02586,0
+NMMT_5097,Priyanka HSG. Soc. Sec.18,18.96862,73.02425,0
+NMMT_5099,Satyam Paradise,18.96718,73.02354,0
+NMMT_5100,Swastik Ratna,18.96511,73.02213,0
+NMMT_5101,Shabari Housing Society,18.96362,73.02117,0
+NMMT_5026,Navghar Ali Ghansoli,19.12566,72.99168,0
+NMMT_3081,Ghansoli Sector 15/16,19.12409,72.99231,0
+NMMT_3082,Murbadevi Chowk Ghansoli Sector 15,19.1263,72.99142,0
+NMMT_5024,Bhoomiraj Queen Bridge CHS/ Sec.16,19.12778,72.99361,0
+NMMT_5023,Talvali Smashan Bhoomi,19.1288,72.99504,0
+NMMT_5022,Gaondevi Mandir Talvali,19.13016,72.99667,0
+NMMT_5025,Talvali Gaon,19.13202,72.99886,0
+NMMT_3162,Airoli Sector 15/16 (Towards Thane),19.15157,72.99224,0
+NMMT_5092,CBD Court,19.0076,73.03209,0
+NMMT_4997,Belapur Jt/Boat Station,19.00468,73.0318,0
+NMMT_5093,Akshar Life Tower,19.00702,73.03415,0
+NMMT_5094,Maruti Paradise Sec.15,19.00837,73.03749,0
+NMMT_5095,Mahavir Icon/ Amity International School,19.0099,73.03696,0
+NMMT_5091,Prabhat Heights I,18.96966,73.01577,0
+NMMT_3629,Vashi Sector 8,19.07235,72.98796,0
+NMMT_3283,Parsik Hill Fata (Towards Vashi),19.02117,73.02764,0
+NMMT_3282,Nilgiri Garden (Towards Vashi),19.02581,73.02768,0
+NMMT_3642,Ekta Vihar (Towards Vashi),19.02975,73.0287,0
+NMMT_5028,Bageshri Apartment Sector 40,19.06614,73.08424,0
+NMMT_5104,Sai Shraddha Developers,19.07836,73.09666,0
+NMMT_5105,S.M.Corner,19.07725,73.09591,0
+NMMT_3980,Ramdev Hommes,19.07535,73.09367,0
+NMMT_4651,Kharghar Sec.27 (To CBD),19.05854,73.08366,0
+NMMT_4599,Rajaram Patil Nagar/ Kakacha Dhaba (To CBD),19.20992,73.13323,0
+NMMT_3515,Nippon Plant,19.10201,73.12598,0
+NMMT_4579,Excel Company (To CBD),19.06272,73.12077,0
+NMMT_4577,Traffic Police Chowki (To CBD),19.05819,73.11234,0
+NMMT_3109,Samata Nagar Sevasangh/ Sector 11,19.09513,73.00928,0
+NMMT_3420,Nilkanth Vishva Complex(Usarli Khurd),18.98196,73.13498,0
+NMMT_3419,Gaondevi Mandir Chowk,18.98346,73.13418,0
+NMMT_3418,Nimbeshvar Society,18.98458,73.13235,0
+NMMT_3421,Vichumbe Village,18.98616,73.12995,0
+NMMT_3416,Vichumbe Bridge,18.98689,73.12949,0
+NMMT_3415,D.D.Visapute College,18.98913,73.12657,0
+NMMT_3414,Ashok Apartment/Sector 15,18.98997,73.12534,0
+NMMT_5116,Samant Vidyalay,19.06895,73.0138,0
+NMMT_5121,Tellabs/ Hindustan Collas,19.06188,73.03207,0
+NMMT_5117,HPCL Erp Center,19.06054,73.03232,0
+NMMT_5122,H P Company,19.05665,73.03187,0
+NMMT_5123,Indian Oil Corporation,19.05284,73.03234,0
+NMMT_5124,Fire Brigade TTC,19.04899,73.03245,0
+NMMT_5128,Ashok Leyland Showroom,19.04811,73.02655,0
+NMMT_4220,Nerul Sector 11/15 (Towards Ulwe),19.03526,73.01977,0
+NMMT_3206,Gujabai Wadi/Daighar Gaon (To KLN),19.14545,73.04893,0
+NMMT_3932,Daighar Gaon / Toyato (To KLN),19.14959,73.05418,0
+NMMT_3199,Vaibhav Nagri (To KLN),19.17483,73.0849,0
+NMMT_3187,Dharam Vajan Kata (To KLN),19.21826,73.11886,0
+NMMT_3708,Monark Crystal (To KLN),19.21923,73.11977,0
+NMMT_4092,Airoli Sec.15/16 (Towards Divanagar),19.15143,72.99223,0
+NMMT_4206,Don Bosco School (Towards Vashi),19.01797,73.01458,0
+NMMT_2828,"Darga, Nerul (To Vashi)",19.02601,73.01201,0
+NMMT_2827,Sai Plam Society (To Vashi),19.03034,73.01196,0
+NMMT_2816,Vivherali Park/Sarsole JT (To Vashi),19.04455,73.00806,0
+NMMT_2718,Gurudev Hotel (To Vashi),19.23881,73.12803,0
+NMMT_4907,National Residency,18.98043,73.11847,0
+NMMT_4972,Reesvadi,18.89918,73.20205,0
+NMMT_4974,Bhatvadi / Sai Nivas,18.89524,73.19941,0
+NMMT_4975,Reesgaon,18.89451,73.19516,0
+NMMT_4976,Rees Bauddhvadi / Apana Bazar,18.89657,73.19403,0
+NMMT_4973,Chambharli Gaon,18.89703,73.18655,0
+NMMT_4977,Pansil Gaon,18.89697,73.18084,0
+NMMT_4978,Mohopada,18.89582,73.17642,0
+NMMT_4979,Pillai College (Char Fata),18.89445,73.17322,0
+NMMT_4980,Khane Ambivali,18.89275,73.17003,0
+NMMT_4981,Paratha Corner,18.88887,73.17151,0
+NMMT_4982,Rasayani Police Station,18.88599,73.17275,0
+NMMT_4983,Rlience Gate No.1,18.8837,73.17456,0
+NMMT_4984,Rlience Gate No.1 / Kaire Shivaji Nagar,18.88265,73.17859,0
+NMMT_4985,Shipla Corner,18.88183,73.18155,0
+NMMT_4986,Shipla Gate,18.88106,73.18443,0
+NMMT_4987,Rlience Company /Rasayani,18.8799,73.18796,0
+NMMT_4992,Relience Petrol Pump,18.87764,73.18961,0
+NMMT_4993,Borivali Gaon,18.87616,73.19044,0
+NMMT_4994,Vashivali Wadi,18.87229,73.19388,0
+NMMT_4995,Vashivali Gaon,18.86816,73.19846,0
+NMMT_4371,Sarsole Koliwada (To VSH),19.04392,73.01422,0
+NMMT_3292,Karal Junction (Towards Vashi),18.90872,72.9871,0
+NMMT_3289,Dastan Fata (Towards Vashi),18.92837,73.01495,0
+NMMT_3686,"Shankar Mandir, Jasai (Towards Vashi)",18.94297,73.02701,0
+NMMT_3286,Shirke Company (Towards Vashi),18.94675,73.02991,0
+NMMT_3285,Marine Box Care (Towards Vashi),18.95262,73.03318,0
+NMMT_3284,Gavhan Fata (Towards Vashi),18.95934,73.03733,0
+NMMT_5241,Shelter Riverside,19.0748,73.09408,0
+NMMT_5246,Durvank Plot No.11,19.07157,73.0952,0
+NMMT_5242,Roshni Corner,19.06976,73.09429,0
+NMMT_5245,Mannat Society,19.06883,73.095,0
+NMMT_5243,"Kedar Grih Sankul, Gate No.1",19.06756,73.09605,0
+NMMT_5244,"Kedar Grih Sankul, Gate No.3",19.06736,73.0976,0
+NMMT_3666,Papdicha Pada Circle,19.07249,73.08306,0
+NMMT_4806,Balaji Residency (To CBD),19.04508,73.07917,0
+NMMT_5239,Gharkul D-Mart,19.04266,73.07708,0
+NMMT_5238,Mauli Darshan Harshal Society,19.04106,73.07573,0
+NMMT_4809,Balaji Residency (To Vastuvihar),19.04533,73.07932,0
+NMMT_3068,Kopri Talav /Watar Tank,19.09031,73.01489,0
+NMMT_3067,Sai Siddhi Apartment,19.08942,73.01399,0
+NMMT_4437,Navi Mumbai Vidyalay (To VSH),19.08749,73.01451,0
+NMMT_3065,Sector 26 Happy Home Society (To VSH),19.08662,73.0117,0
+NMMT_4438,"Sec. 26, Happy Home Soc. (To GNL)",19.08678,73.01183,0
+NMMT_3066,Navi Mumbai Vidyalay (To GNL),19.08765,73.01428,0
+NMMT_4197,"State Bank Of India, Kalamboli (Towards Roadpali)",19.03149,73.10178,0
+NMMT_4198,Power House (Towards Roadpali),19.03332,73.10224,0
+NMMT_4199,Infinot House (Towards Roadpali),19.0363,73.10218,0
+NMMT_3699,"Water Tank, Kalamboli (Towards Roadpali)",19.0377,73.10218,0
+NMMT_4201,Kalamboli Roadpali,19.04229,73.10231,0
+NMMT_4218,"Water Tank, Kalamboli (Towards Uran)",19.03776,73.10251,0
+NMMT_3428,Infinot House (Towards Uran),19.03631,73.10252,0
+NMMT_3427,Power House (Towards Uran),19.0333,73.10257,0
+NMMT_3700,"State Bank Of India, Kalamboli (Towards Uran)",19.03138,73.10228,0
+NMMT_3848,Dahisar Gaon Naka,19.11073,73.06414,0
+NMMT_5193,Karmnagari,19.11385,73.06075,0
+NMMT_3849,Dahisar Mori / Pimpari,19.11851,73.05725,0
+NMMT_3850,Khot Bunglow,19.12441,73.05543,0
+NMMT_3853,Bhandarli Gaon,19.12779,73.05487,0
+NMMT_5322,Uttar Shiv Naka,19.13201,73.05284,0
+NMMT_4219,Kukshet Gaon/M.S.E.B.Nerul (Towards Ulwe),19.03718,73.01378,0
+NMMT_4948,Vidhyabhavan School/Swamisamarth Math,19.03415,73.00872,0
+NMMT_4949,Jwel Of Navi Mumbai,19.02443,73.0139,0
+NMMT_5217,Prabhat Heights Ii,18.96942,73.01618,0
+NMMT_5218,Progressive Grande,18.9683,73.01272,0
+NMMT_5171,Kharkopar RLY. STN. (W),18.96083,73.01369,0
+NMMT_5172,Ulwe Atal Setu,18.96119,73.01182,0
+NMMT_5173,Ulwe Toll Naka,18.96334,73.00769,0
+NMMT_5174,Ulwe (In),18.96859,73.00633,0
+NMMT_5175,Dockyard Road RLY. STN.,18.9673,72.84524,0
+NMMT_4369,Gajanan Maharaj Chowk (To CBD),19.06099,73.01632,0
+NMMT_4372,Sarsole Koliwada (To CBD),19.04367,73.01424,0
+NMMT_5240,Pethgaon,19.06238,73.08381,0
+NMMT_4958,N D Studio/Adivasi Pada,18.89884,73.2576,0
+NMMT_4966,Morbe Vasahat,18.90026,73.26185,0
+NMMT_4967,Bhilvale Gaon,18.90372,73.26734,0
+NMMT_4959,Indraprasth/ Thakur Estate,18.9097,73.27406,0
+NMMT_4970,Vadvihir,18.91249,73.27887,0
+NMMT_4969,Borgaon,18.91464,73.28254,0
+NMMT_4968,Vavrle,18.9158,73.28687,0
+NMMT_4960,Pali,18.91599,73.29164,0
+NMMT_4965,Khairat,18.91522,73.29659,0
+NMMT_4961,Halfata,18.91464,73.3059,0
+NMMT_4964,Khind,18.91635,73.31403,0
+NMMT_5136,Konkan Krishi Sanshodhan Kendra,18.91559,73.31959,0
+NMMT_5138,"Teen Rasta-1, Karjat",18.91347,73.31556,0
+NMMT_4962,Karjat Bus Station,18.91143,73.31725,0
+NMMT_5139,"Teen Rasta- 2, Karjat",18.91375,73.31733,0
+NMMT_5137,Karjat RLY. STN.,18.91307,73.31973,0
+NMMT_4963,"Char Fata, Karjat",18.91836,73.31955,0
+NMMT_5249,Maharashtra Bhushan Shri.Nanasaheb Dharmadhikari Praveshdwar,18.91788,73.32462,0
+NMMT_5248,Basveshwar Chowk,18.91688,73.32626,0
+NMMT_5247,"Fire Station, Karjat",18.91455,73.3275,0
+NMMT_4810,Shilp Chowk (To CBD),19.04715,73.07035,0
+NMMT_5304,N.M.Airport Turminal-1,18.98956,73.05448,0
+NMMT_5303,Nmial CTC Under Pass (In),18.99015,73.05634,0
+NMMT_5271,Check Post (Out),18.98915,73.04652,0
+NMMT_5270,Airport Admin Building (Towards Kharkopar),18.9877,73.04557,0
+NMMT_5269,Inflowien Ketring Bus STN.,18.98598,73.04486,0
+NMMT_5268,Nmail Project Office,18.98376,73.04371,0
+NMMT_5267,Nmial Police Station,18.98341,73.04022,0
+NMMT_5266,Highway Bridge,18.983,73.03904,0
+NMMT_5276,Navi Mumbai Airport L&T Gate,18.99805,73.03642,0
+NMMT_5277,Navi Mumbai Airport Gate No.1 (In),18.99376,73.03954,0
+NMMT_5279,Navi Mumbai Airport Bus STN.,18.99415,73.0445,0
+NMMT_5280,Reserve Housing,18.99208,73.04394,0
+NMMT_5274,Check Post (In),18.98982,73.04713,0
+NMMT_5273,Open Parking,18.99068,73.05314,0
+NMMT_5272,Nmial CTC Bus STN.,18.99101,73.05581,0
+NMMT_5305,Nmial CTC Under Pass (Out),18.98952,73.05098,0
+NMMT_5278,Navi Mumbai Airport Gate No.1 (Out),18.99353,73.03957,0
+NMMT_5293,Flyover Bridge,19.00665,73.10094,0
+NMMT_5291,Highway Joint Road,19.01033,73.10294,0
+NMMT_5290,Karnala Sports Road,18.99992,73.09915,0
+NMMT_5288,"Sadanand Niwas Sec.R-3, Karanjade",18.9904,73.09425,0
+NMMT_5289,"Gajnirvana Society, Karanjade",18.98807,73.09274,0
+NMMT_5287,Karanjade Bus STN. Circle,18.98524,73.09202,0
+NMMT_5286,Uran Road (Circle),18.98454,73.08973,0
+NMMT_5285,Navi Mumbai Airport Emergency Gate,18.98763,73.09127,0
+NMMT_5284,Cargo Airport Gate,18.99611,73.09001,0
+NMMT_5283,Truck Terminal,18.99577,73.08849,0
+NMMT_5282,Cargo Terminal,18.99342,73.08155,0
+NMMT_5281,Navi Mumbai Airport Staff Parking,18.9926,73.07836,0
+NMMT_5224,Mhada Colony/Akshar BLDG. Sec.25,19.00809,73.09812,0
+NMMT_5294,Targhar Rly.Stn.,18.98967,73.03524,0
+NMMT_5295,Under Pass (Out)/North Under Pass Junction,18.99021,73.04392,0
+NMMT_5296,Under Pass (In),18.98745,73.04454,0
+NMMT_5306,Pratik Heritage,18.98333,73.10054,0
+NMMT_5307,Pratham SKY Garden Sector-24,18.98395,73.09856,0
+NMMT_5308,Yesumata Mandir/S-Koper,18.9845,73.09678,0
+NMMT_5309,Kolhi Sector-R3,18.9848,73.09481,0
+NMMT_5297,Karnala Panvel Flyover,18.99864,73.08759,0
+NMMT_5298,Tappa-1/ Speed Falak-60,19.00215,73.07436,0
+NMMT_5299,Waghivali Gaon,19.00333,73.06143,0
+NMMT_5300,Beel Cast Company,19.0026,73.05438,0
+NMMT_5301,Khadichi Machine (Airport),19.00158,73.04608,0
+NMMT_5302,Old Adani Project Office Gate,19.00067,73.03899,0

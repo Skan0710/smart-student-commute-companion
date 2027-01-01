@@ -1,0 +1,333 @@
+{
+ "note": "Ride minutes. Suburban lines: the typical time over all trains in the official timetables. Metro lines: the published end-to-end time, shared between stations by track length (Line 2B has no published time and stays an estimate).",
+ "sources": {
+  "WR": "https://oldwr.indianrailways.gov.in/cris/uploads/files/1788159627721-DN%20TRAINS%20PTT%2079%20W.E.F.%2001.09.2026.pdf",
+  "CR": "https://oldcr.indianrailways.gov.in/cris/uploads/files/1728294831372-SUB%20PTT%20DN%20ML%2724.pdf",
+  "HR_HRG": "https://oldcr.indianrailways.gov.in/cris/uploads/files/1777550323377-DN%20HB%20REVISED%20PTT%20WEF%2001.05.2026.pdf",
+  "TH_THV": "https://oldcr.indianrailways.gov.in/cris/uploads/files/1781174782507-THB%20PTT%20wef%20%20%2013.01.2024.pdf",
+  "URN_URB": "https://oldcr.indianrailways.gov.in/cris/uploads/files/1781160975368-PORT%20LINE%20PTT%20WEF%2015.12.2025.pdf",
+  "M1": "https://www.accountable.social/mumbai/metro/questions (quoting Mumbai Metro One: just under 25 minutes)",
+  "M2A_M7": "https://indianexpress.com/article/cities/mumbai/mumbai-metro-lines-2a-and-7-achieve-10-crore-ridership-milestone-9360068/ and https://exa.ai/library/transit/stop/b93wsyv417y (Gundavali to Kashigaon, 41 minutes)",
+  "M3": "https://mmrcl.com/passenger/pages/faqs-about-trains",
+  "NM1": "https://www.mumbailive.com/en/transport/belapur-pendhar-metro-services-to-run-faster-under-revised-cidco-timetable-93556"
+ },
+ "checked": "2027-01-01",
+ "lines": {
+  "WR": {
+   "minutes": [
+    3,
+    2,
+    3,
+    2,
+    3,
+    3,
+    3,
+    2,
+    2,
+    3,
+    4,
+    4,
+    2,
+    3,
+    5,
+    4,
+    3,
+    2,
+    4,
+    3,
+    7,
+    4,
+    5,
+    5,
+    6,
+    5,
+    5,
+    8
+   ],
+   "fast": {
+    "stops": [
+     0,
+     4,
+     8,
+     11,
+     15,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28
+    ],
+    "clock": [
+     0,
+     10,
+     17,
+     23,
+     32,
+     47,
+     51,
+     56,
+     61,
+     67,
+     72,
+     77,
+     84
+    ]
+   }
+  },
+  "CR": {
+   "minutes": [
+    3,
+    2,
+    3,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    4,
+    3,
+    3,
+    4,
+    3,
+    3,
+    3,
+    3,
+    6,
+    5,
+    6,
+    4,
+    5,
+    3,
+    4,
+    7
+   ],
+   "fast": {
+    "stops": [
+     0,
+     3,
+     7,
+     10,
+     12,
+     18,
+     23,
+     25
+    ],
+    "clock": [
+     0,
+     7,
+     13,
+     20,
+     24,
+     40,
+     56,
+     64
+    ]
+   }
+  },
+  "HR": {
+   "minutes": [
+    3,
+    3,
+    2,
+    2,
+    2,
+    3,
+    3,
+    5,
+    3,
+    3,
+    3,
+    2,
+    3,
+    3,
+    9,
+    2,
+    3,
+    4,
+    4,
+    4,
+    4,
+    3,
+    3,
+    5
+   ]
+  },
+  "HRG": {
+   "minutes": [
+    3,
+    3,
+    2,
+    2,
+    2,
+    3,
+    3,
+    4,
+    3,
+    4,
+    5,
+    3,
+    3,
+    4,
+    4,
+    3,
+    4
+   ]
+  },
+  "TH": {
+   "minutes": [
+    5,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    5,
+    4,
+    4,
+    4,
+    3,
+    3,
+    5
+   ]
+  },
+  "THV": {
+   "minutes": [
+    5,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4
+   ]
+  },
+  "URN": {
+   "minutes": [
+    4,
+    6,
+    3,
+    4,
+    8,
+    3,
+    3,
+    3
+   ]
+  },
+  "URB": {
+   "minutes": [
+    9,
+    3,
+    4,
+    8,
+    3,
+    3,
+    3
+   ]
+  },
+  "M1": {
+   "minutes": [
+    2,
+    2,
+    3,
+    2,
+    3,
+    2,
+    1,
+    2,
+    3,
+    2,
+    2
+   ]
+  },
+  "M2A": {
+   "minutes": [
+    2,
+    4,
+    2,
+    2,
+    3,
+    2,
+    2,
+    3,
+    2,
+    3,
+    3,
+    3,
+    2,
+    2,
+    2,
+    3
+   ]
+  },
+  "M7": {
+   "minutes": [
+    1,
+    3,
+    2,
+    2,
+    2,
+    3,
+    2,
+    3,
+    2,
+    3,
+    2,
+    2,
+    4,
+    3,
+    3,
+    4
+   ]
+  },
+  "M3": {
+   "minutes": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    2,
+    2,
+    3,
+    2,
+    3,
+    2,
+    3,
+    2,
+    2,
+    2,
+    2,
+    1,
+    3,
+    1,
+    2,
+    1,
+    1,
+    2,
+    2
+   ]
+  },
+  "NM1": {
+   "minutes": [
+    2,
+    2,
+    3,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2
+   ]
+  }
+ }
+}

@@ -506,6 +506,7 @@ function initDb(overrideDb) {
     seedGtfsData(activeDb);
   } else {
     completeMetroLine3(activeDb);
+    addNmmtBuses(activeDb);
   }
 
   // Note: Demo reports disabled so student cleared state is permanently respected
@@ -718,12 +719,25 @@ function completeMetroLine3(targetDb) {
   targetDb.transaction(() => {
     targetDb.prepare("DELETE FROM gtfs_stop_times WHERE trip_id IN (SELECT trip_id FROM gtfs_trips WHERE route_id = 'METRO_3')").run();
     targetDb.prepare("DELETE FROM gtfs_trips WHERE route_id = 'METRO_3'").run();
-    seedGtfsData(targetDb, 'METRO_3');
+    seedGtfsData(targetDb, {
+      trip: (r) => r.route_id === 'METRO_3',
+      stopTime: (r) => r.trip_id.startsWith('TRIP_METRO_3_'),
+    });
   })();
 }
 
-/** Loads the GTFS files; with `onlyRoute`, only that route's trips and stop times. */
-function seedGtfsData(targetDb = db, onlyRoute = null) {
+/** A database filled before NMMT's buses were added to the feed has none of them. */
+function addNmmtBuses(targetDb) {
+  if (targetDb.prepare("SELECT 1 FROM gtfs_agency WHERE agency_id = 'NMMT'").get()) return;
+  const agencyFile = path.join(__dirname, '../../data/gtfs/agency.txt');
+  if (!fs.existsSync(agencyFile) || !/^NMMT,/m.test(fs.readFileSync(agencyFile, 'utf-8'))) return;
+
+  const ofNmmt = (r) => r.trip_id.startsWith('nmmt_');
+  targetDb.transaction(() => seedGtfsData(targetDb, { trip: ofNmmt, stopTime: ofNmmt }))();
+}
+
+/** Loads the GTFS files; with `only`, just the trips and stop times it picks. */
+function seedGtfsData(targetDb = db, only = null) {
   const gtfsDir = path.join(__dirname, '../../data/gtfs');
   if (!fs.existsSync(gtfsDir)) return;
 
@@ -771,7 +785,7 @@ function seedGtfsData(targetDb = db, onlyRoute = null) {
   // Trips
   const tripsFile = path.join(gtfsDir, 'trips.txt');
   if (fs.existsSync(tripsFile)) {
-    const rows = parseCsv(fs.readFileSync(tripsFile, 'utf-8')).filter((r) => !onlyRoute || r.route_id === onlyRoute);
+    const rows = parseCsv(fs.readFileSync(tripsFile, 'utf-8')).filter((r) => !only || only.trip(r));
     const stmt = targetDb.prepare('INSERT OR REPLACE INTO gtfs_trips VALUES (?, ?, ?, ?, ?)');
     const insertMany = targetDb.transaction((list) => {
       for (const r of list) {
@@ -785,7 +799,7 @@ function seedGtfsData(targetDb = db, onlyRoute = null) {
   const stopTimesFile = path.join(gtfsDir, 'stop_times.txt');
   if (fs.existsSync(stopTimesFile)) {
     const rows = parseCsv(fs.readFileSync(stopTimesFile, 'utf-8'))
-      .filter((r) => !onlyRoute || r.trip_id.startsWith(`TRIP_${onlyRoute}_`));
+      .filter((r) => !only || only.stopTime(r));
     const stmt = targetDb.prepare('INSERT OR REPLACE INTO gtfs_stop_times VALUES (?, ?, ?, ?, ?)');
     const insertMany = targetDb.transaction((list) => {
       for (const r of list) {

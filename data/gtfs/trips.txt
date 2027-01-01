@@ -13672,3 +13672,776 @@ METRO_3,DAILY,TRIP_METRO_3_DN_145,Aarey JVLR Metro (Aqua Line),1
 METRO_3,DAILY,TRIP_METRO_3_DN_146,Aarey JVLR Metro (Aqua Line),1
 METRO_3,DAILY,TRIP_METRO_3_DN_147,Aarey JVLR Metro (Aqua Line),1
 METRO_3,DAILY,TRIP_METRO_3_DN_148,Aarey JVLR Metro (Aqua Line),1
+NMMT_500AC,"1,2,3,4,5,6,7",nmmt_trip_4001_0990,NMMC Head Office,0
+NMMT_500AC,"1,2,3,4,5,6,7",nmmt_trip_4002_1030,Ghansoli depot,0
+NMMT_62AC-2,"1,2,3,4,5,6,7",nmmt_trip_4003_0362,"Bail Bazar, Kalyan (To KLN)",0
+NMMT_62AC-3,"1,2,3,4,5,6,7",nmmt_trip_4004_0800,Vashi Bus Stn.,0
+NMMT_23-2,"1,2,3,4,5,6,7",nmmt_trip_4024_0993,Belapur Rly.Stn.,0
+NMMT_71-1,"1,2,3,4,5,6,7",nmmt_trip_4029_0650,IGPL / Asia Glass Company,0
+NMMT_22AC-2,"1,2,3,4,5,6,7",nmmt_trip_4035_1335,Vashi Bus Stn.,0
+NMMT_9AC-2,"1,2,3,4,5,6,7",nmmt_trip_4042_1385,Ghansoli Gharonda,0
+NMMT_23-3,"1,2,3,4,5,6,7",nmmt_trip_4072_0868,KharKopar Rly. Stn.(E),0
+NMMT_23-3,"1,2,3,4,5,6,7",nmmt_trip_4073_0891,CBD Bus Stn. (IN),0
+NMMT_17AC-1,"1,2,3,4,5,6,7",nmmt_trip_4142_1070,Kille Gaonthan/NMMC Head Office,0
+NMMT_21AC-1,"1,2,3,4,5,6,7",nmmt_trip_4155_1285,Asudgaon Depot,0
+NMMT_14AC-2,"1,2,3,4,5,6,7",nmmt_trip_4170_1204,Nerul Rly. Stn. (E) (IN),0
+NMMT_7-4,"1,2,3,4,5,6,7",nmmt_trip_4190_1350,Vashi Bus Stn.,0
+NMMT_100AC-1,"1,2,3,4,5,6,7",nmmt_trip_8340_0745,Lokmanya Nagar Thane,0
+NMMT_16AC-2,"1,2,3,4,5,6,7",nmmt_trip_8934_0900,Belapur Rly.Stn.,0
+NMMT_73-2,"1,2,3,4,5,6,7",nmmt_trip_4280_0630,IGPL / Asia Glass Company,0
+NMMT_73-2,"1,2,3,4,5,6,7",nmmt_trip_4281_0685,Panvel Rly. Stn.(W),0
+NMMT_106AC-2,"1,2,3,4,5,6,7",nmmt_trip_4296_0555,CBD Bus Stn.,0
+NMMT_24AC-1,"1,2,3,4,5,6,7",nmmt_trip_4298_0505,NMMC Head Office (Towards CBD),0
+NMMT_22AC-3,"1,2,3,4,5,6,7",nmmt_trip_4299_1415,Turbhe depot,0
+NMMT_58-6,"1,2,3,4,5,6,7",nmmt_trip_4300_1335,Nerul Rly. Stn. (E) (IN),0
+NMMT_24AC-2,"1,2,3,4,5,6,7",nmmt_trip_4303_1051,Kille Gaonthan/NMMC Head Office,0
+NMMT_17-3,"1,2,3,4,5,6,7",nmmt_trip_4309_0860,Nerul Bus Stn.,0
+NMMT_WS1-2,"1,2,3,4,5,6,7",nmmt_trip_4315_0275,Vashi Bus Stn.,0
+NMMT_17Ex-1,"1,2,3,4,5,6,7",nmmt_trip_4319_0676,Nerul Bus Stn.,0
+NMMT_15AC-1,"1,2,3,4,5,6,7",nmmt_trip_4320_1064,NMMC Head Office,0
+NMMT_76Ext-1,"1,2,3,4,5,6,7",nmmt_trip_4333_0987,ZP School Karanjade,0
+NMMT_76Ext-1,"1,2,3,4,5,6,7",nmmt_trip_4334_0603,Panvel Rly. Stn.(W),0
+NMMT_76Ext-2,"1,2,3,4,5,6,7",nmmt_trip_4337_0634,ZP School Karanjade,0
+NMMT_WST1-1,"1,2,3,4,5,6,7",nmmt_trip_4352_0245,Ghansoli depot,0
+NMMT_38-6,"1,2,3,4,5,6,7",nmmt_trip_4354_0788,Ghansoli Gharonda,0
+NMMT_38-6,"1,2,3,4,5,6,7",nmmt_trip_4355_1225,Ghansoli depot,0
+NMMT_38-7,"1,2,3,4,5,6,7",nmmt_trip_4356_0795,Uttar Shiv Gaon,0
+NMMT_38-7,"1,2,3,4,5,6,7",nmmt_trip_4358_0844,Ghansoli Gharonda,0
+NMMT_1-3,"1,2,3,4,5,6,7",nmmt_trip_4361_0330,Thane Rly.Stn. (East),0
+NMMT_13AC-1,"1,2,3,4,5,6,7",nmmt_trip_4366_0660,Mumbra Dattwadi,0
+NMMT_13AC-1,"1,2,3,4,5,6,7",nmmt_trip_4367_0730,Sanpada Rly.Stn.,0
+NMMT_45-6,"1,2,3,4,5,6,7",nmmt_trip_4368_0408,"Swapnsagar Gruh Sankul Sec.34, Taloja",0
+NMMT_45-7,"1,2,3,4,5,6,7",nmmt_trip_4370_1385,Asudgaon Depot,0
+NMMT_45-6,"1,2,3,4,5,6,7",nmmt_trip_4371_1357,Asudgaon Depot,0
+NMMT_52-3,"1,2,3,4,5,6,7",nmmt_trip_4373_0380,Arihant Anaika CHS Ghotgaon,0
+NMMT_52-3,"1,2,3,4,5,6,7",nmmt_trip_4374_1317,Asudgaon Depot,0
+NMMT_52-4,"1,2,3,4,5,6,7",nmmt_trip_4375_0910,Arihant Anaika CHS Ghotgaon,0
+NMMT_52-4,"1,2,3,4,5,6,7",nmmt_trip_4376_0720,Belapur Rly.Stn.,0
+NMMT_11-3,"1,2,3,4,5,6,7",nmmt_trip_4377_0440,Sanpada Rly.Stn.,0
+NMMT_17-4,"1,2,3,4,5,6,7",nmmt_trip_4378_0838,KharKopar Rly. Stn.(E),0
+NMMT_17-4,"1,2,3,4,5,6,7",nmmt_trip_4379_0813,Nerul Rly.Stn (East),0
+NMMT_23-4,"1,2,3,4,5,6,7",nmmt_trip_4380_0835,Artist Colony./Sec.8,0
+NMMT_23-5,"1,2,3,4,5,6,7",nmmt_trip_9001_0375,KharKopar Rly. Stn.(E),0
+NMMT_23-4,"1,2,3,4,5,6,7",nmmt_trip_4382_0917,Turbhe depot,0
+NMMT_81-1,"1,2,3,4,5,6,7",nmmt_trip_4383_0777,Vashi Bus Stn.,0
+NMMT_81AC-1,"1,2,3,4,5,6,7",nmmt_trip_9840_0960,Mumbra Dattwadi,0
+NMMT_81-1,"1,2,3,4,5,6,7",nmmt_trip_4386_0960,Mumbra Dattwadi,0
+NMMT_125-1,"1,2,3,4,5,6,7",nmmt_trip_4387_0780,Ove Gaon/ CISF (To Taloja),0
+NMMT_81-2,"1,2,3,4,5,6,7",nmmt_trip_4388_0400,Mumbra Dattwadi,0
+NMMT_125-2,"1,2,3,4,5,6,7",nmmt_trip_4389_0972,Turbhe depot,0
+NMMT_125-3,"1,2,3,4,5,6,7",nmmt_trip_4390_1430,Turbhe depot,0
+NMMT_81-2,"1,2,3,4,5,6,7",nmmt_trip_4391_1264,Turbhe depot,0
+NMMT_125-4,"1,2,3,4,5,6,7",nmmt_trip_4392_1310,CBD Bus Stn.,0
+NMMT_100-2,"1,2,3,4,5,6,7",nmmt_trip_4395_0805,Lokmanya Nagar Thane,0
+NMMT_100-2,"1,2,3,4,5,6,7",nmmt_trip_4396_0845,Vashi Rly.Stn.,0
+NMMT_100-3,"1,2,3,4,5,6,7",nmmt_trip_4399_1300,Turbhe depot,0
+NMMT_100-3,"1,2,3,4,5,6,7",nmmt_trip_4400_0425,Vashi Rly.Stn.,0
+NMMT_47-4,"1,2,3,4,5,6,7",nmmt_trip_4403_0600,CBD Bus Stn.,0
+NMMT_125-5,"1,2,3,4,5,6,7",nmmt_trip_4404_0380,Borivali Rly.Stn. (East),0
+NMMT_17-5,"1,2,3,4,5,6,7",nmmt_trip_4405_1437,Turbhe depot,0
+NMMT_41-2,"1,2,3,4,5,6,7",nmmt_trip_4406_1327,Turbhe depot,0
+NMMT_A-5AC-1,"1,2,3,4,5,6,7",nmmt_trip_4407_0908,Khandeshwar Rly.Stn.,0
+NMMT_A-5AC-1,"1,2,3,4,5,6,7",nmmt_trip_4408_1351,Asudgaon Depot,0
+NMMT_62AC-4,"1,2,3,4,5,6,7",nmmt_trip_4409_0142,Turbhe depot,0
+NMMT_41-3,"1,2,3,4,5,6,7",nmmt_trip_4413_0850,Dombivali,0
+NMMT_41-3,"1,2,3,4,5,6,7",nmmt_trip_4414_0950,Vashi Bus Stn.,0
+NMMT_20AC-2,"1,2,3,4,5,6,7",nmmt_trip_4423_1362,Turbhe depot,0
+NMMT_23-6,"1,2,3,4,5,6,7",nmmt_trip_4425_1087,NMMC Head Office,0
+NMMT_23-7,"1,2,3,4,5,6,7",nmmt_trip_4426_1110,KharKopar Rly. Stn.(E),0
+NMMT_23-8,"1,2,3,4,5,6,7",nmmt_trip_4428_0979,CBD Bus Stn. (IN),0
+NMMT_4ACEXT-1,"1,2,3,4,5,6,7",nmmt_trip_4432_0910,Thane,0
+NMMT_4ACEXT-1,"1,2,3,4,5,6,7",nmmt_trip_4433_0968,Ghansoli depot,0
+NMMT_4ACEXT-2,"1,2,3,4,5,6,7",nmmt_trip_4434_0880,MBP (IN),0
+NMMT_4ACEXT-2,"1,2,3,4,5,6,7",nmmt_trip_4435_0850,Ghansoli depot,0
+NMMT_4ACEXT-3,"1,2,3,4,5,6,7",nmmt_trip_4436_0652,Thane,0
+NMMT_4ACEXT-3,"1,2,3,4,5,6,7",nmmt_trip_4437_0808,MBP (IN),0
+NMMT_50AC-2,"1,2,3,4,5,6,7",nmmt_trip_4438_1040,NMMC Head Office (Towards CBD),0
+NMMT_50AC-3,"1,2,3,4,5,6,7",nmmt_trip_4439_1100,Panvel Rly. Stn.(W),0
+NMMT_9-3,"1,2,3,4,5,6,7",nmmt_trip_4440_0831,Vashi Rly.Stn.,0
+NMMT_9-3,"1,2,3,4,5,6,7",nmmt_trip_4441_0864,Ghansoli depot,0
+NMMT_9-4,"1,2,3,4,5,6,7",nmmt_trip_4442_0934,Vashi Rly.Stn.,0
+NMMT_9-4,"1,2,3,4,5,6,7",nmmt_trip_4444_0874,Ghansoli Gharonda,0
+NMMT_7AC-2,"1,2,3,4,5,6,7",nmmt_trip_4445_1030,Vashi Rly.Stn.,0
+NMMT_64AC-2,"1,2,3,4,5,6,7",nmmt_trip_4446_0860,Digha Gaon (To THN),0
+NMMT_62AC-5,"1,2,3,4,5,6,7",nmmt_trip_4447_0445,Vashi Rly.Stn.,0
+NMMT_60AC-2,"1,2,3,4,5,6,7",nmmt_trip_9666_0815,Vashi Bus Stn.,0
+NMMT_62AC-4,"1,2,3,4,5,6,7",nmmt_trip_4449_0347,Vashi Bus Stn.,0
+NMMT_41-2,"1,2,3,4,5,6,7",nmmt_trip_4450_0385,Vashi Bus Stn.,0
+NMMT_41-2,"1,2,3,4,5,6,7",nmmt_trip_4451_1327,Turbhe depot,0
+NMMT_WS1-3,"1,2,3,4,5,6,7",nmmt_trip_4452_0240,Panvel Rly. Stn.(W),0
+NMMT_13-5,"1,2,3,4,5,6,7",nmmt_trip_4453_1072,Vashi Bus Stn.,0
+NMMT_13-6,"1,2,3,4,5,6,7",nmmt_trip_4454_1260,Turbhe depot,0
+NMMT_13-7,"1,2,3,4,5,6,7",nmmt_trip_4455_0544,Sanpada Rly.Stn.,0
+NMMT_13-7,"1,2,3,4,5,6,7",nmmt_trip_4456_0485,Mumbra Dattwadi,0
+NMMT_83AC-2,"1,2,3,4,5,6,7",nmmt_trip_5582_0851,Airoli Bus Stn.,0
+NMMT_83AC-2,"1,2,3,4,5,6,7",nmmt_trip_5591_0620,Thane,0
+NMMT_41-4,"1,2,3,4,5,6,7",nmmt_trip_5597_0330,Vashi Rly.Stn.,0
+NMMT_62-4,"1,2,3,4,5,6,7",nmmt_trip_5599_0895,Vashi Rly.Stn.,0
+NMMT_42-4,"1,2,3,4,5,6,7",nmmt_trip_5603_0330,Dombivali,0
+NMMT_62-4,"1,2,3,4,5,6,7",nmmt_trip_5604_0825,Kalyan Rly. Stn.,0
+NMMT_46-3,"1,2,3,4,5,6,7",nmmt_trip_5607_0560,Vashi Rly.Stn.,0
+NMMT_46-4,"1,2,3,4,5,6,7",nmmt_trip_5608_1020,Badlapur fire Brigade (To ABN),0
+NMMT_55-5,"1,2,3,4,5,6,7",nmmt_trip_5615_0745,Pethali Gaon Taloja Phase 1,0
+NMMT_55-5,"1,2,3,4,5,6,7",nmmt_trip_5616_0860,Ghansoli depot,0
+NMMT_17-6,"1,2,3,4,5,6,7",nmmt_trip_5617_1355,Bamandongri Rly. Stn. (E),0
+NMMT_56-2,"1,2,3,4,5,6,7",nmmt_trip_5657_0890,Mansarovar Rly.Stn.,0
+NMMT_56-2,"1,2,3,4,5,6,7",nmmt_trip_5658_0910,"Police Commissioner Office, Kalamboli",0
+NMMT_75-3,"1,2,3,4,5,6,7",nmmt_trip_5684_0890,Panvel Rly. Stn.(W),0
+NMMT_75-3,"1,2,3,4,5,6,7",nmmt_trip_5685_0890,Sai Nagar,0
+NMMT_53-2,"1,2,3,4,5,6,7",nmmt_trip_5686_0660,Kharghar Valley Shilp Gate No. 2,0
+NMMT_53-2,"1,2,3,4,5,6,7",nmmt_trip_5687_0693,Kharghar Rly. Stn.,0
+NMMT_76-4,"1,2,3,4,5,6,7",nmmt_trip_5692_0829,Jai Sambhav Society Karanjade Sec.06,0
+NMMT_76-4,"1,2,3,4,5,6,7",nmmt_trip_5693_0838,Panvel Rly. Stn.(W),0
+NMMT_54-4,"1,2,3,4,5,6,7",nmmt_trip_5695_0933,Taloja Gaon/ RAF (To Taloja Ph1),0
+NMMT_54-5,"1,2,3,4,5,6,7",nmmt_trip_5696_0911,Kharghar Rly. Stn.,0
+NMMT_44-3,"1,2,3,4,5,6,7",nmmt_trip_5722_0900,Belapur Rly.Stn.,0
+NMMT_44-3,"1,2,3,4,5,6,7",nmmt_trip_5723_0805,Dombivali,0
+NMMT_59-2,"1,2,3,4,5,6,7",nmmt_trip_5778_0827,Khandeshwar Rly.Stn.,0
+NMMT_114AC-1,"1,2,3,4,5,6,7",nmmt_trip_5782_0870,World Trade Center,0
+NMMT_114AC-1,"1,2,3,4,5,6,7",nmmt_trip_5783_1100,Ghansoli Gharonda,0
+NMMT_60-3,"1,2,3,4,5,6,7",nmmt_trip_5820_0885,Vashi Bus Stn.(To CBD),0
+NMMT_60-4,"1,2,3,4,5,6,7",nmmt_trip_5821_0892,Turbhe depot,0
+NMMT_17-7,"1,2,3,4,5,6,7",nmmt_trip_5829_0840,Nerul Rly. Stn. (E) (IN),0
+NMMT_17-8,"1,2,3,4,5,6,7",nmmt_trip_5832_0882,Turbhe depot,0
+NMMT_54-6,"1,2,3,4,5,6,7",nmmt_trip_5857_1420,Asudgaon Depot,0
+NMMT_56-3,"1,2,3,4,5,6,7",nmmt_trip_5863_0413,"Police Commissioner Office, Kalamboli",0
+NMMT_56-3,"1,2,3,4,5,6,7",nmmt_trip_5864_1379,Asudgaon Depot,0
+NMMT_75-4,"1,2,3,4,5,6,7",nmmt_trip_5873_0413,Sai Nagar,0
+NMMT_75-4,"1,2,3,4,5,6,7",nmmt_trip_5874_1352,Asudgaon Depot,0
+NMMT_56-4,"1,2,3,4,5,6,7",nmmt_trip_5876_1352,Asudgaon Depot,0
+NMMT_2-4,"1,2,3,4,5,6,7",nmmt_trip_8693_0427,Bharatratna Dr. B. R. Ambedakar Bhavan,0
+NMMT_2-4,"1,2,3,4,5,6,7",nmmt_trip_5882_0761,Ghansoli depot,0
+NMMT_83AC-3,"1,2,3,4,5,6,7",nmmt_trip_6333_0822,Ghansoli depot,0
+NMMT_83AC-3,"1,2,3,4,5,6,7",nmmt_trip_6334_0690,Airoli Bus Stn.,0
+NMMT_46-5,"1,2,3,4,5,6,7",nmmt_trip_6373_0890,Vashi Rly.Stn.,0
+NMMT_46-5,"1,2,3,4,5,6,7",nmmt_trip_6374_0892,Turbhe depot,0
+NMMT_76-5,"1,2,3,4,5,6,7",nmmt_trip_6375_0397,Panvel Rly. Stn.(W),0
+NMMT_76-5,"1,2,3,4,5,6,7",nmmt_trip_6376_1216,Asudgaon Depot,0
+NMMT_75-5,"1,2,3,4,5,6,7",nmmt_trip_6383_1352,Asudgaon Depot,0
+NMMT_22-3,"1,2,3,4,5,6,7",nmmt_trip_6409_0792,Turbhe depot,0
+NMMT_47-5,"1,2,3,4,5,6,7",nmmt_trip_6456_0490,NMMC Head Office (Towards Vashi),0
+NMMT_47-6,"1,2,3,4,5,6,7",nmmt_trip_6457_1110,Badlapur fire Brigade (To ABN),0
+NMMT_47-7,"1,2,3,4,5,6,7",nmmt_trip_6470_1090,NMMC Head Office (Towards CBD),0
+NMMT_41-2,"1,2,3,4,5,6,7",nmmt_trip_6476_0370,Vashi Bus Stn.,0
+NMMT_61AC-2,"1,2,3,4,5,6,7",nmmt_trip_6498_0740,Artist Colony./Sec.8,0
+NMMT_61AC-2,"1,2,3,4,5,6,7",nmmt_trip_6499_1010,Belapur Rly.Stn.,0
+NMMT_25,"1,2,3,4,5,6,7",nmmt_trip_6530_1305,Nerul Rly.Stn (East),0
+NMMT_62-5,"1,2,3,4,5,6,7",nmmt_trip_6535_0515,Vashi Rly.Stn.,0
+NMMT_62-5,"1,2,3,4,5,6,7",nmmt_trip_6536_0972,Turbhe depot,0
+NMMT_WS1-4,"1,2,3,4,5,6,7",nmmt_trip_6543_0270,Bamandongri Rly. Stn. (E),0
+NMMT_WS1-5,"1,2,3,4,5,6,7",nmmt_trip_6551_0185,Turbhe depot,0
+NMMT_WS1-6,"1,2,3,4,5,6,7",nmmt_trip_6558_0622,Asudgaon Depot,0
+NMMT_WST1-2,"1,2,3,4,5,6,7",nmmt_trip_6560_0370,Turbhe depot,0
+NMMT_WST1-3,"1,2,3,4,5,6,7",nmmt_trip_6564_0225,CBD Bus Stn. (IN),0
+NMMT_WST1-4,"1,2,3,4,5,6,7",nmmt_trip_6572_0645,Turbhe depot,0
+NMMT_46-6,"1,2,3,4,5,6,7",nmmt_trip_6750_0375,Vashi Bus Stn.(To CBD),0
+NMMT_46-7,"1,2,3,4,5,6,7",nmmt_trip_6751_1230,Vashi Bus Stn.(To CBD),0
+NMMT_121EAC-1,"1,2,3,4,5,6,7",nmmt_trip_6804_0595,Ghansoli depot,0
+NMMT_109-2,"1,2,3,4,5,6,7",nmmt_trip_6822_0805,Airoli Bus Stn.,0
+NMMT_42-5,"1,2,3,4,5,6,7",nmmt_trip_6845_0440,Vashi Rly.Stn.,0
+NMMT_42-5,"1,2,3,4,5,6,7",nmmt_trip_6846_1272,Turbhe depot,0
+NMMT_59-2,"1,2,3,4,5,6,7",nmmt_trip_6975_0818,Panvel Rly.Stn. (E),0
+NMMT_54-6,"1,2,3,4,5,6,7",nmmt_trip_7025_0380,Taloja Gaon/ RAF (To Taloja Ph1),0
+NMMT_59-3,"1,2,3,4,5,6,7",nmmt_trip_7031_1390,Asudgaon Depot,0
+NMMT_59-3,"1,2,3,4,5,6,7",nmmt_trip_7088_0405,Khandeshwar Rly.Stn.,0
+NMMT_46-6,"1,2,3,4,5,6,7",nmmt_trip_7107_1323,Turbhe depot,0
+NMMT_107AC-1,"1,2,3,4,5,6,7",nmmt_trip_7144_1080,CBD Bus Stn.,0
+NMMT_58Sch-1,"1,2,3,4,5,6,7",nmmt_trip_7247_0555,Jai Sambhav Society Karanjade Sec.06,0
+NMMT_58Sch-2,"1,2,3,4,5,6,7",nmmt_trip_7248_0560,Karanjade Fata,0
+NMMT_58Sch-3,"1,2,3,4,5,6,7",nmmt_trip_7249_0565,Karanjade Sec.3,0
+NMMT_58Sch-2,"1,2,3,4,5,6,7",nmmt_trip_7253_1037,Asudgaon Depot,0
+NMMT_31-2,"1,2,3,4,5,6,7",nmmt_trip_7321_0372,Uran Pensioner Park,0
+NMMT_2-5,"1,2,3,4,5,6,7",nmmt_trip_7332_1227,Purna Gaon,0
+NMMT_2Ex-1,"1,2,3,4,5,6,7",nmmt_trip_7333_0885,Thane,0
+NMMT_115AC-2,"1,2,3,4,5,6,7",nmmt_trip_7353_1045,KharKopar Rly. Stn.(E),0
+NMMT_121EAC-2,"1,2,3,4,5,6,7",nmmt_trip_7393_0595,Vashi Bus Stn.,0
+NMMT_77-1,"1,2,3,4,5,6,7",nmmt_trip_7412_0765,"Shantivan, Nere",0
+NMMT_77-1,"1,2,3,4,5,6,7",nmmt_trip_7413_0822,Panvel Rly.Stn. (E),0
+NMMT_60-5,"1,2,3,4,5,6,7",nmmt_trip_7423_0100,Vashi Bus Stn.,0
+NMMT_WS1-7,"1,2,3,4,5,6,7",nmmt_trip_7459_0405,Asudgaon Depot,0
+NMMT_106AC-3,"1,2,3,4,5,6,7",nmmt_trip_7514_1100,Panvel Rly. Stn.(W),0
+NMMT_9AC-3,"1,2,3,4,5,6,7",nmmt_trip_7519_0851,Vashi Rly.Stn.,0
+NMMT_9AC-3,"1,2,3,4,5,6,7",nmmt_trip_7520_0929,Ghansoli depot,0
+NMMT_109-3,"1,2,3,4,5,6,7",nmmt_trip_7533_0890,Nahur Rly.Stn.,0
+NMMT_109-4,"1,2,3,4,5,6,7",nmmt_trip_7534_0958,Digha Gaon (To Vashi),0
+NMMT_109-5,"1,2,3,4,5,6,7",nmmt_trip_7535_0970,Digha Gaon (To Vashi),0
+NMMT_109-6,"1,2,3,4,5,6,7",nmmt_trip_7536_0450,Digha Gaon (To THN),0
+NMMT_109-7,"1,2,3,4,5,6,7",nmmt_trip_7537_1335,Ghansoli depot,0
+NMMT_64-5,"1,2,3,4,5,6,7",nmmt_trip_7550_0750,Airoli Bus Stn.,0
+NMMT_64-5,"1,2,3,4,5,6,7",nmmt_trip_7553_0885,Digha Gaon (To Vashi),0
+NMMT_24,"1,2,3,4,5,6,7",nmmt_trip_7677_1435,Panvel Rly. Stn.(W),0
+NMMT_2EXAC,"1,2,3,4,5,6,7",nmmt_trip_7716_0853,Airoli Bus Stn.,0
+NMMT_WS1-8,"1,2,3,4,5,6,7",nmmt_trip_7736_0480,NMMC Head Office (Towards CBD),0
+NMMT_WS1-9,"1,2,3,4,5,6,7",nmmt_trip_7738_1355,Turbhe depot,0
+NMMT_WS1-10,"1,2,3,4,5,6,7",nmmt_trip_7739_1390,Kalyan Rly. Stn.,0
+NMMT_WS1-11,"1,2,3,4,5,6,7",nmmt_trip_7743_0325,Asudgaon Depot,0
+NMMT_82-4,"1,2,3,4,5,6,7",nmmt_trip_7746_0375,Diva Rly.Stn.,0
+NMMT_82-4,"1,2,3,4,5,6,7",nmmt_trip_8588_1200,Turbhe depot,0
+NMMT_24AC-3,"1,2,3,4,5,6,7",nmmt_trip_7813_0912,Thane,0
+NMMT_24AC-3,"1,2,3,4,5,6,7",nmmt_trip_7814_0976,Panvel Rly. Stn.(W),0
+NMMT_24AC-4,"1,2,3,4,5,6,7",nmmt_trip_7815_0860,Panvel Rly. Stn.(W),0
+NMMT_24AC-4,"1,2,3,4,5,6,7",nmmt_trip_7816_0908,Asudgaon Depot,0
+NMMT_2Ex-2,"1,2,3,4,5,6,7",nmmt_trip_7817_0850,Purna Gaon,0
+NMMT_2-6,"1,2,3,4,5,6,7",nmmt_trip_7818_1257,Thane,0
+NMMT_2Ex-3,"1,2,3,4,5,6,7",nmmt_trip_7821_0445,Thane,0
+NMMT_2EXAC,"1,2,3,4,5,6,7",nmmt_trip_7824_0886,Thane,0
+NMMT_47-8,"1,2,3,4,5,6,7",nmmt_trip_7879_0993,Belapur Rly.Stn.,0
+NMMT_WS1-12,"1,2,3,4,5,6,7",nmmt_trip_7880_0318,Panvel Rly. Stn.(W),0
+NMMT_18-2,"1,2,3,4,5,6,7",nmmt_trip_7885_1277,KharKopar Rly. Stn.(E),0
+NMMT_64-6,"1,2,3,4,5,6,7",nmmt_trip_7887_0345,Kalyan Rly. Stn.,0
+NMMT_64-7,"1,2,3,4,5,6,7",nmmt_trip_7888_0410,Digha Gaon (To THN),0
+NMMT_64-8,"1,2,3,4,5,6,7",nmmt_trip_7889_1320,Ghansoli depot,0
+NMMT_107AC-2,"1,2,3,4,5,6,7",nmmt_trip_7910_0400,CBD Bus Stn.,0
+NMMT_114AC-2,"1,2,3,4,5,6,7",nmmt_trip_7925_0375,Ghansoli Gharonda,0
+NMMT_114AC-3,"1,2,3,4,5,6,7",nmmt_trip_7926_1055,Ghansoli depot,0
+NMMT_114AC-3,"1,2,3,4,5,6,7",nmmt_trip_7927_0450,World Trade Center,0
+NMMT_58-7,"1,2,3,4,5,6,7",nmmt_trip_7982_0400,Khopoli Nagarparishad bus Terminus,0
+NMMT_58-8,"1,2,3,4,5,6,7",nmmt_trip_7984_0950,Khopoli Nagarparishad bus Terminus,0
+NMMT_11-4,"1,2,3,4,5,6,7",nmmt_trip_8010_0595,Vashi Rly.Stn.,0
+NMMT_11-4,"1,2,3,4,5,6,7",nmmt_trip_8011_1250,Thane,0
+NMMT_11-5,"1,2,3,4,5,6,7",nmmt_trip_8012_0890,Turbhe depot,0
+NMMT_4EXT-1,"1,2,3,4,5,6,7",nmmt_trip_8023_0611,MBP (IN),0
+NMMT_4EXT-1,"1,2,3,4,5,6,7",nmmt_trip_8024_0855,Thane,0
+NMMT_4EXT-2,"1,2,3,4,5,6,7",nmmt_trip_8026_0843,MBP (IN),0
+NMMT_4EXT-3,"1,2,3,4,5,6,7",nmmt_trip_8030_0849,Ghansoli depot,0
+NMMT_4EXT-3,"1,2,3,4,5,6,7",nmmt_trip_8031_0989,Thane,0
+NMMT_77-2,"1,2,3,4,5,6,7",nmmt_trip_8055_1425,Asudgaon Depot,0
+NMMT_77-2,"1,2,3,4,5,6,7",nmmt_trip_8056_0365,Panvel Rly.Stn. (E),0
+NMMT_2Ex-3,"1,2,3,4,5,6,7",nmmt_trip_8066_1297,Ghansoli depot,0
+NMMT_73-3,"1,2,3,4,5,6,7",nmmt_trip_8077_0400,Panvel Rly. Stn.(W),0
+NMMT_73-3,"1,2,3,4,5,6,7",nmmt_trip_8080_1387,Asudgaon Depot,0
+NMMT_71-2,"1,2,3,4,5,6,7",nmmt_trip_8082_0475,Belapur Rly.Stn.,0
+NMMT_71-2,"1,2,3,4,5,6,7",nmmt_trip_8083_1332,Turbhe depot,0
+NMMT_44-4,"1,2,3,4,5,6,7",nmmt_trip_8092_0425,Belapur Rly.Stn.,0
+NMMT_44-4,"1,2,3,4,5,6,7",nmmt_trip_8093_1287,Turbhe depot,0
+NMMT_86-4,"1,2,3,4,5,6,7",nmmt_trip_8103_0935,Diva Rly.Stn.,0
+NMMT_86-4,"1,2,3,4,5,6,7",nmmt_trip_8104_0803,Airoli Bus Stn.,0
+NMMT_110AC-2,"1,2,3,4,5,6,7",nmmt_trip_8127_0415,Bank of India/ Sec.35 (To CBD),0
+NMMT_110AC-3,"1,2,3,4,5,6,7",nmmt_trip_8130_1120,Bank of India/ Sec.35 (To Taloja),0
+NMMT_14AC-3,"1,2,3,4,5,6,7",nmmt_trip_8226_0717,Dr. D.Y.Patil Vidyapeeth/Nerul L.P. (Towards Vashi),0
+NMMT_14AC-4,"1,2,3,4,5,6,7",nmmt_trip_8145_1235,Kille Gaonthan/NMMC Head Office,0
+NMMT_14AC-4,"1,2,3,4,5,6,7",nmmt_trip_8146_1260,Dr. D.Y.Patil Vidyapeeth/Nerul L.P. (Towards Vashi),0
+NMMT_17Ex-2,"1,2,3,4,5,6,7",nmmt_trip_8158_0987,KharKopar Rly. Stn.(E),0
+NMMT_54-7,"1,2,3,4,5,6,7",nmmt_trip_8161_1035,Tata Cancer hospital (To Taloja),0
+NMMT_54-8,"1,2,3,4,5,6,7",nmmt_trip_8163_1065,Kharghar Rly. Stn.,0
+NMMT_54EX-1,"1,2,3,4,5,6,7",nmmt_trip_8212_0564,Taloja Gaon/ RAF (To Taloja Ph1),0
+NMMT_54EX-2,"1,2,3,4,5,6,7",nmmt_trip_8213_0600,Kharghar Rly. Stn.,0
+NMMT_14AC-5,"1,2,3,4,5,6,7",nmmt_trip_8223_1371,Turbhe depot,0
+NMMT_14AC-4,"1,2,3,4,5,6,7",nmmt_trip_8224_1105,Dr. D.Y.Patil Vidyapeeth/Nerul L.P. (Towards Vashi),0
+NMMT_14AC-4,"1,2,3,4,5,6,7",nmmt_trip_8225_1081,Kille Gaonthan/NMMC Head Office,0
+NMMT_14AC-3,"1,2,3,4,5,6,7",nmmt_trip_8227_0767,Savidham Society/Nerul Sector 50 (E),0
+NMMT_14AC-6,"1,2,3,4,5,6,7",nmmt_trip_8228_0945,Dr.D.Y.Patil Vidyapeeth/ Nerul L.P. (To Nerul Stn.),0
+NMMT_15AC-2,"1,2,3,4,5,6,7",nmmt_trip_8231_1187,Turbhe depot,0
+NMMT_15AC-3,"1,2,3,4,5,6,7",nmmt_trip_8235_0426,Dr.D.Y.Patil Vidyapeeth/ Nerul L.P. (To Nerul Stn.),0
+NMMT_15AC-4,"1,2,3,4,5,6,7",nmmt_trip_8236_1161,Dr. D.Y.Patil Vidyapeeth/Nerul L.P. (Towards Vashi),0
+NMMT_15AC-5,"1,2,3,4,5,6,7",nmmt_trip_8237_0436,Nerul Sec.46/48/ NRI,0
+NMMT_17AC-2,"1,2,3,4,5,6,7",nmmt_trip_8238_0914,Nerul Rly.Stn (East),0
+NMMT_17AC-3,"1,2,3,4,5,6,7",nmmt_trip_8239_1316,Nerul Rly. Stn. (E) (IN),0
+NMMT_17AC-4,"1,2,3,4,5,6,7",nmmt_trip_8241_0918,Turbhe depot,0
+NMMT_17AC-5,"1,2,3,4,5,6,7",nmmt_trip_8242_1285,Bamandongri Rly. Stn. (E),0
+NMMT_17AC-2,"1,2,3,4,5,6,7",nmmt_trip_8243_0888,KharKopar Rly. Stn.(E),0
+NMMT_42AC-2,"1,2,3,4,5,6,7",nmmt_trip_8244_0341,Vashi Bus Stn.(To CBD),0
+NMMT_17AC-6,"1,2,3,4,5,6,7",nmmt_trip_8246_0840,Nerul Rly. Stn. (E) (IN),0
+NMMT_42AC-3,"1,2,3,4,5,6,7",nmmt_trip_8247_0351,Dombivali,0
+NMMT_42AC-4,"1,2,3,4,5,6,7",nmmt_trip_8249_1290,Vashi Rly.Stn.,0
+NMMT_42AC-5,"1,2,3,4,5,6,7",nmmt_trip_8254_0937,Turbhe depot,0
+NMMT_42AC-5,"1,2,3,4,5,6,7",nmmt_trip_8256_0840,Vashi Rly.Stn.,0
+NMMT_42AC-6,"1,2,3,4,5,6,7",nmmt_trip_8258_0340,Dombivali,0
+NMMT_22AC-4,"1,2,3,4,5,6,7",nmmt_trip_8260_0915,Turbhe depot,0
+NMMT_22AC-4,"1,2,3,4,5,6,7",nmmt_trip_8262_0815,Vashi Sector 7 Bus stn.,0
+NMMT_100AC-1,"1,2,3,4,5,6,7",nmmt_trip_8331_0900,Vashi Rly.Stn.,0
+NMMT_62AC-5,"1,2,3,4,5,6,7",nmmt_trip_8342_0890,Turbhe depot,0
+NMMT_62AC-5,"1,2,3,4,5,6,7",nmmt_trip_8343_0895,Vashi Rly.Stn.,0
+NMMT_20AC-3,"1,2,3,4,5,6,7",nmmt_trip_8346_0825,Nerul Sec.46/48/ NRI,0
+NMMT_20AC-3,"1,2,3,4,5,6,7",nmmt_trip_8347_0912,Ghansoli depot,0
+NMMT_2-7,"1,2,3,4,5,6,7",nmmt_trip_8358_0385,Thane,0
+NMMT_2-7,"1,2,3,4,5,6,7",nmmt_trip_8359_1180,Ghansoli depot,0
+NMMT_11-5,"1,2,3,4,5,6,7",nmmt_trip_8363_0435,Vashi Rly.Stn.,0
+NMMT_14AC-6,"1,2,3,4,5,6,7",nmmt_trip_8364_0867,Turbhe depot,0
+NMMT_17Ex-3,"1,2,3,4,5,6,7",nmmt_trip_8368_1420,Turbhe depot,0
+NMMT_100AC-2,"1,2,3,4,5,6,7",nmmt_trip_8389_0495,Vashi Rly.Stn.,0
+NMMT_100AC-2,"1,2,3,4,5,6,7",nmmt_trip_8390_1297,Turbhe depot,0
+NMMT_110AC-4,"1,2,3,4,5,6,7",nmmt_trip_8394_0440,World Trade Center,0
+NMMT_18AC-2,"1,2,3,4,5,6,7",nmmt_trip_8396_0770,KharKopar Rly. Stn.(E),0
+NMMT_18AC-2,"1,2,3,4,5,6,7",nmmt_trip_8397_0887,Ghansoli depot,0
+NMMT_60AC-3,"1,2,3,4,5,6,7",nmmt_trip_8404_1365,Vashi Rly.Stn.,0
+NMMT_86-5,"1,2,3,4,5,6,7",nmmt_trip_8426_0763,Diva Rly.Stn.,0
+NMMT_86-6,"1,2,3,4,5,6,7",nmmt_trip_8427_0450,Diva Rly.Stn.,0
+NMMT_86-6,"1,2,3,4,5,6,7",nmmt_trip_8428_1345,Ghansoli depot,0
+NMMT_86-5,"1,2,3,4,5,6,7",nmmt_trip_8429_0660,Thane,0
+NMMT_58-8,"1,2,3,4,5,6,7",nmmt_trip_8432_0795,Belapur Rly.Stn.,0
+NMMT_58-9,"1,2,3,4,5,6,7",nmmt_trip_8447_0950,Belapur Rly.Stn.,0
+NMMT_58-9,"1,2,3,4,5,6,7",nmmt_trip_8448_0932,Turbhe depot,0
+NMMT_84AC-2,"1,2,3,4,5,6,7",nmmt_trip_8451_1000,Vashi Rly.Stn.,0
+NMMT_84AC-3,"1,2,3,4,5,6,7",nmmt_trip_8454_0945,Mumbra Dattwadi,0
+NMMT_84AC-3,"1,2,3,4,5,6,7",nmmt_trip_8455_0832,Vashi Rly.Stn.,0
+NMMT_84AC-4,"1,2,3,4,5,6,7",nmmt_trip_8456_0440,Mumbra Dattwadi,0
+NMMT_81AC-2,"1,2,3,4,5,6,7",nmmt_trip_8462_1312,Turbhe depot,0
+NMMT_81AC-2,"1,2,3,4,5,6,7",nmmt_trip_8463_0397,Mumbra Dattwadi,0
+NMMT_65AC-2,"1,2,3,4,5,6,7",nmmt_trip_8477_0920,Airoli Bus Stn.,0
+NMMT_65AC-2,"1,2,3,4,5,6,7",nmmt_trip_8478_1410,Ghansoli depot,0
+NMMT_8GAC-1,"1,2,3,4,5,6,7",nmmt_trip_8539_0955,Vashi Rly.Stn.,0
+NMMT_8GAC-1,"1,2,3,4,5,6,7",nmmt_trip_8540_0865,Thane,0
+NMMT_8GAC-2,"1,2,3,4,5,6,7",nmmt_trip_8541_0820,Vashi Rly.Stn.,0
+NMMT_144AC-1,"1,2,3,4,5,6,7",nmmt_trip_8554_0840,Airoli Bus Stn.,0
+NMMT_144AC-2,"1,2,3,4,5,6,7",nmmt_trip_8555_0865,Agarkar Chowk Andheri (East),0
+NMMT_144AC-2,"1,2,3,4,5,6,7",nmmt_trip_8556_0955,Airoli Bus Stn.,0
+NMMT_82-5,"1,2,3,4,5,6,7",nmmt_trip_8589_0765,Vashi Rly.Stn.,0
+NMMT_82-5,"1,2,3,4,5,6,7",nmmt_trip_8591_0693,Diva Rly.Stn.,0
+NMMT_82-6,"1,2,3,4,5,6,7",nmmt_trip_8592_0910,Turbhe depot,0
+NMMT_50AC-4,"1,2,3,4,5,6,7",nmmt_trip_8611_0370,Koparkhairane Bus Stn.,0
+NMMT_73AC-2,"1,2,3,4,5,6,7",nmmt_trip_8627_0385,Panvel Rly. Stn.(W),0
+NMMT_73AC-2,"1,2,3,4,5,6,7",nmmt_trip_8628_1384,Asudgaon Depot,0
+NMMT_73AC-3,"1,2,3,4,5,6,7",nmmt_trip_8629_0805,"Bail Bazar, Kalyan (To KLN)",0
+NMMT_73AC-4,"1,2,3,4,5,6,7",nmmt_trip_8630_0905,Panvel Rly. Stn.(W),0
+NMMT_66-3,"1,2,3,4,5,6,7",nmmt_trip_8631_0805,Ghansoli Rly.Stn. (To THN),0
+NMMT_66-3,"1,2,3,4,5,6,7",nmmt_trip_8632_1267,Ghansoli depot,0
+NMMT_23AC-2,"1,2,3,4,5,6,7",nmmt_trip_8636_0828,KharKopar Rly. Stn.(E),0
+NMMT_23AC-2,"1,2,3,4,5,6,7",nmmt_trip_8637_0910,Artist Colony./Sec.8,0
+NMMT_23AC-3,"1,2,3,4,5,6,7",nmmt_trip_8638_0835,Artist Colony./Sec.8,0
+NMMT_23AC-3,"1,2,3,4,5,6,7",nmmt_trip_8639_0971,Turbhe depot,0
+NMMT_56AC-2,"1,2,3,4,5,6,7",nmmt_trip_8673_0945,"Police Commissioner Office, Kalamboli",0
+NMMT_56AC-2,"1,2,3,4,5,6,7",nmmt_trip_8675_0930,Mansarovar Rly.Stn.,0
+NMMT_56AC-3,"1,2,3,4,5,6,7",nmmt_trip_8679_1371,Asudgaon Depot,0
+NMMT_9AC-4,"1,2,3,4,5,6,7",nmmt_trip_8682_0914,Vashi Rly.Stn.,0
+NMMT_21AC-2,"1,2,3,4,5,6,7",nmmt_trip_8683_0727,Turbhe depot,0
+NMMT_9AC-4,"1,2,3,4,5,6,7",nmmt_trip_8684_0914,Ghansoli Gharonda,0
+NMMT_84AC-2,"1,2,3,4,5,6,7",nmmt_trip_8687_0902,Turbhe depot,0
+NMMT_84AC-5,"1,2,3,4,5,6,7",nmmt_trip_8688_1375,Ghansoli Gharonda,0
+NMMT_84AC-6,"1,2,3,4,5,6,7",nmmt_trip_8689_1420,Turbhe depot,0
+NMMT_2-8,"1,2,3,4,5,6,7",nmmt_trip_8696_0723,Bharatratna Dr. B. R. Ambedakar Bhavan,0
+NMMT_2-8,"1,2,3,4,5,6,7",nmmt_trip_8697_0755,Thane,0
+NMMT_14AC-7,"1,2,3,4,5,6,7",nmmt_trip_8765_0842,Turbhe Depot Bridge,0
+NMMT_55AC,"1,2,3,4,5,6,7",nmmt_trip_8769_0775,Pethali Gaon Taloja Phase 1,0
+NMMT_55AC,"1,2,3,4,5,6,7",nmmt_trip_8770_0890,Ghansoli depot,0
+NMMT_144AC-1,"1,2,3,4,5,6,7",nmmt_trip_8771_0927,Ghansoli depot,0
+NMMT_WS1-13,"1,2,3,4,5,6,7",nmmt_trip_8792_0380,Ambernath Rly. Stn.,0
+NMMT_59-4,"1,2,3,4,5,6,7",nmmt_trip_8793_0350,Panvel Rly.Stn. (E),0
+NMMT_59-4,"1,2,3,4,5,6,7",nmmt_trip_8794_1362,Asudgaon Depot,0
+NMMT_3AC-2,"1,2,3,4,5,6,7",nmmt_trip_8797_0915,Koparkhairane Bus Stn.,0
+NMMT_3AC-2,"1,2,3,4,5,6,7",nmmt_trip_8798_0858,Ghansoli depot,0
+NMMT_65AC-3,"1,2,3,4,5,6,7",nmmt_trip_8811_1370,Ghansoli depot,0
+NMMT_17AC-7,"1,2,3,4,5,6,7",nmmt_trip_8867_1437,Turbhe depot,0
+NMMT_116AC-1,"1,2,3,4,5,6,7",nmmt_trip_8873_0455,Nerul Bus Stn.,0
+NMMT_31AC-1,"1,2,3,4,5,6,7",nmmt_trip_8889_0907,Koparkhairane Bus Stn.,0
+NMMT_31AC-1,"1,2,3,4,5,6,7",nmmt_trip_8890_1282,Ghansoli depot,0
+NMMT_7AC-3,"1,2,3,4,5,6,7",nmmt_trip_8891_1015,Ghansoli Gharonda,0
+NMMT_50-3,"1,2,3,4,5,6,7",nmmt_trip_8907_0725,Panvel Rly. Stn.(W),0
+NMMT_50-3,"1,2,3,4,5,6,7",nmmt_trip_8908_0815,Ghansoli depot,0
+NMMT_50-4,"1,2,3,4,5,6,7",nmmt_trip_8909_0347,Panvel Rly. Stn.(W),0
+NMMT_50-4,"1,2,3,4,5,6,7",nmmt_trip_8910_0287,Koparkhairane Bus Stn.,0
+NMMT_50-5,"1,2,3,4,5,6,7",nmmt_trip_8913_1100,Panvel Rly. Stn.(W),0
+NMMT_5-4,"1,2,3,4,5,6,7",nmmt_trip_8921_0805,Chatrapati Shivaji Maharaj Chowk Bhivandi,0
+NMMT_5-4,"1,2,3,4,5,6,7",nmmt_trip_8922_1115,Airoli Bus Stn.,0
+NMMT_5-5,"1,2,3,4,5,6,7",nmmt_trip_8923_0320,Airoli Bus Stn.,0
+NMMT_5-5,"1,2,3,4,5,6,7",nmmt_trip_8924_1212,Ghansoli depot,0
+NMMT_16AC-2,"1,2,3,4,5,6,7",nmmt_trip_8930_1380,Turbhe depot,0
+NMMT_16AC-3,"1,2,3,4,5,6,7",nmmt_trip_8931_0290,KharKopar Rly. Stn.(E),0
+NMMT_16AC-4,"1,2,3,4,5,6,7",nmmt_trip_8935_0457,Post Office (Nhave),0
+NMMT_3AC-3,"1,2,3,4,5,6,7",nmmt_trip_8936_0930,Thane,0
+NMMT_3AC-3,"1,2,3,4,5,6,7",nmmt_trip_8937_0810,Koparkhairane Bus Stn.,0
+NMMT_41AC-2,"1,2,3,4,5,6,7",nmmt_trip_8942_0468,Dombivali,0
+NMMT_16AC-5,"1,2,3,4,5,6,7",nmmt_trip_8943_0397,KharKopar Rly. Stn.(E),0
+NMMT_16AC-6,"1,2,3,4,5,6,7",nmmt_trip_8944_0340,Vashi Bus Stn.,0
+NMMT_16AC-7,"1,2,3,4,5,6,7",nmmt_trip_8952_0480,CBD Bus Stn.,0
+NMMT_16AC-8,"1,2,3,4,5,6,7",nmmt_trip_8953_1240,KharKopar Rly. Stn.(E),0
+NMMT_16AC-8,"1,2,3,4,5,6,7",nmmt_trip_8954_1153,CBD Bus Stn.,0
+NMMT_16AC-9,"1,2,3,4,5,6,7",nmmt_trip_8955_0992,Post Office (Nhave),0
+NMMT_16AC-9,"1,2,3,4,5,6,7",nmmt_trip_8956_1050,Belapur Rly.Stn.,0
+NMMT_16AC-10,"1,2,3,4,5,6,7",nmmt_trip_8957_1115,KharKopar Rly. Stn.(E),0
+NMMT_16AC-10,"1,2,3,4,5,6,7",nmmt_trip_8958_0957,Belapur Rly.Stn.,0
+NMMT_15AC-6,"1,2,3,4,5,6,7",nmmt_trip_8959_1385,Turbhe depot,0
+NMMT_15AC-7,"1,2,3,4,5,6,7",nmmt_trip_8961_1307,Ghansoli Gharonda,0
+NMMT_4-14,"1,2,3,4,5,6,7",nmmt_trip_8962_0847,Vashi Sector 7 Bus stn.,0
+NMMT_4-14,"1,2,3,4,5,6,7",nmmt_trip_8963_0860,Thane,0
+NMMT_4-15,"1,2,3,4,5,6,7",nmmt_trip_8964_0345,Thane,0
+NMMT_4-15,"1,2,3,4,5,6,7",nmmt_trip_8965_1380,Ghansoli depot,0
+NMMT_4-16,"1,2,3,4,5,6,7",nmmt_trip_8966_0365,Vashi Sector 7 Bus stn.,0
+NMMT_4-16,"1,2,3,4,5,6,7",nmmt_trip_8967_1354,Ghansoli depot,0
+NMMT_100AC-3,"1,2,3,4,5,6,7",nmmt_trip_8974_0305,Vashi Bus Stn.(To CBD),0
+NMMT_100AC-4,"1,2,3,4,5,6,7",nmmt_trip_8975_0312,Lokmanya Nagar Thane,0
+NMMT_7-5,"1,2,3,4,5,6,7",nmmt_trip_8977_1090,Ghansoli Gharonda,0
+NMMT_7-6,"1,2,3,4,5,6,7",nmmt_trip_8980_0750,Vashi Rly.Stn.,0
+NMMT_7-6,"1,2,3,4,5,6,7",nmmt_trip_8981_0755,Thane,0
+NMMT_7-5,"1,2,3,4,5,6,7",nmmt_trip_8984_1022,NMMC Head Office (Towards CBD),0
+NMMT_7-7,"1,2,3,4,5,6,7",nmmt_trip_8985_0585,Thane,0
+NMMT_43-2,"1,2,3,4,5,6,7",nmmt_trip_8990_1100,Taloja phase -2,0
+NMMT_43-3,"1,2,3,4,5,6,7",nmmt_trip_8991_0888,Taloja phase -2,0
+NMMT_43-3,"1,2,3,4,5,6,7",nmmt_trip_8992_0843,Kharghar Rly. Stn.,0
+NMMT_43-2,"1,2,3,4,5,6,7",nmmt_trip_8993_0525,NMMC Head Office,0
+NMMT_43-4,"1,2,3,4,5,6,7",nmmt_trip_8994_0390,Taloja phase -2,0
+NMMT_43-4,"1,2,3,4,5,6,7",nmmt_trip_8995_1412,Asudgaon Depot,0
+NMMT_43-5,"1,2,3,4,5,6,7",nmmt_trip_8996_0585,Kharghar Rly. Stn.,0
+NMMT_43-5,"1,2,3,4,5,6,7",nmmt_trip_8997_1065,NMMC Head Office,0
+NMMT_WST1-2,"1,2,3,4,5,6,7",nmmt_trip_8998_0185,Thane,0
+NMMT_23-5,"1,2,3,4,5,6,7",nmmt_trip_9000_0930,Artist Colony./Sec.8,0
+NMMT_7AC-4,"1,2,3,4,5,6,7",nmmt_trip_9004_0815,Vashi Rly.Stn.,0
+NMMT_7AC-4,"1,2,3,4,5,6,7",nmmt_trip_9005_0840,Thane,0
+NMMT_105EX,"1,2,3,4,5,6,7",nmmt_trip_9006_0240,Panvel Rly. Stn.(W),0
+NMMT_58-7,"1,2,3,4,5,6,7",nmmt_trip_9009_1215,Turbhe depot,0
+NMMT_7AC-5,"1,2,3,4,5,6,7",nmmt_trip_9011_1022,NMMC Head Office (Towards CBD),0
+NMMT_7AC-6,"1,2,3,4,5,6,7",nmmt_trip_9012_0585,Thane,0
+NMMT_11-6,"1,2,3,4,5,6,7",nmmt_trip_9015_0714,Sanpada Rly.Stn.,0
+NMMT_11-6,"1,2,3,4,5,6,7",nmmt_trip_9016_0650,Thane,0
+NMMT_WST1-5,"1,2,3,4,5,6,7",nmmt_trip_9022_0330,Thane,0
+NMMT_WST1-2,"1,2,3,4,5,6,7",nmmt_trip_9025_0330,Thane,0
+NMMT_71-3,"1,2,3,4,5,6,7",nmmt_trip_9036_0840,"Bail Bazar, Kalyan (To KLN)",0
+NMMT_71-4,"1,2,3,4,5,6,7",nmmt_trip_9037_0875,Belapur Rly.Stn.,0
+NMMT_66-4,"1,2,3,4,5,6,7",nmmt_trip_9038_0345,"Bail Bazar, Kalyan (To KLN)",0
+NMMT_73-4,"1,2,3,4,5,6,7",nmmt_trip_9042_0815,"Bail Bazar, Kalyan (To KLN)",0
+NMMT_73-5,"1,2,3,4,5,6,7",nmmt_trip_9043_0915,Panvel Rly. Stn.(W),0
+NMMT_65AC-4,"1,2,3,4,5,6,7",nmmt_trip_9045_1025,Mindspace/Capzimini Company,0
+NMMT_64-9,"1,2,3,4,5,6,7",nmmt_trip_9046_0890,"Bail Bazar, Kalyan (To KLN)",0
+NMMT_64-10,"1,2,3,4,5,6,7",nmmt_trip_9047_0940,Digha Gaon (To THN),0
+NMMT_62AC-6,"1,2,3,4,5,6,7",nmmt_trip_9048_0850,"Bail Bazar, Kalyan (To KLN)",0
+NMMT_62AC-7,"1,2,3,4,5,6,7",nmmt_trip_9049_0853,Vashi Rly.Stn.,0
+NMMT_41-4,"1,2,3,4,5,6,7",nmmt_trip_9055_0330,Vashi Rly.Stn.,0
+NMMT_42AC-4,"1,2,3,4,5,6,7",nmmt_trip_9056_0855,Dombivali,0
+NMMT_42AC-4,"1,2,3,4,5,6,7",nmmt_trip_9057_0835,Vashi Rly.Stn.,0
+NMMT_44AC-1,"1,2,3,4,5,6,7",nmmt_trip_9058_0788,Dombivali,0
+NMMT_44AC-1,"1,2,3,4,5,6,7",nmmt_trip_9059_0885,Belapur Rly.Stn.,0
+NMMT_41AC-3,"1,2,3,4,5,6,7",nmmt_trip_9061_0553,Vashi Rly.Stn.,0
+NMMT_5-6,"1,2,3,4,5,6,7",nmmt_trip_9074_0905,Thane,0
+NMMT_5-6,"1,2,3,4,5,6,7",nmmt_trip_9075_1030,Chatrapati Shivaji Maharaj Chowk Bhivandi,0
+NMMT_59-5,"1,2,3,4,5,6,7",nmmt_trip_9081_0751,Panvel Rly.Stn. (E),0
+NMMT_59-6,"1,2,3,4,5,6,7",nmmt_trip_9084_1280,Asudgaon Depot,0
+NMMT_13-8,"1,2,3,4,5,6,7",nmmt_trip_9087_0375,Bonsari gaon,0
+NMMT_13-9,"1,2,3,4,5,6,7",nmmt_trip_9088_0392,Samant Vidyalay,0
+NMMT_13-10,"1,2,3,4,5,6,7",nmmt_trip_9089_0420,Sanpada Rly.Stn.,0
+NMMT_13-11,"1,2,3,4,5,6,7",nmmt_trip_9090_0957,Nerul Rly. Stn. (E) (IN),0
+NMMT_13-12,"1,2,3,4,5,6,7",nmmt_trip_9091_0920,Sanpada Rly Stn. (W),0
+NMMT_13-13,"1,2,3,4,5,6,7",nmmt_trip_9092_0695,Bonsari gaon,0
+NMMT_13-14,"1,2,3,4,5,6,7",nmmt_trip_9093_1055,Nerul Rly. Stn. (E) (IN),0
+NMMT_13-15,"1,2,3,4,5,6,7",nmmt_trip_9094_0822,Turbhe depot,0
+NMMT_13-15,"1,2,3,4,5,6,7",nmmt_trip_9095_1010,Sanpada Rly.Stn.,0
+NMMT_13-10,"1,2,3,4,5,6,7",nmmt_trip_9096_1040,Samant Vidyalay,0
+NMMT_13-9,"1,2,3,4,5,6,7",nmmt_trip_9107_1045,Bonsari gaon,0
+NMMT_13-8,"1,2,3,4,5,6,7",nmmt_trip_9109_0775,Turbhe depot,0
+NMMT_47-9,"1,2,3,4,5,6,7",nmmt_trip_9111_0385,Badlapur fire Brigade (To ABN),0
+NMMT_47-10,"1,2,3,4,5,6,7",nmmt_trip_9116_1220,Vashi Bus Stn.(To CBD),0
+NMMT_47-11,"1,2,3,4,5,6,7",nmmt_trip_9117_1322,Turbhe depot,0
+NMMT_47-12,"1,2,3,4,5,6,7",nmmt_trip_9118_0868,KharKopar Rly. Stn.(E),0
+NMMT_47-12,"1,2,3,4,5,6,7",nmmt_trip_9119_0700,CBD Bus Stn.,0
+NMMT_41AC-4,"1,2,3,4,5,6,7",nmmt_trip_9130_0645,Turbhe depot,0
+NMMT_44AC-2,"1,2,3,4,5,6,7",nmmt_trip_9131_1255,Turbhe depot,0
+NMMT_42AC-6,"1,2,3,4,5,6,7",nmmt_trip_9133_0320,Dombivali,0
+NMMT_41AC-2,"1,2,3,4,5,6,7",nmmt_trip_9139_0430,Dombivali,0
+NMMT_60AC-4,"1,2,3,4,5,6,7",nmmt_trip_9143_0345,"Bail Bazar, Kalyan (To KLN)",0
+NMMT_60-6,"1,2,3,4,5,6,7",nmmt_trip_9144_0689,"Bail Bazar, Kalyan (To KLN)",0
+NMMT_71-5,"1,2,3,4,5,6,7",nmmt_trip_9145_0355,"Bail Bazar, Kalyan (To KLN)",0
+NMMT_42-6,"1,2,3,4,5,6,7",nmmt_trip_9147_0895,Vashi Rly.Stn.,0
+NMMT_42-6,"1,2,3,4,5,6,7",nmmt_trip_9148_0860,Dombivali,0
+NMMT_42-4,"1,2,3,4,5,6,7",nmmt_trip_9149_0302,Dombivali,0
+NMMT_62AC-8,"1,2,3,4,5,6,7",nmmt_trip_9158_1407,Turbhe depot,0
+NMMT_4AC-2,"1,2,3,4,5,6,7",nmmt_trip_9161_0725,Thane,0
+NMMT_4AC-2,"1,2,3,4,5,6,7",nmmt_trip_9162_1000,Vashi Sector 7 Bus stn.,0
+NMMT_65AC-5,"1,2,3,4,5,6,7",nmmt_trip_9180_0980,"Bail Bazar, Kalyan (To KLN)",0
+NMMT_66-5,"1,2,3,4,5,6,7",nmmt_trip_9206_0880,"Bail Bazar, Kalyan (To KLN)",0
+NMMT_66-6,"1,2,3,4,5,6,7",nmmt_trip_9207_0886,Ghansoli Rly.Stn. (To THN),0
+NMMT_7AC-5,"1,2,3,4,5,6,7",nmmt_trip_9210_1090,Ghansoli Gharonda,0
+NMMT_7-8,"1,2,3,4,5,6,7",nmmt_trip_9211_1046,MBP (IN),0
+NMMT_7AC-7,"1,2,3,4,5,6,7",nmmt_trip_9212_1105,MBP (IN),0
+NMMT_7-8,"1,2,3,4,5,6,7",nmmt_trip_9213_1089,Thane,0
+NMMT_7AC-7,"1,2,3,4,5,6,7",nmmt_trip_9214_1098,Thane,0
+NMMT_59-5,"1,2,3,4,5,6,7",nmmt_trip_9215_0870,Nilkanth Vishva Complex(Usarli Khurd),0
+NMMT_50AC-5,"1,2,3,4,5,6,7",nmmt_trip_9216_0872,Ghansoli depot,0
+NMMT_50AC-5,"1,2,3,4,5,6,7",nmmt_trip_9217_0780,Panvel Rly. Stn.(W),0
+NMMT_7-9,"1,2,3,4,5,6,7",nmmt_trip_9220_1170,Vashi Rly.Stn.,0
+NMMT_3AC-4,"1,2,3,4,5,6,7",nmmt_trip_9230_0410,Patni Company (To Thane),0
+NMMT_106AC-3,"1,2,3,4,5,6,7",nmmt_trip_9318_0460,World Trade Center,0
+NMMT_107AC-1,"1,2,3,4,5,6,7",nmmt_trip_9325_0430,World Trade Center,0
+NMMT_107AC-3,"1,2,3,4,5,6,7",nmmt_trip_9327_0730,KharKopar Rly. Stn.(E),0
+NMMT_115AC-3,"1,2,3,4,5,6,7",nmmt_trip_9331_0385,KharKopar Rly. Stn.(E),0
+NMMT_115AC-2,"1,2,3,4,5,6,7",nmmt_trip_9332_0445,World Trade Center,0
+NMMT_115AC-4,"1,2,3,4,5,6,7",nmmt_trip_9333_0590,Vashi Rly.Stn.,0
+NMMT_115AC-5,"1,2,3,4,5,6,7",nmmt_trip_9334_0720,Ghansoli Gharonda,0
+NMMT_115AC-5,"1,2,3,4,5,6,7",nmmt_trip_9335_0759,Vashi Rly.Stn.,0
+NMMT_115AC-6,"1,2,3,4,5,6,7",nmmt_trip_9336_0797,Turbhe depot,0
+NMMT_115AC-7,"1,2,3,4,5,6,7",nmmt_trip_9338_1180,Nerul Bus Stn. (Towards Vashi),0
+NMMT_56AC-3,"1,2,3,4,5,6,7",nmmt_trip_9340_0439,"Police Commissioner Office, Kalamboli",0
+NMMT_108AC-2,"1,2,3,4,5,6,7",nmmt_trip_9341_0425,Nerul Sec.46/48/ NRI,0
+NMMT_108AC-3,"1,2,3,4,5,6,7",nmmt_trip_9342_1235,Nerul Bus Stn. (Towards Vashi),0
+NMMT_108AC-4,"1,2,3,4,5,6,7",nmmt_trip_9343_0845,Nerul Bus Stn.,0
+NMMT_108AC-4,"1,2,3,4,5,6,7",nmmt_trip_9344_0977,Nerul Rly. Stn. (E) (IN),0
+NMMT_108AC-5,"1,2,3,4,5,6,7",nmmt_trip_9345_0585,Nerul Bus Stn.,0
+NMMT_108AC-5,"1,2,3,4,5,6,7",nmmt_trip_9346_0995,World Trade Center,0
+NMMT_115AC-8,"1,2,3,4,5,6,7",nmmt_trip_9360_0935,Vashi Bus Stn.(To CBD),0
+NMMT_65AC-6,"1,2,3,4,5,6,7",nmmt_trip_9362_0940,"Bail Bazar, Kalyan (To KLN)",0
+NMMT_65AC-7,"1,2,3,4,5,6,7",nmmt_trip_9363_1328,Airoli Bus Stn.,0
+NMMT_65AC-8,"1,2,3,4,5,6,7",nmmt_trip_9364_0413,"Bail Bazar, Kalyan (To KLN)",0
+NMMT_65AC-9,"1,2,3,4,5,6,7",nmmt_trip_9365_0788,Ghansoli depot,0
+NMMT_61AC-3,"1,2,3,4,5,6,7",nmmt_trip_9371_0808,"Bail Bazar, Kalyan (To KLN)",0
+NMMT_61AC-4,"1,2,3,4,5,6,7",nmmt_trip_9372_0800,Belapur Rly.Stn.,0
+NMMT_61AC-3,"1,2,3,4,5,6,7",nmmt_trip_9373_1085,"Bail Bazar, Kalyan (To KLN)",0
+NMMT_61AC-5,"1,2,3,4,5,6,7",nmmt_trip_9375_0310,"Bail Bazar, Kalyan (To KLN)",0
+NMMT_61AC-6,"1,2,3,4,5,6,7",nmmt_trip_9376_1305,Panvel Rly. Stn.(W),0
+NMMT_61AC-7,"1,2,3,4,5,6,7",nmmt_trip_9378_1399,Asudgaon Depot,0
+NMMT_61AC-8,"1,2,3,4,5,6,7",nmmt_trip_9379_0415,Belapur Rly.Stn.,0
+NMMT_61AC-8,"1,2,3,4,5,6,7",nmmt_trip_9380_1311,Asudgaon Depot,0
+NMMT_48T-1,"1,2,3,4,5,6,7",nmmt_trip_9386_0795,Vashivali Gaon,0
+NMMT_48T-1,"1,2,3,4,5,6,7",nmmt_trip_9387_0890,Belapur Rly.Stn.,0
+NMMT_48T-2,"1,2,3,4,5,6,7",nmmt_trip_9388_0775,Belapur Rly.Stn.,0
+NMMT_48T-2,"1,2,3,4,5,6,7",nmmt_trip_9389_1247,Turbhe depot,0
+NMMT_49-2,"1,2,3,4,5,6,7",nmmt_trip_9390_0968,Turbhe depot,0
+NMMT_49-2,"1,2,3,4,5,6,7",nmmt_trip_9391_0808,Belapur Rly.Stn.,0
+NMMT_125AC-1,"1,2,3,4,5,6,7",nmmt_trip_9398_0350,Borivali Rly.Stn. (East),0
+NMMT_125AC-2,"1,2,3,4,5,6,7",nmmt_trip_9399_1340,CBD Bus Stn.,0
+NMMT_125AC-3,"1,2,3,4,5,6,7",nmmt_trip_9400_1395,Turbhe depot,0
+NMMT_108AC-6,"1,2,3,4,5,6,7",nmmt_trip_9406_1110,Nerul Sec.46/48/ NRI,0
+NMMT_108AC-6,"1,2,3,4,5,6,7",nmmt_trip_9407_0460,World Trade Center,0
+NMMT_11AC-2,"1,2,3,4,5,6,7",nmmt_trip_9408_0965,Thane,0
+NMMT_11AC-2,"1,2,3,4,5,6,7",nmmt_trip_9409_1030,Sanpada Rly.Stn.,0
+NMMT_55-6,"1,2,3,4,5,6,7",nmmt_trip_9418_1110,Badlapur fire Brigade (To ABN),0
+NMMT_47AC-2,"1,2,3,4,5,6,7",nmmt_trip_9419_0490,NMMC Head Office (Towards Vashi),0
+NMMT_46AC-2,"1,2,3,4,5,6,7",nmmt_trip_9420_1020,Badlapur fire Brigade (To ABN),0
+NMMT_46AC-3,"1,2,3,4,5,6,7",nmmt_trip_9421_0560,Vashi Rly.Stn.,0
+NMMT_50-6,"1,2,3,4,5,6,7",nmmt_trip_9426_1040,NMMC Head Office (Towards CBD),0
+NMMT_65AC-3,"1,2,3,4,5,6,7",nmmt_trip_9427_0950,Mindspace/Capzimini Company,0
+NMMT_82-6,"1,2,3,4,5,6,7",nmmt_trip_9428_0885,Vashi Rly.Stn.,0
+NMMT_15AC-8,"1,2,3,4,5,6,7",nmmt_trip_9475_1105,Dr.D.Y.Patil Vidyapeeth/ Nerul L.P. (To Nerul Stn.),0
+NMMT_31AC-2,"1,2,3,4,5,6,7",nmmt_trip_9478_1170,Uran Pensioner Park,0
+NMMT_31AC-2,"1,2,3,4,5,6,7",nmmt_trip_9483_0935,Koparkhairane Bus Stn.,0
+NMMT_31AC-3,"1,2,3,4,5,6,7",nmmt_trip_9486_0840,Uran S.T.Bus Depot (New)/Char Fata,0
+NMMT_31AC-3,"1,2,3,4,5,6,7",nmmt_trip_9487_0935,Koparkhairane Bus Stn.,0
+NMMT_31AC-4,"1,2,3,4,5,6,7",nmmt_trip_9488_0920,Uran S.T.Bus Depot (New)/Char Fata,0
+NMMT_47AC-3,"1,2,3,4,5,6,7",nmmt_trip_9501_0600,CBD Bus Stn.,0
+NMMT_23AC-4,"1,2,3,4,5,6,7",nmmt_trip_9502_0738,Turbhe depot,0
+NMMT_43AC-2,"1,2,3,4,5,6,7",nmmt_trip_9504_0585,Kharghar Rly. Stn.,0
+NMMT_43AC-3,"1,2,3,4,5,6,7",nmmt_trip_9505_0390,Taloja phase -2,0
+NMMT_43AC-3,"1,2,3,4,5,6,7",nmmt_trip_9506_1412,Asudgaon Depot,0
+NMMT_43AC-4,"1,2,3,4,5,6,7",nmmt_trip_9507_0525,NMMC Head Office,0
+NMMT_43AC-4,"1,2,3,4,5,6,7",nmmt_trip_9508_1100,Taloja phase -2,0
+NMMT_43AC-5,"1,2,3,4,5,6,7",nmmt_trip_9509_0821,Taloja phase -2,0
+NMMT_43AC-5,"1,2,3,4,5,6,7",nmmt_trip_9510_0775,Kharghar Rly. Stn.,0
+NMMT_53AC-2,"1,2,3,4,5,6,7",nmmt_trip_9511_0964,Kharghar Valley Shilp Gate No. 2,0
+NMMT_53AC-2,"1,2,3,4,5,6,7",nmmt_trip_9512_0828,Kharghar Rly. Stn.,0
+NMMT_53AC-3,"1,2,3,4,5,6,7",nmmt_trip_9514_0405,Kharghar Valley Shilp Gate No. 2,0
+NMMT_53AC-3,"1,2,3,4,5,6,7",nmmt_trip_9515_1379,Asudgaon Depot,0
+NMMT_54AC-2,"1,2,3,4,5,6,7",nmmt_trip_9517_0947,Taloja Gaon/ RAF (To Taloja Ph1),0
+NMMT_54AC-3,"1,2,3,4,5,6,7",nmmt_trip_9518_0911,Kharghar Rly. Stn.,0
+NMMT_54AC-4,"1,2,3,4,5,6,7",nmmt_trip_9519_0540,Tata Cancer hospital (To Taloja),0
+NMMT_54AC-5,"1,2,3,4,5,6,7",nmmt_trip_9520_0567,Kharghar Rly. Stn.,0
+NMMT_125AC-4,"1,2,3,4,5,6,7",nmmt_trip_9524_0855,Ove Gaon/ CISF (To Taloja),0
+NMMT_125AC-5,"1,2,3,4,5,6,7",nmmt_trip_9525_0775,Borivali Rly.Stn. (East),0
+NMMT_47AC-4,"1,2,3,4,5,6,7",nmmt_trip_9554_1090,NMMC Head Office (Towards CBD),0
+NMMT_13AC-2,"1,2,3,4,5,6,7",nmmt_trip_9555_1175,Nerul Rly. Stn. (E) (IN),0
+NMMT_13AC-3,"1,2,3,4,5,6,7",nmmt_trip_9556_1098,Sanpada Rly Stn. (W),0
+NMMT_13AC-4,"1,2,3,4,5,6,7",nmmt_trip_9557_1055,Nerul Rly. Stn. (E) (IN),0
+NMMT_15AC-9,"1,2,3,4,5,6,7",nmmt_trip_9559_0772,Mahanagar Gas Station Road (CNG),0
+NMMT_15AC-9,"1,2,3,4,5,6,7",nmmt_trip_9560_0805,Nerul Sec.46/48/ NRI,0
+NMMT_44AC-3,"1,2,3,4,5,6,7",nmmt_trip_9561_0385,Belapur Rly.Stn.,0
+NMMT_44AC-3,"1,2,3,4,5,6,7",nmmt_trip_9562_1352,Asudgaon Depot,0
+NMMT_15AC-10,"1,2,3,4,5,6,7",nmmt_trip_9563_0957,Mahanagar Gas Station Road (CNG),0
+NMMT_15AC-10,"1,2,3,4,5,6,7",nmmt_trip_9564_0870,Turbhe depot,0
+NMMT_2AC-2,"1,2,3,4,5,6,7",nmmt_trip_9565_0880,Thane,0
+NMMT_2AC-2,"1,2,3,4,5,6,7",nmmt_trip_9566_0920,Bharatratna Dr. B. R. Ambedakar Bhavan,0
+NMMT_47AC-5,"1,2,3,4,5,6,7",nmmt_trip_9571_0845,CBD Bus Stn.,0
+NMMT_10AC-2,"1,2,3,4,5,6,7",nmmt_trip_9573_0893,Sanpada Rly.Stn.,0
+NMMT_10AC-2,"1,2,3,4,5,6,7",nmmt_trip_9574_1318,Ghansoli depot,0
+NMMT_31AC-5,"1,2,3,4,5,6,7",nmmt_trip_9575_0367,Uran Pensioner Park,0
+NMMT_64AC-3,"1,2,3,4,5,6,7",nmmt_trip_9577_0945,"Bail Bazar, Kalyan (To KLN)",0
+NMMT_64AC-4,"1,2,3,4,5,6,7",nmmt_trip_9578_0990,Digha Gaon (To THN),0
+NMMT_66AC-2,"1,2,3,4,5,6,7",nmmt_trip_9579_0920,Ghansoli Rly.Stn. (To THN),0
+NMMT_66AC-3,"1,2,3,4,5,6,7",nmmt_trip_9580_0900,"Bail Bazar, Kalyan (To KLN)",0
+NMMT_86AC-2,"1,2,3,4,5,6,7",nmmt_trip_9581_0968,Diva Rly.Stn.,0
+NMMT_86AC-2,"1,2,3,4,5,6,7",nmmt_trip_9582_0723,Airoli Bus Stn.,0
+NMMT_109AC-2,"1,2,3,4,5,6,7",nmmt_trip_9583_0942,Nahur Rly.Stn.,0
+NMMT_109AC-3,"1,2,3,4,5,6,7",nmmt_trip_9584_0980,Digha Gaon (To Vashi),0
+NMMT_52AC-2,"1,2,3,4,5,6,7",nmmt_trip_9585_0380,Arihant Anaika CHS Ghotgaon,0
+NMMT_52AC-2,"1,2,3,4,5,6,7",nmmt_trip_9586_1317,Asudgaon Depot,0
+NMMT_52AC-3,"1,2,3,4,5,6,7",nmmt_trip_9587_0720,Belapur Rly.Stn.,0
+NMMT_52AC-3,"1,2,3,4,5,6,7",nmmt_trip_9588_0910,Arihant Anaika CHS Ghotgaon,0
+NMMT_52AC-4,"1,2,3,4,5,6,7",nmmt_trip_9589_0785,Artist Colony./Sec.8,0
+NMMT_30AC-1,"1,2,3,4,5,6,7",nmmt_trip_9594_0433,Kalamboli Roadpali,0
+NMMT_30AC-2,"1,2,3,4,5,6,7",nmmt_trip_9595_0495,Uran Pensioner Park,0
+NMMT_30AC-2,"1,2,3,4,5,6,7",nmmt_trip_9596_1229,Kalamboli Roadpali,0
+NMMT_30AC-3,"1,2,3,4,5,6,7",nmmt_trip_9597_0885,Kalamboli Bus Stn.,0
+NMMT_30AC-3,"1,2,3,4,5,6,7",nmmt_trip_9598_0915,Kalamboli Roadpali,0
+NMMT_30AC-4,"1,2,3,4,5,6,7",nmmt_trip_9599_0822,Uran S.T.Bus Depot (New)/Char Fata,0
+NMMT_30AC-4,"1,2,3,4,5,6,7",nmmt_trip_9600_0919,Kalamboli Roadpali,0
+NMMT_30AC-1,"1,2,3,4,5,6,7",nmmt_trip_9601_1380,Asudgaon Depot,0
+NMMT_54AC-6,"1,2,3,4,5,6,7",nmmt_trip_9602_0380,Taloja Gaon/ RAF (To Taloja Ph1),0
+NMMT_54AC-7,"1,2,3,4,5,6,7",nmmt_trip_9603_1392,Asudgaon Depot,0
+NMMT_54AC-6,"1,2,3,4,5,6,7",nmmt_trip_9604_1428,Asudgaon Depot,0
+NMMT_44AC-4,"1,2,3,4,5,6,7",nmmt_trip_9605_0947,Artist Colony./Sec.8,0
+NMMT_44AC-4,"1,2,3,4,5,6,7",nmmt_trip_9606_1030,Belapur Rly.Stn.,0
+NMMT_24AC-5,"1,2,3,4,5,6,7",nmmt_trip_9608_0580,Panvel Rly. Stn.(W),0
+NMMT_24AC-6,"1,2,3,4,5,6,7",nmmt_trip_9609_1110,Thane,0
+NMMT_56AC-4,"1,2,3,4,5,6,7",nmmt_trip_9611_0825,Kalamboli Bus Stn.,0
+NMMT_56AC-5,"1,2,3,4,5,6,7",nmmt_trip_9613_0653,Mansarovar Rly.Stn.,0
+NMMT_2AC-3,"1,2,3,4,5,6,7",nmmt_trip_9620_1178,Ghansoli depot,0
+NMMT_2AC-3,"1,2,3,4,5,6,7",nmmt_trip_9621_0385,Thane,0
+NMMT_2AC-4,"1,2,3,4,5,6,7",nmmt_trip_9622_0852,Bharatratna Dr. B. R. Ambedakar Bhavan,0
+NMMT_2AC-4,"1,2,3,4,5,6,7",nmmt_trip_9623_1187,Ghansoli depot,0
+NMMT_7AC-8,"1,2,3,4,5,6,7",nmmt_trip_9634_1385,Vashi Rly.Stn.,0
+NMMT_60AC-5,"1,2,3,4,5,6,7",nmmt_trip_9637_0300,Turbhe depot,0
+NMMT_60AC-6,"1,2,3,4,5,6,7",nmmt_trip_9638_1380,"Bail Bazar, Kalyan (To KLN)",0
+NMMT_46AC-4,"1,2,3,4,5,6,7",nmmt_trip_9640_1342,Turbhe depot,0
+NMMT_46AC-5,"1,2,3,4,5,6,7",nmmt_trip_9641_0802,Turbhe depot,0
+NMMT_46AC-5,"1,2,3,4,5,6,7",nmmt_trip_9642_0465,Vashi Rly.Stn.,0
+NMMT_46AC-6,"1,2,3,4,5,6,7",nmmt_trip_9643_1240,Vashi Bus Stn.,0
+NMMT_41AC-5,"1,2,3,4,5,6,7",nmmt_trip_9644_1030,Vashi Bus Stn.(To CBD),0
+NMMT_41AC-6,"1,2,3,4,5,6,7",nmmt_trip_9646_0537,Dombivali,0
+NMMT_40AC-2,"1,2,3,4,5,6,7",nmmt_trip_9647_0916,Vashi Bus Stn.,0
+NMMT_40AC-2,"1,2,3,4,5,6,7",nmmt_trip_9648_0850,Dahisar gaon Naka,0
+NMMT_40AC-3,"1,2,3,4,5,6,7",nmmt_trip_9650_1287,Turbhe depot,0
+NMMT_40AC-3,"1,2,3,4,5,6,7",nmmt_trip_9651_0840,Vashi Bus Stn.,0
+NMMT_11AC-3,"1,2,3,4,5,6,7",nmmt_trip_9653_0890,Thane,0
+NMMT_11AC-4,"1,2,3,4,5,6,7",nmmt_trip_9654_0780,Turbhe depot,0
+NMMT_11AC-4,"1,2,3,4,5,6,7",nmmt_trip_9655_0890,Sanpada Rly.Stn.,0
+NMMT_13AC-5,"1,2,3,4,5,6,7",nmmt_trip_9658_0695,Bonsari gaon,0
+NMMT_13AC-6,"1,2,3,4,5,6,7",nmmt_trip_9659_0800,Turbhe depot,0
+NMMT_13AC-7,"1,2,3,4,5,6,7",nmmt_trip_9661_1040,Samant Vidyalay,0
+NMMT_13AC-6,"1,2,3,4,5,6,7",nmmt_trip_9663_0410,Sanpada Rly.Stn.,0
+NMMT_13AC-8,"1,2,3,4,5,6,7",nmmt_trip_9664_0900,Nerul Rly. Stn. (E) (IN),0
+NMMT_60AC-7,"1,2,3,4,5,6,7",nmmt_trip_9667_1327,Turbhe depot,0
+NMMT_66AC-4,"1,2,3,4,5,6,7",nmmt_trip_9668_0305,"Bail Bazar, Kalyan (To KLN)",0
+NMMT_45AC-2,"1,2,3,4,5,6,7",nmmt_trip_9671_1402,Kharghar Rly. Stn.,0
+NMMT_116AC-2,"1,2,3,4,5,6,7",nmmt_trip_9674_0475,World Trade Center,0
+NMMT_116AC-3,"1,2,3,4,5,6,7",nmmt_trip_9676_1030,World Trade Center,0
+NMMT_116AC-3,"1,2,3,4,5,6,7",nmmt_trip_9677_1080,KharKopar Rly. Stn.(E),0
+NMMT_22AC-5,"1,2,3,4,5,6,7",nmmt_trip_9682_0312,Ove Gaon/ CISF (To Taloja),0
+NMMT_125AC-6,"1,2,3,4,5,6,7",nmmt_trip_9684_0733,Ove Gaon/ CISF (To Taloja),0
+NMMT_125AC-7,"1,2,3,4,5,6,7",nmmt_trip_9685_1017,Turbhe depot,0
+NMMT_22AC-6,"1,2,3,4,5,6,7",nmmt_trip_9686_0830,Ove Gaon/ CISF (To Taloja),0
+NMMT_22AC-7,"1,2,3,4,5,6,7",nmmt_trip_9687_0815,Vashi Sector 7 Bus stn.,0
+NMMT_22AC-8,"1,2,3,4,5,6,7",nmmt_trip_9688_1363,Turbhe depot,0
+NMMT_7AC-8,"1,2,3,4,5,6,7",nmmt_trip_9689_1340,Ghansoli Gharonda,0
+NMMT_106AC-4,"1,2,3,4,5,6,7",nmmt_trip_9693_0440,Panvel Rly. Stn.(W),0
+NMMT_106AC-5,"1,2,3,4,5,6,7",nmmt_trip_9694_0605,Kharghar Rly. Stn.,0
+NMMT_43AC-5,"1,2,3,4,5,6,7",nmmt_trip_9695_0911,Taloja phase -2,0
+NMMT_43AC-5,"1,2,3,4,5,6,7",nmmt_trip_9696_0888,Kharghar Rly. Stn.,0
+NMMT_49-3,"1,2,3,4,5,6,7",nmmt_trip_9697_0815,"Fire Station, Karjat",0
+NMMT_49-3,"1,2,3,4,5,6,7",nmmt_trip_9698_0856,Belapur Rly.Stn.,0
+NMMT_24ExAC-1,"1,2,3,4,5,6,7",nmmt_trip_9701_0755,Ove Gaon/ CISF (To Taloja),0
+NMMT_24ExAC-2,"1,2,3,4,5,6,7",nmmt_trip_9702_0710,Panvel Rly. Stn.(W),0
+NMMT_24ExAC-3,"1,2,3,4,5,6,7",nmmt_trip_9703_0375,Ove Gaon/ CISF (To Taloja),0
+NMMT_24ExAC-4,"1,2,3,4,5,6,7",nmmt_trip_9707_0930,Ove Gaon/ CISF (To Taloja),0
+NMMT_24ExAC-5,"1,2,3,4,5,6,7",nmmt_trip_9708_1220,Mansarovar Rly.Stn.,0
+NMMT_71AC,"1,2,3,4,5,6,7",nmmt_trip_9714_0750,Belapur Rly.Stn.,0
+NMMT_7AC-9,"1,2,3,4,5,6,7",nmmt_trip_9717_1405,Ghansoli depot,0
+NMMT_7AC-2,"1,2,3,4,5,6,7",nmmt_trip_9718_1313,Ghansoli depot,0
+NMMT_7AC-9,"1,2,3,4,5,6,7",nmmt_trip_9719_0395,Thane,0
+NMMT_8GAC-2,"1,2,3,4,5,6,7",nmmt_trip_9721_0857,Ghansoli depot,0
+NMMT_8GAC-3,"1,2,3,4,5,6,7",nmmt_trip_9722_0420,Thane,0
+NMMT_4AC-3,"1,2,3,4,5,6,7",nmmt_trip_9723_0890,Thane,0
+NMMT_4AC-4,"1,2,3,4,5,6,7",nmmt_trip_9724_0435,Vashi Sector 7 Bus stn.,0
+NMMT_4AC-4,"1,2,3,4,5,6,7",nmmt_trip_9725_0799,Ghansoli depot,0
+NMMT_4AC-3,"1,2,3,4,5,6,7",nmmt_trip_9726_1362,Ghansoli depot,0
+NMMT_109AC-4,"1,2,3,4,5,6,7",nmmt_trip_9727_0688,Airoli Bus Stn.,0
+NMMT_109AC-5,"1,2,3,4,5,6,7",nmmt_trip_9728_0370,Digha Gaon (To THN),0
+NMMT_109AC-6,"1,2,3,4,5,6,7",nmmt_trip_9729_1280,Ghansoli depot,0
+NMMT_66AC-5,"1,2,3,4,5,6,7",nmmt_trip_9730_0900,Ghansoli Rly.Stn. (To THN),0
+NMMT_109AC-7,"1,2,3,4,5,6,7",nmmt_trip_9731_0969,Digha Gaon (To Vashi),0
+NMMT_65-8,"1,2,3,4,5,6,7",nmmt_trip_9732_0413,"Bail Bazar, Kalyan (To KLN)",0
+NMMT_65-9,"1,2,3,4,5,6,7",nmmt_trip_9733_0945,Mindspace/Capzimini Company,0
+NMMT_65-10,"1,2,3,4,5,6,7",nmmt_trip_9734_0900,"Bail Bazar, Kalyan (To KLN)",0
+NMMT_65-11,"1,2,3,4,5,6,7",nmmt_trip_9735_0832,Airoli Bus Stn.,0
+NMMT_65-11,"1,2,3,4,5,6,7",nmmt_trip_9736_0890,Mindspace/Capzimini Company,0
+NMMT_65-12,"1,2,3,4,5,6,7",nmmt_trip_9737_1250,Ghansoli depot,0
+NMMT_66AC-5,"1,2,3,4,5,6,7",nmmt_trip_9738_1292,Ghansoli depot,0
+NMMT_86AC-3,"1,2,3,4,5,6,7",nmmt_trip_9739_0365,Diva Rly.Stn.,0
+NMMT_86AC-3,"1,2,3,4,5,6,7",nmmt_trip_9740_1345,Ghansoli depot,0
+NMMT_86AC-4,"1,2,3,4,5,6,7",nmmt_trip_9743_0807,Ghansoli depot,0
+NMMT_86AC-5,"1,2,3,4,5,6,7",nmmt_trip_9744_0935,Thane,0
+NMMT_86AC-5,"1,2,3,4,5,6,7",nmmt_trip_9745_0775,Airoli Bus Stn.,0
+NMMT_86AC-4,"1,2,3,4,5,6,7",nmmt_trip_9746_0910,Airoli Bus Stn.,0
+NMMT_109AC-8,"1,2,3,4,5,6,7",nmmt_trip_9747_0710,Ghansoli depot,0
+NMMT_109AC-8,"1,2,3,4,5,6,7",nmmt_trip_9748_0910,Airoli Bus Stn.,0
+NMMT_10AC-3,"1,2,3,4,5,6,7",nmmt_trip_9749_0938,Ghansoli Gharonda,0
+NMMT_10AC-3,"1,2,3,4,5,6,7",nmmt_trip_9750_0981,Sanpada Rly.Stn.,0
+NMMT_3AC-5,"1,2,3,4,5,6,7",nmmt_trip_9751_1338,Ghansoli depot,0
+NMMT_110AC-5,"1,2,3,4,5,6,7",nmmt_trip_9752_0575,Kharghar Rly. Stn.,0
+NMMT_110AC-5,"1,2,3,4,5,6,7",nmmt_trip_9753_1000,World Trade Center,0
+NMMT_54AC-8,"1,2,3,4,5,6,7",nmmt_trip_9754_1240,Kharghar Rly. Stn.,0
+NMMT_107AC-4,"1,2,3,4,5,6,7",nmmt_trip_9755_0768,Belapur Rly.Stn.,0
+NMMT_107AC-5,"1,2,3,4,5,6,7",nmmt_trip_9756_0805,Kalamboli Roadpali,0
+NMMT_107AC-6,"1,2,3,4,5,6,7",nmmt_trip_9757_0960,World Trade Center,0
+NMMT_107AC-7,"1,2,3,4,5,6,7",nmmt_trip_9758_1204,Kharghar Rly. Stn.,0
+NMMT_106AC-5,"1,2,3,4,5,6,7",nmmt_trip_9767_0980,World Trade Center,0
+NMMT_82-7,"1,2,3,4,5,6,7",nmmt_trip_9768_1390,Turbhe depot,0
+NMMT_82-8,"1,2,3,4,5,6,7",nmmt_trip_9769_0900,Sanpada Rly.Stn.,0
+NMMT_82-8,"1,2,3,4,5,6,7",nmmt_trip_9770_0837,Turbhe depot,0
+NMMT_82-9,"1,2,3,4,5,6,7",nmmt_trip_9771_0937,Diva Rly.Stn.,0
+NMMT_82-9,"1,2,3,4,5,6,7",nmmt_trip_9772_0845,Sanpada Rly.Stn.,0
+NMMT_40AC-4,"1,2,3,4,5,6,7",nmmt_trip_9773_0940,Sanpada Rly.Stn.,0
+NMMT_40AC-4,"1,2,3,4,5,6,7",nmmt_trip_9774_0880,Dahisar gaon Naka,0
+NMMT_40AC-5,"1,2,3,4,5,6,7",nmmt_trip_9775_0870,Sanpada Rly.Stn.,0
+NMMT_40AC-5,"1,2,3,4,5,6,7",nmmt_trip_9776_1290,Turbhe depot,0
+NMMT_3AC-6,"1,2,3,4,5,6,7",nmmt_trip_9779_0445,Airoli Bus Stn.,0
+NMMT_3AC-5,"1,2,3,4,5,6,7",nmmt_trip_9780_0915,Thane,0
+NMMT_3AC-7,"1,2,3,4,5,6,7",nmmt_trip_9781_0709,Airoli Bus Stn.,0
+NMMT_A-1AC,"1,2,3,4,5,6,7",nmmt_trip_9801_0988,KharKopar Rly. Stn.(E),0
+NMMT_A-1AC,"1,2,3,4,5,6,7",nmmt_trip_9802_0955,N.M.Airport Turminal-1,0
+NMMT_A-3AC-1,"1,2,3,4,5,6,7",nmmt_trip_9807_0975,N.M.Airport Turminal-1,0
+NMMT_A-3AC-1,"1,2,3,4,5,6,7",nmmt_trip_9808_1000,Belapur Rly.Stn.,0
+NMMT_A-3AC-2,"1,2,3,4,5,6,7",nmmt_trip_9809_0395,Belapur Rly.Stn.,0
+NMMT_A-3AC-2,"1,2,3,4,5,6,7",nmmt_trip_9810_1415,Asudgaon Depot,0
+NMMT_A-5AC-2,"1,2,3,4,5,6,7",nmmt_trip_9811_0918,Navi Mumbai Airport Staff Parking,0
+NMMT_A-4AC,"1,2,3,4,5,6,7",nmmt_trip_9812_0840,N.M.Airport Turminal-1,0
+NMMT_A-5AC-2,"1,2,3,4,5,6,7",nmmt_trip_9813_0945,Khandeshwar Rly.Stn.,0
+NMMT_A-4AC,"1,2,3,4,5,6,7",nmmt_trip_9814_0868,Nerul Rly. Stn. (E) (IN),0
+NMMT_A-2AC-1,"1,2,3,4,5,6,7",nmmt_trip_9815_0920,NMAIL Project Office,0
+NMMT_A-2AC-1,"1,2,3,4,5,6,7",nmmt_trip_9816_0941,Targhar Rly.Stn.,0
+NMMT_A-2AC-2,"1,2,3,4,5,6,7",nmmt_trip_9817_0890,Targhar Rly.Stn.,0
+NMMT_A-2AC-2,"1,2,3,4,5,6,7",nmmt_trip_9818_1330,Turbhe depot,0
+NMMT_59AC-2,"1,2,3,4,5,6,7",nmmt_trip_9827_1390,Asudgaon Depot,0
+NMMT_41AC-6,"1,2,3,4,5,6,7",nmmt_trip_9836_0630,Vashi Bus Stn.,0
+NMMT_60AC-8,"1,2,3,4,5,6,7",nmmt_trip_9837_0870,"Bail Bazar, Kalyan (To KLN)",0
+NMMT_60AC-7,"1,2,3,4,5,6,7",nmmt_trip_9838_0430,Vashi Bus Stn.,0
+NMMT_81AC-1,"1,2,3,4,5,6,7",nmmt_trip_9842_0810,Vashi Bus Stn.,0
+NMMT_41AC-7,"1,2,3,4,5,6,7",nmmt_trip_9843_1272,Turbhe depot,0
+NMMT_A-6AC-1,"1,2,3,4,5,6,7",nmmt_trip_9848_0962,Nerul Rly. Stn. (E) (IN),0
+NMMT_A-6AC-2,"1,2,3,4,5,6,7",nmmt_trip_9849_0853,Turbhe depot,0
+NMMT_A-6AC-3,"1,2,3,4,5,6,7",nmmt_trip_9850_1063,NMAIL Project Office,0
+NMMT_A-6AC-3,"1,2,3,4,5,6,7",nmmt_trip_9851_1090,Nerul Rly. Stn. (E) (IN),0
+NMMT_A-7AC-1,"1,2,3,4,5,6,7",nmmt_trip_9852_0857,Panvel Rly. Stn.(W),0
+NMMT_A-7AC-1,"1,2,3,4,5,6,7",nmmt_trip_9853_1310,Asudgaon Depot,0
+NMMT_A-7AC-2,"1,2,3,4,5,6,7",nmmt_trip_9854_0873,NMAIL Project Office,0
+NMMT_A-7AC-2,"1,2,3,4,5,6,7",nmmt_trip_9855_0923,Panvel Rly. Stn.(W),0
+NMMT_64AC-5,"1,2,3,4,5,6,7",nmmt_trip_9859_1320,Ghansoli depot,0
+NMMT_64AC-6,"1,2,3,4,5,6,7",nmmt_trip_9860_0335,"Bail Bazar, Kalyan (To KLN)",0
+NMMT_31-3,"1,2,3,4,5,6,7",nmmt_trip_9865_0785,Uran S.T.Bus Depot (New)/Char Fata,0
+NMMT_31-3,"1,2,3,4,5,6,7",nmmt_trip_9866_0875,Koparkhairane Bus Stn.,0
+NMMT_31-4,"1,2,3,4,5,6,7",nmmt_trip_9867_0885,Koparkhairane Bus Stn.,0
+NMMT_31-4,"1,2,3,4,5,6,7",nmmt_trip_9868_0907,Ghansoli depot,0
+NMMT_31-5,"1,2,3,4,5,6,7",nmmt_trip_9869_1230,Uran Pensioner Park,0
+NMMT_31-5,"1,2,3,4,5,6,7",nmmt_trip_9870_0575,Koparkhairane Bus Stn.,0
+NMMT_A-1-2,"1,2,3,4,5,6,7",nmmt_trip_9871_0696,N.M.Airport Turminal-1,0
+NMMT_A-1-2,"1,2,3,4,5,6,7",nmmt_trip_9872_0730,KharKopar Rly. Stn.(E),0
+NMMT_A-4-2,"1,2,3,4,5,6,7",nmmt_trip_9882_0353,N.M.Airport Turminal-1,0
+NMMT_62AC-9,"1,2,3,4,5,6,7",nmmt_trip_9897_0352,Vashi Bus Stn. (To bandra),0
+NMMT_42AC-7,"1,2,3,4,5,6,7",nmmt_trip_9899_1390,Vashi Bus Stn.,0
+NMMT_42-7,"1,2,3,4,5,6,7",nmmt_trip_9900_1392,Turbhe depot,0
+NMMT_144-1,"1,2,3,4,5,6,7",nmmt_trip_9901_0420,Airoli Bus Stn.,0
+NMMT_144-1,"1,2,3,4,5,6,7",nmmt_trip_9902_1412,Ghansoli depot,0
+NMMT_144-2,"1,2,3,4,5,6,7",nmmt_trip_9903_0715,Agarkar Chowk Andheri (East),0
+NMMT_144-2,"1,2,3,4,5,6,7",nmmt_trip_9904_0805,Airoli Bus Stn.,0
+NMMT_2Ex-4,"1,2,3,4,5,6,7",nmmt_trip_9905_0905,Thane,0
+NMMT_2Ex-4,"1,2,3,4,5,6,7",nmmt_trip_9906_0853,Airoli Bus Stn.,0
+NMMT_7-10,"1,2,3,4,5,6,7",nmmt_trip_9908_0395,Thane,0
+NMMT_7-10,"1,2,3,4,5,6,7",nmmt_trip_9909_1405,Ghansoli depot,0
+NMMT_7-11,"1,2,3,4,5,6,7",nmmt_trip_9910_0919,Ghansoli depot,0
+NMMT_7-12,"1,2,3,4,5,6,7",nmmt_trip_9911_1015,Ghansoli Gharonda,0
+NMMT_7-11,"1,2,3,4,5,6,7",nmmt_trip_9912_0930,Vashi Rly.Stn.,0
+NMMT_64-11,"1,2,3,4,5,6,7",nmmt_trip_9913_0345,"Bail Bazar, Kalyan (To KLN)",0
+NMMT_64-12,"1,2,3,4,5,6,7",nmmt_trip_9914_0770,Airoli Bus Stn.,0
+NMMT_65-13,"1,2,3,4,5,6,7",nmmt_trip_9915_0415,Mindspace/Capzimini Company,0
+NMMT_65-14,"1,2,3,4,5,6,7",nmmt_trip_9916_0790,Airoli Bus Stn.,0
+NMMT_65-13,"1,2,3,4,5,6,7",nmmt_trip_9917_1292,Ghansoli depot,0
+NMMT_65-15,"1,2,3,4,5,6,7",nmmt_trip_9918_0858,"Bail Bazar, Kalyan (To KLN)",0
+NMMT_40-3,"1,2,3,4,5,6,7",nmmt_trip_9921_1290,Turbhe depot,0
+NMMT_40-3,"1,2,3,4,5,6,7",nmmt_trip_9922_0870,Sanpada Rly.Stn.,0
+NMMT_40-4,"1,2,3,4,5,6,7",nmmt_trip_9923_0880,Dahisar gaon Naka,0
+NMMT_40-4,"1,2,3,4,5,6,7",nmmt_trip_9924_0940,Sanpada Rly.Stn.,0
+NMMT_A-3AC-3,"1,2,3,4,5,6,7",nmmt_trip_9925_0835,Artist Colony./Sec.8,0
+NMMT_56AC-4,"1,2,3,4,5,6,7",nmmt_trip_9926_0942,"Police Commissioner Office, Kalamboli",0
+NMMT_106AC-6,"1,2,3,4,5,6,7",nmmt_trip_9927_1275,Kharghar Rly. Stn.,0
+NMMT_77-3,"1,2,3,4,5,6,7",nmmt_trip_9928_1380,"Mahalaxmi Nagar, Nere",0
+NMMT_77-3,"1,2,3,4,5,6,7",nmmt_trip_9929_1403,Panvel Rly.Stn. (E),0
+NMMT_45-8,"1,2,3,4,5,6,7",nmmt_trip_9932_0879,"Swapnsagar Gruh Sankul Sec.34, Taloja",0
+NMMT_45-8,"1,2,3,4,5,6,7",nmmt_trip_9933_0795,Kharghar Rly. Stn.,0
+NMMT_116AC-2,"1,2,3,4,5,6,7",nmmt_trip_9941_1105,Nerul Bus Stn.,0
+NMMT_125-6,"1,2,3,4,5,6,7",nmmt_trip_9942_0825,Borivali Rly.Stn. (East),0
+NMMT_125-7,"1,2,3,4,5,6,7",nmmt_trip_9943_0810,Ove Gaon/ CISF (To Taloja),0
+NMMT_43-6,"1,2,3,4,5,6,7",nmmt_trip_9944_1390,Vashi Bus Stn.,0

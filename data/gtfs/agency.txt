@@ -7,3 +7,4 @@ WR,Western Railway,https://wr.indianrailways.gov.in,Asia/Kolkata,en
 CR,Central Railway,https://cr.indianrailways.gov.in,Asia/Kolkata,en
 MMOPL,Mumbai Metro One (Line 1),https://www.reliancemumbaimetro.com,Asia/Kolkata,en
 MMMOCL,Maha Mumbai Metro (Lines 2A/7/3),https://www.mmmocl.co.in,Asia/Kolkata,en
+NMMT,Navi Mumbai Municipal Transport,https://nmmc.gov.in,Asia/Kolkata,en

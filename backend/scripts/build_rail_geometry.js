@@ -27,7 +27,11 @@ const LINES = {
   HR: { name: 'Harbour Line', mode: 'train', gtfsRoute: 'HR_MAIN', relation: 8130328 },
   M1: { name: 'Metro Line 1', mode: 'metro', gtfsRoute: 'METRO_1', relation: 3808111 },
   M2A: { name: 'Metro Line 2A', mode: 'metro', gtfsRoute: 'METRO_2A', relation: 13989913 },
-  M7: { name: 'Metro Line 7', mode: 'metro', gtfsRoute: 'METRO_7', relation: 13989915 },
+  // Line 7 trains run on to Kashigaon over Line 9's first phase, which the feed does not have
+  M7: {
+    name: 'Metro Line 7', mode: 'metro', gtfsRoute: 'METRO_7', relation: 13989915,
+    extend: { relation: 20403865, stations: ['Pandurang Wadi', 'Miragaon', 'Kashigaon'] },
+  },
   M3: { name: 'Metro Line 3', mode: 'metro', gtfsRoute: 'METRO_3', relation: 17876723 },
   // Not in the GTFS feed: stations are listed here and ride times come from the track length.
   // Each branch is its own line, since a line here runs straight from end to end.
@@ -67,6 +71,13 @@ const LINES = {
     stations: ['Belapur CBD', { name: 'Targhar', lat: 18.989916, lon: 73.034391 }, 'Bamandongri',
       'Kharkopar', 'Ranjanpada', 'Nhava Sheva', 'Dronagiri', 'Uran'],
   },
+  M2B: {
+    name: 'Metro Line 2B',
+    mode: 'metro',
+    relation: 20403809,
+    kmh: 30,
+    stations: ['Chembur', 'Diamond Garden', 'Shivaji Chowk', 'Deonar', 'Mankhurd', 'Mandale'],
+  },
   NM1: {
     name: 'Navi Mumbai Metro',
     mode: 'metro',
@@ -89,6 +100,8 @@ const LISTED_AS = {
   'Belapur CBD': 'CBD Belapur',
   Bamandongri: 'Baman-Dongri',
   Uran: 'Uran City',
+  'Shivaji Chowk': 'Shivaji Chowk (Chembur)',
+  'Pandurang Wadi': 'Penkarpada Gaon',
 };
 
 const metres = (a, b) => {
@@ -201,7 +214,7 @@ async function readGtfsLines() {
 }
 
 async function fetchOsm(keys) {
-  const ids = keys.map((key) => LINES[key].relation).join(',');
+  const ids = keys.flatMap((key) => [LINES[key].relation, LINES[key].extend?.relation]).filter(Boolean).join(',');
   const data = await overpass(
     `[out:json][timeout:180];relation(id:${ids})->.r;.r out body;way(r.r)->.w;.w out body;node(w.w);out skel qt;node(r.r);out body;`
   );
@@ -378,6 +391,43 @@ async function main() {
       segments.push(simplify(found.nodes.map((id) => osm.nodes.get(id))).map((p) => [+p.lon.toFixed(5), +p.lat.toFixed(5)]));
     }
 
+    // Stations past one end of the feed's route, on the track of a second relation
+    let before = 0;
+    let after = 0;
+    if (line.extend) {
+      const more = osm.relations.get(line.extend.relation);
+      if (!more) throw new Error(`OpenStreetMap relation ${line.extend.relation} (${line.name}) not found`);
+      const extra = buildGraph(more, osm);
+      const extraStops = more.members
+        .filter((m) => m.type === 'node' && /^stop/.test(m.role))
+        .map((m) => ({ ref: m.ref, ...osm.nodes.get(m.ref) }));
+      // The feed may list the line in either direction: join whichever end the extension starts from
+      const gap = (station) => Math.min(...extraStops.map((s) => metres(s, station)));
+      const atStart = gap(stations[0]) < gap(stations[stations.length - 1]);
+      const end = stations[atStart ? 0 : stations.length - 1];
+      let previous = [...extraStops].sort((a, b) => metres(a, end) - metres(b, end))[0].ref;
+      for (const [n, name] of line.extend.stations.entries()) {
+        const stop = extraStops.find((s) => normalizeName(s.tags?.name) === normalizeName(LISTED_AS[name] || name));
+        if (!stop) throw new Error(`${line.name}: no position for ${name}`);
+        const found = shortestPath(extra, previous, stop.ref);
+        if (!found) throw new Error(`${line.name}: no track to ${name}`);
+        const points = simplify(found.nodes.map((id) => osm.nodes.get(id))).map((p) => [+p.lon.toFixed(5), +p.lat.toFixed(5)]);
+        // The two lines have their own stop at the shared station: meet the feed's one
+        if (n === 0) points.unshift([+end.lon.toFixed(5), +end.lat.toFixed(5)]);
+        const station = { id: `STN_${key}_X${n}`, name: `${name} Metro`, lat: stop.lat, lon: stop.lon, listed: true };
+        if (atStart) {
+          segments.unshift(points.reverse());
+          stations.unshift(station);
+          before += 1;
+        } else {
+          segments.push(points);
+          stations.push(station);
+          after += 1;
+        }
+        previous = stop.ref;
+      }
+    }
+
     const trackMinutes = () =>
       segments.map((points) => {
         const length = points.slice(1).reduce((total, [lon, lat], i) => total + metres({ lon: points[i][0], lat: points[i][1] }, { lon, lat }), 0);
@@ -387,8 +437,10 @@ async function main() {
     lines[key] = {
       name: line.name,
       mode: line.mode,
-      stations: stations.map(({ id, name, lat, lon }) => ({ id, name, lat: +lat.toFixed(6), lon: +lon.toFixed(6) })),
-      minutes: line.gtfsRoute ? gtfs[key].minutes : trackMinutes(),
+      stations: stations.map(({ id, name, lat, lon, listed }) => ({ id, name, lat: +lat.toFixed(6), lon: +lon.toFixed(6), ...(listed && { listed }) })),
+      minutes: line.gtfsRoute
+        ? [...trackMinutes().slice(0, before), ...gtfs[key].minutes, ...trackMinutes().slice(segments.length - after)]
+        : trackMinutes(),
       segments,
     };
     console.log(`${line.name}: ${stations.length} stations, ${segments.reduce((n, s) => n + s.length, 0)} track points`);

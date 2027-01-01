@@ -13,7 +13,7 @@ const metres = (a, b) => Math.hypot((b[0] - a[0]) * 105200, (b[1] - a[1]) * 1110
 const tests = [];
 const test = (name, fn) => tests.push({ name, fn });
 
-const LINES = ['WR', 'CR', 'HR', 'HRG', 'TH', 'THV', 'URN', 'URB', 'NM1', 'M1', 'M2A', 'M7', 'M3'];
+const LINES = ['WR', 'CR', 'HR', 'HRG', 'TH', 'THV', 'URN', 'URB', 'NM1', 'M1', 'M2A', 'M2B', 'M7', 'M3'];
 
 test('every line has a track piece joining each pair of neighbouring stations', () => {
   for (const key of LINES) {

@@ -56,7 +56,7 @@ const MUMBAI_RAILWAY_STATIONS = [
 const { db } = require('../db/database');
 const { haversineDistance } = require('./routingService');
 const rail = require('./railNetworkService');
-const { busFare, ticketRides } = require('./fareService');
+const { busFare, ticketRides, meterFare } = require('./fareService');
 const { findJourneyOptions, sharedVehicle } = require('./railOptionsService');
 
 /** The feed's rail and metro coordinates are approximate (some by a kilometre); use the real ones. */
@@ -196,6 +196,16 @@ function departureFor(arrivalLabel, durationMinutes) {
 const at = (stop) => ({ lat: stop.stop_lat, lon: stop.stop_lon });
 const kmBetween = (a, b) => haversineDistance(a.lat, a.lon, b.lat, b.lon);
 const walkMinutes = (km) => Math.round(km * 13.5);
+
+/** Minutes between the two stations of a train or metro trip, or null if unknown. */
+function railRideMinutes(trip) {
+  const from = rail.getStation(trip.orig_stop_id);
+  const to = rail.getStation(trip.dest_stop_id);
+  if (!from || !to || from.line !== to.line || from.index === to.index) return null;
+  return /_FAST$/.test(trip.route_id)
+    ? rail.fastMinutesBetween(from.line, from.index, to.index)
+    : rail.minutesBetween(from.line, from.index, to.index);
+}
 
 /** How to draw a single-line trip: walk, ride, walk. */
 function directPathLegs(originCoords, destCoords, mode, trip, tripStations) {
@@ -598,6 +608,8 @@ function findTransitCandidates(originCoords, destCoords, arrivalTime = '09:00', 
       const oStop = topOriginStops.find(s => s.stop_id === trip.orig_stop_id);
       const dStop = topDestStops.find(s => s.stop_id === trip.dest_stop_id);
       if (!oStop || !dStop) continue;
+      // A fast train is only an option where fast trains really stop
+      if (/_FAST$/.test(trip.route_id) && railRideMinutes(trip) === null) continue;
 
       const totalWalkMeters = (oStop.distanceMeters || 0) + (dStop.distanceMeters || 0);
       const routeKey = (trip.route_short_name || trip.route_id).toLowerCase().trim();
@@ -666,6 +678,9 @@ function findTransitCandidates(originCoords, destCoords, arrivalTime = '09:00', 
       ORDER BY st.stop_sequence ASC
     `).all(trip.trip_id, minSeq, maxSeq)
       .map(({ id, name, lat, lon }) => ({ name, ...stationPosition(id, lat, lon) }));
+
+    // Trains and metros take their time from the official figures, not the sample trips
+    transitDurationMin = railRideMinutes(trip) ?? transitDurationMin;
 
     const published = transitDurationMin;
     if (modeName === 'bus') transitDurationMin = busRideMinutes(transitDurationMin, intermediateStops);
@@ -790,12 +805,12 @@ function findTransitCandidates(originCoords, destCoords, arrivalTime = '09:00', 
   const roadDistKm = +(haversineDistance(originCoords.lat, originCoords.lon, destCoords.lat, destCoords.lon) * 1.3).toFixed(2);
   if (allowedModes.includes('auto')) {
     const autoDurationMin = Math.max(10, Math.round(roadDistKm * 2.8 + 8));
-    const autoFareRupees = Math.max(28, Math.round(roadDistKm * 18));
+    const autoFareRupees = meterFare(roadDistKm, sharedVehicle(originCoords));
     const autoDepMin = targetArrivalMin - autoDurationMin;
 
     candidates.push({
       id: 'route-shared-auto-cab',
-      title: 'Shared Auto / Metered Cab (Road)',
+      title: 'Metered Auto / Taxi (Road)',
       subtitle: 'Direct Road Arterial Connection',
       primaryMode: 'auto',
       modesIncluded: ['auto'],
@@ -815,6 +830,7 @@ function findTransitCandidates(originCoords, destCoords, arrivalTime = '09:00', 
           mode: 'auto',
           fareRupees: autoFareRupees,
           fareApprox: true,
+          fareNote: 'Meter fare by day; 25% more from midnight to 5 am',
           distanceKm: roadDistKm,
           durationMinutes: autoDurationMin
         }

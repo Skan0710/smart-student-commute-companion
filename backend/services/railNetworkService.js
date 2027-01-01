@@ -7,13 +7,14 @@ const path = require('path');
 const { haversineDistance } = require('./routingService');
 
 const DATA_FILE = path.join(__dirname, '../../data/rail_geometry.json');
+const TIMETABLE_FILE = path.join(__dirname, '../../data/rail_timetable.json');
 
 // Stations of different lines this close together are one interchange
 const INTERCHANGE_KM = 0.4;
 const INTERCHANGE_MINUTES = 7;
 
 // Lines drawn from OpenStreetMap that the GTFS feed has no trips or stops for
-const UNTIMETABLED_LINES = ['TH', 'THV', 'HRG', 'URN', 'URB', 'NM1'];
+const UNTIMETABLED_LINES = ['TH', 'THV', 'HRG', 'URN', 'URB', 'M2B', 'NM1'];
 
 let network = null;
 
@@ -25,6 +26,19 @@ function load() {
   } catch (err) {
     console.warn(`Rail geometry unavailable (${err.message}); trains will be drawn station to station.`);
   }
+  // The railways' own timetables are more exact than times worked out from the map
+  let timed = {};
+  try {
+    timed = JSON.parse(fs.readFileSync(TIMETABLE_FILE, 'utf8')).lines;
+  } catch (err) {
+    console.warn(`Rail timetable unavailable (${err.message}); ride times will be estimates.`);
+  }
+  for (const [lineKey, timing] of Object.entries(timed)) {
+    if (lines[lineKey]?.stations.length !== timing.minutes.length + 1) continue;
+    lines[lineKey].minutes = timing.minutes;
+    lines[lineKey].fast = timing.fast;
+  }
+
   const byStopId = new Map();
   for (const [lineKey, line] of Object.entries(lines)) {
     line.stations.forEach((station, index) => byStopId.set(station.id, { ...station, line: lineKey, index, mode: line.mode }));
@@ -49,7 +63,7 @@ function lineKeyFor(label) {
   if (/\bWR|WESTERN/.test(text)) return 'WR';
   if (/\bCR|CENTRAL/.test(text)) return 'CR';
   if (/\bHR|HARBOUR/.test(text)) return 'HR';
-  const metro = text.match(/(?:METRO|LINE|^M)[\s_-]*(2A|1|7|3)\b/);
+  const metro = text.match(/(?:METRO|LINE|^M)[\s_-]*(2A|2B|1|7|3)\b/);
   return metro ? `M${metro[1]}` : null;
 }
 
@@ -121,6 +135,15 @@ function minutesBetween(lineKey, fromIndex, toIndex) {
   return line.minutes.slice(low, high).reduce((total, m) => total + m, 0);
 }
 
+/** Minutes on a fast train, or null when fast trains do not usually stop at both ends. */
+function fastMinutesBetween(lineKey, fromIndex, toIndex) {
+  const fast = getLine(lineKey)?.fast;
+  if (!fast) return null;
+  const from = fast.stops.indexOf(fromIndex);
+  const to = fast.stops.indexOf(toIndex);
+  return from < 0 || to < 0 ? null : Math.abs(fast.clock[to] - fast.clock[from]);
+}
+
 function listStations() {
   return load().stations;
 }
@@ -133,6 +156,7 @@ module.exports = {
   listStations,
   trackBetween,
   minutesBetween,
+  fastMinutesBetween,
   pathKm,
   rideKm,
   INTERCHANGE_KM,

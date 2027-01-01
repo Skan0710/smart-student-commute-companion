@@ -9,7 +9,7 @@
  */
 const { haversineDistance } = require('./routingService');
 const rail = require('./railNetworkService');
-const { metroFare, ticketRides } = require('./fareService');
+const { metroFare, ticketRides, meterFare } = require('./fareService');
 
 const MAX_RIDES = 4;
 const MAX_OPTIONS = 6;
@@ -18,6 +18,9 @@ const WALK_KM = 1.2;
 // Where a student has turned autos off, they are asked to walk this far at most
 const WALK_ONLY_KM = 2.5;
 const SHARED_KM = 4;
+// Minutes added when ranking, never shown: the Harbour branch to Goregaon has far fewer
+// trains a day than the Western line beside it, so the wait for one is longer
+const WAIT_PENALTY = { HRG: 3 };
 // Ranking only, never shown. Shared rickshaws queue outside railway stations far
 // more than outside metro-only ones, and a change across the street is more
 // bother than one over a station footbridge
@@ -33,13 +36,23 @@ const km = (a, b) => haversineDistance(a.lat, a.lon, b.lat, b.lon);
 /** Autos may not enter the island city; taxis do that work there. */
 const sharedVehicle = (place) => (place.lat < 19.043 && place.lon < 72.9 ? 'taxi' : 'rickshaw');
 
-function sharedRide(distanceKm) {
+/*
+ * A seat in a shared rickshaw is the meter fare plus 33%, split three ways: the
+ * transport office's formula for approved share routes. The app does not know
+ * which stands are approved, and shared taxi seats are a rough guess.
+ */
+const seatFare = (roadKm, vehicle) =>
+  vehicle === 'rickshaw'
+    ? Math.round((meterFare(roadKm) * 1.33) / 3)
+    : Math.max(10, Math.round((10 + Math.max(0, roadKm - 1.5) * 6) / 5) * 5);
+
+function sharedRide(distanceKm, vehicle) {
   const roadKm = distanceKm * 1.3;
   return {
     kind: 'shared',
     km: roadKm,
     minutes: 4 + Math.round(roadKm * 3.5),
-    fare: Math.max(10, Math.round((10 + Math.max(0, roadKm - 1.5) * 6) / 5) * 5),
+    fare: seatFare(roadKm, vehicle),
   };
 }
 
@@ -53,7 +66,7 @@ function linkTo(place, station, allowShared) {
     return { kind: 'walk', km: distance, minutes: Math.round(distance * 13.5), fare: 0 };
   }
   if (!allowShared || distance > SHARED_KM) return null;
-  return { ...sharedRide(distance), penalty: isStand(station) ? 0 : NO_STAND_PENALTY };
+  return { ...sharedRide(distance, sharedVehicle(place)), penalty: isStand(station) ? 0 : NO_STAND_PENALTY };
 }
 
 /** The lines of the allowed modes, with what each needs for the search. */
@@ -227,7 +240,7 @@ function describe(journey) {
     // The same stops by another line are the same journey to a passenger
     places: [access.kind, ...rides.flatMap((r) => [placeName(r.board), placeName(r.alight)]), egress.kind].join('>'),
     untimetabled: rides.filter((r) => rail.UNTIMETABLED_LINES.includes(r.line.key)).length,
-    penalty: (access.penalty || 0) + (egress.penalty || 0),
+    penalty: (access.penalty || 0) + (egress.penalty || 0) + rides.reduce((total, r) => total + (WAIT_PENALTY[r.line.key] || 0), 0),
   };
 }
 
@@ -253,7 +266,9 @@ function choose(options, directKm, oneTrain) {
         (other) =>
           other.changes <= o.changes &&
           ((other.minutes <= o.minutes - 8 && other.fare <= o.fare) ||
-            (other.minutes <= o.minutes + 2 && other.fare <= o.fare - 35))
+            (other.minutes <= o.minutes + 2 && other.fare <= o.fare - 35) ||
+            // or simply better: no slower, and cheaper
+            (other.minutes <= o.minutes && other.fare < o.fare && other.penalty <= o.penalty && other.access.kind === 'walk' && o.access.kind === 'shared'))
       )
   );
 
@@ -297,7 +312,9 @@ function findJourneyOptions(origin, destination, { modes, allowShared = true }) 
       const plain = journey.rides.length === 1 && journey.access.kind === 'walk' && journey.egress.kind === 'walk';
       const option = describe(journey);
       if (plain && (!oneTrain || option.minutes < oneTrain.minutes)) oneTrain = option;
-      if (plain && !rail.UNTIMETABLED_LINES.includes(first.line.key)) continue;
+      // (not so for stations added past the end of the timetable's route)
+      const inTimetable = !rail.UNTIMETABLED_LINES.includes(first.line.key) && !first.board.listed && !first.alight.listed;
+      if (plain && inTimetable) continue;
       const id = `${option.signature}|${option.rides.map((r) => `${r.board.id}-${r.alight.id}`).join('|')}`;
       found.set(id, option);
     }

@@ -12,12 +12,12 @@ const rail = require('./railNetworkService');
 function searchOtherRail(query) {
   const wanted = query.toLowerCase();
   const nameOf = (station) => station.name.replace(/\(.*?\)/g, '').trim().toLowerCase();
-  const listed = new Set(
-    rail.listStations().filter((s) => !rail.UNTIMETABLED_LINES.includes(s.line)).map(nameOf)
-  );
+  // Stations the feed does not have: whole lines, and extensions past a line's end
+  const notInFeed = (s) => s.listed || rail.UNTIMETABLED_LINES.includes(s.line);
+  const listed = new Set(rail.listStations().filter((s) => !notInFeed(s)).map(nameOf));
   const stops = [];
   for (const station of rail.listStations()) {
-    if (!rail.UNTIMETABLED_LINES.includes(station.line) || listed.has(nameOf(station))) continue;
+    if (!notInFeed(station) || listed.has(nameOf(station))) continue;
     if (!station.name.toLowerCase().includes(wanted)) continue;
     listed.add(nameOf(station));
     stops.push({ stop_id: station.id, stop_name: station.name, stop_lat: station.lat, stop_lon: station.lon });
