@@ -177,5 +177,10 @@
   {"label":"Bharati Vidyapeeth Kharghar","name":"Bharati Vidyapeeth Kharghar, Kharghar, Navi Mumbai","lat":19.02914,"lon":73.04285,"aliases":["bharati vidyapeeth kharghar","bharati vidyapeeth navi mumbai","bharati vidyapeeth college of engineering navi mumbai","bvcoe navi mumbai"],"campus":true},
   {"label":"Saraswati College","name":"Saraswati College, Kharghar, Navi Mumbai","lat":19.04019,"lon":73.05981,"aliases":["saraswati college","saraswati college of engineering"],"campus":true},
   {"label":"Datta Meghe College","name":"Datta Meghe College, Airoli, Navi Mumbai","lat":19.1604,"lon":72.99559,"aliases":["datta meghe college","datta meghe","datta meghe college of engineering","dmce"],"campus":true},
-  {"label":"Lokmanya Tilak College","name":"Lokmanya Tilak College, Kopar Khairane, Navi Mumbai","lat":19.10597,"lon":73.0072,"aliases":["lokmanya tilak college","ltce","lokmanya tilak college of engineering"],"campus":true}
+  {"label":"Lokmanya Tilak College","name":"Lokmanya Tilak College, Kopar Khairane, Navi Mumbai","lat":19.10597,"lon":73.0072,"aliases":["lokmanya tilak college","ltce","lokmanya tilak college of engineering"],"campus":true},
+  {"label":"Kashigaon","name":"Kashigaon, Mira Road","lat":19.27764,"lon":72.88024,"aliases":["kashigaon"]},
+  {"label":"Miragaon","name":"Miragaon, Mira Road","lat":19.27102,"lon":72.88067,"aliases":["miragaon"]},
+  {"label":"Pandurang Wadi","name":"Pandurang Wadi, Mira Road","lat":19.2601,"lon":72.87262,"aliases":["pandurang wadi"]},
+  {"label":"Mandale","name":"Mandale, Mumbai","lat":19.0496,"lon":72.93869,"aliases":["mandale"]},
+  {"label":"Deonar","name":"Deonar, Mumbai","lat":19.04485,"lon":72.91753,"aliases":["deonar"]}
 ]

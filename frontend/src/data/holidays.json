@@ -1,7 +1,7 @@
 {
-  "source": "Government of Maharashtra public holidays for 2027, notification Sarvasu-1126/C.R.146/Japuk (29) of 21 December 2026",
+  "source": "Government of Maharashtra public holidays for 2027, notification Sarvasu-1126/C.R.146/Japuk (29) of 21 December 2026. Term dates from the DJSCE academic schedule of 23 December 2026: Sem IV, VI and VIII begin on 1 January 2027",
   "breaks": [
-    { "name": "Winter break", "from": "12-25", "to": "01-01" }
+    { "name": "Winter break", "from": "12-25", "to": "12-31" }
   ],
   "yearly": {
     "01-26": "Republic Day",

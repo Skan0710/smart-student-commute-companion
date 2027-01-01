@@ -103,7 +103,7 @@ export const FAQS = [
   {
     question: 'Which Mumbai and Navi Mumbai transit corridors are supported?',
     answer:
-      'The schedule data bundled with the app covers the Western, Central, Harbour, Trans-Harbour and Uran suburban lines, Mumbai Metro Lines 1, 2A, 7 and 3, the Navi Mumbai Metro, and BEST, Thane (TMT), Kalyan-Dombivli (KDMT) and Vasai-Virar (VVMT) buses. Navi Mumbai Municipal Transport (NMMT) buses are not included yet. Coverage follows that data: if a service or stop is not in it, the planner says so instead of guessing.',
+      'The schedule data bundled with the app covers the Western, Central, Harbour, Trans-Harbour and Uran suburban lines, Mumbai Metro Lines 1, 2A, 3 and 7 (on to Kashigaon), Line 2B between Chembur and Mandale, the Navi Mumbai Metro, and BEST, Navi Mumbai (NMMT), Thane (TMT), Kalyan-Dombivli (KDMT) and Vasai-Virar (VVMT) buses. Coverage follows that data: if a service or stop is not in it, the planner says so instead of guessing.',
   },
   {
     question: 'How does the live student crowd-sourced alert system work?',

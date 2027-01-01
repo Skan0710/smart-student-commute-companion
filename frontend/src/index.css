@@ -984,8 +984,7 @@ html.dark :is(input:not([type='checkbox'], [type='radio'], [type='range'], [type
   }
   .leaflet-bar a { line-height: 44px; }
 
-  footer a[href],
-  .leaflet-control-attribution a[href] {
+  footer a[href] {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1010,4 +1009,78 @@ html.dark :is(input:not([type='checkbox'], [type='radio'], [type='range'], [type
 /* Keep the focused control clear of the fixed header and bottom bar (below lg) */
 @media (max-width: 1023px) {
   html { scroll-padding-top: 5rem; scroll-padding-bottom: 5.5rem; }
+}
+@media (min-width: 1024px) {
+  html { scroll-padding-top: 6.5rem; }
+}
+
+/* ---- Phones ------------------------------------------------------------ */
+/* Keep clear of a notch or rounded corners when the phone is sideways */
+#root { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+.safe-top { padding-top: env(safe-area-inset-top); }
+.bottom-bar { padding-bottom: max(0.25rem, env(safe-area-inset-bottom)); }
+@media (max-width: 1023px) {
+  /* The last lines of a page scroll clear of the bottom bar */
+  .app-footer { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 479px) {
+  html { font-size: 16px; }
+  #main-content :is(.p-5, .p-6) { padding: 1rem; }
+}
+@media (max-width: 639px) {
+  /* Pop-ups rise from the bottom edge, where a thumb reaches them */
+  .sheet-overlay { align-items: flex-end; padding: 0; }
+  .sheet { border-bottom-left-radius: 0; border-bottom-right-radius: 0; border-bottom-width: 0; margin: 0; max-height: 92vh; max-height: 92dvh; padding-bottom: env(safe-area-inset-bottom); }
+}
+@media (pointer: coarse) {
+  /* Safari zooms the page into any field with text under 16px */
+  input:not([type='checkbox'], [type='radio'], [type='range'], [type='file']), select, textarea { font-size: max(16px, 1em) !important; }
+  button, a, label, [role='button'], [role='tab'], [role='option'] { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  button:active:not(:disabled), a:active, [role='option']:active { opacity: 0.75; }
+}
+/* iPhone and iPad only: date and time boxes otherwise shrink and centre their text */
+@supports (-webkit-touch-callout: none) {
+  input[type='date'], input[type='time'], input[type='datetime-local'] { -webkit-appearance: none; appearance: none; min-width: 0; }
+  input::-webkit-date-and-time-value { text-align: left; min-height: 1.5em; }
+}
+
+/* The spot Enter would pick, shown while the keyboard is on the map */
+.pick-crosshair {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 900;
+  display: none;
+  font: 700 2.25rem/1 sans-serif;
+  color: #1d4ed8;
+  text-shadow: 0 0 3px #fff, 0 0 3px #fff;
+  pointer-events: none;
+}
+.leaflet-container:focus-visible .pick-crosshair {
+  display: block;
+}
+
+/* What shows while the app loads (content/homeShell.js): the page colour, then
+   a spinner only if that takes more than a moment */
+.home-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.home-shell-spinner {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  border: 3px solid rgb(148 163 184 / 0.35);
+  border-top-color: #a8234a;
+  opacity: 0;
+  animation: home-shell-appear 0s linear 0.6s forwards, home-shell-spin 0.8s linear infinite;
+}
+@keyframes home-shell-appear {
+  to { opacity: 1; }
+}
+@keyframes home-shell-spin {
+  to { transform: rotate(360deg); }
 }

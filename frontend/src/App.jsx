@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import MainLayout from './layouts/MainLayout';
 import ErrorBoundary from './components/ErrorBoundary';
 import { isArrivalOutdated, nextArrivalTime } from './utils/arrivalTime';
@@ -15,6 +15,7 @@ import { announceThankYou } from './utils/thankYou';
 import PreferencesDialog from './components/PreferencesDialog';
 import PwaStatusBanner from './components/PwaStatusBanner';
 import InstallPromoBanner from './components/InstallPromoBanner';
+import FestiveCelebration from './components/FestiveCelebration';
 import { 
   MainDashboardPage,
   AcademicsPage,
@@ -109,7 +110,7 @@ import {
   watchAnalytics,
 } from './services/pwaAnalytics';
 import useAsyncResource from './hooks/useAsyncResource';
-import usePwaInstall from './hooks/usePwaInstall';
+import usePwaInstall, { isAppleTouchDevice } from './hooks/usePwaInstall';
 import { useSmoothScroll } from './hooks/useSmoothScroll';
 import { AlertCircle, CheckCircle2 } from 'lucide-react';
 
@@ -226,6 +227,7 @@ export default function App() {
     return () => cancelAnimationFrame(frame);
   }, [activeTab, plannerSubTab]);
 
+  const historyStartedRef = useRef(false);
   // Each screen gets its own document title (WCAG 2.4.2); the home screen keeps
   // the one from index.html
   const defaultTitleRef = useRef(typeof document !== 'undefined' ? document.title : '');
@@ -243,9 +245,30 @@ export default function App() {
     else url.searchParams.set('tab', screenId);
     if (url.hash === '#community') url.hash = '';
     if (url.href !== window.location.href) {
-      window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
+      // A new screen is a new step; tidying the address of the first one is not
+      const moved = historyStartedRef.current && url.searchParams.get('tab') !== new URLSearchParams(window.location.search).get('tab');
+      window.history[moved ? 'pushState' : 'replaceState'](window.history.state, '', url.pathname + url.search + url.hash);
     }
+    historyStartedRef.current = true;
   }, [activeTab, plannerSubTab, travelSubTab]);
+
+  // A new screen starts at its top, not wherever the last one was scrolled to
+  const firstScreenRef = useRef(true);
+  useLayoutEffect(() => {
+    if (firstScreenRef.current) {
+      firstScreenRef.current = false;
+      return;
+    }
+    if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true, force: true });
+    else window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [activeTab, plannerSubTab, travelSubTab]);
+
+  // Back and forward (Android's button, the iPhone swipe) show that screen again
+  useEffect(() => {
+    const showScreen = () => navigateToScreen(new URLSearchParams(window.location.search).get('tab') || 'dashboard');
+    window.addEventListener('popstate', showScreen);
+    return () => window.removeEventListener('popstate', showScreen);
+  }, []);
 
   // Page views for in-app screens (no-op unless analytics is configured and accepted)
   useEffect(() => {
@@ -580,6 +603,8 @@ export default function App() {
       showToast('Thanks! The app is being installed on your device.', 'success');
     } else if (outcome === 'dismissed') {
       showToast('Install dismissed — you can add the app from your browser menu anytime.', 'info');
+    } else if (outcome === 'unavailable' && isAppleTouchDevice()) {
+      showToast('On iPhone or iPad: tap the Share button in your browser, then “Add to Home Screen”.', 'info');
     } else if (outcome === 'unavailable') {
       // Honest fallback: one-tap install cannot run here — point at the
       // manual steps that already exist on the Day 8 Install & Share screen.
@@ -888,8 +913,10 @@ export default function App() {
             const optionCount = Number.isFinite(data.allCandidatesCount)
               ? data.allCandidatesCount
               : 1 + (data.alternatives?.length || 0);
-            const fareNote = Number.isFinite(bestRoute.fareRupees) ? ` (₹${bestRoute.fareRupees})` : '';
-            showToast(`Found ${optionCount} option${optionCount === 1 ? '' : 's'}! Best route: ${bestRoute.title}${fareNote}`);
+            // An estimated fare is said to be one, as the route cards show it with ≈
+            const about = bestRoute.legs?.some((leg) => leg.fareApprox) ? 'about ' : '';
+            const fareNote = Number.isFinite(bestRoute.fareRupees) ? `, ${about}₹${bestRoute.fareRupees}` : '';
+            showToast(`${optionCount} route${optionCount === 1 ? '' : 's'} found. Best: ${bestRoute.title}${fareNote}.`);
           } else {
             showToast('No routes matched your selected modes and budget.', 'warning');
           }
@@ -1606,6 +1633,7 @@ export default function App() {
           onOpenHub={() => navigateToScreen('installshare')}
           activeTab={activeTab}
         />
+        <FestiveCelebration />
         {/* Keyed per screen so each one eases in; the planner's aliases share one key to keep its state */}
         <div key={['alerts', 'feed', 'livealerts'].includes(activeTab) ? 'planner' : activeTab} className="page-enter">
           <ErrorBoundary resetKey={activeTab} onHome={() => navigateToScreen('dashboard')}>

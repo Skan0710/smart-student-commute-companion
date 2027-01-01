@@ -5,7 +5,8 @@ import {
   Compass, 
   Bookmark, 
   TrainFront, 
-  AlertTriangle 
+  AlertTriangle,
+  Map as MapIcon
 } from 'lucide-react';
 import PlannerForm from '../components/PlannerForm';
 import DashboardOverview from '../components/DashboardOverview';
@@ -99,6 +100,16 @@ export default function PlannerPage({
   const resultsRef = useRef(null);
   const mapRef = useRef(null);
   const revealResultsRef = useRef(false);
+  // Below the desktop width the page is one column, and the map goes inside the form
+  const [isNarrow, setIsNarrow] = useState(() => Boolean(window.matchMedia?.('(max-width: 1023px)').matches));
+
+  useEffect(() => {
+    const query = window.matchMedia?.('(max-width: 1023px)');
+    if (!query) return undefined;
+    const update = () => setIsNarrow(query.matches);
+    query.addEventListener?.('change', update);
+    return () => query.removeEventListener?.('change', update);
+  }, []);
 
   // After the student asks for a plan, bring the new results into view
   useEffect(() => {
@@ -133,14 +144,17 @@ export default function PlannerPage({
   const togglePick = (field) => {
     const next = pickMode === field ? null : field;
     setPickMode(next);
-    // On narrow screens the map is above the form, possibly out of view
-    if (next && window.innerWidth < 1024) mapRef.current?.scrollIntoView({ block: 'center' });
+    // On narrow screens bring the map to the middle of the screen for picking
+    if (next && window.innerWidth < 1024) requestAnimationFrame(() => mapRef.current?.scrollIntoView({ block: 'center' }));
   };
 
   const handlePick = async (value, spot) => {
     const field = pickMode;
+    // Picked with Enter: go back to the box, which reads out what was chosen
+    const fromKeyboard = document.activeElement?.classList.contains('leaflet-container');
     setFormData((prev) => ({ ...prev, [field]: value }));
     setPickMode(null);
+    if (fromKeyboard) requestAnimationFrame(() => document.getElementById(`planner-${field}`)?.focus());
     if (!spot) return;
     // The spot is already set; this only swaps in the street or building name
     try {
@@ -154,6 +168,34 @@ export default function PlannerPage({
   };
 
   const besideMap = showMap && !isMapWide;
+  const mapInForm = showMap && isNarrow && subTab === 'planner';
+  const mapPanel = showMap && (
+    <aside
+      ref={mapRef}
+      aria-label="Trip map"
+      className={`isolate w-full min-w-0 h-[260px] sm:h-[380px] rounded-3xl overflow-hidden border border-slate-200 dark:border-white/10 shadow-xl shadow-slate-900/5 bg-white dark:bg-slate-900 ${
+        isMapWide ? 'lg:h-[72vh]' : 'lg:sticky lg:top-28 lg:h-[calc(100vh-8.5rem)] lg:min-h-[480px]'
+      }`}
+    >
+      <TripMap
+        planResult={planResult}
+        selectedRouteId={selectedRouteId}
+        onSelectRoute={setSelectedRouteId}
+        previewRouteId={previewRouteId}
+        reports={reports}
+        draftOrigin={formData.origin}
+        draftDestination={formData.destination}
+        isStale={isPlanStale}
+        isPlanning={isPlanning}
+        onUpdate={updateRoutes}
+        pickMode={subTab === 'planner' ? pickMode : null}
+        onPick={handlePick}
+        onCancelPick={() => setPickMode(null)}
+        isWide={isMapWide}
+        onToggleWide={() => setIsMapWide((wide) => !wide)}
+      />
+    </aside>
+  );
 
   const subPages = [
     { id: 'planner', label: 'Route Planner', icon: Compass },
@@ -180,7 +222,7 @@ export default function PlannerPage({
                 className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 transition-all disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-blue-500"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin' : ''}`} aria-hidden="true" />
-                <span>{isRefreshing ? 'Refreshing...' : 'Refresh'}</span>
+                <span className="sr-only sm:not-sr-only">{isRefreshing ? 'Refreshing...' : 'Refresh'}</span>
               </button>
             )}
             {onOpenCreateReport && (
@@ -204,6 +246,7 @@ export default function PlannerPage({
           onChange={setSubTab}
           size="sm"
           className="w-full sm:w-auto"
+          fit
         />
       </header>
 
@@ -222,7 +265,20 @@ export default function PlannerPage({
             isCommuteSaved={isCommuteSaved}
             pickMode={pickMode}
             onTogglePick={showMap ? togglePick : undefined}
+            mapSlot={mapInForm ? mapPanel : null}
           />
+
+          {/* On phones the map is above the results, so offer a way straight back to it */}
+          {showMap && planResult && (
+            <button
+              type="button"
+              onClick={() => mapRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })}
+              className="lg:hidden w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-semibold text-slate-800 dark:text-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+            >
+              <MapIcon className="w-4 h-4" aria-hidden="true" />
+              See routes on the map
+            </button>
+          )}
 
           <section ref={resultsRef} aria-label="Route recommendations" aria-busy={isPlanning} className="scroll-mt-24">
             <RouteResults
@@ -307,34 +363,7 @@ export default function PlannerPage({
       )}
       </div>
 
-      {/* After the form in the DOM so keyboard order matches the desktop layout; on top on phones */}
-      {showMap && (
-        <aside
-          ref={mapRef}
-          aria-label="Trip map"
-          className={`${subTab === 'planner' ? 'order-first' : ''} isolate w-full min-w-0 h-[300px] sm:h-[380px] rounded-3xl overflow-hidden border border-slate-200 dark:border-white/10 shadow-xl shadow-slate-900/5 bg-white dark:bg-slate-900 ${
-            isMapWide ? 'lg:h-[72vh]' : 'lg:order-none lg:sticky lg:top-28 lg:h-[calc(100vh-8.5rem)] lg:min-h-[480px]'
-          }`}
-        >
-          <TripMap
-            planResult={planResult}
-            selectedRouteId={selectedRouteId}
-            onSelectRoute={setSelectedRouteId}
-            previewRouteId={previewRouteId}
-            reports={reports}
-            draftOrigin={formData.origin}
-            draftDestination={formData.destination}
-            isStale={isPlanStale}
-            isPlanning={isPlanning}
-            onUpdate={updateRoutes}
-            pickMode={subTab === 'planner' ? pickMode : null}
-            onPick={handlePick}
-            onCancelPick={() => setPickMode(null)}
-            isWide={isMapWide}
-            onToggleWide={() => setIsMapWide((wide) => !wide)}
-          />
-        </aside>
-      )}
+      {!mapInForm && mapPanel}
       </div>
 
       {/* Context (saved commutes, alerts, next class) follows the task instead of delaying it */}

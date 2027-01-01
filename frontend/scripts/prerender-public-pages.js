@@ -109,6 +109,7 @@ function write(relativePath, contents) {
 // Home: the app mounts client-side, so crawlers without JS get a real summary
 const homeNoscript = `
     <noscript>
+      <style>.home-shell{display:none !important}</style>
       <div style="max-width:40rem;margin:2rem auto;padding:0 1rem;font-family:system-ui,sans-serif;line-height:1.5">
         <p><strong>${escapeHtml(SITE_NAME)}</strong></p>
         <p>${escapeHtml(PAGES.home.description)}</p>

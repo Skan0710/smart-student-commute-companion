@@ -8,9 +8,9 @@ const marker = (id, type, title, from, to) => {
 };
 
 describe('holidays', () => {
-  it('knows the winter break across the new year and public holidays', () => {
+  it('knows the winter break, the first day of term and public holidays', () => {
     expect(holidayOn(on(2026, 12, 31))).toBe('Winter break');
-    expect(holidayOn(on(2027, 1, 1))).toBe('Winter break');
+    expect(holidayOn(on(2027, 1, 1))).toBeNull(); // DJSCE term begins
     expect(holidayOn(on(2027, 1, 4))).toBeNull();
     expect(holidayOn(on(2027, 1, 26))).toBe('Republic Day');
     expect(holidayOn(on(2027, 3, 22))).toBe('Holi');
@@ -40,7 +40,7 @@ describe('holidays', () => {
   it('lists the coming days off, joining the days of one break', () => {
     const list = upcomingDaysOff(on(2026, 12, 31), [], 3);
     expect(list.map((entry) => [entry.name, entry.from.getDate(), entry.to.getDate()])).toEqual([
-      ['Winter break', 31, 1],
+      ['Winter break', 31, 31],
       ['Republic Day', 26, 26],
       ['Chhatrapati Shivaji Maharaj Jayanti', 19, 19],
     ]);

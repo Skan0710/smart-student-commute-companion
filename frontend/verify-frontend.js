@@ -1162,7 +1162,7 @@ if ((readFile('src/App.jsx') || '').includes("requestedId === 'community' ? 'jou
 
 // The Study Planner is its own screen and plans one day: no AI-written advice
 const studyPage = readFile('src/pages/StudyPlannerPage.jsx') || '';
-if (studyPage.includes('buildDayPlan(') && !studyPage.includes('AiFormattedText') && !(readFile('src/pages/AcademicsPage.jsx') || '').includes("id: 'studyplans'")) {
+if (studyPage.includes('planForDate(') && (readFile('src/utils/savedPlan.js') || '').includes('buildDayPlan(') && !studyPage.includes('AiFormattedText') && !(readFile('src/pages/AcademicsPage.jsx') || '').includes("id: 'studyplans'")) {
   pass('Study Planner is a separate screen that plans one day without AI-written text');
 } else {
   fail('Study Planner is not the separate day-planner screen');
@@ -2309,7 +2309,7 @@ if (
 if (
   navContent &&
   // brand lockup is dropped where the nav pill needs the room; a spacer keeps controls right-aligned on phones
-  navContent.includes('hidden min-[400px]:block lg:hidden min-[1360px]:block') &&
+  navContent.includes('hidden lg:flex') && navContent.includes('hidden min-[1360px]:block') &&
   navContent.includes('flex-1 min-w-0 lg:hidden') &&
   navContent.includes('aria-current')
 ) {

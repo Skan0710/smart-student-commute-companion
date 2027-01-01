@@ -103,6 +103,7 @@ export default function PlannerForm({
   isCommuteSaved = false,
   pickMode = null,
   onTogglePick,
+  mapSlot = null,
 }) {
   const [errors, setErrors] = useState({});
   const [isFiltersOpen, setIsFiltersOpen] = useState(false);
@@ -122,12 +123,12 @@ export default function PlannerForm({
   const validatePlanner = () => {
     const { isValid, errors: validationErrors } = validateForm(formData, {
       origin: [
-        (v) => validateRequired(v, 'Starting area'),
-        (v) => validateText(v, { minLength: 2, maxLength: 120, label: 'Starting area' }),
+        (v) => validateRequired(v) && 'Enter where you’re starting from.',
+        (v) => validateText(v, { minLength: 2, maxLength: 120, label: 'Your starting point' }),
       ],
       destination: [
-        (v) => validateRequired(v, 'College destination'),
-        (v) => validateText(v, { minLength: 2, maxLength: 120, label: 'College destination' }),
+        (v) => validateRequired(v) && 'Enter where you’re going.',
+        (v) => validateText(v, { minLength: 2, maxLength: 120, label: 'Your destination' }),
       ],
       maxBudgetRupees: [
         (v) => validateNumber(v, { min: 5, max: 1500, label: 'Max budget' }),
@@ -243,20 +244,22 @@ export default function PlannerForm({
           <p className="text-[11px] text-slate-600 dark:text-slate-400 mb-1.5" aria-hidden="true">
             {activeField === 'origin' ? 'Popular starting areas' : 'Popular colleges'}
           </p>
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex gap-1.5 overflow-x-auto p-1 -m-1 sm:flex-wrap sm:overflow-visible">
             {suggestions.map(({ label, value }) => (
               <button
                 key={value}
                 type="button"
                 onClick={() => setField(activeField, value)}
                 aria-pressed={formData[activeField] === value}
-                className={pill(formData[activeField] === value)}
+                className={`shrink-0 whitespace-nowrap ${pill(formData[activeField] === value)}`}
               >
                 {label}
               </button>
             ))}
           </div>
         </div>
+
+        {mapSlot}
 
         {/* Arrival time */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 dark:border-slate-800 pt-4">
