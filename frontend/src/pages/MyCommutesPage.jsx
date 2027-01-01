@@ -72,7 +72,7 @@ export default function MyCommutesPage({
         <Bookmark className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0" aria-hidden="true" />
         <span>
           <strong className="text-emerald-700 dark:text-emerald-400">Stored on this device only:</strong> saved commutes keep
-          area-level planner settings (start, destination, modes, budget) — never accounts, tokens, or exact locations.
+          your planner settings (start, destination, modes, budget), including any exact spot you chose — never accounts or tokens.
         </span>
       </div>
 

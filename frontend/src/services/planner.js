@@ -14,6 +14,7 @@
  * carrying user-friendly messages (never stack traces).
  */
 import { planCommute, submitFeedback, fetchCommuteRecommendations } from './api';
+import { placeLabel } from '../utils/pinnedPlace';
 import { readAuthToken } from '../utils/authSession';
 
 const MODE_LABELS = {
@@ -141,7 +142,7 @@ function mapPersonalizedRoute(route, index, { isPrimary = false, tradeOffs = [],
   return {
     id: route.journeyId || route.id || `route-${index + 1}`,
     title: drawn.title || route.title || route.summary || buildRouteTitle(route),
-    subtitle: drawn.subtitle || route.subtitle || [route.origin, route.destination].filter(Boolean).join(' → '),
+    subtitle: drawn.subtitle || route.subtitle || [route.origin, route.destination].filter(Boolean).map(placeLabel).join(' → '),
     origin: route.origin || null,
     destination: route.destination || null,
     primaryMode: route.primaryMode || route.mode || 'transit',

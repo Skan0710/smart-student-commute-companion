@@ -28,6 +28,7 @@ import {
   validateNumber,
   focusFirstInvalid,
 } from '../utils/validation';
+import PlaceField from './PlaceField';
 
 /** Field → DOM id map so the first invalid control receives focus. */
 const FIELD_IDS = {
@@ -122,11 +123,11 @@ export default function PlannerForm({
     const { isValid, errors: validationErrors } = validateForm(formData, {
       origin: [
         (v) => validateRequired(v, 'Starting area'),
-        (v) => validateText(v, { minLength: 2, maxLength: 100, label: 'Starting area' }),
+        (v) => validateText(v, { minLength: 2, maxLength: 120, label: 'Starting area' }),
       ],
       destination: [
         (v) => validateRequired(v, 'College destination'),
-        (v) => validateText(v, { minLength: 2, maxLength: 100, label: 'College destination' }),
+        (v) => validateText(v, { minLength: 2, maxLength: 120, label: 'College destination' }),
       ],
       maxBudgetRupees: [
         (v) => validateNumber(v, { min: 5, max: 1500, label: 'Max budget' }),
@@ -189,16 +190,15 @@ export default function PlannerForm({
           </button>
         )}
       </div>
-      <input
+      <PlaceField
         id={`planner-${field}`}
-        type="text"
         required
         aria-required="true"
         aria-invalid={errors[field] ? 'true' : 'false'}
         aria-describedby={errors[field] ? `planner-${field}-error` : undefined}
         value={formData[field]}
         onFocus={() => setActiveField(field)}
-        onChange={(e) => setField(field, e.target.value)}
+        onChange={(value) => setField(field, value)}
         placeholder={placeholder}
         className={inputClass(errors[field])}
       />
@@ -224,7 +224,7 @@ export default function PlannerForm({
           </div>
 
           <div className="flex-1 min-w-0 space-y-2.5">
-            {renderPlace('origin', 'From', 'Neighbourhood or station')}
+            {renderPlace('origin', 'From', 'Society, area or station')}
             {renderPlace('destination', 'To', 'College')}
           </div>
 

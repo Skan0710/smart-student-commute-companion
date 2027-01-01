@@ -14,6 +14,8 @@ import TripMap from '../components/TripMap';
 import MyCommutesPage from './MyCommutesPage';
 import TransitSearchPage from './TransitSearchPage';
 import LiveAlertsPage from './LiveAlertsPage';
+import { request } from '../services/api';
+import { withPin } from '../utils/pinnedPlace';
 import { Tabs, TabPanel } from '../components/ui';
 
 /**
@@ -135,9 +137,20 @@ export default function PlannerPage({
     if (next && window.innerWidth < 1024) mapRef.current?.scrollIntoView({ block: 'center' });
   };
 
-  const handlePick = (name) => {
-    setFormData((prev) => ({ ...prev, [pickMode]: name }));
+  const handlePick = async (value, spot) => {
+    const field = pickMode;
+    setFormData((prev) => ({ ...prev, [field]: value }));
     setPickMode(null);
+    if (!spot) return;
+    // The spot is already set; this only swaps in the street or building name
+    try {
+      const data = await request(`/places/reverse?lat=${spot.lat}&lon=${spot.lon}`);
+      if (data?.label) {
+        setFormData((prev) => (prev[field] === value ? { ...prev, [field]: withPin(data.label, spot.lat, spot.lon) } : prev));
+      }
+    } catch {
+      // The nearby-area name stays
+    }
   };
 
   const besideMap = showMap && !isMapWide;

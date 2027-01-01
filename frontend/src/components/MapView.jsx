@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, Polyline, Circle, CircleMarker, Tooltip, useMap, useMapEvents } from 'react-leaflet';
+import { inRegion, placeLabel, splitPin, withPin } from '../utils/pinnedPlace';
 import L from 'leaflet';
 import PLACES from '../data/places.json';
 
@@ -168,6 +169,23 @@ export function locateArea(area) {
   return best?.place || null;
 }
 
+const AREA_FILLER = new Set(['station', 'stn', 'railway', 'metro', 'terminus', 'east', 'west', 'e', 'w', 'mumbai', 'navi', 'thane', 'maharashtra', 'india', 'college', 'of', 'engineering', 'institute', 'campus', 'the']);
+
+/**
+ * The point for a trip end: its pinned spot, or a known place when the text names
+ * nothing else. A society beside a known area gets no pin until it is planned.
+ */
+export function resolveTripPoint(value) {
+  if (typeof value !== 'string') return resolvePoint(value);
+  const { label, lat, lon } = splitPin(value);
+  if (lat !== undefined) return [lat, lon];
+  const place = locateArea(label);
+  if (!place) return null;
+  let rest = ` ${words(label)} `;
+  for (const { name } of [...ALIASES].sort((a, b) => b.name.length - a.name.length)) rest = rest.replace(` ${name} `, ' ');
+  return rest.split(' ').every((word) => !word || AREA_FILLER.has(word)) ? [place.lat, place.lon] : null;
+}
+
 /** The known place closest to a clicked point. */
 export function nearestArea({ lat, lng }) {
   const shrink = Math.cos((lat * Math.PI) / 180);
@@ -271,10 +289,16 @@ function FitBoundsToRoutes({ bounds }) {
   return null;
 }
 
-// While picking, every known area is a target and a click anywhere snaps to the nearest one
+// While picking, a click marks exactly that spot; the dots are shortcuts to known areas
 function PickLayer({ onPick }) {
   const map = useMapEvents({
-    click: (event) => onPick(nearestArea(event.latlng).label),
+    click: ({ latlng }) => {
+      if (!inRegion(latlng.lat, latlng.lng)) return;
+      onPick(withPin(`Pinned spot near ${nearestArea(latlng).label}`, latlng.lat, latlng.lng), {
+        lat: latlng.lat,
+        lon: latlng.lng
+      });
+    },
   });
   useEffect(() => {
     const container = map.getContainer();
@@ -288,7 +312,7 @@ function PickLayer({ onPick }) {
     <CircleMarker
       key={entry.label}
       center={[entry.lat, entry.lon]}
-      radius={7}
+      radius={6}
       bubblingMouseEvents={false}
       pathOptions={{ color: '#ffffff', weight: 2, fillColor: '#2563eb', fillOpacity: 0.95 }}
       eventHandlers={{ click: () => onPick(entry.label) }}
@@ -338,18 +362,20 @@ export default function MapView({
   }, [allRoutes, selectedRouteId]);
 
   const placeName = (value) => (typeof value === 'string' ? value : value?.display_name || '');
-  const originName = (showDraft && draftOrigin !== undefined
+  const originText = (showDraft && draftOrigin !== undefined
     ? draftOrigin
     : placeName(planResult?.query?.origin || selectedRoute?.origin)) || '';
-  const destName = (showDraft && draftDestination !== undefined
+  const destText = (showDraft && draftDestination !== undefined
     ? draftDestination
     : placeName(planResult?.query?.destination || selectedRoute?.destination)) || '';
 
   // A planned trip has exact coordinates; a half-typed one only has an area name.
   // Keyed by coordinates so typing does not re-fit the map until the place changes.
   const planned = showDraft ? null : planResult?.query;
-  const originKey = (resolvePoint(planned?.origin) || resolvePoint(originName))?.join(',') || '';
-  const destKey = (resolvePoint(planned?.destination) || resolvePoint(destName))?.join(',') || '';
+  const originKey = (resolveTripPoint(planned?.origin) || resolveTripPoint(originText))?.join(',') || '';
+  const destKey = (resolveTripPoint(planned?.destination) || resolveTripPoint(destText))?.join(',') || '';
+  const originName = placeLabel(originText);
+  const destName = placeLabel(destText);
   const originCoord = useMemo(() => (originKey ? originKey.split(',').map(Number) : null), [originKey]);
   const destCoord = useMemo(() => (destKey ? destKey.split(',').map(Number) : null), [destKey]);
 

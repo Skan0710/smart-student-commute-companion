@@ -14,6 +14,7 @@ import {
 import { ErrorState, ProgressBar, ComparisonBars, RouteBadge, TradeoffPill } from './ui';
 import { staggerRouteCards } from '../utils/motion';
 import { buildOsmDirectionsUrl } from '../utils/mapLinks';
+import TripCheck from './TripCheck';
 
 const SORTS = [
   { id: 'best', label: 'Best', key: null },
@@ -188,7 +189,7 @@ function RouteDetail({ route, isBest, aiReasoning, allRoutes, maxBudgetRupees, d
           >
             Road directions on OpenStreetMap
             <ExternalLink className="w-3 h-3" aria-hidden="true" />
-            <span className="sr-only">(opens in a new tab; uses approximate area-level points)</span>
+            <span className="sr-only">(opens in a new tab; uses the points of this trip)</span>
           </a>
         ) : <span />}
         <button
@@ -200,6 +201,8 @@ function RouteDetail({ route, isBest, aiReasoning, allRoutes, maxBudgetRupees, d
           Rate this route
         </button>
       </div>
+
+      <TripCheck route={route} />
     </div>
   );
 }

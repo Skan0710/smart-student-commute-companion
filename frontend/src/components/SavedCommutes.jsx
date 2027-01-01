@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { Badge, DataCard, MetaList, MetaRow, ConfirmDialog, Button } from './ui';
 import { commuteSignature } from '../utils/uiPreferences';
+import { placeLabel } from '../utils/pinnedPlace';
 
 /**
  * Human labels for planner values (kept in sync with PlannerForm).
@@ -74,7 +75,7 @@ export default function SavedCommutes({
         {commutes.map((commute) => {
           const isActive = Boolean(activeSignature) && activeSignature === commuteSignature(commute);
           const savedLabel = formatSavedDate(commute.savedAt);
-          const removalLabel = `Remove saved commute from ${commute.origin} to ${commute.destination}`;
+          const removalLabel = `Remove saved commute from ${placeLabel(commute.origin)} to ${placeLabel(commute.destination)}`;
 
           return (
             <li key={commute.id}>
@@ -92,10 +93,10 @@ export default function SavedCommutes({
                 }
                 title={
                   <span>
-                    {commute.origin}
+                    {placeLabel(commute.origin)}
                     <span aria-hidden="true"> → </span>
                     <span className="sr-only">to </span>
-                    {commute.destination}
+                    {placeLabel(commute.destination)}
                   </span>
                 }
               >
@@ -130,7 +131,7 @@ export default function SavedCommutes({
                     icon={<Sparkles />}
                     disabled={isPlanning}
                     onClick={() => onPlanCommute(commute)}
-                    aria-label={`Plan commute from ${commute.origin} to ${commute.destination}`}
+                    aria-label={`Plan commute from ${placeLabel(commute.origin)} to ${placeLabel(commute.destination)}`}
                   >
                     Plan this commute
                   </Button>
@@ -160,7 +161,7 @@ export default function SavedCommutes({
         title="Remove saved commute?"
         message={
           pendingRemoval
-            ? `"${pendingRemoval.origin} → ${pendingRemoval.destination}" will be removed from this device. You can save it again at any time from the planner.`
+            ? `"${placeLabel(pendingRemoval.origin)} → ${placeLabel(pendingRemoval.destination)}" will be removed from this device. You can save it again at any time from the planner.`
             : ''
         }
         confirmLabel="Remove"

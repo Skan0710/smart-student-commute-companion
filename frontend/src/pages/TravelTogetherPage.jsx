@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Search as SearchIcon, RefreshCw, Users, Route } from 'lucide-react';
 import TravelTogether from '../components/TravelTogether';
 import MatchedJourneys from '../components/MatchedJourneys';
@@ -37,9 +37,17 @@ export default function TravelTogetherPage({
   const [availability, setAvailability] = useState('all');
   const [sortBy, setSortBy] = useState('departure');
 
+  // Rides that have left drop off the list, also while the page stays open
+  const [now, setNow] = useState(Date.now);
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(Date.now()), 60000);
+    return () => window.clearInterval(timer);
+  }, []);
+  const openGroups = useMemo(() => groups.filter((g) => !g.expires_at || g.expires_at > now), [groups, now]);
+
   const visibleGroups = useMemo(
     () =>
-      applyListControls(groups, {
+      applyListControls(openGroups, {
         query,
         queryFields: ['origin_area', 'destination_college', 'notes', 'creator_pseudonym'],
         filters: {},
@@ -56,7 +64,7 @@ export default function TravelTogetherPage({
         if (availability === 'full') return isFull;
         return true;
       }),
-    [groups, query, availability, sortBy]
+    [openGroups, query, availability, sortBy]
   );
 
   const activeFilters = buildActiveFilters(
@@ -71,7 +79,7 @@ export default function TravelTogetherPage({
     setAvailability('all');
   };
 
-  const showNoMatches = !isLoading && !loadError && groups.length > 0 && visibleGroups.length === 0;
+  const showNoMatches = !isLoading && !loadError && openGroups.length > 0 && visibleGroups.length === 0;
 
   return (
     <div className="space-y-5">

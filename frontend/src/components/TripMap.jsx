@@ -47,7 +47,7 @@ export default function TripMap({
       <div className="absolute top-3 left-14 right-14 z-[1000] flex justify-center pointer-events-none">
         {pickMode ? (
           <div className="pointer-events-auto flex items-center gap-2 rounded-full bg-blue-700 text-white text-xs font-bold pl-4 pr-1.5 py-1.5 shadow-lg" role="status">
-            Click your {pickMode === 'origin' ? 'starting area' : 'college area'}
+            Click the exact spot {pickMode === 'origin' ? 'you start from' : 'you’re going to'}
             <button
               type="button"
               onClick={onCancelPick}
