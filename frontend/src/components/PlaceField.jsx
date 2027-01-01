@@ -11,6 +11,7 @@ export default function PlaceField({ id, value, onChange, onFocus, className, ..
   const [isOpen, setIsOpen] = useState(false);
   const [active, setActive] = useState(-1);
   const [query, setQuery] = useState('');
+  const [searched, setSearched] = useState(''); // the words the results belong to
   const latest = useRef('');
 
   // Only what the student types is searched, not a value set by a chip or the map
@@ -25,6 +26,7 @@ export default function PlaceField({ id, value, onChange, onFocus, className, ..
         const data = await request(`/places/search?q=${encodeURIComponent(query.trim())}`);
         if (latest.current !== query) return;
         setResults(data?.results || []);
+        setSearched(query);
         setActive(-1);
       } catch {
         setResults([]);
@@ -34,6 +36,9 @@ export default function PlaceField({ id, value, onChange, onFocus, className, ..
   }, [query]);
 
   const open = isOpen && results.length > 0;
+  // Only while the box still holds the words that were searched
+  const isCurrent = query.trim().length >= 3 && searched === query && placeLabel(value) === query;
+  const noMatch = isCurrent && results.length === 0;
   const close = () => {
     setIsOpen(false);
     setActive(-1);
@@ -112,6 +117,11 @@ export default function PlaceField({ id, value, onChange, onFocus, className, ..
           </li>
         ))}
       </ul>
+      <p role="status" className={noMatch ? 'mt-1 text-xs text-slate-700 dark:text-slate-300' : 'sr-only'}>
+        {noMatch
+          ? 'No places found. Try a nearby landmark, or use “Pick on map”.'
+          : isCurrent ? `${results.length} place${results.length === 1 ? '' : 's'} found` : ''}
+      </p>
       {splitPin(value).lat !== undefined && (
         <p className="mt-1 inline-flex items-center gap-1 text-[11px] text-emerald-700 dark:text-emerald-400">
           <MapPin className="w-3 h-3" aria-hidden="true" />

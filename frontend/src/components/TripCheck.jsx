@@ -55,7 +55,7 @@ export default function TripCheck({ route }) {
           onClick={() => setIsOpen((open) => !open)}
           className={`${button} -ml-3 text-blue-700 dark:text-blue-300 hover:underline`}
         >
-          Took this trip? Check our fare and time
+          Took this trip? Tell us what you paid
         </button>
       )}
       {isOpen && status?.type !== 'sent' && (

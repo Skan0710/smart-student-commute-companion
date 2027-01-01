@@ -321,11 +321,11 @@ class RecommendationExplanationService {
     if (academicContext?.nextClass && academicContext?.isDestinationMatched) {
       const classTime = academicContext.nextClass.startTimeHHMM;
       if (primary.estimatedArrivalTime && primary.estimatedArrivalTime <= classTime) {
-        clauses.push(`estimated arrival at ${primary.estimatedArrivalTime} before your ${formatTimeAMPM(classTime)} class`);
+        clauses.push(`estimated arrival at ${formatTimeAMPM(primary.estimatedArrivalTime)} before your ${formatTimeAMPM(classTime)} class`);
       }
     } else if (targetArrivalTime && primary.estimatedArrivalTime) {
       if (primary.estimatedArrivalTime <= targetArrivalTime) {
-        clauses.push(`on-time arrival at ${primary.estimatedArrivalTime} (before your ${targetArrivalTime} deadline)`);
+        clauses.push(`on-time arrival at ${formatTimeAMPM(primary.estimatedArrivalTime)} (before your ${formatTimeAMPM(targetArrivalTime)} deadline)`);
       }
     }
 

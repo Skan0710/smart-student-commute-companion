@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { ErrorState, ProgressBar, ComparisonBars, RouteBadge, TradeoffPill } from './ui';
 import { staggerRouteCards } from '../utils/motion';
+import { formatClockTime } from '../utils/formatters';
 import { buildOsmDirectionsUrl } from '../utils/mapLinks';
 import TripCheck from './TripCheck';
 
@@ -207,6 +208,9 @@ function RouteDetail({ route, isBest, aiReasoning, allRoutes, maxBudgetRupees, d
   );
 }
 
+/** "22:45" as the rest of the app writes it: "10:45 PM". */
+const clockText = (time) => formatClockTime(new Date(`2000-01-01T${time}`).getTime()) || time;
+
 export default function RouteResults({
   planResult,
   selectedRouteId,
@@ -304,13 +308,21 @@ export default function RouteResults({
         <div className="bg-blue-50/70 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900/50 rounded-xl p-3 text-xs flex items-center gap-2 text-blue-900 dark:text-blue-300">
           <Info className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>
-            Timed for <strong>{scheduleContext.eventTitle || 'class'}</strong> starting at{' '}
-            {scheduleContext.eventStartTime || scheduleContext.targetArrivalTime}
+            {scheduleContext.eventStartTime ? (
+              <>
+                Timed for <strong>{scheduleContext.eventTitle || 'class'}</strong> at {clockText(scheduleContext.eventStartTime)}
+              </>
+            ) : (
+              <>Timed to arrive by {clockText(scheduleContext.targetArrivalTime)}</>
+            )}
             {scheduleContext.isExamDay ? ' (includes a 20 minute exam buffer)' : ''}
           </span>
         </div>
       )}
 
+      {allRoutes.some((route) => route.legs?.some((leg) => leg.fareApprox)) && (
+        <p className="text-xs text-slate-600 dark:text-slate-400">≈ means the fare is estimated.</p>
+      )}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
           {allRoutes.length} route option{allRoutes.length === 1 ? '' : 's'}

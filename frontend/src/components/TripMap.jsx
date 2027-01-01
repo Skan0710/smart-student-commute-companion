@@ -48,6 +48,7 @@ export default function TripMap({
         {pickMode ? (
           <div className="pointer-events-auto flex items-center gap-2 rounded-full bg-blue-700 text-white text-xs font-bold pl-4 pr-1.5 py-1.5 shadow-lg" role="status">
             Click the exact spot {pickMode === 'origin' ? 'you start from' : 'you’re going to'}
+            <span className="hidden lg:inline">or press Enter for the map’s centre</span>
             <button
               type="button"
               onClick={onCancelPick}

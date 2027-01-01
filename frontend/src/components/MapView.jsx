@@ -291,20 +291,43 @@ function FitBoundsToRoutes({ bounds }) {
 
 // While picking, a click marks exactly that spot; the dots are shortcuts to known areas
 function PickLayer({ onPick }) {
+  const pickRef = useRef(null);
+  const pickAt = (latlng) => {
+    if (!inRegion(latlng.lat, latlng.lng)) return;
+    onPick(withPin(`Pinned spot near ${nearestArea(latlng).label}`, latlng.lat, latlng.lng), {
+      lat: latlng.lat,
+      lon: latlng.lng
+    });
+  };
+  pickRef.current = pickAt;
   const map = useMapEvents({
-    click: ({ latlng }) => {
-      if (!inRegion(latlng.lat, latlng.lng)) return;
-      onPick(withPin(`Pinned spot near ${nearestArea(latlng).label}`, latlng.lat, latlng.lng), {
-        lat: latlng.lat,
-        lon: latlng.lng
-      });
-    },
+    click: ({ latlng }) => pickAt(latlng),
   });
   useEffect(() => {
     const container = map.getContainer();
     container.style.cursor = 'crosshair';
+    // Without a mouse: the arrow keys move the map and Enter picks its centre
+    const crosshair = document.createElement('span');
+    crosshair.className = 'pick-crosshair';
+    crosshair.setAttribute('aria-hidden', 'true');
+    crosshair.textContent = '+';
+    container.appendChild(crosshair);
+    container.setAttribute('role', 'application');
+    container.setAttribute('aria-label', 'Map. Move it with the arrow keys, then press Enter to pick the centre.');
+    const onKeyDown = (event) => {
+      if (event.key !== 'Enter' || event.repeat || event.target !== container) return;
+      event.preventDefault();
+      pickRef.current(map.getCenter());
+    };
+    container.addEventListener('keydown', onKeyDown);
+    // A student who started picking from the keyboard lands on the map
+    if (document.activeElement?.matches(':focus-visible')) container.focus();
     return () => {
       container.style.cursor = '';
+      crosshair.remove();
+      container.removeAttribute('role');
+      container.removeAttribute('aria-label');
+      container.removeEventListener('keydown', onKeyDown);
     };
   }, [map]);
 
