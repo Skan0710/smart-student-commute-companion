@@ -33,6 +33,8 @@ import {
 } from '../services/academics';
 import useAsyncResource from '../hooks/useAsyncResource';
 import TimetableScannerModal from '../components/TimetableScannerModal';
+import DaysOffPanel from '../components/DaysOffPanel';
+import { holidayOn, isCalledOff } from '../utils/holidays';
 import GoalsPanel from '../components/GoalsPanel';
 import TeamsImportModal from '../components/TeamsImportModal';
 import { loadGoals } from '../services/communityGoals';
@@ -188,6 +190,13 @@ export default function AcademicsPage({
       return evDay.toLowerCase() === selectedScheduleDay.toLowerCase();
     });
   }, [events, selectedScheduleDay]);
+
+  // The list is the weekly timetable; a holiday is judged on the coming date of the chosen weekday
+  const markers = data?.markers || [];
+  const selectedDate = new Date();
+  selectedDate.setDate(selectedDate.getDate() +
+    ((SCHEDULE_DAYS.indexOf(selectedScheduleDay) - SCHEDULE_DAYS.indexOf(todayDayName) + 7) % 7));
+  const selectedHoliday = holidayOn(selectedDate, markers);
 
   const dayClassCounts = React.useMemo(() => {
     const counts = {};
@@ -747,7 +756,9 @@ export default function AcademicsPage({
                       <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
                         <span>{selectedScheduleDay === todayDayName ? "Today's Schedule" : `${selectedScheduleDay}'s Schedule`}</span>
                         <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-300">
-                          {filteredScheduleEvents.length} class{filteredScheduleEvents.length === 1 ? '' : 'es'}
+                          {selectedHoliday
+                            ? 'Holiday'
+                            : `${filteredScheduleEvents.length} class${filteredScheduleEvents.length === 1 ? '' : 'es'}`}
                         </span>
                       </h2>
                     </div>
@@ -792,6 +803,13 @@ export default function AcademicsPage({
                     })}
                   </div>
 
+                  {selectedHoliday && (
+                    <p className="text-sm text-amber-900 dark:text-amber-200 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 px-4 py-3">
+                      <strong>{selectedHoliday}.</strong> No lectures on{' '}
+                      {selectedDate.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' })}.
+                    </p>
+                  )}
+
                   {filteredScheduleEvents.length === 0 ? (
                     <p className="text-sm text-slate-600 dark:text-slate-400 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-dashed border-slate-300 dark:border-slate-700 px-4 py-5">
                       No classes scheduled for {selectedScheduleDay}.
@@ -799,10 +817,17 @@ export default function AcademicsPage({
                   ) : (
                     <ul className="space-y-3 list-none">
                       {filteredScheduleEvents.map((event) => (
-                        <li key={event.id} className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-3">
-                          <div className="space-y-1 min-w-0">
-                            <div className="font-bold text-sm text-slate-900 dark:text-slate-100">{event.title}</div>
+                        <li key={event.id} className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-3">
+                          <div className="space-y-1 min-w-0 flex-1 basis-40">
+                            <div className={`font-bold text-sm ${
+                              isCalledOff(event, selectedDate, markers)
+                                ? 'line-through text-slate-600 dark:text-slate-400'
+                                : 'text-slate-900 dark:text-slate-100'
+                            }`}>{event.title}</div>
                             {event.location && <div className="text-xs text-slate-600 dark:text-slate-400">{event.location}</div>}
+                            {isCalledOff(event, selectedDate, markers) && (
+                              <div className="text-xs font-semibold text-amber-800 dark:text-amber-300">Not held · holiday</div>
+                            )}
                           </div>
                           <div className="flex items-center gap-1.5 shrink-0">
                             <span className="px-3 py-1 rounded-xl text-xs font-bold bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-300">
@@ -828,6 +853,10 @@ export default function AcademicsPage({
 
                 <GoalsPanel goalsRes={goalsRes} onNotify={onNotify} className={CARD_SURFACE} />
               </div>
+
+              {data && (
+                <DaysOffPanel markers={markers} canEdit={canEdit} onChanged={hub.load} onNotify={onNotify} className={CARD_SURFACE} />
+              )}
             </TabPanel>
           )}
 

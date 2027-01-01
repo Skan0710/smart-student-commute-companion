@@ -32,7 +32,7 @@ export const PAGES = {
     path: '/',
     title: 'Mumbai & Navi Mumbai Commutes | Smart Student Companion',
     description:
-      'Plan college commutes across Mumbai and Navi Mumbai by train, metro and bus. Compare routes with weather and live student reports, using area names only.',
+      'Plan college commutes across Mumbai and Navi Mumbai by train, metro and bus. Compare routes with weather and live student reports.',
   },
   about: {
     id: 'about',

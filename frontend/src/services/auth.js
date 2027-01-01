@@ -180,7 +180,11 @@ export async function registerAccount(payload) {
  */
 export async function fetchCurrentUser() {
   const stored = readAuthSession();
-  if (!stored?.token) return null;
+  if (!stored?.token) {
+    // A sign-out made while offline still has to reach the server
+    if (localStorage.getItem(PENDING_SIGN_OUT_KEY)) endServerSession();
+    return null;
+  }
 
   try {
     const data = await request('/auth/me');
@@ -193,7 +197,8 @@ export async function fetchCurrentUser() {
     }
 
     // Refresh the cached profile with the server's authoritative copy.
-    writeAuthSession({ token: stored.token, user: data.user });
+    // A bearer session comes back renewed; a cookie one is renewed by the server
+    writeAuthSession({ token: data.token || stored.token, user: data.user });
     return readAuthSession();
   } catch (err) {
     if (err instanceof FrontendApiError && (err.status === 401 || err.status === 404)) {
@@ -275,7 +280,17 @@ async function storeSession(data) {
 export function signOut() {
   // Sent first, while the token is still here to be revoked. The device is
   // signed out even if the request fails.
-  request('/auth/logout', { method: 'POST', body: '{}' }).catch(() => {});
+  endServerSession();
   clearAuthSession();
   return null;
+}
+
+// Sessions last until signed out, so an unsent sign-out is kept and retried
+const PENDING_SIGN_OUT_KEY = 'smart_commute_pending_sign_out';
+
+function endServerSession() {
+  localStorage.setItem(PENDING_SIGN_OUT_KEY, '1');
+  request('/auth/logout', { method: 'POST', body: '{}' })
+    .then(() => localStorage.removeItem(PENDING_SIGN_OUT_KEY))
+    .catch(() => {});
 }

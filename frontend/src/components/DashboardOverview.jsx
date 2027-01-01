@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { Alert, Button, StatTile } from './ui';
 import { loadTodaySchedule } from '../services/academics';
+import { holidayOn } from '../utils/holidays';
 
 /**
  * DashboardOverview - Student dashboard summary for the main screen
@@ -56,10 +57,11 @@ export default function DashboardOverview({
   }, []);
 
   const now = Date.now();
-  const nextClass =
-    timetable.events.find((event) => Number.isFinite(event.startTime) && event.startTime >= now) ||
-    timetable.events[0] ||
-    null;
+  const nextClass = timetable.events.find((event) => Number.isFinite(event.startTime) && event.startTime >= now) || null;
+  const holiday = holidayOn(new Date(), timetable.markers);
+  const noClassText = holiday
+    ? `Holiday: ${holiday}. No lectures today.`
+    : timetable.events.length ? 'No more classes today.' : 'No classes scheduled today.';
 
   return (
     <section aria-label="Commute dashboard" className="space-y-4 font-sans">
@@ -173,7 +175,7 @@ export default function DashboardOverview({
               ) : timetable.status === 'error' ? (
                 <p className="font-semibold text-slate-600 dark:text-slate-400">Couldn&rsquo;t load today&rsquo;s timetable.</p>
               ) : timetable.isSignedIn ? (
-                <p className="font-semibold text-slate-800 dark:text-slate-200">No classes scheduled today.</p>
+                <p className="font-semibold text-slate-800 dark:text-slate-200">{noClassText}</p>
               ) : (
                 <>
                   <p className="font-semibold text-slate-800 dark:text-slate-200">Sync your timetable</p>

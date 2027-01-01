@@ -412,6 +412,14 @@ export async function submitFeedback(feedbackData) {
   });
 }
 
+/**
+ * Report what a public transport trip really cost and how long it took
+ * @param {Object} check - { trip, shownFare, paidFare, shownMinutes, tookMinutes }
+ */
+export async function submitTripCheck(check) {
+  return request('/trip-checks', { method: 'POST', body: JSON.stringify(check) });
+}
+
 /** Reset the demo environment to baseline state */
 export async function resetDemoState() {
   return request('/demo/reset', {

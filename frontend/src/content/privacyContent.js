@@ -10,7 +10,7 @@
  */
 
 /** Date this text was last reviewed against the code. */
-export const PRIVACY_LAST_UPDATED = '28 December 2026';
+export const PRIVACY_LAST_UPDATED = '31 December 2026';
 
 /**
  * Third parties the app talks to, split by who makes the request.
@@ -23,7 +23,8 @@ export const THIRD_PARTIES = {
     { name: 'unpkg (Leaflet stylesheet)', purpose: 'style the map', receives: 'your IP address and browser details', code: 'unpkg.com/leaflet' },
   ],
   fromServer: [
-    { name: 'OpenStreetMap Nominatim', purpose: 'turn the area and college names you type into map coordinates', receives: 'the place text you entered (not your account details)', code: 'nominatim.openstreetmap.org' },
+    { name: 'OpenStreetMap Nominatim', purpose: 'turn the places you type into map coordinates, and name a spot you click on the map', receives: 'the place text you entered or the spot you clicked (not your account details)', code: 'nominatim.openstreetmap.org' },
+    { name: 'Photon by komoot', purpose: 'suggest matching places while you type in From and To', receives: 'the text typed so far, sent by our server (not your account details)', code: 'photon.komoot.io' },
     { name: 'OSRM (Open Source Routing Machine)', purpose: 'draw road routes', receives: 'the coordinates of your trip and of the stops along it', code: 'router.project-osrm.org' },
     { name: 'FOSSGIS OpenStreetMap routing', purpose: 'draw walking paths', receives: 'the coordinates where each walk starts and ends', code: 'routing.openstreetmap.de' },
     { name: 'Open-Meteo', purpose: 'fetch weather and rain forecasts', receives: 'area coordinates', code: 'api.open-meteo.com' },
@@ -39,6 +40,7 @@ export const THIRD_PARTIES = {
 /** Browser storage the app uses, with what each holds. */
 export const DEVICE_STORAGE = [
   { key: 'smart_commute_auth_session', holds: 'your profile and a marker that you are signed in (the sign-in token itself is kept in an HttpOnly cookie that page scripts cannot read)' },
+  { key: 'smart_commute_pending_sign_out', holds: 'a note that a sign-out still has to reach the server, if you signed out while offline' },
   { key: 'smart_commute_user_token', holds: 'a random anonymous identifier used when you vote on community reports' },
   { key: 'smart_commute_saved_commutes', holds: 'commutes you saved' },
   { key: 'smart_commute_profile_', holds: 'details you add on this device, such as department, home station and your study planner answers' },
@@ -87,7 +89,7 @@ export function getPrivacyPolicy({ analyticsEnabled = false, contactEmail = '' }
         heading: 'The short version',
         items: [
           'You can plan routes, read live alerts and search transit without an account.',
-          'The app does not read your device location. You type an area (for example Andheri East) and your college.',
+          'The app does not read your device location. You type an area (for example Andheri East) and your college. You may instead name your society or building, or click a spot on the map, and then that exact point is used.',
           'Signing in sets one essential session cookie that page scripts cannot read. The app sets no advertising or tracking cookies, and keeps a few settings in your browser storage, which you can clear.',
           'Map, routing and weather services receive place names or coordinates, never your name or email.',
           'Community reports and ride groups are visible to other users under a display name you choose.',
@@ -99,8 +101,8 @@ export function getPrivacyPolicy({ analyticsEnabled = false, contactEmail = '' }
         paragraphs: ['Depending on what you do, the app handles the following.'],
         items: [
           'Account details (optional): your email address, full name and college name. Your password is stored only as a salted scrypt hash, never in readable form. When you set a password, we check it against the Have I Been Pwned list of leaked passwords by sending only the first five characters of its SHA-1 hash, which cannot identify the password. If you sign in with Google, we receive your verified email address and name from Google; your Google password is never shared with us.',
-          'Commute inputs: the starting area, college, departure or arrival time, travel priority, walking tolerance and budget you enter. They are sent to the server to calculate routes. If you are signed in and use personalised features, commute preferences and related records are stored with your account.',
-          'Community content: live reports (area, travel mode, message and the display name you choose), ride groups (areas, departure time, notes and display name) and route feedback (useful or not, tags and an optional comment). Reports and groups are visible to other users. Feedback is stored without your name or email. If you are signed in when you post a report or group, the server records your account as its owner so only you (or an administrator) can change or delete it.',
+          'Commute inputs: the starting place (which can be an exact spot, if you chose one), college, departure or arrival time, travel priority, walking tolerance and budget you enter. They are sent to the server to calculate routes. If you are signed in and use personalised features, commute preferences and related records are stored with your account.',
+          'Community content: live reports (area, travel mode, message and the display name you choose), ride groups (areas, departure time, notes and display name) and route feedback (useful or not, tags and an optional comment). Reports and groups are visible to other users. Feedback is stored without your name or email. If you use "Took this trip?", the two stations or stops, the route, the fare and time shown and the figures you enter are stored, also without your name. If you are signed in when you post a report or group, the server records your account as its owner so only you (or an administrator) can change or delete it.',
           'Technical information: your IP address is used briefly to limit abuse. When you vote on a report, a random browser identifier is stored as the vote key; if your browser does not provide one, your IP address may be used instead.',
         ],
       },
@@ -116,7 +118,7 @@ export function getPrivacyPolicy({ analyticsEnabled = false, contactEmail = '' }
         id: 'cookies',
         heading: 'Cookies',
         paragraphs: [
-          'When you sign in, the server sets a single strictly necessary cookie named sc_session. It holds your signed session token, is marked HttpOnly (page scripts, including any injected script, cannot read it), is sent only to this site, is marked Secure on HTTPS, and expires after 24 hours or when you sign out. It is not used for tracking or advertising, and no cookie is set if you never sign in.',
+          'When you sign in, the server sets a single strictly necessary cookie named sc_session. It holds your signed session token, is marked HttpOnly (page scripts, including any injected script, cannot read it), is sent only to this site, is marked Secure on HTTPS, and lasts until you sign out. It is renewed when you open the app, and lapses only if you do not open it for over a year. It is not used for tracking or advertising, and no cookie is set if you never sign in.',
         ],
       },
       {

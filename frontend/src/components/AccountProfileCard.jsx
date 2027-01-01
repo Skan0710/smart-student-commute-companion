@@ -95,18 +95,18 @@ function readValues(user) {
 
 /** How much of the profile is filled in, drawn as a ring. */
 function CompletionRing({ done, total }) {
-  const radius = 26;
+  const radius = 27;
   const length = 2 * Math.PI * radius;
   return (
     <span className="relative inline-flex w-16 h-16 shrink-0 items-center justify-center">
       <svg viewBox="0 0 64 64" className="absolute inset-0 -rotate-90" aria-hidden="true">
-        <circle cx="32" cy="32" r={radius} fill="none" strokeWidth="6" stroke="rgba(255,255,255,0.2)" />
+        <circle cx="32" cy="32" r={radius} fill="none" strokeWidth="5" stroke="rgba(255,255,255,0.2)" />
         <circle
           cx="32"
           cy="32"
           r={radius}
           fill="none"
-          strokeWidth="6"
+          strokeWidth="5"
           strokeLinecap="round"
           stroke="#ffffff"
           strokeDasharray={length}
@@ -114,7 +114,7 @@ function CompletionRing({ done, total }) {
           className="transition-[stroke-dashoffset] duration-700"
         />
       </svg>
-      <span className="text-sm font-extrabold tabular-nums text-white">{Math.round((done / total) * 100)}%</span>
+      <span className="text-xs font-extrabold tabular-nums text-white">{Math.round((done / total) * 100)}%</span>
     </span>
   );
 }

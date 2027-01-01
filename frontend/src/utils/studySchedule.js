@@ -8,6 +8,7 @@
  */
 
 import { subjectOfTitle, subjectKey } from './scheduleCourses';
+import { holidayOn, isCalledOff } from './holidays';
 
 const BLOCK = 50;
 const SHORTEST = 25;
@@ -49,7 +50,7 @@ const roundDown = (minutes, step) => Math.floor(minutes / step) * step;
 const dayNumber = (date) => Math.round(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000);
 
 /** The saved events that fall on this date, as times of day. */
-function eventsOn(events, date) {
+function eventsOn(events, date, markers) {
   return events.flatMap((event) => {
     const start = new Date(event.startTime ?? NaN);
     const end = new Date(event.endTime ?? NaN);
@@ -57,7 +58,7 @@ function eventsOn(events, date) {
     const here = event.repeatsWeekly
       ? start.getDay() === date.getDay()
       : startOfDay(start).getTime() === date.getTime();
-    if (!here) return [];
+    if (!here || isCalledOff(event, date, markers)) return [];
     const from = minutesInto(start);
     return [{
       from,
@@ -131,6 +132,7 @@ function placeStudy(stretches, wanted) {
  * @param {Object} input
  * @param {Date} input.date - the day to plan
  * @param {Array} input.events - timetable events with startTime, endTime, type, location and repeatsWeekly
+ * @param {Array} [input.markers] - the student's breaks and working holidays
  * @param {Array<{name: string, code?: string}>} input.subjects
  * @param {number} input.sleepHours - per night
  * @param {number} input.travelMinutes - one way between home and college
@@ -139,15 +141,15 @@ function placeStudy(stretches, wanted) {
  * @param {number} [input.studyFrom] - no study before this time, e.g. because it has passed
  */
 export function buildDayPlan({
-  date: chosen, events = [], subjects, sleepHours, travelMinutes, studyHours = null, examAt = null, studyFrom = 0,
+  date: chosen, events = [], markers = [], subjects, sleepHours, travelMinutes, studyHours = null, examAt = null, studyFrom = 0,
 }) {
   const date = startOfDay(chosen);
-  const today = eventsOn(events, date);
+  const today = eventsOn(events, date, markers);
   const lessons = today.filter((event) => event.atCollege);
   const sleepMinutes = Math.round(sleepHours * 60);
   const wake = wakeTime(today, travelMinutes, sleepMinutes);
   // Bedtime follows tomorrow's start, but students are not asleep before 11:30
-  const nextWake = wakeTime(eventsOn(events, addDays(date, 1)), travelMinutes, sleepMinutes);
+  const nextWake = wakeTime(eventsOn(events, addDays(date, 1), markers), travelMinutes, sleepMinutes);
   const bed = Math.min(Math.max(nextWake + MIDNIGHT - sleepMinutes, EARLIEST_BED), MIDNIGHT);
   const sleepTonight = nextWake + MIDNIGHT - bed;
 
@@ -270,6 +272,7 @@ export function buildDayPlan({
   const studyMinutes = study.reduce((sum, item) => sum + (item.kind === 'study' ? item.end - item.start : 0), 0);
   return {
     date,
+    holiday: holidayOn(date, markers),
     wake,
     bed,
     nextWake,

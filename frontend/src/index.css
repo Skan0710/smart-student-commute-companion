@@ -186,7 +186,8 @@ body {
   font-family: var(--font-family-base);
   font-size: 1rem;
   line-height: 1.5;
-  overflow-x: hidden;
+  /* clip, not hidden: hidden would stop sticky elements such as the route map from following */
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

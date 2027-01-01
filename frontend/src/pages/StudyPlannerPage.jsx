@@ -9,6 +9,7 @@ import { readAuthSession } from '../utils/authSession';
 import { formatClockTime } from '../utils/formatters';
 import { readProfileExtras, writeProfileExtras } from '../utils/profileExtras';
 import { tripFromProfile } from '../utils/profileTrip';
+import { placeLabel } from '../utils/pinnedPlace';
 import { addDays, buildDayPlan, minutesInto, readTimeframe, startOfDay } from '../utils/studySchedule';
 import { ErrorState, ListSkeleton, SampleDataBanner } from '../components/ui';
 
@@ -58,6 +59,8 @@ export default function StudyPlannerPage({ onNavigate, onNotify }) {
   const [saved, setSaved] = useState(() => savedAnswers(readProfileExtras(user?.id).planner));
   const [answers, setAnswers] = useState(() => ({ ...EMPTY_ANSWERS, ...saved }));
   const [isEditing, setIsEditing] = useState(!saved);
+  // A student coming back chooses between the plan they have and a new one
+  const [isAsking, setIsAsking] = useState(Boolean(saved));
   const [dayOffset, setDayOffset] = useState(0);
   const [route, setRoute] = useState(null); // { minutes, origin, destination } from the route planner
   const askedRoute = useRef(false);
@@ -139,8 +142,18 @@ export default function StudyPlannerPage({ onNavigate, onNotify }) {
     }
   };
 
+  // Travel and sleep rarely change, so a new plan starts with them filled in
+  const startNewPlan = () => {
+    setAnswers({ ...EMPTY_ANSWERS, travelMinutes: saved.travelMinutes, sleepHours: saved.sleepHours });
+    setIsAsking(false);
+    setIsEditing(true);
+  };
+
   const now = new Date();
   const date = addDays(startOfDay(now), dayOffset);
+  const savedExam = saved && examDate(saved);
+  const examIsOver = Boolean(savedExam) && startOfDay(savedExam) < startOfDay(now);
+  const savedSubjects = saved ? subjects.filter((subject) => !saved.excluded.includes(subject.name)).length : 0;
   let plan = null;
   if (saved && data && !data.isSample) {
     const exam = examDate(saved);
@@ -149,6 +162,7 @@ export default function StudyPlannerPage({ onNavigate, onNotify }) {
     plan = buildDayPlan({
       date,
       events: data.events,
+      markers: data.markers,
       subjects: subjects.filter((subject) => !saved.excluded.includes(subject.name)),
       sleepHours: Number(saved.sleepHours),
       travelMinutes: Number(saved.travelMinutes),
@@ -170,7 +184,7 @@ export default function StudyPlannerPage({ onNavigate, onNotify }) {
             Your day from waking up to sleep: meals, travel, classes, self-study and breaks.
           </p>
         </div>
-        {saved && !isEditing && (
+        {saved && !isEditing && !isAsking && (
           <button
             type="button"
             onClick={() => setIsEditing(true)}
@@ -196,6 +210,41 @@ export default function StudyPlannerPage({ onNavigate, onNotify }) {
 
       {data?.isSample && (
         <SampleDataBanner onSignIn={() => onNavigate?.('account')} what="courses and timetable" />
+      )}
+
+      {data && !data.isSample && isAsking && (
+        <section aria-labelledby="planner-choice" className={`p-5 sm:p-8 rounded-3xl ${CARD_SURFACE} space-y-4 max-w-3xl mx-auto`}>
+          <div className="space-y-1">
+            <h2 id="planner-choice" className="text-lg font-extrabold text-slate-900 dark:text-white">
+              Use your existing plan or make a new one?
+            </h2>
+            <p className="text-sm text-slate-600 dark:text-slate-400">
+              Your plan was made on {dayName(new Date(saved.madeAt))}: {savedSubjects} subject{savedSubjects === 1 ? '' : 's'},{' '}
+              {savedExam ? `exam on ${dayName(savedExam)}` : 'no exam'}.
+            </p>
+            {examIsOver && (
+              <p className="text-sm font-medium text-amber-800 dark:text-amber-300">
+                That exam date has passed, so a new plan is a good idea.
+              </p>
+            )}
+          </div>
+          <div className="flex flex-col sm:flex-row gap-3">
+            <button
+              type="button"
+              onClick={() => setIsAsking(false)}
+              className="flex-1 min-h-[48px] px-6 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-sm"
+            >
+              Use existing plan
+            </button>
+            <button
+              type="button"
+              onClick={startNewPlan}
+              className="flex-1 min-h-[48px] px-6 rounded-2xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-extrabold text-sm"
+            >
+              Make a new plan
+            </button>
+          </div>
+        </section>
       )}
 
       {data && isEditing && (
@@ -261,7 +310,7 @@ export default function StudyPlannerPage({ onNavigate, onNotify }) {
                 )}
                 {field.id === 'travel' && route && (
                   <p className="text-xs text-slate-600 dark:text-slate-400">
-                    Route planner: about {route.minutes} min from {route.origin} to {route.destination}.
+                    Route planner: about {route.minutes} min from {placeLabel(route.origin)} to {placeLabel(route.destination)}.
                   </p>
                 )}
               </div>
@@ -326,7 +375,10 @@ export default function StudyPlannerPage({ onNavigate, onNotify }) {
             {saved && (
               <button
                 type="button"
-                onClick={() => setIsEditing(false)}
+                onClick={() => {
+                  setAnswers({ ...EMPTY_ANSWERS, ...saved });
+                  setIsEditing(false);
+                }}
                 className="min-h-[44px] px-4 rounded-2xl text-sm font-bold text-slate-600 dark:text-slate-300 hover:underline"
               >
                 Cancel
@@ -336,7 +388,7 @@ export default function StudyPlannerPage({ onNavigate, onNotify }) {
         </form>
       )}
 
-      {plan && !isEditing && (
+      {plan && !isEditing && !isAsking && (
         <section aria-labelledby="planner-result" className="space-y-4 max-w-3xl mx-auto">
           <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1" role="group" aria-label="Choose a day">
             {Array.from({ length: 7 }, (_, offset) => (
@@ -375,6 +427,12 @@ export default function StudyPlannerPage({ onNavigate, onNotify }) {
                 Only {hoursText(plan.studyMinutes)} of {hoursText(plan.wantedMinutes)} fits {dayOffset === 0 ? 'in what is left of today' : 'on this day'}.
               </p>
             )}
+            {plan.holiday && (
+              <p className="text-sm text-amber-900 dark:text-amber-200 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 px-4 py-3">
+                <strong>Holiday: {plan.holiday}.</strong> No lectures on this day.
+              </p>
+            )}
+
             {plan.warnings.map((warning) => (
               <p key={warning} className="text-sm font-medium text-amber-800 dark:text-amber-300">{warning}</p>
             ))}

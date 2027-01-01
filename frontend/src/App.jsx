@@ -3,6 +3,7 @@ import MainLayout from './layouts/MainLayout';
 import ErrorBoundary from './components/ErrorBoundary';
 import { isArrivalOutdated, nextArrivalTime } from './utils/arrivalTime';
 import { tripFromProfile } from './utils/profileTrip';
+import { placeLabel } from './utils/pinnedPlace';
 import Toast from './components/Toast';
 import NotFound from './components/NotFound';
 import { NAV_ITEMS, SECONDARY_SCREENS } from './components/Navbar';
@@ -1310,7 +1311,7 @@ export default function App() {
     };
     setFormData((prev) => ({ ...prev, ...setup }));
     navigateToScreen('planner');
-    showToast(`Loaded ${commute.origin} → ${commute.destination} into the planner.`, 'info');
+    showToast(`Loaded ${placeLabel(commute.origin)} → ${placeLabel(commute.destination)} into the planner.`, 'info');
     await handlePlan(false, setup);
   };
 

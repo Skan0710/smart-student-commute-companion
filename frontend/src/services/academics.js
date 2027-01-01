@@ -9,6 +9,7 @@ import {
   titleCase,
 } from '../utils/formatters';
 import { coursesFromSchedule } from '../utils/scheduleCourses';
+import { DAY_MARKER_TYPES, holidayOn } from '../utils/holidays';
 
 /**
  * Academics, Courses, Calendar & Study Service
@@ -63,8 +64,8 @@ const SAMPLE_ASSIGNMENTS = [
 ];
 
 const SAMPLE_EVENTS = [
-  { id: 'sample-e1', title: 'Algorithms Lecture & Analysis', time: '09:00 AM – 10:30 AM', location: 'Hall 402', type: 'lecture' },
-  { id: 'sample-e2', title: 'DBMS Practical Lab & Tuning', time: '11:00 AM – 01:00 PM', location: 'Lab 312', type: 'lab' },
+  { id: 'sample-e1', title: 'Algorithms Lecture & Analysis', time: '09:00 AM – 10:30 AM', location: 'Hall 402', type: 'lecture', repeatsWeekly: true },
+  { id: 'sample-e2', title: 'DBMS Practical Lab & Tuning', time: '11:00 AM – 01:00 PM', location: 'Lab 312', type: 'lab', repeatsWeekly: true },
   { id: 'sample-e3', title: 'Peer Study Group: Operating Systems', time: '03:30 PM – 05:00 PM', location: 'Central Library Room 4', type: 'study' },
 ];
 
@@ -154,8 +155,18 @@ function loadTimetableEvents() {
   const end = start.getTime() + 60 * 86400000;
   return request(`/calendar/range?start=${start.getTime()}&end=${end}`).then((res) => {
     const seen = new Set();
-    return (res?.events || []).filter((event) => !seen.has(event.id) && seen.add(event.id));
+    return (res?.events || []).filter(
+      (event) => !DAY_MARKER_TYPES.includes(event.eventType) && !seen.has(event.id) && seen.add(event.id)
+    );
   });
+}
+
+/** The student's own breaks and the listed holidays their college works. */
+async function loadDayMarkers() {
+  const lists = await Promise.all(
+    DAY_MARKER_TYPES.map((type) => request(`/calendar/events?event_type=${type}&limit=50`))
+  );
+  return lists.flatMap((res) => res?.events || []).filter((event) => event.status !== 'cancelled').map(normalizeEvent);
 }
 
 function normalizeEvent(event) {
@@ -239,18 +250,20 @@ export async function loadAcademicHub() {
       courses: SAMPLE_COURSES,
       assignments: SAMPLE_ASSIGNMENTS,
       events: SAMPLE_EVENTS,
+      markers: [],
       resources: SAMPLE_RESOURCES,
       plan: SAMPLE_PLAN,
       isSample: true,
     };
   }
 
-  const [coursesRes, assignmentsRes, timetableEvents, resources, planRes] = await Promise.all([
+  const [coursesRes, assignmentsRes, timetableEvents, resources, planRes, markers] = await Promise.all([
     request(`/academic/courses?limit=${LIST_LIMIT}`),
     request(`/academic/assignments?limit=${LIST_LIMIT}`),
     loadTimetableEvents(),
     loadResources(),
     request('/student/study-plans/current'),
+    loadDayMarkers(),
   ]);
 
   const rawCourses = activeCourses(coursesRes);
@@ -269,6 +282,7 @@ export async function loadAcademicHub() {
       .sort((a, b) => (a.dueDate ?? 0) - (b.dueDate ?? 0))
       .map((assignment) => normalizeAssignment(assignment, courseMap)),
     events: timetableEvents.map(normalizeEvent),
+    markers,
     resources: resources.map((resource) => normalizeResource(resource, courseMap)),
     plan: normalizeStudyPlan(planRes),
     isSample: false,
@@ -285,18 +299,21 @@ export async function loadAcademicSnapshot() {
     return {
       courses: SAMPLE_COURSES,
       assignments: SAMPLE_ASSIGNMENTS,
-      events: SAMPLE_EVENTS,
+      // Even the sample day has no lectures on a holiday
+      events: holidayOn(new Date()) ? [] : SAMPLE_EVENTS,
+      markers: [],
       plan: SAMPLE_PLAN,
       isSample: true,
     };
   }
 
-  const [coursesRes, assignmentsRes, todayRes, planRes, timetableEvents] = await Promise.all([
+  const [coursesRes, assignmentsRes, todayRes, planRes, timetableEvents, markers] = await Promise.all([
     request(`/academic/courses?limit=${LIST_LIMIT}`),
     request(`/academic/assignments?limit=${LIST_LIMIT}`),
     request('/calendar/today'),
     request('/student/study-plans/current'),
     loadTimetableEvents(),
+    loadDayMarkers(),
   ]);
 
   const rawCourses = activeCourses(coursesRes);
@@ -315,6 +332,7 @@ export async function loadAcademicSnapshot() {
       .sort((a, b) => (a.dueDate ?? 0) - (b.dueDate ?? 0))
       .map((assignment) => normalizeAssignment(assignment, courseMap)),
     events: (todayRes?.events || []).map(normalizeEvent),
+    markers,
     plan: normalizeStudyPlan(planRes),
     isSample: false,
   };
@@ -324,12 +342,12 @@ export async function loadAcademicSnapshot() {
  * Today's timetable only (used by the commute planner's "next class" card).
  * Guests get no events — the planner shows a sign-in hint instead of a made-up class.
  *
- * @returns {Promise<{events: Array, isSignedIn: boolean}>}
+ * @returns {Promise<{events: Array, markers?: Array, isSignedIn: boolean}>}
  */
 export async function loadTodaySchedule() {
   if (!isSignedIn()) return { events: [], isSignedIn: false };
-  const todayRes = await request('/calendar/today');
-  return { events: (todayRes?.events || []).map(normalizeEvent), isSignedIn: true };
+  const [todayRes, markers] = await Promise.all([request('/calendar/today'), loadDayMarkers()]);
+  return { events: (todayRes?.events || []).map(normalizeEvent), markers, isSignedIn: true };
 }
 
 /** Re-read just the active study plan (after generating one). */

@@ -1,0 +1,32 @@
+{
+  "source": "Government of Maharashtra public holidays for 2027, notification Sarvasu-1126/C.R.146/Japuk (29) of 21 December 2026",
+  "breaks": [
+    { "name": "Winter break", "from": "12-25", "to": "01-01" }
+  ],
+  "yearly": {
+    "01-26": "Republic Day",
+    "02-19": "Chhatrapati Shivaji Maharaj Jayanti",
+    "04-14": "Dr. Ambedkar Jayanti",
+    "05-01": "Maharashtra Day",
+    "08-15": "Independence Day",
+    "10-02": "Gandhi Jayanti",
+    "12-25": "Christmas"
+  },
+  "dated": {
+    "2027-03-06": "Mahashivratri",
+    "2027-03-10": "Ramzan Id",
+    "2027-03-22": "Holi",
+    "2027-03-26": "Good Friday",
+    "2027-04-07": "Gudi Padwa",
+    "2027-04-15": "Ram Navami",
+    "2027-04-19": "Mahavir Jayanti",
+    "2027-05-17": "Bakri Id",
+    "2027-05-20": "Buddha Purnima",
+    "2027-06-16": "Muharram",
+    "2027-09-04": "Ganesh Chaturthi",
+    "2027-10-09": "Dussehra",
+    "2027-10-29": "Diwali (Lakshmi Pujan)",
+    "2027-10-30": "Diwali (Balipratipada)",
+    "2027-11-14": "Guru Nanak Jayanti"
+  }
+}

@@ -100,3 +100,27 @@ describe('buildDayPlan', () => {
     expect(plan.warnings.some((warning) => warning.includes('lunch'))).toBe(true);
   });
 });
+
+describe('buildDayPlan on a holiday', () => {
+  const lecture = {
+    title: 'Networks lecture', type: 'lecture', repeatsWeekly: true,
+    startTime: new Date(2026, 11, 17, 9, 0).getTime(), endTime: new Date(2026, 11, 17, 10, 0).getTime(),
+  };
+  const planFor = (date, markers) => buildDayPlan({
+    date, events: [lecture], markers, subjects: [{ name: 'Networks' }], sleepHours: 7, travelMinutes: 45,
+  });
+  const kinds = (plan) => plan.items.map((item) => item.kind);
+
+  it('drops the weekly classes and the trip to college', () => {
+    const plan = planFor(new Date(2026, 11, 31)); // Thursday, winter break
+    expect(plan.holiday).toBe('Winter break');
+    expect(kinds(plan)).not.toContain('class');
+    expect(kinds(plan)).not.toContain('travel');
+  });
+
+  it('keeps them on a working Thursday', () => {
+    const plan = planFor(new Date(2027, 0, 7));
+    expect(plan.holiday).toBeNull();
+    expect(kinds(plan)).toContain('class');
+  });
+});

@@ -19,8 +19,11 @@ import {
 import { loadAcademicSnapshot } from '../services/academics';
 import { loadCommunitySnapshot } from '../services/communityGoals';
 import { readAuthSession } from '../utils/authSession';
+import { leaveBy } from '../utils/leaveBy';
+import { commuteMinutes } from '../services/commuteTime';
 import { formatStatus } from '../utils/formatters';
 import { annotateSchedule, greetingForHour } from '../utils/schedule';
+import { holidayOn } from '../utils/holidays';
 import useAsyncResource from '../hooks/useAsyncResource';
 import useCountUp from '../hooks/useCountUp';
 import { Alert, Button, SampleDataBanner } from '../components/ui';
@@ -217,7 +220,7 @@ function RouteArt() {
  * network is currently disrupted. Everything here comes from data already on
  * the page (schedule, live report count); nothing is estimated.
  */
-function TodayHero({ firstName, now, upNext, scheduleKnown, reportsCount, onNavigate }) {
+function TodayHero({ firstName, now, upNext, leave, holiday, scheduleKnown, reportsCount, onNavigate }) {
   const greeting = greetingForHour(now.getHours());
   const dateLabel = now.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' });
   const disrupted = reportsCount > 0;
@@ -232,6 +235,8 @@ function TodayHero({ firstName, now, upNext, scheduleKnown, reportsCount, onNavi
         {upNext.location ? ` · ${upNext.location}` : ''}
       </>
     );
+  } else if (holiday) {
+    briefing = `Today is a holiday (${holiday}), so there are no lectures.`;
   } else if (scheduleKnown) {
     briefing = "You're done with classes for today. Check your study plan or plan tomorrow's commute.";
   } else {
@@ -255,6 +260,12 @@ function TodayHero({ firstName, now, upNext, scheduleKnown, reportsCount, onNavi
             {firstName ? `, ${firstName}` : ''}
           </h1>
           <p className="text-sm sm:text-base text-blue-50 dark:text-slate-200 leading-relaxed max-w-xl">{briefing}</p>
+          {leave && (
+            <p className={`rounded-2xl border px-4 py-3 text-sm sm:text-base max-w-xl ${leave.late ? 'bg-amber-200 border-amber-300 text-amber-950' : 'bg-white/10 border-white/25 text-white'}`}>
+              <strong className="block text-lg sm:text-xl font-display">{leave.late ? 'Leave now' : `Leave home by ${leave.leaveAt}`}</strong>
+              {leave.title} starts at {leave.classAt}. The trip takes about {leave.travelMinutes} min.
+            </p>
+          )}
           <div className="pt-1 flex flex-wrap gap-3">
             <button
               type="button"
@@ -429,6 +440,22 @@ export default function MainDashboardPage({
   const journeyCount = community.data?.journeyCount ?? 0;
   const isSample = Boolean(academic.data?.isSample || community.data?.isSample);
 
+  // Journey time from home, for the "leave by" line on a class day
+  const [travel, setTravel] = useState(null);
+  const hasClasses = !isSample && schedule.length > 0;
+  useEffect(() => {
+    if (!hasClasses) return undefined;
+    let isCurrent = true;
+    commuteMinutes(readAuthSession()?.user)
+      .then((minutes) => { if (isCurrent) setTravel(minutes); })
+      .catch(() => {
+        // Without a journey time the line is simply left out
+      });
+    return () => { isCurrent = false; };
+  }, [hasClasses]);
+  const leave = hasClasses ? leaveBy(schedule, travel, now) : null;
+
+  const holiday = holidayOn(now, academic.data?.markers);
   const timeline = useMemo(() => annotateSchedule(schedule, now), [schedule, now]);
   const upNext = timeline.find((item) => item.status === 'now') || timeline.find((item) => item.status === 'next') || null;
 
@@ -453,6 +480,8 @@ export default function MainDashboardPage({
         firstName={firstName}
         now={now}
         upNext={upNext}
+        leave={leave}
+        holiday={holiday}
         scheduleKnown={!academicLoading && !isSample && schedule.length > 0}
         reportsCount={reportsCount}
         onNavigate={onNavigate}
@@ -530,9 +559,14 @@ export default function MainDashboardPage({
           onAction={() => onNavigate?.('academics')}
           actionClass="text-blue-700 dark:text-blue-400"
         >
+          {holiday && !academicLoading && (
+            <p className="text-sm text-amber-900 dark:text-amber-200 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 px-4 py-3">
+              <strong>Holiday: {holiday}.</strong> No lectures today.
+            </p>
+          )}
           {academicLoading ? (
             <RowSkeleton />
-          ) : timeline.length === 0 ? (
+          ) : holiday && timeline.length === 0 ? null : timeline.length === 0 ? (
             <EmptyNote actionLabel="Add your timetable" onAction={() => onNavigate?.('academics')}>
               No classes or events scheduled for today. Scan or add your timetable and your day will show up here.
             </EmptyNote>
