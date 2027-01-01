@@ -8,7 +8,8 @@ const { success } = require('../utils/apiResponse');
 async function getScheduleInRange(req, res, next) {
   try {
     const { start, end } = req.query;
-    const schedule = await calendarRangeService.getScheduleInRange(req.user.id, start, end);
+    // The range is the timetable view, so it keeps classes that fall on holidays
+    const schedule = await calendarRangeService.getScheduleInRange(req.user.id, start, end, { timetable: true });
     return success(res, {
       message: 'Calendar range schedule retrieved successfully',
       ...schedule

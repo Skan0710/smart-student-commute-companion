@@ -11,6 +11,8 @@ const { notificationService } = require('./notificationService');
 const { studentScheduleRepository } = require('../repositories/StudentScheduleRepository');
 const { getMumbaiDayOfWeek, parseMumbaiTimeToEpoch } = require('../utils/timezone');
 const { getConnection } = require('../db/connection');
+const { calendarEventRepository } = require('../repositories/CalendarEventRepository');
+const { holidayName, isWeeklyClass } = require('../utils/holidays');
 
 class ReminderScheduler {
   constructor(
@@ -46,6 +48,12 @@ class ReminderScheduler {
     const triggeredIds = [];
 
     for (const reminder of dueReminders) {
+      // No reminder for a class that a holiday has called off
+      if (reminder.related_resource_type === 'calendar_event' && this._isCalledOff(reminder.related_resource_id)) {
+        this.remRepo.updateStatus(reminder.id, 'cancelled');
+        continue;
+      }
+
       // Atomic status update: guarantees idempotency even if multiple scheduler ticks overlap
       const stmt = this.database.prepare(`
         UPDATE reminders 
@@ -84,6 +92,12 @@ class ReminderScheduler {
     };
   }
 
+  _isCalledOff(eventId) {
+    const event = calendarEventRepository.findById(eventId);
+    return Boolean(event) && isWeeklyClass(event) &&
+      Boolean(holidayName(event.start_time, calendarEventRepository.findDayMarkers(event.user_id)));
+  }
+
   /**
    * Scans recurring schedules for today in Mumbai time and schedules daily reminders
    * if reminder_enabled is true.
@@ -103,6 +117,8 @@ class ReminderScheduler {
       if (!schedule.reminder_enabled) continue;
 
       try {
+        if (holidayName(asOfTime, calendarEventRepository.findDayMarkers(schedule.user_id))) continue;
+
         const arrivalEpoch = parseMumbaiTimeToEpoch(schedule.target_arrival_time, now);
         const reminderTime = arrivalEpoch - (leadMinutes * 60 * 1000);
 

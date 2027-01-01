@@ -33,7 +33,7 @@ class CalendarRangeService {
     return this.db || getConnection();
   }
 
-  async getScheduleInRange(userId, rangeStart, rangeEnd) {
+  async getScheduleInRange(userId, rangeStart, rangeEnd, options = {}) {
     if (!userId) {
       throw new ValidationError('Student user ID is required');
     }
@@ -45,7 +45,7 @@ class CalendarRangeService {
     }
 
     // 1. Fetch calendar events in range
-    const events = this.eventRepo.findInRange(userId, start, end);
+    const events = this.eventRepo.findInRange(userId, start, end, options);
 
     // 2. Fetch study sessions in range
     const studySessions = this.studyRepo.findInRange(userId, start, end);

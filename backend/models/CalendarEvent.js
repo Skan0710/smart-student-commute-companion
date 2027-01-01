@@ -6,7 +6,7 @@
 
 const { z } = require('../utils/zod');
 
-const eventTypeEnum = z.enum(['lecture', 'lab', 'exam', 'study', 'deadline', 'extracurricular', 'personal']);
+const eventTypeEnum = z.enum(['lecture', 'lab', 'exam', 'study', 'deadline', 'extracurricular', 'personal', 'holiday', 'classday']);
 const eventStatusEnum = z.enum(['scheduled', 'cancelled']);
 
 const calendarEventSchema = z.object({

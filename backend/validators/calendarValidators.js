@@ -5,7 +5,7 @@
 const { z } = require('../utils/zod');
 
 const eventTypeEnum = z.enum([
-  'lecture', 'lab', 'exam', 'study', 'deadline', 'extracurricular', 'personal'
+  'lecture', 'lab', 'exam', 'study', 'deadline', 'extracurricular', 'personal', 'holiday', 'classday'
 ]);
 
 const createCalendarEventSchema = z.object({

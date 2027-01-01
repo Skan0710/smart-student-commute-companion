@@ -6,6 +6,7 @@
 
 const { getConnection } = require('../db/connection');
 const { CalendarEvent } = require('../models/CalendarEvent');
+const { DAY_MARKER_TYPES, holidayName, isWeeklyClass } = require('../utils/holidays');
 
 class CalendarEventRepository {
   constructor(dbInstance) {
@@ -47,10 +48,21 @@ class CalendarEventRepository {
     return rows.map(r => CalendarEvent.fromRow(r));
   }
 
+  /** The student's own days off, and listed holidays their college works. */
+  findDayMarkers(userId) {
+    return this.database
+      .prepare("SELECT * FROM calendar_events WHERE user_id = ? AND event_type IN ('holiday', 'classday') AND status != 'cancelled'")
+      .all(userId)
+      .map(r => CalendarEvent.fromRow(r));
+  }
+
   /**
    * Finds all events for a student that overlap with or fall inside the given time window.
    * Two intervals [A.start, A.end] and [rangeStart, rangeEnd] overlap if:
    * A.start < rangeEnd AND A.end > rangeStart
+   *
+   * Weekly classes do not happen on holidays, and the day markers themselves are
+   * not events. options.timetable returns everything, for listing the timetable.
    */
   findInRange(userId, rangeStart, rangeEnd, options = {}) {
     if (!userId || typeof userId !== 'string') return [];
@@ -78,9 +90,11 @@ class CalendarEventRepository {
     query += ' ORDER BY start_time ASC';
     const stmt = this.database.prepare(query);
     const rows = stmt.all(...params);
+    const markers = options.timetable ? [] : this.findDayMarkers(userId);
     const events = [];
     for (const row of rows) {
       const event = CalendarEvent.fromRow(row);
+      if (!options.timetable && DAY_MARKER_TYPES.includes(event.event_type)) continue;
       if (!event.repeats_weekly) {
         events.push(event);
         continue;
@@ -90,6 +104,7 @@ class CalendarEventRepository {
       const week = 7 * 86400000;
       let offset = Math.max(0, Math.floor((rangeStart - event.end_time) / week) + 1) * week;
       for (; event.start_time + offset < rangeEnd; offset += week) {
+        if (!options.timetable && isWeeklyClass(event) && holidayName(event.start_time + offset, markers)) continue;
         events.push(new CalendarEvent({
           ...event,
           start_time: event.start_time + offset,
