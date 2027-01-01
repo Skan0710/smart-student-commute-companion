@@ -10,7 +10,8 @@ import { formatClockTime } from '../utils/formatters';
 import { readProfileExtras, writeProfileExtras } from '../utils/profileExtras';
 import { tripFromProfile } from '../utils/profileTrip';
 import { placeLabel } from '../utils/pinnedPlace';
-import { addDays, buildDayPlan, minutesInto, readTimeframe, startOfDay } from '../utils/studySchedule';
+import { addDays, minutesInto, readTimeframe, startOfDay } from '../utils/studySchedule';
+import { examDate, planForDate, readPlanAnswers, subjectsOf } from '../utils/savedPlan';
 import { ErrorState, ListSkeleton, SampleDataBanner } from '../components/ui';
 
 const CARD_SURFACE =
@@ -20,10 +21,6 @@ const INPUT =
 const LABEL = 'block text-sm font-bold text-slate-900 dark:text-slate-100';
 
 const EMPTY_ANSWERS = { hasExam: null, timeframe: '', travelMinutes: '', studyHours: '', sleepHours: '7', excluded: [], version: 2 };
-
-/** Answers saved before the default night went from 8 hours to 7. */
-const savedAnswers = (planner) =>
-  planner && !planner.version && planner.sleepHours === '8' ? { ...planner, sleepHours: '7', version: 2 } : planner || null;
 
 const KINDS = {
   routine: { icon: Sun, style: 'bg-slate-50 dark:bg-slate-800/60 border-slate-200/80 dark:border-slate-700/60' },
@@ -36,14 +33,6 @@ const KINDS = {
   free: { icon: Coffee, style: 'bg-transparent border-dashed border-slate-300 dark:border-slate-700' },
 };
 
-/** When the exam is, counted from the day the student answered. */
-const examDate = ({ hasExam, timeframe, madeAt }) => {
-  const exam = hasExam === 'yes' && readTimeframe(timeframe);
-  if (!exam) return null;
-  const made = new Date(madeAt);
-  return exam.hours ? new Date(made.getTime() + exam.hours * 3600000) : addDays(made, exam.days);
-};
-
 const clock = (date, minutes) => formatClockTime(date.getTime() + minutes * 60000);
 const hoursText = (minutes) => {
   const hours = Math.floor(minutes / 60);
@@ -53,10 +42,13 @@ const hoursText = (minutes) => {
 const dayName = (date) => date.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'short' });
 const shortDay = (date) => date.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric' });
 
+/** "Th 7", for the day buttons on a phone. Sunday comes first, as Date.getDay() counts. */
+const letterDay = (date) => `${['Su', 'M', 'T', 'W', 'Th', 'F', 'S'][date.getDay()]} ${date.getDate()}`;
+
 export default function StudyPlannerPage({ onNavigate, onNotify }) {
   const [user] = useState(() => readAuthSession()?.user || null);
   // The saved answers are what make the plan: it is worked out afresh for each day
-  const [saved, setSaved] = useState(() => savedAnswers(readProfileExtras(user?.id).planner));
+  const [saved, setSaved] = useState(() => readPlanAnswers(user?.id));
   const [answers, setAnswers] = useState(() => ({ ...EMPTY_ANSWERS, ...saved }));
   const [isEditing, setIsEditing] = useState(!saved);
   // A student coming back chooses between the plan they have and a new one
@@ -100,11 +92,18 @@ export default function StudyPlannerPage({ onNavigate, onNotify }) {
 
   const data = hub.data;
   const courses = data?.courses || [];
-  const subjects = courses.map((course) => ({ name: course.name || course.code, code: course.code }))
-    .filter((subject, index, all) => all.findIndex((other) => other.name === subject.name) === index);
+  const subjects = subjectsOf(courses);
   const selected = subjects.filter((subject) => !answers.excluded.includes(subject.name));
 
-  const set = (changes) => setAnswers((previous) => ({ ...previous, ...changes }));
+  const [errors, setErrors] = useState({});
+  const set = (changes) => {
+    setAnswers((previous) => ({ ...previous, ...changes }));
+    setErrors((previous) => Object.fromEntries(Object.entries(previous).filter(([key]) => !(key in changes))));
+  };
+  const invalid = (key, id) => (errors[key] ? { 'aria-invalid': true, 'aria-describedby': `${id}-error` } : {});
+  const errorText = (key, id) => errors[key] && (
+    <p id={`${id}-error`} role="alert" className="text-xs text-rose-700 dark:text-rose-400">{errors[key]}</p>
+  );
   const toggle = (name) => set({
     excluded: answers.excluded.includes(name)
       ? answers.excluded.filter((other) => other !== name)
@@ -124,14 +123,17 @@ export default function StudyPlannerPage({ onNavigate, onNotify }) {
     const travel = Number(answers.travelMinutes);
     const sleep = Number(answers.sleepHours);
     const study = answers.studyHours === '' ? null : Number(answers.studyHours);
-    if (!(travel >= 0 && travel <= 240)) {
-      onNotify?.('Enter a travel time between 0 and 240 minutes.', 'error');
-    } else if (!(sleep >= 3 && sleep <= 14)) {
-      onNotify?.('Enter sleep hours between 3 and 14.', 'error');
-    } else if (study !== null && !(study >= 0.5 && study <= 16)) {
-      onNotify?.('Enter study hours between 0.5 and 16, or leave it empty.', 'error');
-    } else if (answers.hasExam === 'yes' && !readTimeframe(answers.timeframe)) {
-      onNotify?.('Enter the time before your exam like “3 days”, “48 hours” or “1 week”.', 'error');
+    const found = {};
+    if (answers.hasExam === 'yes' && !readTimeframe(answers.timeframe)) {
+      found.timeframe = 'Enter the time before your exam like “3 days”, “48 hours” or “1 week”.';
+    }
+    if (!(travel >= 0 && travel <= 240)) found.travelMinutes = 'Enter a travel time between 0 and 240 minutes.';
+    if (!(sleep >= 3 && sleep <= 14)) found.sleepHours = 'Enter sleep hours between 3 and 14.';
+    if (study !== null && !(study >= 0.5 && study <= 16)) found.studyHours = 'Enter study hours between 0.5 and 16, or leave it empty.';
+    setErrors(found);
+    const first = { timeframe: 'timeframe', travelMinutes: 'travel', sleepHours: 'sleep', studyHours: 'study' }[Object.keys(found)[0]];
+    if (first) {
+      document.getElementById(`planner-${first}`)?.focus();
     } else {
       const next = { ...answers, madeAt: Date.now() };
       writeProfileExtras(user?.id, { planner: next });
@@ -155,22 +157,7 @@ export default function StudyPlannerPage({ onNavigate, onNotify }) {
   const examIsOver = Boolean(savedExam) && startOfDay(savedExam) < startOfDay(now);
   const savedSubjects = saved ? subjects.filter((subject) => !saved.excluded.includes(subject.name)).length : 0;
   let plan = null;
-  if (saved && data && !data.isSample) {
-    const exam = examDate(saved);
-    // On the day the answers were given, study starts from that moment
-    const madeToday = startOfDay(new Date(saved.madeAt)).getTime() === date.getTime();
-    plan = buildDayPlan({
-      date,
-      events: data.events,
-      markers: data.markers,
-      subjects: subjects.filter((subject) => !saved.excluded.includes(subject.name)),
-      sleepHours: Number(saved.sleepHours),
-      travelMinutes: Number(saved.travelMinutes),
-      studyHours: saved.studyHours === '' ? null : Number(saved.studyHours),
-      examAt: exam && exam > date ? exam : null,
-      studyFrom: madeToday ? Math.ceil(minutesInto(new Date(saved.madeAt)) / 15) * 15 : 0,
-    });
-  }
+  if (saved && data && !data.isSample) plan = planForDate(saved, data, subjects, date);
   const nowMinutes = dayOffset === 0 ? minutesInto(now) : -1;
 
   return (
@@ -281,7 +268,9 @@ export default function StudyPlannerPage({ onNavigate, onNotify }) {
                 onChange={(e) => set({ timeframe: e.target.value })}
                 placeholder="e.g. 3 days, 48 hours or 1 week"
                 className={INPUT}
+                {...invalid('timeframe', 'planner-timeframe')}
               />
+              {errorText('timeframe', 'planner-timeframe')}
             </div>
           )}
 
@@ -304,7 +293,9 @@ export default function StudyPlannerPage({ onNavigate, onNotify }) {
                   onChange={(e) => set({ [field.key]: e.target.value })}
                   placeholder={field.placeholder}
                   className={INPUT}
+                  {...invalid(field.key, `planner-${field.id}`)}
                 />
+                {errorText(field.key, `planner-${field.id}`)}
                 {field.id === 'travel' && isLooking && answers.travelMinutes === '' && (
                   <p role="status" className="text-xs text-slate-600 dark:text-slate-400">Looking up your journey time…</p>
                 )}
@@ -321,7 +312,7 @@ export default function StudyPlannerPage({ onNavigate, onNotify }) {
             <legend className={`${LABEL} mb-2`}>5. Which subjects should the plan cover?</legend>
             {subjects.length === 0 ? (
               <p className="text-sm text-slate-600 dark:text-slate-400">
-                No subjects yet. Upload your timetable in Academics → Schedule, or add a course there.
+                No subjects yet. Upload your timetable in Academics → Schedule, or add a course in Academics → Courses.
               </p>
             ) : (
               <>
@@ -403,7 +394,13 @@ export default function StudyPlannerPage({ onNavigate, onNotify }) {
                     : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'
                 }`}
               >
-                {offset === 0 ? 'Today' : offset === 1 ? 'Tomorrow' : shortDay(addDays(startOfDay(now), offset))}
+                {offset === 0 ? 'Today' : offset === 1 ? 'Tomorrow' : (
+                  <>
+                    <span className="sm:hidden" aria-hidden="true">{letterDay(addDays(startOfDay(now), offset))}</span>
+                    <span className="sr-only sm:hidden">{dayName(addDays(startOfDay(now), offset))}</span>
+                    <span className="hidden sm:inline">{shortDay(addDays(startOfDay(now), offset))}</span>
+                  </>
+                )}
               </button>
             ))}
           </div>

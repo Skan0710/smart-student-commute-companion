@@ -25,6 +25,17 @@ export function subjectOfTitle(title) {
   return { code, name };
 }
 
+/** The lectures and labs in the timetable that belong to one course. */
+export function classesOfCourse(course, events) {
+  const keys = new Set([subjectKey(course.code), subjectKey(course.name)].filter(Boolean));
+  return (events || []).filter((event) => {
+    if (!CLASS_TYPES.has(event.eventType || event.type)) return false;
+    if (event.courseId) return event.courseId === course.id;
+    const { code, name } = subjectOfTitle(event.title);
+    return keys.has(subjectKey(code || name)) || keys.has(subjectKey(name));
+  });
+}
+
 /**
  * @param {Array<{title: string, eventType: string, location?: string, courseId?: string}>} events
  * @param {Array<{name: string, code?: string}>} saved - courses the student already has

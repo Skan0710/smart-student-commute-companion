@@ -24,6 +24,7 @@ import {
 import {
   loadAcademicHub,
   createCourse,
+  deleteCourse,
   createAssignment,
   deleteCalendarEvent,
   updateAssignmentStatus,
@@ -40,7 +41,7 @@ import TeamsImportModal from '../components/TeamsImportModal';
 import { loadGoals } from '../services/communityGoals';
 import { announceThankYou } from '../utils/thankYou';
 import { formatStatus } from '../utils/formatters';
-import { SCHEDULE_COURSE_PREFIX } from '../utils/scheduleCourses';
+import { SCHEDULE_COURSE_PREFIX, classesOfCourse } from '../utils/scheduleCourses';
 import {
   AddButton,
   Tabs,
@@ -49,7 +50,8 @@ import {
   ErrorState,
   ListSkeleton,
   SampleDataBanner,
-  EntityFormModal
+  EntityFormModal,
+  ConfirmDialog
 } from '../components/ui';
 
 const CARD_SURFACE =
@@ -155,6 +157,7 @@ export default function AcademicsPage({
   const canEdit = Boolean(data) && !isSample;
 
   const SCHEDULE_DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  const DAY_LETTERS = ['M', 'T', 'W', 'Th', 'F', 'S', 'Su'];
   const todayDayName = new Date().toLocaleDateString('en-US', { weekday: 'long' });
   const [selectedScheduleDay, setSelectedScheduleDay] = useState(() => {
     return SCHEDULE_DAYS.includes(todayDayName) ? todayDayName : 'Monday';
@@ -339,6 +342,30 @@ export default function AcademicsPage({
     return savedCourseIds.current[value];
   };
 
+  // The course waiting for "are you sure?", and whether it is being removed
+  const [courseToDelete, setCourseToDelete] = useState(null);
+  const [isDeletingCourse, setIsDeletingCourse] = useState(false);
+  const classesToDelete = courseToDelete ? classesOfCourse(courseToDelete, data?.events) : [];
+
+  const handleDeleteCourse = async () => {
+    const course = courseToDelete;
+    setIsDeletingCourse(true);
+    try {
+      // Classes first: left behind, they would bring the course straight back
+      for (const event of classesToDelete) await deleteCalendarEvent(event.id);
+      if (!course.id.startsWith(SCHEDULE_COURSE_PREFIX)) await deleteCourse(course.id);
+      for (const [key, id] of Object.entries(savedCourseIds.current)) {
+        if (id === course.id) delete savedCourseIds.current[key];
+      }
+      onNotify?.(`"${course.name}" deleted.`, 'info');
+    } catch (err) {
+      onNotify?.(err?.message || 'Could not delete that course.', 'error');
+    }
+    await hub.load();
+    setIsDeletingCourse(false);
+    setCourseToDelete(null);
+  };
+
   const handleDeleteClass = async (event) => {
     try {
       await deleteCalendarEvent(event.id);
@@ -499,6 +526,34 @@ export default function AcademicsPage({
     { name: 'description', label: 'Notes (optional)', type: 'textarea', rows: 2, maxLength: 1000 },
   ];
 
+  // Once their own classes are in, the upload card steps out of the way
+  const hasTimetable = !isSample && events.length > 0;
+  const timetableCard = (
+    <div className={`p-5 sm:p-6 rounded-3xl ${CARD_SURFACE} flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border border-blue-200/80 dark:border-blue-900/50 bg-gradient-to-r from-blue-50/70 via-sky-50/40 to-transparent dark:from-blue-950/40 dark:via-slate-900/40 dark:to-transparent shadow-xs`}>
+      <div className="flex items-center gap-4">
+        <div className="w-12 h-12 rounded-2xl bg-blue-600 dark:bg-blue-500 text-white flex items-center justify-center shrink-0 shadow-md shadow-blue-500/20">
+          <Camera className="w-6 h-6" aria-hidden="true" />
+        </div>
+        <div>
+          <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <span>{hasTimetable ? 'New timetable?' : 'Got a timetable?'}</span>
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-0.5">
+            {hasTimetable ? 'Upload it when your classes change.' : 'Upload it and we’ll find your classes.'}
+          </p>
+        </div>
+      </div>
+      <button
+        type="button"
+        onClick={() => setIsScannerOpen(true)}
+        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition-all active:scale-[0.98] shrink-0 self-stretch sm:self-auto justify-center"
+      >
+        <UploadCloud className="w-4 h-4" aria-hidden="true" />
+        <span>Upload Timetable</span>
+      </button>
+    </div>
+  );
+
   return (
     <div className="max-w-[1650px] mx-auto px-4 sm:px-6 py-6 space-y-6 font-sans">
       {/* Academics Hub Header */}
@@ -568,9 +623,20 @@ export default function AcademicsPage({
                         <span className="px-2.5 py-0.5 rounded-lg text-xs font-bold font-mono tracking-wide bg-blue-50 dark:bg-blue-900/40 text-blue-700 dark:text-blue-400">
                           {course.code || 'Course'}
                         </span>
-                        <span className="shrink-0 text-xs font-semibold text-slate-600 dark:text-slate-400 whitespace-nowrap">
+                        <span className="ml-auto shrink-0 text-xs font-semibold text-slate-600 dark:text-slate-400 whitespace-nowrap">
                           {course.credits ? `${course.credits} ${course.credits === 1 ? 'credit' : 'credits'}` : 'From schedule'}
                         </span>
+                        {canEdit && (
+                          <button
+                            type="button"
+                            onClick={() => setCourseToDelete(course)}
+                            title="Delete course"
+                            aria-label={`Delete course ${course.name}`}
+                            className="shrink-0 w-11 h-11 -my-2 -mr-3 inline-flex items-center justify-center rounded-xl text-slate-600 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                          >
+                            <Trash2 className="w-4 h-4" aria-hidden="true" />
+                          </button>
+                        )}
                       </div>
                       <h3 className="font-bold text-base text-slate-900 dark:text-white leading-snug">{course.name}</h3>
                       {(course.faculty || course.room) && (
@@ -667,7 +733,7 @@ export default function AcademicsPage({
                                 </div>
 
                                 {/* Interactive Actions: Mark Complete & Remove */}
-                                <div className="flex items-center gap-2 shrink-0 self-start sm:self-center">
+                                <div className="flex flex-wrap items-center gap-2 max-w-full sm:shrink-0 self-start sm:self-center">
                                   <button
                                     type="button"
                                     onClick={() => handleToggleComplete(assignment)}
@@ -723,39 +789,16 @@ export default function AcademicsPage({
           {/* Schedule & Study Sessions */}
           {activeSubTab === 'calendar' && (
             <TabPanel idPrefix="academics" tabId="calendar" className="space-y-6">
-              {/* Timetable OCR Scanner Banner */}
-              <div className={`p-5 sm:p-6 rounded-3xl ${CARD_SURFACE} flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border border-blue-200/80 dark:border-blue-900/50 bg-gradient-to-r from-blue-50/70 via-sky-50/40 to-transparent dark:from-blue-950/40 dark:via-slate-900/40 dark:to-transparent shadow-xs`}>
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-blue-600 dark:bg-blue-500 text-white flex items-center justify-center shrink-0 shadow-md shadow-blue-500/20">
-                    <Camera className="w-6 h-6" aria-hidden="true" />
-                  </div>
-                  <div>
-                    <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                      <span>Got a timetable?</span>
-                    </h2>
-                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-0.5">
-                      Upload it and we’ll find your classes.
-                    </p>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setIsScannerOpen(true)}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition-all active:scale-[0.98] shrink-0 self-stretch sm:self-auto justify-center"
-                >
-                  <UploadCloud className="w-4 h-4" aria-hidden="true" />
-                  <span>Upload Timetable</span>
-                </button>
-              </div>
+              {!hasTimetable && timetableCard}
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <section className={`p-6 rounded-3xl ${CARD_SURFACE} space-y-4`} aria-label="Timetable schedule">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div className="flex items-center gap-2">
                       <Calendar className="w-5 h-5 text-blue-700 dark:text-blue-400" aria-hidden="true" />
-                      <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                      <h2 className="text-lg font-bold text-slate-900 dark:text-white flex flex-wrap items-center gap-x-2">
                         <span>{selectedScheduleDay === todayDayName ? "Today's Schedule" : `${selectedScheduleDay}'s Schedule`}</span>
-                        <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-300">
+                        <span className="whitespace-nowrap text-xs font-semibold px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-300">
                           {selectedHoliday
                             ? 'Holiday'
                             : `${filteredScheduleEvents.length} class${filteredScheduleEvents.length === 1 ? '' : 'es'}`}
@@ -766,8 +809,8 @@ export default function AcademicsPage({
                   </div>
 
                   {/* Day-of-Week Selector Tabs */}
-                  <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none" role="group" aria-label="Filter schedule by weekday">
-                    {SCHEDULE_DAYS.map((day) => {
+                  <div className="grid grid-cols-7 gap-1 sm:flex sm:items-center sm:gap-1.5 sm:overflow-x-auto pb-1 scrollbar-none" role="group" aria-label="Filter schedule by weekday">
+                    {SCHEDULE_DAYS.map((day, dayIndex) => {
                       const isToday = todayDayName === day;
                       const isSelected = selectedScheduleDay === day;
                       const count = dayClassCounts[day] || 0;
@@ -777,15 +820,17 @@ export default function AcademicsPage({
                           type="button"
                           aria-pressed={isSelected}
                           onClick={() => setSelectedScheduleDay(day)}
-                          className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer ${
+                          className={`!min-w-0 px-0 sm:px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 cursor-pointer ${isToday && !isSelected ? 'max-sm:ring-2 max-sm:ring-inset max-sm:ring-blue-500' : ''} ${
                             isSelected
                               ? 'bg-blue-600 text-white shadow-xs'
                               : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300'
                           }`}
                         >
-                          <span>{day.slice(0, 3)}</span>
+                          <span className="sm:hidden" aria-hidden="true">{DAY_LETTERS[dayIndex]}</span>
+                          <span className="sr-only sm:hidden">{day}{isToday ? ', today' : ''}</span>
+                          <span className="hidden sm:inline">{day.slice(0, 3)}</span>
                           {isToday && (
-                            <span className={`text-[10px] px-1 py-0.2 rounded-full font-bold ${
+                            <span className={`hidden sm:inline text-[10px] px-1 py-0.2 rounded-full font-bold ${
                               isSelected ? 'bg-blue-800 text-white' : 'bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300'
                             }`}>
                               Today
@@ -857,6 +902,8 @@ export default function AcademicsPage({
               {data && (
                 <DaysOffPanel markers={markers} canEdit={canEdit} onChanged={hub.load} onNotify={onNotify} className={CARD_SURFACE} />
               )}
+
+              {hasTimetable && timetableCard}
             </TabPanel>
           )}
 
@@ -1079,6 +1126,19 @@ export default function AcademicsPage({
           onImport={handleImportResources}
         />
       )}
+
+      <ConfirmDialog
+        isOpen={Boolean(courseToDelete)}
+        title={`Delete ${courseToDelete?.name || 'course'}?`}
+        message={`${classesToDelete.length > 0
+          ? `This also removes its ${classesToDelete.length} ${classesToDelete.length === 1 ? 'class' : 'classes'} from your timetable. `
+          : ''}Its assignments and resources stay, but won't belong to a course. You can't undo this.`}
+        confirmLabel="Delete course"
+        destructive
+        isPending={isDeletingCourse}
+        onCancel={() => setCourseToDelete(null)}
+        onConfirm={handleDeleteCourse}
+      />
 
       {/* Timetable OCR Scanner Modal */}
       <TimetableScannerModal

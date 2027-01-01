@@ -21,8 +21,11 @@ import { loadCommunitySnapshot } from '../services/communityGoals';
 import { readAuthSession } from '../utils/authSession';
 import { leaveBy } from '../utils/leaveBy';
 import { commuteMinutes } from '../services/commuteTime';
-import { formatStatus } from '../utils/formatters';
+import { formatClockTime, formatStatus } from '../utils/formatters';
+import { planForDate, readPlanAnswers, subjectsOf } from '../utils/savedPlan';
+import { minutesInto, startOfDay } from '../utils/studySchedule';
 import { annotateSchedule, greetingForHour } from '../utils/schedule';
+import TripCard from '../components/TripCard';
 import { holidayOn } from '../utils/holidays';
 import useAsyncResource from '../hooks/useAsyncResource';
 import useCountUp from '../hooks/useCountUp';
@@ -96,26 +99,26 @@ function StatCard({ accent, icon: Icon, label, value, suffix = '', caption, acti
       type="button"
       onClick={onClick}
       style={{ '--i': index + 2 }}
-      className={`rise lift group text-left p-4 sm:p-5 rounded-2xl ${CARD_SURFACE} ${styles.hover} ${FOCUS_RING}`}
+      className={`rise lift group text-left p-3 sm:p-5 rounded-2xl ${CARD_SURFACE} ${styles.hover} ${FOCUS_RING}`}
     >
       <div className="flex items-center justify-between gap-2">
         <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 leading-tight">{label}</span>
         {typeof ring === 'number' ? (
           <ProgressRing value={ring} />
         ) : (
-          <span className={`p-2 rounded-xl transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6 ${styles.chip}`}>
+          <span className={`hidden sm:inline-flex p-2 rounded-xl transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6 ${styles.chip}`}>
             <Icon className="w-5 h-5" aria-hidden="true" />
           </span>
         )}
       </div>
-      <div className="mt-3 flex flex-wrap items-baseline gap-x-2">
+      <div className="mt-2 sm:mt-3 flex flex-wrap items-baseline gap-x-2">
         <span className="text-3xl font-display font-bold tabular-nums text-slate-900 dark:text-white">
           {shown}
           {typeof shown === 'number' ? suffix : ''}
         </span>
         <span className="text-xs text-slate-600 dark:text-slate-400">{caption}</span>
       </div>
-      <div className={`mt-2 text-xs ${styles.link} font-semibold group-hover:translate-x-1 transition-transform flex items-center gap-1`}>
+      <div className={`mt-2 text-xs ${styles.link} font-semibold group-hover:translate-x-1 transition-transform hidden sm:flex items-center gap-1`}>
         <span>{action}</span>
         <ArrowRight className="w-3 h-3" aria-hidden="true" />
       </div>
@@ -186,45 +189,14 @@ function EmptyNote({ children, actionLabel, onAction }) {
   );
 }
 
-/** Decorative route line behind the hero: stations joined by a dashed, flowing path. */
-function RouteArt() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 520 220"
-      className="pointer-events-none absolute right-0 bottom-0 w-[620px] max-w-none opacity-60 sm:opacity-80"
-      fill="none"
-    >
-      <path
-        className="route-flow"
-        d="M-10 190 C 90 190, 120 110, 210 110 S 330 170, 400 90 S 480 40, 540 50"
-        stroke="rgba(255,255,255,0.55)"
-        strokeWidth="3"
-        strokeLinecap="round"
-      />
-      {[
-        [210, 110],
-        [400, 90],
-      ].map(([cx, cy]) => (
-        <g key={cx}>
-          <circle cx={cx} cy={cy} r="11" fill="rgba(255,255,255,0.15)" />
-          <circle cx={cx} cy={cy} r="5.5" fill="#fff" />
-        </g>
-      ))}
-    </svg>
-  );
-}
-
 /**
  * Today briefing: greets the student, says what is next and shows whether the
  * network is currently disrupted. Everything here comes from data already on
  * the page (schedule, live report count); nothing is estimated.
  */
-function TodayHero({ firstName, now, upNext, leave, holiday, scheduleKnown, reportsCount, onNavigate }) {
+function TodayHero({ firstName, now, upNext, leave, holiday, scheduleKnown, reportsCount, trip, tripRoute, onNavigate }) {
   const greeting = greetingForHour(now.getHours());
   const dateLabel = now.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' });
-  const disrupted = reportsCount > 0;
-
   let briefing;
   if (upNext) {
     briefing = (
@@ -247,18 +219,24 @@ function TodayHero({ firstName, now, upNext, leave, holiday, scheduleKnown, repo
     <div className="rise relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#800020] via-[#5c0017] to-[#38000e] dark:from-[#561a29] dark:via-[#371520] dark:to-[#1e1917] text-white p-6 sm:p-9 shadow-2xl shadow-[#800020]/20 dark:shadow-black/30 border border-white/10 dark:border-slate-800">
       <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 w-80 h-80 rounded-full bg-white/10 blur-3xl" />
       <div aria-hidden="true" className="pointer-events-none absolute right-24 -bottom-32 w-72 h-72 rounded-full bg-sky-400/20 blur-3xl" />
-      <RouteArt />
 
-      <div className="relative z-10 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
-        <div className="max-w-2xl space-y-4">
-          <p className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/20 px-3 py-1 text-xs font-semibold text-white/90">
-            <CalendarDays className="w-3.5 h-3.5" aria-hidden="true" />
-            {dateLabel}
+      <div className="relative z-10 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
+        <div className="min-w-0 max-w-2xl space-y-4">
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-white/90">
+            <span className="uppercase tracking-[0.14em]">Smart Student Companion</span>
+            <span aria-hidden="true">·</span>
+            <span className="inline-flex items-center gap-1.5">
+              <CalendarDays className="w-3.5 h-3.5" aria-hidden="true" />
+              {dateLabel}
+            </span>
           </p>
-          <h1 className="text-3xl sm:text-5xl font-display font-bold tracking-tight text-white leading-[1.1]">
+          <h1 className="text-3xl sm:text-4xl xl:text-5xl font-display font-bold tracking-tight text-white leading-[1.1]">
+            Get to college on time, across Mumbai and Navi&nbsp;Mumbai
+          </h1>
+          <p className="text-base sm:text-lg font-semibold text-white">
             {greeting}
             {firstName ? `, ${firstName}` : ''}
-          </h1>
+          </p>
           <p className="text-sm sm:text-base text-blue-50 dark:text-slate-200 leading-relaxed max-w-xl">{briefing}</p>
           {leave && (
             <p className={`rounded-2xl border px-4 py-3 text-sm sm:text-base max-w-xl ${leave.late ? 'bg-amber-200 border-amber-300 text-amber-950' : 'bg-white/10 border-white/25 text-white'}`}>
@@ -279,7 +257,7 @@ function TodayHero({ firstName, now, upNext, leave, holiday, scheduleKnown, repo
             <button
               type="button"
               onClick={() => onNavigate?.('academics')}
-              className="hover-lift inline-flex items-center gap-2 px-5 py-3 min-h-[44px] rounded-2xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm active:scale-95 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#800020] dark:focus-visible:ring-offset-slate-900"
+              className="hover-lift hidden sm:inline-flex items-center gap-2 px-5 py-3 min-h-[44px] rounded-2xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm active:scale-95 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#800020] dark:focus-visible:ring-offset-slate-900"
             >
               <GraduationCap className="w-4 h-4" aria-hidden="true" />
               <span>Open Academics</span>
@@ -287,30 +265,7 @@ function TodayHero({ firstName, now, upNext, leave, holiday, scheduleKnown, repo
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={() => onNavigate?.('alerts')}
-          className="group w-full lg:w-64 text-left rounded-2xl bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/25 p-4 transition-all hover:-translate-y-0.5 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-        >
-          <span className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-white/90">
-            <span className={`live-dot ${disrupted ? 'text-amber-300' : 'text-emerald-300'}`} data-still={String(!disrupted)}>
-              <i />
-            </span>
-            Commute pulse
-          </span>
-          <span className="mt-2 flex items-baseline gap-2">
-            <span className="text-3xl font-display font-bold tabular-nums">{reportsCount}</span>
-            <span className="text-sm font-semibold text-white/90">
-              {disrupted ? `active ${reportsCount === 1 ? 'report' : 'reports'}` : 'reports, all clear'}
-            </span>
-          </span>
-          <span className="mt-1 block text-xs text-white/90">
-            {disrupted ? 'Reported by students on the network.' : 'No disruptions reported by students.'}
-          </span>
-          <span className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-white group-hover:gap-2 transition-all">
-            See live alerts <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-          </span>
-        </button>
+        <TripCard trip={trip} planned={tripRoute} reportsCount={reportsCount} onNavigate={onNavigate} />
       </div>
     </div>
   );
@@ -384,6 +339,8 @@ export default function MainDashboardPage({
   canInstall = false,
   isInstalled = false,
   onShare,
+  trip,
+  tripRoute,
 }) {
   const handleInstall = () => {
     if (onInstallApp) {
@@ -435,7 +392,8 @@ export default function MainDashboardPage({
   const courses = academic.data?.courses || [];
   const assignments = academic.data?.assignments || [];
   const schedule = academic.data?.events || [];
-  const plan = academic.data?.plan || null;
+  // Guests see the sample plan; a student sees today from their Study Planner answers
+  const plan = academic.data?.isSample ? academic.data.plan : null;
   const goals = community.data?.goals || [];
   const journeyCount = community.data?.journeyCount ?? 0;
   const isSample = Boolean(academic.data?.isSample || community.data?.isSample);
@@ -474,6 +432,16 @@ export default function MainDashboardPage({
   const planDone = planItems.filter((task) => task.status === 'completed').length;
   const planPercent = Number.isFinite(plan?.targetCompletion) ? plan.targetCompletion : null;
 
+  const answers = academic.data && !academic.data.isSample ? readPlanAnswers(readAuthSession()?.user?.id) : null;
+  const todayStart = startOfDay(now);
+  const studyDay = answers ? planForDate(answers, { events: academic.data.timetable, markers: academic.data.markers }, subjectsOf(courses), todayStart) : null;
+  const blocks = studyDay ? studyDay.items.filter((item) => item.kind === 'study') : [];
+  const ahead = blocks.filter((block) => block.end > minutesInto(now));
+  const studyHours = studyDay
+    ? [Math.floor(studyDay.studyMinutes / 60) && `${Math.floor(studyDay.studyMinutes / 60)}h`, studyDay.studyMinutes % 60 && `${studyDay.studyMinutes % 60}m`].filter(Boolean).join(' ') || '0h'
+    : null;
+  const clock = (minutes) => formatClockTime(todayStart.getTime() + minutes * 60000);
+
   return (
     <div className="max-w-[1650px] mx-auto px-4 sm:px-6 py-6 space-y-8 font-sans">
       <TodayHero
@@ -484,6 +452,8 @@ export default function MainDashboardPage({
         holiday={holiday}
         scheduleKnown={!academicLoading && !isSample && schedule.length > 0}
         reportsCount={reportsCount}
+        trip={trip}
+        tripRoute={tripRoute}
         onNavigate={onNavigate}
       />
 
@@ -529,10 +499,10 @@ export default function MainDashboardPage({
           accent="emerald"
           icon={Zap}
           label="Study Plan"
-          value={show(academicLoading, planPercent !== null ? planPercent : '—')}
+          value={show(academicLoading, studyHours ?? (planPercent !== null ? planPercent : '—'))}
           suffix={planPercent !== null ? '%' : ''}
           ring={!academicLoading && planPercent !== null ? planPercent : undefined}
-          caption={plan ? 'of this week done' : 'no plan yet'}
+          caption={studyDay ? 'self-study today' : plan ? 'of this week done' : 'no plan yet'}
           action="Open Study Planner"
           onClick={() => onNavigate?.('studyplanner')}
         />
@@ -631,7 +601,11 @@ export default function MainDashboardPage({
           chipClass="bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400"
           title="Study Plan & Focus Tasks"
           trailing={
-            plan ? (
+            studyDay ? (
+              <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300">
+                {studyHours} today
+              </span>
+            ) : plan ? (
               <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300">
                 {formatStatus(plan.status)} plan
               </span>
@@ -643,9 +617,34 @@ export default function MainDashboardPage({
         >
           {academicLoading ? (
             <RowSkeleton />
+          ) : studyDay ? (
+            ahead.length === 0 ? (
+              <EmptyNote actionLabel="See today's plan" onAction={() => onNavigate?.('studyplanner')}>
+                {blocks.length ? 'No more study blocks today.' : 'Your plan has no study time today.'}
+              </EmptyNote>
+            ) : (
+              <ul className="space-y-3 list-none">
+                {ahead.slice(0, 3).map((block, index) => (
+                  <li
+                    key={block.start}
+                    className="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60"
+                  >
+                    <div className="min-w-0">
+                      <div className="font-semibold text-sm text-slate-900 dark:text-slate-100">{block.title}</div>
+                      <div className="text-xs text-slate-600 dark:text-slate-400">
+                        {clock(block.start)} – {clock(block.end)} • {block.detail}
+                      </div>
+                    </div>
+                    <span className="shrink-0 px-2.5 py-1 rounded-xl text-[11px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">
+                      {block.start <= minutesInto(now) ? 'Now' : index === 0 ? 'Next' : 'Later'}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )
           ) : !plan || planItems.length === 0 ? (
-            <EmptyNote actionLabel="Build a study plan" onAction={() => onNavigate?.('studyplanner')}>
-              No study plan saved. Make a study timetable in Study Planner.
+            <EmptyNote actionLabel="Make a study plan" onAction={() => onNavigate?.('studyplanner')}>
+              No study plan yet.
             </EmptyNote>
           ) : (
             <div className="space-y-3">

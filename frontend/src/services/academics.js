@@ -179,6 +179,7 @@ function normalizeEvent(event) {
     repeatsWeekly: event.repeatsWeekly,
     location: event.location || '',
     type: event.eventType,
+    courseId: event.courseId || null,
   };
 }
 
@@ -301,6 +302,7 @@ export async function loadAcademicSnapshot() {
       assignments: SAMPLE_ASSIGNMENTS,
       // Even the sample day has no lectures on a holiday
       events: holidayOn(new Date()) ? [] : SAMPLE_EVENTS,
+      timetable: [],
       markers: [],
       plan: SAMPLE_PLAN,
       isSample: true,
@@ -332,6 +334,8 @@ export async function loadAcademicSnapshot() {
       .sort((a, b) => (a.dueDate ?? 0) - (b.dueDate ?? 0))
       .map((assignment) => normalizeAssignment(assignment, courseMap)),
     events: (todayRes?.events || []).map(normalizeEvent),
+    // Every entry, for working out the study plan's day
+    timetable: timetableEvents.map(normalizeEvent),
     markers,
     plan: normalizeStudyPlan(planRes),
     isSample: false,
@@ -360,6 +364,11 @@ export async function getCurrentStudyPlan() {
 
 export function createCourse(courseData) {
   return request('/academic/courses', { method: 'POST', body: JSON.stringify(courseData) });
+}
+
+/** Its assignments and resources stay, without a course. */
+export function deleteCourse(id) {
+  return request(`/academic/courses/${id}`, { method: 'DELETE' });
 }
 
 export function createAssignment(assignmentData) {
